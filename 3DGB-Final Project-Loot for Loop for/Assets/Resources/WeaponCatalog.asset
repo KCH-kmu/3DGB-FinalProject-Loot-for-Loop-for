@@ -17,4 +17,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: dc49af878da42ba4e8f952866d34fefd, type: 2}
   - {fileID: 11400000, guid: 4c823fcb344f1824987b525cd2bbbd6a, type: 2}
   - {fileID: 11400000, guid: 59329492a7e187f4c89b17d9cc5a655b, type: 2}
+  startingWeapon: {fileID: 11400000, guid: e1f1afdceb9fe2d4cad22f5347d8b955, type: 2}
   tracerMaterial: {fileID: 2100000, guid: 000b77c5618c3f74d96f7e712764bfd8, type: 2}

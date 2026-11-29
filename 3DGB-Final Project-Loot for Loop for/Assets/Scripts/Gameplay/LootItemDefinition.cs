@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public enum InventoryEquipment { None, Armor, Backpack }
+public enum InventoryEquipment { None, Armor, Backpack, Weapon }
 
 [CreateAssetMenu(menuName = "Loot for Loop/Inventory Item")]
 public sealed class LootItemDefinition : ScriptableObject
@@ -13,6 +13,7 @@ public sealed class LootItemDefinition : ScriptableObject
     public Sprite icon;
     [Min(1)] public int maxStack = 10;
     public InventoryEquipment equipment;
+    public WeaponDefinition weapon;
     [Min(1)] public int backpackSlots = 16;
     [Min(0)] public int restoreHealth;
     [Min(0)] public float restoreHunger;

@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponDefinition
   kind: 2
   displayName: "\uAE30\uAD00\uB2E8\uCD1D"
+  icon: {fileID: 21300000, guid: 6e12061b5d480a74dac85a9371570573, type: 3}
+  ammoIcon: {fileID: 21300000, guid: bd01f487179dc3c409b2a746851e9e52, type: 3}
   shotInterval: 0.085
   burstCooldown: 0.35
   reloadSeconds: 1.8
@@ -21,7 +23,7 @@ MonoBehaviour:
   spreadHalfAngle: 5
   damage: 12
   range: 55
-  startingReserve: 90
+  ammunition: {fileID: 11400000, guid: 916b68e4fa6c42cea96bd2a078f50817, type: 2}
   modelPrefab: {fileID: 1648358893227410688, guid: 0774209080e476c4c9d879f09eee32cc, type: 3}
   gripOffset: {x: 0, y: 0, z: 0}
   modelEuler: {x: 0, y: 0, z: 0}

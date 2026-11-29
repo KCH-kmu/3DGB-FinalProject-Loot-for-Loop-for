@@ -14578,7 +14578,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::LootContainer
   startingContents:
-  - item: {fileID: 11400000, guid: 9ac6070f6aad09240ba73540e081c336, type: 2}
+  - item: {fileID: 11400000, guid: 928ebed1fad6459db6a255741942ed90, type: 2}
     quantity: 20
   - item: {fileID: 11400000, guid: 1db0a9254d6120140b5c2a5589a438fb, type: 2}
     quantity: 2
@@ -48684,9 +48684,11 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::LootContainer
   startingContents:
-  - item: {fileID: 11400000, guid: 9ac6070f6aad09240ba73540e081c336, type: 2}
+  - item: {fileID: 11400000, guid: 916b68e4fa6c42cea96bd2a078f50817, type: 2}
     quantity: 20
   - item: {fileID: 11400000, guid: c50636ba7100d0d4e93f679efe8f996e, type: 2}
+    quantity: 1
+  - item: {fileID: 11400000, guid: a4e8a04664b8db14eacb804ad4e88a03, type: 2}
     quantity: 1
 --- !u!1 &373215779 stripped
 GameObject:
@@ -78258,6 +78260,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::RaidHealth
   health: 100
+  maxHealth: 100
 --- !u!1 &593547539
 GameObject:
   m_ObjectHideFlags: 0
@@ -81848,9 +81851,11 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::LootContainer
   startingContents:
-  - item: {fileID: 11400000, guid: 9ac6070f6aad09240ba73540e081c336, type: 2}
+  - item: {fileID: 11400000, guid: ba59e0c37151403f8a2fa4ed4c0850af, type: 2}
     quantity: 20
   - item: {fileID: 11400000, guid: c50636ba7100d0d4e93f679efe8f996e, type: 2}
+    quantity: 1
+  - item: {fileID: 11400000, guid: 6675262e62e8b2b4bb8746f19c99fc35, type: 2}
     quantity: 1
 --- !u!1 &619093139 stripped
 GameObject:
@@ -120625,10 +120630,12 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::LootContainer
   startingContents:
-  - item: {fileID: 11400000, guid: 9ac6070f6aad09240ba73540e081c336, type: 2}
+  - item: {fileID: 11400000, guid: 928ebed1fad6459db6a255741942ed90, type: 2}
     quantity: 20
   - item: {fileID: 11400000, guid: 1db0a9254d6120140b5c2a5589a438fb, type: 2}
     quantity: 2
+  - item: {fileID: 11400000, guid: 4519d20a13e238d4bb2a9b9d870a6073, type: 2}
+    quantity: 1
 --- !u!1001 &946807845
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -124590,7 +124597,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::LootContainer
   startingContents:
-  - item: {fileID: 11400000, guid: 9ac6070f6aad09240ba73540e081c336, type: 2}
+  - item: {fileID: 11400000, guid: 916b68e4fa6c42cea96bd2a078f50817, type: 2}
     quantity: 20
   - item: {fileID: 11400000, guid: c3a7dbaaee53668468bf69efeb33e588, type: 2}
     quantity: 1
@@ -157345,7 +157352,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::LootContainer
   startingContents:
-  - item: {fileID: 11400000, guid: 9ac6070f6aad09240ba73540e081c336, type: 2}
+  - item: {fileID: 11400000, guid: ba59e0c37151403f8a2fa4ed4c0850af, type: 2}
     quantity: 20
   - item: {fileID: 11400000, guid: 1db0a9254d6120140b5c2a5589a438fb, type: 2}
     quantity: 2
@@ -166861,6 +166868,8 @@ MonoBehaviour:
     quantity: 20
   - item: {fileID: 11400000, guid: 1db0a9254d6120140b5c2a5589a438fb, type: 2}
     quantity: 2
+  - item: {fileID: 11400000, guid: e1f1afdceb9fe2d4cad22f5347d8b955, type: 2}
+    quantity: 1
 --- !u!1001 &1286949920
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -180004,7 +180013,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::LootContainer
   startingContents:
-  - item: {fileID: 11400000, guid: 9ac6070f6aad09240ba73540e081c336, type: 2}
+  - item: {fileID: 11400000, guid: 928ebed1fad6459db6a255741942ed90, type: 2}
     quantity: 20
   - item: {fileID: 11400000, guid: c50636ba7100d0d4e93f679efe8f996e, type: 2}
     quantity: 1
@@ -191511,7 +191520,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::LootContainer
   startingContents:
-  - item: {fileID: 11400000, guid: 9ac6070f6aad09240ba73540e081c336, type: 2}
+  - item: {fileID: 11400000, guid: 916b68e4fa6c42cea96bd2a078f50817, type: 2}
     quantity: 20
   - item: {fileID: 11400000, guid: 1db0a9254d6120140b5c2a5589a438fb, type: 2}
     quantity: 2
@@ -194991,7 +195000,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::LootContainer
   startingContents:
-  - item: {fileID: 11400000, guid: 9ac6070f6aad09240ba73540e081c336, type: 2}
+  - item: {fileID: 11400000, guid: ba59e0c37151403f8a2fa4ed4c0850af, type: 2}
     quantity: 20
   - item: {fileID: 11400000, guid: c50636ba7100d0d4e93f679efe8f996e, type: 2}
     quantity: 1
@@ -252164,7 +252173,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::LootContainer
   startingContents:
-  - item: {fileID: 11400000, guid: 9ac6070f6aad09240ba73540e081c336, type: 2}
+  - item: {fileID: 11400000, guid: 928ebed1fad6459db6a255741942ed90, type: 2}
     quantity: 20
   - item: {fileID: 11400000, guid: 1db0a9254d6120140b5c2a5589a438fb, type: 2}
     quantity: 2
@@ -265890,7 +265899,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::LootContainer
   startingContents:
-  - item: {fileID: 11400000, guid: 9ac6070f6aad09240ba73540e081c336, type: 2}
+  - item: {fileID: 11400000, guid: 916b68e4fa6c42cea96bd2a078f50817, type: 2}
     quantity: 20
   - item: {fileID: 11400000, guid: c50636ba7100d0d4e93f679efe8f996e, type: 2}
     quantity: 1
@@ -274988,7 +274997,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::LootContainer
   startingContents:
-  - item: {fileID: 11400000, guid: 9ac6070f6aad09240ba73540e081c336, type: 2}
+  - item: {fileID: 11400000, guid: ba59e0c37151403f8a2fa4ed4c0850af, type: 2}
     quantity: 20
   - item: {fileID: 11400000, guid: 1db0a9254d6120140b5c2a5589a438fb, type: 2}
     quantity: 2
