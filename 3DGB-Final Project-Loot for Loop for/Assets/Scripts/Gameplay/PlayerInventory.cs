@@ -6,9 +6,13 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(TopDownPlayer))]
 public sealed class PlayerInventory : MonoBehaviour
 {
-    // A play session owns the bag; scene transitions keep it, a new Play starts empty.
-    static LootInventory sessionBag;
-    public LootInventory Bag => sessionBag ?? (sessionBag = new LootInventory(16));
+    static PlayerInventoryState session;
+    public PlayerInventoryState State => session ?? (session = new PlayerInventoryState(Resources.Load<LootItemDefinition>("StarterBackpack")));
+    public LootInventory Bag => State.Bag;
+    public LootInventory Pockets => State.Pockets;
+    public LootInventory Secure => State.Secure;
+    public PlayerVitals Vitals { get; private set; }
+    public PlayerWeaponController Weapons => GetComponent<PlayerWeaponController>();
     public LootContainer OpenContainer { get; private set; }
     public bool IsOpen { get; private set; }
     public bool IsBlocking => IsOpen || closedFrame == Time.frameCount;
@@ -20,18 +24,29 @@ public sealed class PlayerInventory : MonoBehaviour
     int closedFrame = -1;
     bool viewingContainer;
     HideoutDialogue dialogue;
+    bool handledDeath;
+    static readonly Key[] pocketKeys = { Key.Digit1, Key.Digit2, Key.Digit3, Key.Digit4, Key.Digit5,
+        Key.Digit6, Key.Digit7, Key.Digit8, Key.Digit9, Key.Digit0 };
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    static void ResetSession() => sessionBag = null;
+    static void ResetSession() => session = null;
 
     void Start()
     {
         player = GetComponent<TopDownPlayer>();
         dialogue = GetComponent<HideoutDialogue>();
+        Vitals = GetComponent<PlayerVitals>();
+        if (!Vitals) Vitals = gameObject.AddComponent<PlayerVitals>();
+        ApplyUpgrade(InventoryUpgrade.Pockets, HideoutProgression.UpgradeLevel(InventoryUpgrade.Pockets));
+        ApplyUpgrade(InventoryUpgrade.Secure, HideoutProgression.UpgradeLevel(InventoryUpgrade.Secure));
         containers = FindObjectsByType<LootContainer>();
         view = gameObject.AddComponent<InventoryView>();
         view.Initialize(this);
         Bag.Changed += Refresh;
+        Pockets.Changed += Refresh;
+        Secure.Changed += Refresh;
+        State.EquipmentChanged += Refresh;
+        HideoutProgression.Changed += ApplyUpgrade;
     }
 
     void Update()
@@ -41,6 +56,7 @@ public sealed class PlayerInventory : MonoBehaviour
         var keyboard = Keyboard.current;
         var health = GetComponent<RaidHealth>();
         bool alive = !health || health.health > 0;
+        if (!alive) HandleDeath();
         if (IsOpen)
         {
             if (!alive || !player.InputEnabled || (viewingContainer && (!OpenContainer || !OpenContainer.CanOpen(player))) ||
@@ -53,6 +69,9 @@ public sealed class PlayerInventory : MonoBehaviour
         if (!alive || !player.InputEnabled || keyboard == null || closedFrame == Time.frameCount) return;
         if (keyboard.iKey.wasPressedThisFrame) Open(null);
         else if (keyboard.eKey.wasPressedThisFrame && nearest) Open(nearest);
+        else if (!keyboard.altKey.isPressed && !keyboard.ctrlKey.isPressed)
+            for (int i = 0; i < Pockets.Capacity; i++)
+                if (keyboard[pocketKeys[i]].wasPressedThisFrame) { UsePocket(i); break; }
     }
 
     public LootContainer NearestContainer()
@@ -117,29 +136,89 @@ public sealed class PlayerInventory : MonoBehaviour
         return moved;
     }
 
-    public LootInventory InventoryFor(bool bag) => bag ? Bag : OpenContainer ? OpenContainer.Contents : null;
+    public LootInventory InventoryFor(bool bag) => InventoryFor(bag ? InventoryArea.Bag : InventoryArea.Container);
+    public LootInventory InventoryFor(InventoryArea area)
+    {
+        switch (area)
+        {
+            case InventoryArea.Bag: return Bag;
+            case InventoryArea.Pockets: return Pockets;
+            case InventoryArea.Secure: return Secure;
+            default: return OpenContainer ? OpenContainer.Contents : null;
+        }
+    }
 
     public bool CanEdit(LootInventory inventory)
     {
         var health = GetComponent<RaidHealth>();
         if (!IsOpen || !player.InputEnabled || (health && health.health <= 0) || (dialogue && dialogue.IsBlocking) ||
             (viewingContainer && (!OpenContainer || !OpenContainer.CanOpen(player)))) { Close(); return false; }
-        return inventory != null && (inventory == Bag || (OpenContainer && inventory == OpenContainer.Contents));
+        return inventory != null && (inventory == Bag || inventory == Pockets || inventory == Secure ||
+            (OpenContainer && inventory == OpenContainer.Contents));
     }
 
     public int MoveSlot(LootInventory source, int sourceSlot, LootInventory destination, int targetSlot, int quantity)
         => CanEdit(source) && CanEdit(destination) ? source.Move(sourceSlot, destination, targetSlot, quantity) : 0;
 
-    public int SplitSlot(bool bag, int slot)
+    public int SplitSlot(bool bag, int slot) => SplitSlot(bag ? InventoryArea.Bag : InventoryArea.Container, slot);
+    public int SplitSlot(InventoryArea area, int slot)
     {
-        var inventory = InventoryFor(bag);
+        var inventory = InventoryFor(area);
         return CanEdit(inventory) ? inventory.Split(slot) : 0;
     }
 
-    public int QuickTransfer(bool bag, int slot)
+    public int QuickTransfer(bool bag, int slot) => QuickTransfer(bag ? InventoryArea.Bag : InventoryArea.Container, slot);
+    public int QuickTransfer(InventoryArea area, int slot)
     {
-        if (!CanTransfer()) return 0;
-        return InventoryFor(bag).TransferSlotTo(slot, InventoryFor(!bag));
+        var source = InventoryFor(area);
+        var destination = area == InventoryArea.Container ? Bag :
+            OpenContainer ? OpenContainer.Contents : area == InventoryArea.Bag ? Pockets : Bag;
+        return CanEdit(source) && CanEdit(destination) ? source.TransferSlotTo(slot, destination) : 0;
+    }
+
+    public bool Equip(InventoryArea area, int slot)
+    {
+        var source = InventoryFor(area);
+        bool equipped = CanEdit(source) && State.EquipFrom(source, slot);
+        view.SetStatus(equipped ? "장비를 착용했습니다." : "장비와 가방 공간을 확인하세요. 작은 가방은 내용물이 모두 들어가야 착용할 수 있습니다.");
+        return equipped;
+    }
+
+    public void Unequip(InventoryEquipment equipment)
+    {
+        bool removed = CanEdit(Bag) && State.Unequip(equipment);
+        view.SetStatus(removed ? "장비를 벗어 보관했습니다." : "보관할 빈칸이 필요합니다. 가방은 내용물을 먼저 비워 주세요.");
+    }
+
+    public bool UsePocket(int slot)
+    {
+        var health = GetComponent<RaidHealth>();
+        if (!player || !player.InputEnabled || (health && health.health <= 0) || (dialogue && dialogue.IsBlocking) ||
+            (!IsOpen && IsBlocking)) return false;
+        var stack = Pockets.At(slot);
+        if (stack == null || !Vitals || !Vitals.TryConsume(stack.item))
+        {
+            if (view) view.SetStatus("사용 가능한 소모품이 없거나 상태가 이미 가득 찼습니다.");
+            return false;
+        }
+        string name = stack.item.displayName;
+        Pockets.Remove(slot, 1);
+        if (view) view.SetStatus(name + "을(를) 사용했습니다.");
+        return true;
+    }
+
+    public void HandleDeath()
+    {
+        if (handledDeath) return;
+        handledDeath = true;
+        Close();
+        State.LoseUnsecuredItems();
+    }
+
+    void ApplyUpgrade(InventoryUpgrade upgrade, int level)
+    {
+        var settings = Resources.Load<InventoryProgressionSettings>("InventoryProgressionSettings");
+        State.ApplyNpcLevel(upgrade, level, settings ? settings.secureUnlockLevels : null);
     }
 
     bool CanTransfer()
@@ -149,5 +228,13 @@ public sealed class PlayerInventory : MonoBehaviour
 
     void Refresh() { if (view && IsOpen) view.Refresh(); }
     void OnDisable() => Close();
-    void OnDestroy() { Close(); if (sessionBag != null) sessionBag.Changed -= Refresh; }
+    void OnDestroy()
+    {
+        Close(); HideoutProgression.Changed -= ApplyUpgrade;
+        if (session == null) return;
+        session.Bag.Changed -= Refresh;
+        session.Pockets.Changed -= Refresh;
+        session.Secure.Changed -= Refresh;
+        session.EquipmentChanged -= Refresh;
+    }
 }

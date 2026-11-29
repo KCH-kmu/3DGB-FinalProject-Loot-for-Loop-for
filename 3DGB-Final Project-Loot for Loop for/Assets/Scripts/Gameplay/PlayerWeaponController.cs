@@ -83,13 +83,6 @@ public sealed class PlayerWeaponController : MonoBehaviour
             if (held) requireRelease = true;
             return;
         }
-        if (keyboard != null)
-        {
-            if (keyboard.digit1Key.wasPressedThisFrame) SelectWeapon(WeaponKind.Revolver);
-            if (keyboard.digit2Key.wasPressedThisFrame) SelectWeapon(WeaponKind.Rifle);
-            if (keyboard.digit3Key.wasPressedThisFrame) SelectWeapon(WeaponKind.SubmachineGun);
-            if (keyboard.digit4Key.wasPressedThisFrame) SelectWeapon(WeaponKind.Shotgun);
-        }
         UpdateAim();
         bool pressed = !requireRelease && mouse != null && mouse.leftButton.wasPressedThisFrame;
         bool fireHeld = held && !requireRelease;
@@ -219,7 +212,7 @@ public sealed class PlayerWeaponController : MonoBehaviour
         string reload = Current.IsReloading ? (SelectedKind == WeaponKind.Shotgun ? "  쉘 장전 중" : "  재장전 중") : "";
         GUI.Box(new Rect(Screen.width - 354, Screen.height - 124, 338, 108),
             Current.Definition.displayName + "   " + Current.Loaded + " / " + Current.Definition.Capacity + reload +
-            "\n예비 탄약 " + Current.Reserve + "   ·   R 재장전\n1 리볼버  2 소총  3 기관단총  4 산탄총", hudStyle);
+            "\n예비 탄약 " + Current.Reserve + "   ·   R 재장전", hudStyle);
         if (Mouse.current == null) return;
         var p = Mouse.current.position.ReadValue(); float y = Screen.height - p.y;
         var color = GUI.color; GUI.color = Current.Loaded > 0 ? new Color(1, .85f, .35f) : new Color(1, .3f, .3f);
