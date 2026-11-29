@@ -98,8 +98,14 @@ public sealed class PlayerInventoryState
 
     public void LoseUnsecuredItems()
     {
+        Weapon?.GetWeaponState(Pockets)?.CancelActions(Time.time);
+        Weapon = null;
+        Armor = null;
+        Backpack = null;
         Bag.Clear();
+        Bag.TryResize(0);
         Pockets.Clear();
-        // Equipped gear and unlocked capacity are separate from carried loot.
+        // Only secure contents and earned pocket/secure capacity survive death.
+        EquipmentChanged?.Invoke();
     }
 }

@@ -71,7 +71,9 @@ public static class InventoryLoadoutValidation
         Require(state.Bag.Move(0, state.Secure, 0, 1) == 1, "Move to secure");
         state.LoseUnsecuredItems();
         Require(state.Bag.Stacks.Count == 0 && state.Pockets.Stacks.Count == 0 && state.Secure.At(0).quantity == 1, "Death preserves only secure carried items");
+        Require(!state.Backpack && !state.Armor && state.Weapon == null && state.Bag.Capacity == 0, "Death removes equipment and bag capacity");
 
+        state = new PlayerInventoryState(starter);
         state.Pockets.Add(Item("backpack_large"), 1);
         Require(state.EquipFrom(state.Pockets, 0) && state.Bag.Capacity == 28 && state.Pockets.At(0).item == starter, "Equip and return previous backpack");
         state.Bag.Add(Item("medical"), 27);
@@ -108,6 +110,12 @@ public static class InventoryLoadoutValidation
     static void Tick()
     {
         if (!EditorApplication.isPlaying) return;
+        // Batch editors may have no native input devices attached.
+        if (Application.isBatchMode)
+        {
+            if (Keyboard.current == null) InputSystem.AddDevice<Keyboard>();
+            if (Mouse.current == null) InputSystem.AddDevice<Mouse>();
+        }
         try
         {
             if (EditorApplication.timeSinceStartup > deadline) throw new TimeoutException("Loadout play validation timeout");
@@ -225,6 +233,9 @@ public static class InventoryLoadoutValidation
                     inventory = Object.FindAnyObjectByType<PlayerInventory>();
                     if (!inventory || !inventory.Vitals || !inventory.GetComponent<TopDownPlayer>().InputEnabled) return;
                     Require(inventory.Secure.At(0).quantity == 2 && inventory.Pockets.Capacity == 10 && inventory.Secure.Capacity == 5, "Return to hideout preserves secure contents and progression");
+                    Require(inventory.State.Weapon == null && !inventory.State.Armor && !inventory.State.Backpack && inventory.Bag.Capacity == 0, "Lost equipment does not respawn in hideout");
+                    inventory.Pockets.Add(Resources.Load<LootItemDefinition>("StarterBackpack"), 1);
+                    Require(inventory.State.EquipFrom(inventory.Pockets, 0), "Equip replacement backpack for reload fixtures");
                     WeaponItemValidation.EquipForCheck(inventory, WeaponKind.Revolver);
                     inventory.Bag.Clear();
                     Require(inventory.Weapons.Current.Tick(Time.time, true, true, false), "Spend one chambered round");
