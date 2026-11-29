@@ -1,0 +1,22 @@
+Inventory weapon and ammunition icons
+
+weapon_revolver.png: rendered from Revolver_Equipped.prefab
+weapon_rifle.png: rendered from AK_Equipped.prefab
+weapon_smg.png: rendered from SMG_Equipped.prefab
+weapon_shotgun.png: rendered from Shotgun_Equipped.prefab
+These renders use the project's existing ToonShooter models and materials.
+Original model license terms continue to apply.
+Regenerate via Tools > Gameplay > Inventory > Render Weapon Icons.
+
+ammo_revolver.png: chunky rimmed cartridges, silver cases and silver tips
+ammo_rifle.png: long brass bottleneck cartridges, pointed copper tips
+ammo_smg.png: compact gold brass cartridges, rounded copper tips
+ammo_shotgun.png: red crimped shells with brass bases
+The four ammunition illustrations were generated with OpenAI imagegen.
+They are stylized game category symbols, with no caliber or rarity labels.
+
+All eight PNGs have transparent backgrounds. Unity imports them as single
+Sprites, max texture size 512, no mipmaps, uncompressed RGBA, clamp wrapping.
+WeaponDefinition.icon and WeaponDefinition.ammoIcon map each weapon class
+to its images. WeaponDefinition.ammunition references the matching inventory
+item. Reloads consume only matching ammunition held in the pocket inventory.
