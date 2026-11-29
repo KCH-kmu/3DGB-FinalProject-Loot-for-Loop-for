@@ -34,7 +34,7 @@ public class RaidHealth : MonoBehaviour
         var inventory = GetComponent<PlayerInventory>();
         if (!inventory || !inventory.IsOpen)
         {
-            GUI.Box(new Rect(16, 80, 220, 45), health > 0 ? "HP: " + health : "Defeated - secure items kept");
+            if (health <= 0) GUI.Box(new Rect(16, 80, 220, 45), "Defeated - secure items kept");
             if (health <= 0 && GUI.Button(new Rect(16, 132, 220, 40), returning ? "Returning..." : "Return to Hideout")) ReturnToHideout();
         }
         if (Time.time < hurtUntil)

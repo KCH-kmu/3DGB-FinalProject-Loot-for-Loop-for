@@ -36,8 +36,8 @@ public sealed class HideoutDialogueView : MonoBehaviour
         body = Label(card, "DialogueText", 28, 70, 804, 96, 21);
         body.alignment = TextAnchor.UpperLeft;
         progress = Label(card, "Page", 28, 198, 470, 32, 15);
-        Button(card, "CloseDialogue", "닫기 [ESC]", 690, 20, 142, 36, owner.Close);
         next = Button(card, "NextDialogue", "다음 [E]", 654, 190, 178, 42, owner.Advance);
+        next.transform.parent.GetComponent<Image>().color = Color.clear;
         Hide();
     }
 
@@ -54,8 +54,7 @@ public sealed class HideoutDialogueView : MonoBehaviour
     public void Hide() { window.SetActive(false); hint.SetActive(false); }
     public void SetPrompt(HideoutNpc npc)
     {
-        hint.SetActive(npc && !owner.IsOpen);
-        if (npc) prompt.text = "[E] 대화: " + npc.displayName + "  ·  " + npc.roleName;
+        hint.SetActive(false);
     }
 
     RectTransform Panel(Transform parent, string name, float width, float height, float bottom)

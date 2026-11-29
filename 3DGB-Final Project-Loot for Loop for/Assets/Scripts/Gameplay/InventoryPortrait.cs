@@ -13,9 +13,10 @@ public sealed class InventoryPortrait : MonoBehaviour
     Transform sourcePlayer;
     WeaponState shownWeapon;
     bool pending;
+    bool headOnly;
     const int PortraitLayer = 31;
 
-    public void Initialize(RawImage target) { display = target; display.raycastTarget = false; }
+    public void Initialize(RawImage target, bool headOnly = false) { display = target; display.raycastTarget = false; this.headOnly = headOnly; }
 
     public void Show(Transform player)
     {
@@ -51,7 +52,7 @@ public sealed class InventoryPortrait : MonoBehaviour
     void Build(Transform player)
     {
         stage = new GameObject("InventoryPortraitStage");
-        stage.transform.position = new Vector3(0, -10000, 0);
+        stage.transform.position = new Vector3(headOnly ? 1000 : 0, -10000, 0);
         var visualRoot = new GameObject("CharacterVisual").transform;
         visualRoot.SetParent(stage.transform, false);
         visualRoot.localScale = player.lossyScale;
@@ -97,7 +98,7 @@ public sealed class InventoryPortrait : MonoBehaviour
             if (!hasBounds) { bounds = renderer.bounds; hasBounds = true; } else bounds.Encapsulate(renderer.bounds);
         }
         if (!hasBounds) { ClearStage(); return; }
-        texture = new RenderTexture(320, 480, 24, RenderTextureFormat.ARGB32) { name = "InventoryPortraitTexture" };
+        texture = new RenderTexture(320, headOnly ? 320 : 480, 24, RenderTextureFormat.ARGB32) { name = "InventoryPortraitTexture" };
         texture.Create(); display.texture = texture;
         var cameraObject = new GameObject("PortraitCamera", typeof(Camera));
         cameraObject.transform.SetParent(stage.transform, false);
@@ -105,15 +106,21 @@ public sealed class InventoryPortrait : MonoBehaviour
         camera.clearFlags = CameraClearFlags.SolidColor;
         camera.backgroundColor = new Color(.08f, .12f, .16f, 0);
         camera.cullingMask = 1 << PortraitLayer;
-        camera.orthographic = true; camera.aspect = 2f / 3f;
+        camera.orthographic = true; camera.aspect = headOnly ? 1 : 2f / 3f;
         camera.orthographicSize = Mathf.Max(bounds.size.y, bounds.size.x / camera.aspect) * .56f;
+        Vector3 focus = bounds.center;
+        if (headOnly)
+        {
+            focus.y = bounds.max.y - bounds.size.y * .20f;
+            camera.orthographicSize = bounds.size.y * .23f;
+        }
         // Imported characters may have large renderer scales. Frame depth as well as height
         // so the camera cannot clip the face or helmet even when the source model is large.
         float radius = Mathf.Max(1, bounds.extents.magnitude);
         camera.nearClipPlane = .01f; camera.farClipPlane = radius * 4 + 2;
         camera.targetTexture = texture;
-        camera.transform.position = bounds.center + Vector3.forward * (radius * 2 + 1);
-        camera.transform.LookAt(bounds.center);
+        camera.transform.position = focus + Vector3.forward * (radius * 2 + 1);
+        camera.transform.LookAt(focus);
         var lightObject = new GameObject("PortraitLight", typeof(Light));
         lightObject.transform.SetParent(stage.transform, false);
         lightObject.transform.position = bounds.center + new Vector3(-.5f, .7f, 1.5f) * radius;

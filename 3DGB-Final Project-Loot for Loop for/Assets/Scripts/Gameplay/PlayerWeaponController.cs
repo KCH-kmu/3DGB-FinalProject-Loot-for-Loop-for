@@ -20,7 +20,7 @@ public sealed class PlayerWeaponController : MonoBehaviour
     readonly float[] tracerUntil = new float[48];
     int tracerIndex;
     bool requireRelease;
-    GUIStyle hudStyle;
+
     public WeaponState Current => current;
     public WeaponKind SelectedKind => Current == null ? WeaponKind.Revolver : Current.Definition.kind;
     public Vector3 AimDirection { get; private set; } = Vector3.forward;
@@ -60,6 +60,7 @@ public sealed class PlayerWeaponController : MonoBehaviour
         if (inventory) { loadout = inventory.State; loadout.EquipmentChanged += RefreshEquippedWeapon; }
         RefreshEquippedWeapon();
         gameObject.AddComponent<ReloadProgressView>().Initialize(this);
+        gameObject.AddComponent<PlayerStatusView>().Initialize(this);
     }
     void Update()
     {
@@ -215,16 +216,6 @@ public sealed class PlayerWeaponController : MonoBehaviour
     void OnGUI()
     {
         if (!CanControl || Current == null) return;
-        if (hudStyle == null)
-        {
-            var settings = Resources.Load<InventoryUiSettings>("InventoryUiSettings");
-            hudStyle = new GUIStyle(GUI.skin.box) { fontSize = 16, alignment = TextAnchor.MiddleLeft, padding = new RectOffset(14, 10, 8, 8) };
-            if (settings && settings.font) hudStyle.font = settings.font;
-        }
-        string reload = Current.IsReloading ? (SelectedKind == WeaponKind.Shotgun ? "  쉘 장전 중" : "  재장전 중") : "";
-        GUI.Box(new Rect(Screen.width - 354, Screen.height - 124, 338, 108),
-            Current.Definition.displayName + "   " + AmmunitionDisplay + reload +
-            "\nR 재장전", hudStyle);
         if (Mouse.current == null) return;
         var p = Mouse.current.position.ReadValue(); float y = Screen.height - p.y;
         var color = GUI.color; GUI.color = Current.Loaded > 0 ? new Color(1, .85f, .35f) : new Color(1, .3f, .3f);

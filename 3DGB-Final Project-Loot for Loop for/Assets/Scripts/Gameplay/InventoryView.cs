@@ -77,8 +77,6 @@ public sealed class InventoryView : MonoBehaviour
         var overlay = Box(canvasRect, "InventoryOverlay", 0, 0, 0, 0, new Color(0, 0, 0, .08f));
         Stretch(overlay); modal = overlay.gameObject;
         Label(overlay, "Title", "인벤토리", 35, 88, 380, 44, 24);
-        var close = ActionButton(overlay, "CloseInventory", "닫기  [ESC]", 0, 16, 140, 36, owner.Close);
-        AnchorRight(close.GetComponent<RectTransform>(), 44, 92);
 
         var personal = Box(overlay, "PersonalInventory", 24, 64, 400, 0, PanelColor);
         personalPanel = personal;
@@ -167,7 +165,6 @@ public sealed class InventoryView : MonoBehaviour
         secureCount = Label(secureSection, "SecureCount", "", 0, 0, 364, 28, 17);
         for (int i = 0; i < 5; i++)
             secureSlots[i] = MakeSlot(secureSection, "SecureSlot_" + i, i * 72, 32, 64, InventoryArea.Secure, i);
-        Label(secureSection, "SecureHint", "사망 시에도 보존됩니다", 0, 98, 364, 20, 12).color = Accent;
         RebuildBag();
         LayoutStorage();
     }
@@ -343,8 +340,7 @@ public sealed class InventoryView : MonoBehaviour
     }
     public void SetPrompt(LootContainer container, bool available)
     {
-        prompt.transform.parent.gameObject.SetActive(available && !owner.IsOpen);
-        prompt.text = container ? "[E] " + container.Label + (container.HasBeenOpened && container.Contents.Stacks.Count == 0 ? " (비어 있음)" : "") + "    [I] 가방" : "[I] 인벤토리";
+        prompt.transform.parent.gameObject.SetActive(false);
     }
     public void Refresh()
     {

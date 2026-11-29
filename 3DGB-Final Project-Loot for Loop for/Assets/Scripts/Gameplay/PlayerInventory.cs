@@ -62,13 +62,13 @@ public sealed class PlayerInventory : MonoBehaviour
         {
             if (!alive || !player.InputEnabled || (viewingContainer && (!OpenContainer || !OpenContainer.CanOpen(player))) ||
                 (keyboard != null && (keyboard.escapeKey.wasPressedThisFrame ||
-                 keyboard.iKey.wasPressedThisFrame || keyboard.eKey.wasPressedThisFrame))) Close();
+                 keyboard.tabKey.wasPressedThisFrame || keyboard.eKey.wasPressedThisFrame))) Close();
             return;
         }
         var nearest = alive && player.InputEnabled ? NearestContainer() : null;
         view.SetPrompt(nearest, alive && player.InputEnabled && (!dialogue || !dialogue.NearbyNpc));
         if (!alive || !player.InputEnabled || keyboard == null || closedFrame == Time.frameCount) return;
-        if (keyboard.iKey.wasPressedThisFrame) Open(null);
+        if (keyboard.tabKey.wasPressedThisFrame) Open(null);
         else if (keyboard.eKey.wasPressedThisFrame && nearest) Open(nearest);
         else if (!keyboard.altKey.isPressed && !keyboard.ctrlKey.isPressed)
             for (int i = 0; i < Pockets.Capacity; i++)

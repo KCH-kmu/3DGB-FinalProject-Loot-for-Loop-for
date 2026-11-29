@@ -24,7 +24,7 @@ public sealed class RaidRouteDirector : MonoBehaviour
     public bool IsExtracting { get; private set; }
     TopDownPlayer player;
     PlayerInventory inventory;
-    GUIStyle heading, label;
+    GUIStyle label;
     string travelError;
 
     public void Configure(RaidRoutePoint[] routePoints)
@@ -144,21 +144,18 @@ public sealed class RaidRouteDirector : MonoBehaviour
     void OnGUI()
     {
         if (!player || !SpawnPoint || (inventory && inventory.IsOpen)) return;
-        if (heading == null)
+        if (label == null)
         {
-            heading = new GUIStyle(GUI.skin.label) { fontSize = 15, fontStyle = FontStyle.Bold };
             label = new GUIStyle(GUI.skin.label) { fontSize = 13 };
         }
         float x = Screen.width - 278;
-        GUI.Box(new Rect(x, 16, 262, 302), "");
-        GUI.Label(new Rect(x + 12, 23, 242, 24), "RAID ROUTE  /  ENTRY " + (SpawnIndex + 1).ToString("00"), heading);
-        DrawMap(new Rect(x + 48, 56, 166, 154));
-        GUI.Label(new Rect(x + 12, 211, 242, 20), "GREEN: EXITS   /   BLUE: YOU", label);
+        GUI.Box(new Rect(x, 16, 262, 248), "");
+        DrawMap(new Rect(x + 48, 28, 166, 154));
         for (int i = 0; i < ExitIndices.Length; i++)
         {
             var point = points[ExitIndices[i]];
             float distance = Vector3.Distance(player.transform.position, point.transform.position);
-            GUI.Label(new Rect(x + 12, 235 + i * 21, 242, 21), point.pointLabel + "  " + distance.ToString("F0") + "m", label);
+            GUI.Label(new Rect(x + 12, 189 + i * 21, 242, 21), point.pointLabel + "  " + distance.ToString("F0") + "m", label);
         }
         var camera = Camera.main;
         if (camera)

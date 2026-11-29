@@ -155,10 +155,10 @@ public static class InventoryValidation
                     InputSystem.QueueStateEvent(Keyboard.current, new KeyboardState());
                     break;
                 case 6:
-                    InputSystem.QueueStateEvent(Keyboard.current, new KeyboardState(Key.I));
+                    InputSystem.QueueStateEvent(Keyboard.current, new KeyboardState(Key.Tab));
                     break;
                 case 7:
-                    Require(inventory.IsOpen && !inventory.OpenContainer, "I opens backpack independently.");
+                    Require(inventory.IsOpen && !inventory.OpenContainer, "Tab opens backpack independently.");
                     InputSystem.QueueStateEvent(Keyboard.current, new KeyboardState());
                     inventory.Close();
                     Require(inventory.Open(crate) && crate.Contents.Stacks.Count == 0, "Empty container reopens without refilling.");
