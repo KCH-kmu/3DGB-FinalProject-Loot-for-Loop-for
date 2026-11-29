@@ -6,10 +6,15 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/Title.unity
+    guid: 395a6661e4621884b9fddc7ca81d5242
+  - enabled: 1
     path: Assets/Scenes/Hideout_Bunker.unity
     guid: bc86727a8d6cecb4591b4ae6f573a016
   - enabled: 1
     path: Assets/Scenes/Game.unity
     guid: 30eb4bc5c54abac4ea24b898c246c58f
   m_configObjects:
+    com.unity.addressableassets: {fileID: 11400000, guid: 50bab4e98078a814992752f5286032c0, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+    com.unity.localization.settings: {fileID: 11400000, guid: 8d376d51f573eab48822f02278abd02c, type: 2}

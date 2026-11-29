@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Title UI_fr
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: fr
+  m_SharedData: {fileID: 11400000, guid: 85978ac7fbbe5f243b182a6828eb7131, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 1848184832
+    m_Localized: Nouvelle partie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1902710784
+    m_Localized: Continuer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1906905088
+    m_Localized: "Param\xE8tres"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1906905089
+    m_Localized: Quitter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1906905090
+    m_Localized: Aucune sauvegarde
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1906905091
+    m_Localized: LANGUE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1906905092
+    m_Localized: "Param\xE8tres"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1906905093
+    m_Localized: "Volume g\xE9n\xE9ral"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1906905094
+    m_Localized: "Plein \xE9cran"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1906905095
+    m_Localized: Retour
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1906905096
+    m_Localized: "EXPLORER \xB7 R\xC9COLTER \xB7 REVENIR"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1906905097
+    m_Localized: "Chargement\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1906905098
+    m_Localized: "UN JEU D\u2019EXTRACTION EN FOR\xCAT"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1906905099
+    m_Localized: "Loot for Loop for / VERSION PR\xC9LIMINAIRE"
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []
