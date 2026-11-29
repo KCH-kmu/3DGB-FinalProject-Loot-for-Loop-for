@@ -19,3 +19,4 @@ MonoBehaviour:
   color: {r: 0.95, g: 0.65, b: 0.61, a: 1}
   icon: {fileID: 0}
   maxStack: 5
+  restoreHealth: 15
