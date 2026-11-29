@@ -1,0 +1,78 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+public enum InventoryArea { Bag, Container, Pockets, Secure }
+public enum InventoryUpgrade { None, Pockets, Secure }
+
+// Owned by the play session, independent of scene objects and UI.
+public sealed class PlayerInventoryState
+{
+    public const int BasePockets = 3, MaxPockets = 10, BaseSecure = 2, MaxSecure = 5;
+    public LootInventory Bag { get; }
+    public LootInventory Pockets { get; } = new LootInventory(BasePockets);
+    public LootInventory Secure { get; } = new LootInventory(BaseSecure);
+    public LootItemDefinition Backpack { get; private set; }
+    public LootItemDefinition Armor { get; private set; }
+    public event Action EquipmentChanged;
+
+    public PlayerInventoryState(LootItemDefinition starterBackpack)
+    {
+        Backpack = starterBackpack && starterBackpack.equipment == InventoryEquipment.Backpack ? starterBackpack : null;
+        Bag = new LootInventory(Backpack ? Mathf.Max(1, Backpack.backpackSlots) : 0);
+    }
+
+    public void ApplyNpcLevel(InventoryUpgrade upgrade, int level, IReadOnlyList<int> secureUnlockLevels = null)
+    {
+        // Level 1 grants the base size. Earned slots never disappear on a later scene load.
+        if (upgrade == InventoryUpgrade.Pockets)
+            Pockets.TryResize(Math.Max(Pockets.Capacity, Math.Clamp(BasePockets + Math.Clamp(level, 1, 8) - 1, BasePockets, MaxPockets)));
+        else if (upgrade == InventoryUpgrade.Secure)
+        {
+            var reached = new HashSet<int>();
+            if (secureUnlockLevels != null)
+                foreach (int threshold in secureUnlockLevels)
+                    if (threshold > 1 && level >= threshold) reached.Add(threshold);
+            Secure.TryResize(Math.Max(Secure.Capacity, Math.Min(MaxSecure, BaseSecure + reached.Count)));
+        }
+    }
+
+    public bool EquipFrom(LootInventory source, int slot)
+    {
+        var stack = source?.At(slot);
+        if (stack == null || stack.quantity != 1 || stack.item.equipment == InventoryEquipment.None) return false;
+        var item = stack.item;
+        var old = item.equipment == InventoryEquipment.Backpack ? Backpack : Armor;
+        int capacity = item.equipment == InventoryEquipment.Backpack ? Mathf.Max(1, item.backpackSlots) : Bag.Capacity;
+        int countAfterExchange = Bag.Stacks.Count - (source == Bag && !old ? 1 : 0);
+        if (countAfterExchange > capacity) return false;
+        if (item.equipment == InventoryEquipment.Backpack) Backpack = item; else Armor = item;
+        source.ReplaceSingle(slot, old);
+        Bag.TryResize(capacity);
+        EquipmentChanged?.Invoke();
+        return true;
+    }
+
+    public bool Unequip(InventoryEquipment equipment)
+    {
+        var item = equipment == InventoryEquipment.Backpack ? Backpack : equipment == InventoryEquipment.Armor ? Armor : null;
+        if (!item || (equipment == InventoryEquipment.Backpack && Bag.Stacks.Count > 0)) return false;
+        // A removed backpack must fit outside itself.
+        var destination = Pockets.Stacks.Count < Pockets.Capacity ? Pockets :
+            Secure.Stacks.Count < Secure.Capacity ? Secure :
+            equipment == InventoryEquipment.Armor && Bag.Stacks.Count < Bag.Capacity ? Bag : null;
+        if (destination == null) return false;
+        if (equipment == InventoryEquipment.Backpack) { Backpack = null; Bag.TryResize(0); }
+        else Armor = null;
+        destination.Add(item, 1);
+        EquipmentChanged?.Invoke();
+        return true;
+    }
+
+    public void LoseUnsecuredItems()
+    {
+        Bag.Clear();
+        Pockets.Clear();
+        // Equipped gear and unlocked capacity are separate from carried loot.
+    }
+}

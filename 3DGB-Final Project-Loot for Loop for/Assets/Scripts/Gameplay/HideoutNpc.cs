@@ -8,6 +8,11 @@ public sealed class HideoutNpc : MonoBehaviour
     [TextArea(2, 5)] public string[] dialogue;
     public Transform interactionPoint;
     public Color accent = Color.white;
+    public InventoryUpgrade inventoryUpgrade;
+    [Min(1)] public int startingLevel = 1;
+    public int Level => HideoutProgression.Level(npcId);
+    void Start() => SetLevel(startingLevel);
+    public void SetLevel(int level) => HideoutProgression.SetLevel(npcId, inventoryUpgrade, level);
     public const float InteractionRange = 1.65f;
 
     public bool CanTalk(TopDownPlayer player)

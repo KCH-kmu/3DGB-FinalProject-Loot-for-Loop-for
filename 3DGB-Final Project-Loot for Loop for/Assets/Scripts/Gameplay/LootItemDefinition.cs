@@ -1,5 +1,7 @@
 using UnityEngine;
 
+public enum InventoryEquipment { None, Armor, Backpack }
+
 [CreateAssetMenu(menuName = "Loot for Loop/Inventory Item")]
 public sealed class LootItemDefinition : ScriptableObject
 {
@@ -10,5 +12,11 @@ public sealed class LootItemDefinition : ScriptableObject
     public Color color = Color.white;
     public Sprite icon;
     [Min(1)] public int maxStack = 10;
-    public int StackLimit => Mathf.Max(1, maxStack);
+    public InventoryEquipment equipment;
+    [Min(1)] public int backpackSlots = 16;
+    [Min(0)] public int restoreHealth;
+    [Min(0)] public float restoreHunger;
+    [Min(0)] public float restoreHydration;
+    public bool IsConsumable => restoreHealth > 0 || restoreHunger > 0 || restoreHydration > 0;
+    public int StackLimit => equipment == InventoryEquipment.None ? Mathf.Max(1, maxStack) : 1;
 }

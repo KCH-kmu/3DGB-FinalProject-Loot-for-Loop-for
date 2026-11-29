@@ -15,16 +15,53 @@ public sealed class LootInventory
 {
     readonly List<LootStack> stacks = new List<LootStack>();
     public IReadOnlyList<LootStack> Stacks => stacks;
-    public int Capacity { get; }
+    public int Capacity { get; private set; }
     public event Action Changed;
 
     public LootInventory(int capacity)
     {
-        if (capacity < 1) throw new ArgumentOutOfRangeException(nameof(capacity));
+        if (capacity < 0) throw new ArgumentOutOfRangeException(nameof(capacity));
         Capacity = capacity;
     }
 
     public LootStack At(int slot) => Valid(slot) ? stacks.Find(s => s.Slot == slot) : null;
+    public bool TryResize(int capacity)
+    {
+        if (capacity < 0 || stacks.Count > capacity) return false;
+        if (capacity == Capacity) return true;
+        Capacity = capacity;
+        // Only relocate slots that no longer fit; never discard their contents.
+        foreach (var stack in stacks)
+            if (stack.Slot >= capacity) stack.Slot = FirstFree();
+        Changed?.Invoke();
+        return true;
+    }
+
+    public int Remove(int slot, int quantity)
+    {
+        var stack = At(slot);
+        if (stack == null || quantity <= 0) return 0;
+        int removed = Math.Min(quantity, stack.quantity);
+        Reduce(stack, removed);
+        Changed?.Invoke();
+        return removed;
+    }
+
+    public void Clear()
+    {
+        foreach (var stack in stacks) stack.Slot = -1;
+        stacks.Clear(); Changed?.Invoke();
+    }
+
+    // Equipment is always a single item; exchanging it reuses its original storage slot.
+    public bool ReplaceSingle(int slot, LootItemDefinition replacement)
+    {
+        var stack = At(slot);
+        if (stack == null || stack.quantity != 1) return false;
+        if (replacement) stack.item = replacement;
+        else { stacks.Remove(stack); stack.Slot = -1; }
+        Changed?.Invoke(); return true;
+    }
     bool Valid(int slot) => slot >= 0 && slot < Capacity;
     int FirstFree()
     {
