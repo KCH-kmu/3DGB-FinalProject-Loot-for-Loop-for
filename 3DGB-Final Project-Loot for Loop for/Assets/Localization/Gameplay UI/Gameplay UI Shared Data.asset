@@ -1,0 +1,612 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Gameplay UI Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: Gameplay UI
+  m_TableCollectionNameGuidString: 4399ee40c7f946041a551400590793be
+  m_Entries:
+  - m_Id: 787025920
+    m_Key: inventory.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134784
+    m_Key: inventory.weapon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134785
+    m_Key: inventory.armor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134786
+    m_Key: inventory.backpack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134787
+    m_Key: inventory.take_all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134788
+    m_Key: inventory.transfer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134789
+    m_Key: inventory.split
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134790
+    m_Key: inventory.use
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134791
+    m_Key: inventory.equip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134792
+    m_Key: inventory.health
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134793
+    m_Key: inventory.hunger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134794
+    m_Key: inventory.hydration
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134795
+    m_Key: inventory.unequipped
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134796
+    m_Key: inventory.vital
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134797
+    m_Key: inventory.stacks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134798
+    m_Key: inventory.bag_count
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134799
+    m_Key: inventory.no_bag
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134800
+    m_Key: inventory.pockets
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134801
+    m_Key: inventory.secure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134802
+    m_Key: inventory.loaded
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134803
+    m_Key: inventory.quantity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134804
+    m_Key: status.moved
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134805
+    m_Key: status.no_space
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134806
+    m_Key: status.split
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134807
+    m_Key: status.cannot_split
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134808
+    m_Key: status.cannot_move
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134809
+    m_Key: status.wrong_equipment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134810
+    m_Key: status.taken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134811
+    m_Key: status.bag_full
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134812
+    m_Key: status.taken_all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134813
+    m_Key: status.taken_partial
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134814
+    m_Key: status.equipped
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134815
+    m_Key: status.cannot_equip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134816
+    m_Key: status.unequipped
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134817
+    m_Key: status.cannot_unequip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134818
+    m_Key: status.cannot_use
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134819
+    m_Key: status.used
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134820
+    m_Key: dialogue.next
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134821
+    m_Key: dialogue.finish
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134822
+    m_Key: dialogue.page
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134823
+    m_Key: dialogue.speaker
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134824
+    m_Key: dialogue.greeting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134825
+    m_Key: death.defeated
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134826
+    m_Key: death.return
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134827
+    m_Key: loading.returning
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134828
+    m_Key: loading.forest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134829
+    m_Key: container.loot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134830
+    m_Key: container.supply
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134831
+    m_Key: weapon.Revolver
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134832
+    m_Key: weapon.Rifle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134833
+    m_Key: weapon.SubmachineGun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134834
+    m_Key: weapon.Shotgun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134835
+    m_Key: npc.fox.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134836
+    m_Key: npc.fox.role
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134837
+    m_Key: npc.fox.line.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134838
+    m_Key: npc.fox.line.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134839
+    m_Key: npc.deer.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134840
+    m_Key: npc.deer.role
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134841
+    m_Key: npc.deer.line.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134842
+    m_Key: npc.deer.line.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912000
+    m_Key: npc.alpaca.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912001
+    m_Key: npc.alpaca.role
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912002
+    m_Key: npc.alpaca.line.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912003
+    m_Key: npc.alpaca.line.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912004
+    m_Key: npc.donkey.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912005
+    m_Key: npc.donkey.role
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912006
+    m_Key: npc.donkey.line.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912007
+    m_Key: npc.donkey.line.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912008
+    m_Key: npc.wolf.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912009
+    m_Key: npc.wolf.role
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912010
+    m_Key: npc.wolf.line.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912011
+    m_Key: npc.wolf.line.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912012
+    m_Key: npc.bull.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912013
+    m_Key: npc.bull.role
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912014
+    m_Key: npc.bull.line.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912015
+    m_Key: npc.bull.line.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912016
+    m_Key: npc.stag.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912017
+    m_Key: npc.stag.role
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912018
+    m_Key: npc.stag.line.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912019
+    m_Key: npc.stag.line.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912020
+    m_Key: npc.shibainu.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912021
+    m_Key: npc.shibainu.role
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912022
+    m_Key: npc.shibainu.line.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912023
+    m_Key: npc.shibainu.line.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912024
+    m_Key: item.backpack_starter.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912025
+    m_Key: item.backpack_starter.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912026
+    m_Key: item.backpack_large.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912027
+    m_Key: item.backpack_large.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912028
+    m_Key: item.backpack_small.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912029
+    m_Key: item.backpack_small.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912030
+    m_Key: item.armor.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912031
+    m_Key: item.armor.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912032
+    m_Key: item.bandage.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912033
+    m_Key: item.bandage.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912034
+    m_Key: item.cloth.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912035
+    m_Key: item.cloth.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912036
+    m_Key: item.medical.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912037
+    m_Key: item.medical.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106304
+    m_Key: item.parts.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106305
+    m_Key: item.parts.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106306
+    m_Key: item.rations.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106307
+    m_Key: item.rations.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106308
+    m_Key: item.scrap.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106309
+    m_Key: item.scrap.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106310
+    m_Key: item.water.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106311
+    m_Key: item.water.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106312
+    m_Key: item.wire.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106313
+    m_Key: item.wire.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106314
+    m_Key: item.ammo_revolver.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106315
+    m_Key: item.ammo_revolver.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106316
+    m_Key: item.ammo_rifle.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106317
+    m_Key: item.ammo_rifle.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106318
+    m_Key: item.ammo_shotgun.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106319
+    m_Key: item.ammo_shotgun.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106320
+    m_Key: item.ammo_smg.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106321
+    m_Key: item.ammo_smg.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106322
+    m_Key: item.weapon_revolver.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106323
+    m_Key: item.weapon_revolver.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106324
+    m_Key: item.weapon_rifle.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106325
+    m_Key: item.weapon_rifle.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106326
+    m_Key: item.weapon_shotgun.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106327
+    m_Key: item.weapon_shotgun.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106328
+    m_Key: item.weapon_smg.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106329
+    m_Key: item.weapon_smg.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106330
+    m_Key: container.abandoned
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106331
+    m_Key: container.parcels
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106332
+    m_Key: container.military
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106333
+    m_Key: container.medical
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106334
+    m_Key: container.field_medical
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106335
+    m_Key: container.salvage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106336
+    m_Key: container.food
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2549606846464
+    m_Key: npc.sign
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2549678149632
+    m_Key: route.01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2549678149633
+    m_Key: route.02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2549678149634
+    m_Key: route.03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2549678149635
+    m_Key: route.04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2549678149636
+    m_Key: route.05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2549678149637
+    m_Key: route.06
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2549678149638
+    m_Key: route.07
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2549678149639
+    m_Key: route.08
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2549678149640
+    m_Key: route.distance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2549678149641
+    m_Key: route.north
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2549678149642
+    m_Key: extraction.exit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2549678149643
+    m_Key: extraction.countdown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2549678149644
+    m_Key: extraction.unavailable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2549678149645
+    m_Key: extraction.failed
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 8280243514167787594
+  references:
+    version: 2
+    RefIds:
+    - rid: 8280243514167787594
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1795952224467

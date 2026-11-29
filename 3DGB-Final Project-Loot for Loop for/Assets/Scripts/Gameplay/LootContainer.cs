@@ -10,6 +10,26 @@ public sealed class LootContainer : MonoBehaviour
     RaidEncounter encounter;
     public const float InteractionRange = 2.5f;
     public string Label => (encounter ? encounter : encounter = GetComponent<RaidEncounter>()).crateLabel;
+    public string LocalizedLabel
+    {
+        get
+        {
+            // Map existing authored crate labels without changing encounter/save identifiers.
+            string key = Label switch
+            {
+                "시작 보급 상자" => "supply",
+                "Abandoned parcels" => "abandoned",
+                "Supply parcels" => "parcels",
+                "Military supplies" => "military",
+                "Medical case" => "medical",
+                "Field medical case" => "field_medical",
+                "Salvage bin" => "salvage",
+                "Food supplies" => "food",
+                _ => "loot"
+            };
+            return GameplayLocalization.Text("container." + key);
+        }
+    }
     public bool HasBeenOpened { get; private set; }
     public LootInventory Contents
     {

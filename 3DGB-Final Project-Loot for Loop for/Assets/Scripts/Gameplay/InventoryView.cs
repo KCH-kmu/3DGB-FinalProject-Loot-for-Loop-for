@@ -15,6 +15,10 @@ public sealed class InventoryView : MonoBehaviour
     PlayerInventory owner;
     GameObject modal, containerPanel, detailsPanel;
     Font font;
+    readonly Dictionary<Text, string> localizedLabels = new Dictionary<Text, string>();
+    int localeRevision = -1;
+    string statusKey = "";
+    object[] statusArguments = System.Array.Empty<object>();
     Text containerTitle, containerCount, bagCount, pocketCount, secureCount, status, prompt;
     Text detailName, detailDescription, detailQuantity, detailSymbol, ghostQuantity, ghostSymbol;
     Text weaponName, armorName, backpackName;
@@ -76,7 +80,7 @@ public sealed class InventoryView : MonoBehaviour
 
         var overlay = Box(canvasRect, "InventoryOverlay", 0, 0, 0, 0, new Color(0, 0, 0, .08f));
         Stretch(overlay); modal = overlay.gameObject;
-        Label(overlay, "Title", "인벤토리", 35, 88, 380, 44, 24);
+        Label(overlay, "Title", "inventory.title", 35, 88, 380, 44, 24);
 
         var personal = Box(overlay, "PersonalInventory", 24, 64, 400, 0, PanelColor);
         personalPanel = personal;
@@ -96,12 +100,12 @@ public sealed class InventoryView : MonoBehaviour
         var containerViewport = MakeScrollViewport(container, "ContainerViewport", 364, out containerContent);
         containerViewport.anchorMin = Vector2.zero; containerViewport.anchorMax = Vector2.one;
         containerViewport.offsetMin = new Vector2(18, 72); containerViewport.offsetMax = new Vector2(-18, -60);
-        takeAll = ActionButton(container, "TakeAll", "모두 가져오기", 0, 0, 364, 36, () => owner.TakeAll());
+        takeAll = ActionButton(container, "TakeAll", "inventory.take_all", 0, 0, 364, 36, () => owner.TakeAll());
         Bottom(takeAll.GetComponent<RectTransform>(), 0, 18);
         BuildDetails(overlay);
-        var feedback = Box(overlay, "Feedback", 0, 0, 420, 64, Background);
+        var feedback = Box(overlay, "Feedback", 0, 0, 420, 94, Background);
         Bottom(feedback, 0, 156);
-        status = Label(feedback, "Status", "", 12, 6, 396, 52, 14, TextAnchor.MiddleCenter);
+        status = Label(feedback, "Status", "", 12, 6, 396, 82, 14, TextAnchor.MiddleCenter);
         status.color = Accent;
 
         // Above the modal in draw/raycast order, with a dedicated bottom band.
@@ -123,9 +127,9 @@ public sealed class InventoryView : MonoBehaviour
         var image = new GameObject("CharacterPortrait", typeof(RectTransform), typeof(RawImage));
         image.transform.SetParent(frame, false); Stretch(image.GetComponent<RectTransform>());
         portrait = gameObject.AddComponent<InventoryPortrait>(); portrait.Initialize(image.GetComponent<RawImage>());
-        Label(personal, "WeaponLabel", "무기", 150, 12, 64, 22, 14, TextAnchor.MiddleCenter);
-        Label(personal, "ArmorLabel", "갑옷", 224, 12, 64, 22, 14, TextAnchor.MiddleCenter);
-        Label(personal, "BackpackLabel", "가방", 298, 12, 84, 22, 14, TextAnchor.MiddleCenter);
+        Label(personal, "WeaponLabel", "inventory.weapon", 150, 12, 64, 22, 14, TextAnchor.MiddleCenter);
+        Label(personal, "ArmorLabel", "inventory.armor", 224, 12, 64, 22, 14, TextAnchor.MiddleCenter);
+        Label(personal, "BackpackLabel", "inventory.backpack", 298, 12, 84, 22, 14, TextAnchor.MiddleCenter);
         var weaponButton = ActionButton(personal, "WeaponEquipment", "", 150, 38, 64, 64, () => owner.Unequip(InventoryEquipment.Weapon));
         var weapon = weaponButton.GetComponent<RectTransform>();
         weapon.gameObject.AddComponent<InventoryEquipmentSlot>().Initialize(this, InventoryEquipment.Weapon);
@@ -236,17 +240,17 @@ public sealed class InventoryView : MonoBehaviour
 
     void BuildDetails(RectTransform overlay)
     {
-        var details = Box(overlay, "ItemDetails", 0, 0, 380, 230, PanelColor);
-        Bottom(details, 0, 232); detailsPanel = details.gameObject;
+        var details = Box(overlay, "ItemDetails", 0, 0, 380, 266, PanelColor);
+        Bottom(details, 0, 266); detailsPanel = details.gameObject;
         detailIcon = Box(details, "Icon", 14, 14, 48, 48, Color.white).GetComponent<Image>(); detailIcon.preserveAspect = true;
         detailSymbol = Label(details, "Symbol", "", 14, 14, 48, 48, 22, TextAnchor.MiddleCenter);
         detailName = Label(details, "Name", "", 76, 12, 290, 30, 20);
         detailQuantity = Label(details, "Quantity", "", 76, 42, 290, 24, 14);
-        detailDescription = Label(details, "Description", "", 14, 76, 352, 66, 15);
-        transfer = ActionButton(details, "TransferSelected", "빠른 이동", 14, 148, 170, 32, () => Quick(selectedArea, selectedSlot));
-        split = ActionButton(details, "SplitSelected", "절반 나누기", 196, 148, 170, 32, () => Split(selectedArea, selectedSlot));
-        use = ActionButton(details, "UseSelected", "주머니 아이템 사용", 14, 190, 170, 28, () => owner.UsePocket(selectedSlot));
-        equip = ActionButton(details, "EquipSelected", "장비 착용", 196, 190, 170, 28, () => owner.Equip(selectedArea, selectedSlot));
+        detailDescription = Label(details, "Description", "", 14, 76, 352, 100, 15);
+        transfer = ActionButton(details, "TransferSelected", "inventory.transfer", 14, 182, 170, 32, () => Quick(selectedArea, selectedSlot));
+        split = ActionButton(details, "SplitSelected", "inventory.split", 196, 182, 170, 32, () => Split(selectedArea, selectedSlot));
+        use = ActionButton(details, "UseSelected", "inventory.use", 14, 224, 170, 28, () => owner.UsePocket(selectedSlot));
+        equip = ActionButton(details, "EquipSelected", "inventory.equip", 196, 224, 170, 28, () => owner.Equip(selectedArea, selectedSlot));
     }
 
     void BuildPocketHud()
@@ -266,6 +270,12 @@ public sealed class InventoryView : MonoBehaviour
     void Update()
     {
         if (!owner) return;
+        if (localeRevision != GameplayLocalization.Revision)
+        {
+            localeRevision = GameplayLocalization.Revision;
+            foreach (var pair in localizedLabels) pair.Key.text = GameplayLocalization.Text(pair.Value);
+            Refresh(); RefreshStatus();
+        }
         if (personalPanel.rect.size != lastPanelSize || owner.Pockets.Capacity != lastPocketCapacity) LayoutStorage();
         if (owner.IsOpen) UpdateVitals();
         RefreshHud();
@@ -276,14 +286,14 @@ public sealed class InventoryView : MonoBehaviour
         if (!vitals) return;
         float[] values = { vitals.Health, vitals.Hunger, vitals.Hydration };
         float[] maxima = { vitals.MaxHealth, 100, 100 };
-        string[] names = { "체력", "허기", "수분" };
+        string[] names = { "inventory.health", "inventory.hunger", "inventory.hydration" };
         for (int i = 0; i < 3; i++)
         {
             barFills[i].rectTransform.sizeDelta = new Vector2(222 * Mathf.Clamp01(values[i] / Mathf.Max(1, maxima[i])), 20);
-            barLabels[i].text = names[i] + "  " + Mathf.CeilToInt(values[i]) + " / " + maxima[i];
+            barLabels[i].text = GameplayLocalization.Text("inventory.vital", GameplayLocalization.Text(names[i]), Mathf.CeilToInt(values[i]), maxima[i]);
         }
         var weapon = owner.Weapons && owner.Weapons.Current != null ? owner.Weapons.Current.Definition : null;
-        weaponName.text = weapon ? weapon.displayName : "미착용";
+        weaponName.text = GameplayLocalization.WeaponName(weapon);
         weaponIcon.sprite = weapon ? weapon.icon : null;
         weaponIcon.enabled = weaponIcon.sprite;
         EquipmentVisual(owner.State.Armor, armorIcon, armorSymbol, armorName);
@@ -294,7 +304,7 @@ public sealed class InventoryView : MonoBehaviour
         icon.sprite = item ? item.icon : null; icon.enabled = item && item.icon;
         symbol.text = item ? (item.icon ? "" : item.symbol) : "—";
         symbol.color = item ? item.color : Muted;
-        name.text = item ? item.displayName : "미착용";
+        name.text = GameplayLocalization.ItemName(item);
     }
     void RefreshHud()
     {
@@ -332,9 +342,14 @@ public sealed class InventoryView : MonoBehaviour
     }
     public void Hide() { CancelDrag(); modal.SetActive(false); portrait.Release(); }
     void OnDisable() { if (ghost) CancelDrag(); if (portrait) portrait.Release(); }
-    public void SetStatus(string message)
+    public void SetStatus(string key, params object[] arguments)
+    {
+        statusKey = key; statusArguments = arguments; RefreshStatus();
+    }
+    void RefreshStatus()
     {
         if (!status) return;
+        string message = string.IsNullOrEmpty(statusKey) ? "" : GameplayLocalization.Text(statusKey, statusArguments);
         status.text = message;
         status.transform.parent.gameObject.SetActive(!string.IsNullOrEmpty(message));
     }
@@ -351,11 +366,11 @@ public sealed class InventoryView : MonoBehaviour
         int count = contents == null ? 0 : contents.Stacks.Count;
         RebuildContainer(contents == null ? 0 : contents.Capacity);
         if (owner.Pockets.Capacity != lastPocketCapacity) LayoutStorage();
-        containerTitle.text = container ? container.Label : "";
-        containerCount.text = container ? count + " 묶음" : "";
-        bagCount.text = "가방  " + owner.Bag.Stacks.Count + " / " + owner.Bag.Capacity + (owner.State.Backpack ? " 칸" : "  · 미착용");
-        pocketCount.text = "주머니  " + owner.Pockets.Capacity + " / 10";
-        secureCount.text = "보안 컨테이너  " + owner.Secure.Capacity + " / 5";
+        containerTitle.text = container ? container.LocalizedLabel : "";
+        containerCount.text = container ? GameplayLocalization.Text("inventory.stacks", count) : "";
+        bagCount.text = GameplayLocalization.Text(owner.State.Backpack ? "inventory.bag_count" : "inventory.no_bag", owner.Bag.Stacks.Count, owner.Bag.Capacity);
+        pocketCount.text = GameplayLocalization.Text("inventory.pockets", owner.Pockets.Capacity);
+        secureCount.text = GameplayLocalization.Text("inventory.secure", owner.Secure.Capacity);
         for (int i = 0; i < lootSlots.Count; i++)
         {
             Fill(lootSlots[i], contents.At(i), true);
@@ -393,11 +408,11 @@ public sealed class InventoryView : MonoBehaviour
         var stack = inventory?.At(selectedSlot);
         detailsPanel.SetActive(stack != null && !IsDragging);
         if (stack == null) return;
-        detailName.text = stack.item.displayName;
-        detailDescription.text = stack.item.description;
+        detailName.text = GameplayLocalization.ItemName(stack.item);
+        detailDescription.text = GameplayLocalization.ItemDescription(stack.item);
         var weapon = stack.GetWeaponState(owner.Pockets);
-        detailQuantity.text = weapon != null ? "장탄  " + weapon.Loaded + " / " + weapon.Definition.Capacity :
-            "수량  " + stack.quantity + " / " + stack.item.StackLimit;
+        detailQuantity.text = weapon != null ? GameplayLocalization.Text("inventory.loaded", weapon.Loaded, weapon.Definition.Capacity) :
+            GameplayLocalization.Text("inventory.quantity", stack.quantity, stack.item.StackLimit);
         detailIcon.sprite = stack.item.icon; detailIcon.enabled = stack.item.icon;
         detailSymbol.text = stack.item.icon ? "" : stack.item.symbol; detailSymbol.color = stack.item.color;
         transfer.interactable = !IsDragging;
@@ -409,13 +424,13 @@ public sealed class InventoryView : MonoBehaviour
     {
         if (IsDragging) return;
         int moved = owner.QuickTransfer(area, slot);
-        SetStatus(moved > 0 ? moved + "개를 옮겼습니다." : "목적지에 빈칸이 있는지 확인하세요.");
+        SetStatus(moved > 0 ? "status.moved" : "status.no_space", moved);
     }
     public void Split(InventoryArea area, int slot)
     {
         if (IsDragging) return;
         int moved = owner.SplitSlot(area, slot);
-        SetStatus(moved > 0 ? moved + "개를 빈칸에 나눴습니다." : "2개 이상의 아이템과 빈칸이 필요합니다.");
+        SetStatus(moved > 0 ? "status.split" : "status.cannot_split", moved);
     }
     public void BeginDrag(InventoryArea area, int slot, PointerEventData pointer)
     {
@@ -461,7 +476,7 @@ public sealed class InventoryView : MonoBehaviour
         bool valid = DragValid(); CancelDrag();
         int moved = valid ? owner.MoveSlot(source, sourceSlot, owner.InventoryFor(area), slot, quantity) : 0;
         if (moved > 0) { selectedArea = area; selectedSlot = slot; }
-        SetStatus(moved > 0 ? moved + "개를 옮겼습니다." : "이 칸으로 옮길 수 없습니다. 아이템은 원래 위치에 남습니다.");
+        SetStatus(moved > 0 ? "status.moved" : "status.cannot_move", moved);
         if (owner.IsOpen) Refresh();
     }
     public void CancelDrag()
@@ -477,7 +492,7 @@ public sealed class InventoryView : MonoBehaviour
         bool valid = DragValid() && dragStack.item.equipment == equipment && dragQuantity == 1;
         CancelDrag();
         if (valid) owner.Equip(source, slot);
-        else SetStatus("이 장비 칸에 착용할 수 없는 아이템입니다.");
+        else SetStatus("status.wrong_equipment");
     }
     Slot MakeSlot(Transform parent, string name, float x, float y, float size, InventoryArea area, int slot)
     {
@@ -514,6 +529,8 @@ public sealed class InventoryView : MonoBehaviour
         var go = new GameObject(name, typeof(RectTransform), typeof(Text));
         go.transform.SetParent(parent, false); Place(go.GetComponent<RectTransform>(), x, y, width, height);
         var label = go.GetComponent<Text>(); label.font = font; label.fontSize = size; label.color = new Color(.91f, .94f, .95f);
+        if (text.StartsWith("inventory.")) { localizedLabels[label] = text; text = GameplayLocalization.Text(text); }
+        label.resizeTextForBestFit = true; label.resizeTextMinSize = Mathf.Min(size, size <= 12 ? 8 : 10); label.resizeTextMaxSize = size;
         label.text = text; label.alignment = alignment; label.raycastTarget = false;
         label.horizontalOverflow = HorizontalWrapMode.Wrap; label.verticalOverflow = VerticalWrapMode.Truncate;
         return label;

@@ -22,6 +22,13 @@ MonoBehaviour:
     - Locale-ko
     - Preload
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fd7d7cf96fc5ecc4aad5506bf69eea26
+    m_Address: Gameplay UI_ko
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ko
+    - Preload
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 1
   m_Settings: {fileID: 11400000, guid: 570be144481fb904d914dbd77f142651, type: 2}
   m_SchemaSet:

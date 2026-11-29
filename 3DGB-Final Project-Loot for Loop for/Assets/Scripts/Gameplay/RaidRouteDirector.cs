@@ -25,6 +25,7 @@ public sealed class RaidRouteDirector : MonoBehaviour
     TopDownPlayer player;
     PlayerInventory inventory;
     GUIStyle label;
+    GUIStyle messageStyle, exitStyle, mapStyle;
     string travelError;
 
     public void Configure(RaidRoutePoint[] routePoints)
@@ -108,7 +109,7 @@ public sealed class RaidRouteDirector : MonoBehaviour
 
     void Update()
     {
-        if (IsExtracting || !player) return;
+        if (IsExtracting || !player || !string.IsNullOrEmpty(travelError)) return;
         var health = player.GetComponent<RaidHealth>();
         RaidRoutePoint current = null;
         if (player.InputEnabled && (!health || health.health > 0) && (!inventory || !inventory.IsOpen))
@@ -124,9 +125,8 @@ public sealed class RaidRouteDirector : MonoBehaviour
     {
         if (!Application.CanStreamedLevelBeLoaded(hideoutScene))
         {
-            travelError = "Hideout scene is unavailable.";
-            Debug.LogError(travelError, this);
-            enabled = false;
+            travelError = "extraction.unavailable";
+            Debug.LogError(GameplayLocalization.Text(travelError), this);
             yield break;
         }
         IsExtracting = true;
@@ -135,6 +135,7 @@ public sealed class RaidRouteDirector : MonoBehaviour
         var operation = SceneManager.LoadSceneAsync(hideoutScene, LoadSceneMode.Single);
         if (operation == null)
         {
+            travelError = "extraction.failed";
             IsExtracting = false; player.InputEnabled = true; ExtractionProgress = 0;
             yield break;
         }
@@ -146,7 +147,10 @@ public sealed class RaidRouteDirector : MonoBehaviour
         if (!player || !SpawnPoint || (inventory && inventory.IsOpen)) return;
         if (label == null)
         {
-            label = new GUIStyle(GUI.skin.label) { fontSize = 13 };
+            label = GameplayLocalization.MessageStyle(GUI.skin.label);
+            label.fontSize = 13; label.alignment = TextAnchor.MiddleLeft; label.wordWrap = false;
+            exitStyle = GameplayLocalization.MessageStyle(GUI.skin.box);
+            mapStyle = new GUIStyle(exitStyle) { alignment = TextAnchor.UpperCenter };
         }
         float x = Screen.width - 278;
         GUI.Box(new Rect(x, 16, 262, 248), "");
@@ -155,7 +159,8 @@ public sealed class RaidRouteDirector : MonoBehaviour
         {
             var point = points[ExitIndices[i]];
             float distance = Vector3.Distance(player.transform.position, point.transform.position);
-            GUI.Label(new Rect(x + 12, 189 + i * 21, 242, 21), point.pointLabel + "  " + distance.ToString("F0") + "m", label);
+            string place = GameplayLocalization.Text("route." + (ExitIndices[i] + 1).ToString("00"));
+            GUI.Label(new Rect(x + 12, 189 + i * 21, 242, 21), GameplayLocalization.Text("route.distance", place, distance), label);
         }
         var camera = Camera.main;
         if (camera)
@@ -164,13 +169,15 @@ public sealed class RaidRouteDirector : MonoBehaviour
                 var p = points[index];
                 var screen = camera.WorldToScreenPoint(p.transform.position + Vector3.up * 2.6f);
                 if (screen.z > 0 && screen.x > 70 && screen.x < Screen.width - 70 && screen.y > 50 && screen.y < Screen.height - 50)
-                    GUI.Box(new Rect(screen.x - 75, Screen.height - screen.y - 15, 150, 28), "EXIT " + (index + 1).ToString("00"));
+                    GUI.Box(new Rect(screen.x - 75, Screen.height - screen.y - 15, 150, 32), GameplayLocalization.Text("extraction.exit", index + 1), exitStyle);
             }
         if (CurrentExtraction || IsExtracting || !string.IsNullOrEmpty(travelError))
         {
-            string message = travelError ?? (IsExtracting ? "Returning to hideout..." :
-                "EXTRACTING  " + Mathf.Max(0, extractionSeconds - ExtractionProgress).ToString("F1") + "s  /  Stay inside the green ring");
-            GUI.Box(new Rect(Screen.width / 2f - 250, Screen.height - 150, 500, 48), message);
+            if (messageStyle == null) messageStyle = GameplayLocalization.MessageStyle(GUI.skin.box);
+            string message = !string.IsNullOrEmpty(travelError) ? GameplayLocalization.Text(travelError) : IsExtracting ? GameplayLocalization.Text("loading.returning") :
+                GameplayLocalization.Text("extraction.countdown", Mathf.Max(0, extractionSeconds - ExtractionProgress));
+            float width = Mathf.Min(560, Screen.width - 32);
+            GUI.Box(new Rect((Screen.width - width) / 2f, Screen.height - 220, width, 64), message, messageStyle);
         }
     }
 
@@ -178,7 +185,7 @@ public sealed class RaidRouteDirector : MonoBehaviour
     {
         float minX = points.Min(p => p.transform.position.x) - 4, maxX = points.Max(p => p.transform.position.x) + 4;
         float minZ = points.Min(p => p.transform.position.z) - 4, maxZ = points.Max(p => p.transform.position.z) + 4;
-        GUI.Box(rect, "N");
+        GUI.Box(rect, GameplayLocalization.Text("route.north"), mapStyle);
         var previous = GUI.color;
         for (int i = 0; i < points.Length; i++)
         {

@@ -15,6 +15,13 @@ MonoBehaviour:
   m_GroupName: Localization-String-Tables-en
   m_GUID: 6853e66086d1f43448af2d2d4f0021a8
   m_SerializeEntries:
+  - m_GUID: 1251912b1d5549444b6f94629ae9cc82
+    m_Address: Gameplay UI_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    - Preload
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6410e18081dfe414d995e7fe148823ed
     m_Address: Title UI_en
     m_ReadOnly: 1

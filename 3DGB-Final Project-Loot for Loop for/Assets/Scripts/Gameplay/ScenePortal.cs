@@ -7,6 +7,7 @@ public sealed class ScenePortal : MonoBehaviour
 {
     [SerializeField] string destinationScene = "Game";
     bool loading;
+    GUIStyle messageStyle;
     void Reset() => GetComponent<BoxCollider>().isTrigger = true;
     void OnTriggerEnter(Collider other)
     {
@@ -33,6 +34,7 @@ public sealed class ScenePortal : MonoBehaviour
         if (player && player.IsOpen) return;
         var dialogue = player ? player.GetComponent<HideoutDialogue>() : null;
         if (dialogue && dialogue.IsBlocking) return;
-        GUI.Box(new Rect(16, 16, 410, 52), "Loading forest...");
+        if (messageStyle == null) messageStyle = GameplayLocalization.MessageStyle(GUI.skin.box);
+        GUI.Box(new Rect(16, 16, 410, 52), GameplayLocalization.Text("loading.forest"), messageStyle);
     }
 }

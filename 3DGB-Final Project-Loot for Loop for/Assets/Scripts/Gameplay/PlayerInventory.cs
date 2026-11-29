@@ -124,7 +124,7 @@ public sealed class PlayerInventory : MonoBehaviour
     {
         if (!CanTransfer()) return 0;
         int moved = OpenContainer.Contents.TransferTo(index, Bag);
-        view.SetStatus(moved > 0 ? $"{moved}개를 가방으로 옮겼습니다." : "가방이 가득 찼습니다. 아이템은 상자에 남습니다.");
+        view.SetStatus(moved > 0 ? "status.taken" : "status.bag_full", moved);
         return moved;
     }
 
@@ -132,8 +132,7 @@ public sealed class PlayerInventory : MonoBehaviour
     {
         if (!CanTransfer()) return 0;
         int moved = OpenContainer.Contents.TransferAllTo(Bag);
-        view.SetStatus(OpenContainer.Contents.Stacks.Count == 0 ? "상자의 아이템을 모두 가져왔습니다." :
-            $"{moved}개를 옮겼습니다. 가방이 가득 차 나머지는 상자에 남습니다.");
+        view.SetStatus(OpenContainer.Contents.Stacks.Count == 0 ? "status.taken_all" : "status.taken_partial", moved);
         return moved;
     }
 
@@ -183,14 +182,14 @@ public sealed class PlayerInventory : MonoBehaviour
     public bool Equip(LootInventory source, int slot)
     {
         bool equipped = CanEdit(source) && State.EquipFrom(source, slot);
-        view.SetStatus(equipped ? "장비를 착용했습니다." : "장비와 가방 공간을 확인하세요. 작은 가방은 내용물이 모두 들어가야 착용할 수 있습니다.");
+        view.SetStatus(equipped ? "status.equipped" : "status.cannot_equip");
         return equipped;
     }
 
     public void Unequip(InventoryEquipment equipment)
     {
         bool removed = CanEdit(Bag) && State.Unequip(equipment);
-        view.SetStatus(removed ? "장비를 벗어 보관했습니다." : "보관할 빈칸이 필요합니다. 가방은 내용물을 먼저 비워 주세요.");
+        view.SetStatus(removed ? "status.unequipped" : "status.cannot_unequip");
     }
 
     public bool UsePocket(int slot)
@@ -201,12 +200,12 @@ public sealed class PlayerInventory : MonoBehaviour
         var stack = Pockets.At(slot);
         if (stack == null || !Vitals || !Vitals.TryConsume(stack.item))
         {
-            if (view) view.SetStatus("사용 가능한 소모품이 없거나 상태가 이미 가득 찼습니다.");
+            if (view) view.SetStatus("status.cannot_use");
             return false;
         }
-        string name = stack.item.displayName;
+        var usedItem = stack.item;
         Pockets.Remove(slot, 1);
-        if (view) view.SetStatus(name + "을(를) 사용했습니다.");
+        if (view) view.SetStatus("status.used", usedItem);
         return true;
     }
 

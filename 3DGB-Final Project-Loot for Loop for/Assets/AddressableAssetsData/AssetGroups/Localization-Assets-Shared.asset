@@ -15,6 +15,11 @@ MonoBehaviour:
   m_GroupName: Localization-Assets-Shared
   m_GUID: 77b27648e81229f4db96ec2da3377353
   m_SerializeEntries:
+  - m_GUID: 4399ee40c7f946041a551400590793be
+    m_Address: Assets/Localization/Gameplay UI/Gameplay UI Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 85978ac7fbbe5f243b182a6828eb7131
     m_Address: Assets/Localization/Title UI/Title UI Shared Data.asset
     m_ReadOnly: 1

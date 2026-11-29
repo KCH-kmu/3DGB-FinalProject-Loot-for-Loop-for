@@ -1,0 +1,147 @@
+key	en	ko	fr
+inventory.title	Inventory	인벤토리	Inventaire
+inventory.weapon	Weapon	무기	Arme
+inventory.armor	Armor	갑옷	Armure
+inventory.backpack	Backpack	가방	Sac
+inventory.take_all	Take all	모두 가져오기	Tout prendre
+inventory.transfer	Quick transfer	빠른 이동	Transférer
+inventory.split	Split stack	절반 나누기	Diviser
+inventory.use	Use pocket item	주머니 아이템 사용	Utiliser
+inventory.equip	Equip	장비 착용	Équiper
+inventory.health	Health	체력	Santé
+inventory.hunger	Hunger	허기	Faim
+inventory.hydration	Hydration	수분	Hydratation
+inventory.unequipped	None	미착용	Aucun
+inventory.vital	{0}  {1} / {2}	{0}  {1} / {2}	{0}  {1} / {2}
+inventory.stacks	{0} stacks	{0} 묶음	{0} piles
+inventory.bag_count	Backpack  {0} / {1} slots	가방  {0} / {1} 칸	Sac  {0} / {1} places
+inventory.no_bag	Backpack  {0} / {1} · None equipped	가방  {0} / {1} · 미착용	Sac  {0} / {1} · Aucun équipé
+inventory.pockets	Pockets  {0} / 10	주머니  {0} / 10	Poches  {0} / 10
+inventory.secure	Secure container  {0} / 5	보안 컨테이너  {0} / 5	Conteneur sécurisé  {0} / 5
+inventory.loaded	Loaded  {0} / {1}	장탄  {0} / {1}	Chargées  {0} / {1}
+inventory.quantity	Quantity  {0} / {1}	수량  {0} / {1}	Quantité  {0} / {1}
+status.moved	Transferred {0} item(s).	{0}개를 옮겼습니다.	{0} objet(s) transféré(s).
+status.no_space	Check that the destination has an empty slot.	목적지에 빈칸이 있는지 확인하세요.	Vérifiez qu'une place est libre à destination.
+status.split	Split {0} item(s) into an empty slot.	{0}개를 빈칸에 나눴습니다.	{0} objet(s) placé(s) dans une case libre.
+status.cannot_split	You need at least two items and an empty slot.	2개 이상의 아이템과 빈칸이 필요합니다.	Il faut au moins deux objets et une case libre.
+status.cannot_move	Cannot move here. Items remain in their original slot.	이 칸으로 옮길 수 없습니다. 아이템은 원래 위치에 남습니다.	Déplacement impossible. Les objets restent à leur place.
+status.wrong_equipment	This item cannot be equipped in this slot.	이 장비 칸에 착용할 수 없는 아이템입니다.	Cet objet ne peut pas être équipé ici.
+status.taken	Moved {0} item(s) to your backpack.	{0}개를 가방으로 옮겼습니다.	{0} objet(s) placé(s) dans le sac.
+status.bag_full	Your backpack is full. Items remain in the crate.	가방이 가득 찼습니다. 아이템은 상자에 남습니다.	Le sac est plein. Les objets restent dans la caisse.
+status.taken_all	All items collected from the crate.	상자의 아이템을 모두 가져왔습니다.	Tous les objets de la caisse ont été récupérés.
+status.taken_partial	Moved {0} item(s). Your backpack is full; the rest remain in the crate.	{0}개를 옮겼습니다. 가방이 가득 차 나머지는 상자에 남습니다.	{0} objet(s) transféré(s). Sac plein : le reste demeure dans la caisse.
+status.equipped	Equipment equipped.	장비를 착용했습니다.	Équipement équipé.
+status.cannot_equip	Check your equipment and backpack space. All contents must fit in the new backpack.	장비와 가방 공간을 확인하세요. 작은 가방은 내용물이 모두 들어가야 착용할 수 있습니다.	Vérifiez l'équipement et l'espace libre. Le nouveau sac doit pouvoir tout contenir.
+status.unequipped	Equipment removed and stored.	장비를 벗어 보관했습니다.	Équipement retiré et rangé.
+status.cannot_unequip	You need an empty slot. Empty your backpack before removing it.	보관할 빈칸이 필요합니다. 가방은 내용물을 먼저 비워 주세요.	Il faut une case libre. Videz le sac avant de le retirer.
+status.cannot_use	No usable consumable, or the relevant stat is already full.	사용 가능한 소모품이 없거나 상태가 이미 가득 찼습니다.	Aucun consommable utilisable, ou la jauge est déjà pleine.
+status.used	Used: {0}.	{0}을(를) 사용했습니다.	Objet utilisé : {0}.
+dialogue.next	Next [E]	다음 [E]	Suite [E]
+dialogue.finish	End conversation [E]	대화 마치기 [E]	Terminer [E]
+dialogue.page	Hideout resident · {0} / {1}	하이드아웃 주민 · {0} / {1}	Habitant du refuge · {0} / {1}
+dialogue.speaker	{0} / {1}	{0} / {1}	{0} / {1}
+dialogue.greeting	Good to see you.	반가워요.	Ravi de vous voir.
+death.defeated	Defeated — secure items kept	쓰러졌습니다 — 보안 컨테이너 아이템은 보존됩니다	Vous avez succombé — objets sécurisés conservés
+death.return	Return to hideout	하이드아웃으로 돌아가기	Retour au refuge
+loading.returning	Returning to hideout…	하이드아웃으로 돌아가는 중…	Retour au refuge…
+loading.forest	Loading forest…	숲을 불러오는 중…	Chargement de la forêt…
+container.loot	Loot crate	전리품 상자	Caisse de butin
+container.supply	Starting supplies	시작 보급 상자	Ravitaillement de départ
+weapon.Revolver	Revolver	리볼버	Revolver
+weapon.Rifle	Rifle	소총	Fusil
+weapon.SubmachineGun	Submachine gun	기관단총	Pistolet-mitrailleur
+weapon.Shotgun	Shotgun	산탄총	Fusil à pompe
+npc.fox.name	Fox	여우	Renard
+npc.fox.role	General store	잡화점	Épicerie
+npc.fox.line.0	Welcome back! You made it out of the forest safely. Even small things can be treasures to someone.	어서 와요! 숲에서 무사히 돌아왔군요. 작은 물건도 누군가에게는 꼭 필요한 보물이랍니다.	Bon retour ! Vous êtes sorti de la forêt sain et sauf. Même les petits objets peuvent être des trésors pour quelqu'un.
+npc.fox.line.1	I run the general store. For now, we can only chat, but later I'll help you buy and sell goods.	나는 잡화점을 맡고 있어요. 지금은 인사만 나눌 수 있지만, 앞으로 물건을 사고파는 일을 도울 거예요.	Je tiens l'épicerie. Pour l'instant, nous pouvons discuter. Plus tard, je vous aiderai à acheter et à vendre des objets.
+npc.deer.name	Deer	사슴	Cerf
+npc.deer.role	Infirmary	의무실	Infirmerie
+npc.deer.line.0	Are you hurt? You can relax here for a while. Take care of yourself before heading out again.	다친 곳은 없나요? 이곳에서는 잠시 긴장을 풀어도 괜찮아요. 다음 출발 전에는 꼭 몸을 돌보세요.	Vous êtes blessé ? Ici, vous pouvez souffler un peu. Prenez soin de vous avant de repartir.
+npc.deer.line.1	This is the infirmary. Treatment and medical supplies aren't ready yet, but you're welcome to stay and chat.	여기는 의무실이에요. 치료와 의약품 서비스는 준비 중이니, 오늘은 편하게 이야기를 나눠요.	Voici l'infirmerie. Les soins et les fournitures médicales ne sont pas encore disponibles, mais discutons un peu.
+npc.alpaca.name	Alpaca	알파카	Alpaga
+npc.alpaca.role	Outfitter	의류점	Habillement
+npc.alpaca.line.0	Hello! Every adventure needs a sturdy backpack and comfortable clothes. What journey are you preparing for?	반가워요! 모험에는 튼튼한 가방과 편안한 옷이 필요하죠. 어떤 여행을 준비하고 있나요?	Bonjour ! Pour l'aventure, il faut un sac solide et des vêtements confortables. Quel voyage préparez-vous ?
+npc.alpaca.line.1	I run the outfitter. I'll help you choose backpacks and clothes later. For now, I'm getting the shop ready.	나는 의류점 담당이에요. 가방과 의류를 고르는 일은 나중에 도와드릴게요. 지금은 가게를 준비하고 있어요.	Je m'occupe de l'habillement. Je vous aiderai bientôt à choisir sacs et vêtements. Pour l'instant, je prépare la boutique.
+npc.donkey.name	Donkey	당나귀	Âne
+npc.donkey.role	Storage	보관소	Entrepôt
+npc.donkey.line.0	That's quite a load! Sort what you'll take from what you'll leave behind, and your journey will be lighter.	짐이 많아 보이는군요! 가져갈 물건과 남겨 둘 물건을 미리 나누면 한결 가벼워질 거예요.	Vous êtes bien chargé ! Séparez ce que vous emportez de ce que vous laissez : le voyage sera plus léger.
+npc.donkey.line.1	This is storage. Storing items here isn't available yet. You can check your belongings with Tab.	여기는 보관소예요. 창고에 물건을 맡기는 기능은 준비 중이에요. 지금 소지품은 Tab키로 확인할 수 있어요.	Voici l'entrepôt. Le stockage n'est pas encore disponible. Appuyez sur Tab pour consulter votre inventaire.
+npc.wolf.name	Wolf	늑대	Loup
+npc.wolf.role	Weapons shop	무기점	Armurerie
+npc.wolf.line.0	You're here. Preparation means survival in the forest. Check your gear and ammunition before you leave.	왔군. 숲에서는 준비가 곧 생존이지. 출발하기 전에 장비와 탄약을 다시 확인해 둬.	Te voilà. En forêt, être préparé, c'est survivre. Vérifie ton équipement et tes munitions avant de partir.
+npc.wolf.line.1	I run the weapons shop. Weapon and ammunition trading isn't ready yet. Today, let's just get acquainted.	나는 무기점을 맡고 있다. 무기와 탄약 거래는 준비 중이야. 오늘은 얼굴부터 익혀 두자고.	Je tiens l'armurerie. Le commerce d'armes et de munitions n'est pas encore prêt. Faisons connaissance en attendant.
+npc.bull.name	Bull	황소	Taureau
+npc.bull.role	Workshop	작업장	Atelier
+npc.bull.line.0	Welcome! Old gear can last a long time with proper care. Keep an eye out for useful parts.	어서 오게! 낡은 장비도 잘 손보면 오래 쓸 수 있지. 쓸 만한 부품을 발견하면 기억해 두게.	Bienvenue ! Du vieux matériel bien entretenu peut durer longtemps. Repère les pièces qui pourraient servir.
+npc.bull.line.1	This is the workshop. Crafting and repairs aren't available yet. Come back when the workbench is ready.	이곳은 작업장이네. 제작과 수리 서비스는 준비 중이야. 작업대가 준비되면 다시 이야기하세.	Voici l'atelier. La fabrication et les réparations ne sont pas encore disponibles. Reviens quand l'établi sera prêt.
+npc.stag.name	Stag	수사슴	Grand cerf
+npc.stag.role	Mission office	임무소	Bureau des missions
+npc.stag.line.0	I'm glad you returned safely. The forest still holds paths and stories we have yet to discover.	무사히 돌아와 다행이네. 숲에는 아직 우리가 모르는 길과 이야기가 많이 남아 있지.	Heureux de te revoir sain et sauf. La forêt recèle encore bien des chemins et des histoires inconnus.
+npc.stag.line.1	I run the mission office. New assignments and area guides will come in time, so stop by now and then.	나는 임무소를 맡고 있네. 새로운 의뢰와 지역 안내는 차차 준비할 예정이니 종종 들러 주게.	Je dirige le bureau des missions. De nouvelles missions et des guides arriveront bientôt. Passe me voir de temps en temps.
+npc.shibainu.name	Shiba Inu	시바견	Shiba inu
+npc.shibainu.role	Information	안내소	Accueil
+npc.shibainu.line.0	Welcome to the hideout! This is where you prepare for your next adventure and talk to the residents.	하이드아웃에 온 걸 환영해요! 여기는 다음 모험을 준비하고 주민들과 이야기하는 곳이에요.	Bienvenue au refuge ! Ici, vous préparez votre prochaine aventure et faites connaissance avec les habitants.
+npc.shibainu.line.1	Life and supply services are on the left; combat and exploration are on the right. The blue portal in the front room leads to a raid.	왼쪽 방에는 생활과 보급 담당, 오른쪽 방에는 전투와 탐험 담당이 있어요. 앞쪽 방의 파란 포털로 가면 레이드에 진입해요.	À gauche : vie quotidienne et ravitaillement. À droite : combat et exploration. Le portail bleu de la pièce avant mène au raid.
+item.backpack_starter.name	Basic backpack	기본 가방	Sac standard
+item.backpack_starter.description	A backpack with 16 slots.	16칸을 제공하는 가방입니다.	Un sac offrant 16 places.
+item.backpack_large.name	Large backpack	대형 가방	Grand sac
+item.backpack_large.description	A backpack with 28 slots.	28칸을 제공하는 가방입니다.	Un sac offrant 28 places.
+item.backpack_small.name	Small backpack	소형 가방	Petit sac
+item.backpack_small.description	A backpack with 8 slots.	8칸을 제공하는 가방입니다.	Un sac offrant 8 places.
+item.armor.name	Basic armor	기본 갑옷	Armure standard
+item.armor.description	Armor that can be equipped.	착용할 수 있는 갑옷입니다.	Une armure à équiper.
+item.bandage.name	Bandages	붕대	Bandages
+item.bandage.description	Clean dressings for injuries.	상처에 사용하는 깨끗한 붕대입니다.	Des pansements propres pour les blessures.
+item.cloth.name	Cloth	천	Tissu
+item.cloth.description	Fabric salvaged for crafting.	제작에 쓰이는 회수한 천입니다.	Du tissu récupéré pour la fabrication.
+item.medical.name	Medical supplies	의료용품	Matériel médical
+item.medical.description	A field medical kit.	야전용 의료 키트입니다.	Une trousse médicale de terrain.
+item.parts.name	Spare parts	예비 부품	Pièces détachées
+item.parts.description	Mechanical components for repairs.	수리에 사용하는 기계 부품입니다.	Des composants mécaniques pour les réparations.
+item.rations.name	Rations	식량	Rations
+item.rations.description	Packaged food for long raids.	장시간 레이드에 필요한 포장 식량입니다.	De la nourriture emballée pour les longs raids.
+item.scrap.name	Scrap metal	고철	Ferraille
+item.scrap.description	Metal recovered from discarded equipment.	버려진 장비에서 회수한 금속입니다.	Du métal récupéré sur du matériel abandonné.
+item.water.name	Drinking water	식수	Eau potable
+item.water.description	Restores 30 hydration when used from your pockets.	주머니에서 사용하면 수분을 30 회복합니다.	Restaure 30 points d'hydratation depuis les poches.
+item.wire.name	Wire	전선	Fil électrique
+item.wire.description	Electrical wire for crafting.	제작에 쓰이는 전선입니다.	Du fil électrique pour la fabrication.
+item.ammo_revolver.name	Revolver ammo	리볼버 탄약	Munitions de revolver
+item.ammo_revolver.description	Revolver ammunition. Keep it in your pockets to reload.	리볼버 탄약입니다. 주머니에 넣으면 재장전할 때 사용합니다.	Munitions de revolver. Gardez-les dans vos poches pour recharger.
+item.ammo_rifle.name	Rifle ammo	소총 탄약	Munitions de fusil
+item.ammo_rifle.description	Rifle ammunition. Keep it in your pockets to reload.	소총 탄약입니다. 주머니에 넣으면 재장전할 때 사용합니다.	Munitions de fusil. Gardez-les dans vos poches pour recharger.
+item.ammo_shotgun.name	Shotgun shells	산탄총 탄약	Cartouches de fusil à pompe
+item.ammo_shotgun.description	Shotgun ammunition. Keep it in your pockets to reload.	산탄총 탄약입니다. 주머니에 넣으면 재장전할 때 사용합니다.	Cartouches de fusil à pompe. Gardez-les dans vos poches pour recharger.
+item.ammo_smg.name	SMG ammo	기관단총 탄약	Munitions de pistolet-mitrailleur
+item.ammo_smg.description	Submachine gun ammunition. Keep it in your pockets to reload.	기관단총 탄약입니다. 주머니에 넣으면 재장전할 때 사용합니다.	Munitions de pistolet-mitrailleur. Gardez-les dans vos poches pour recharger.
+item.weapon_revolver.name	Revolver	리볼버	Revolver
+item.weapon_revolver.description	Drag to the weapon slot or choose Equip. Keep revolver ammo in your pockets to reload.	무기 칸에 드래그하거나 장비 착용을 눌러 장착합니다. 리볼버 탄약을 주머니에 넣어 재장전하세요.	Glissez-le dans l'emplacement d'arme ou choisissez Équiper. Gardez des munitions de revolver dans vos poches.
+item.weapon_rifle.name	Rifle	소총	Fusil
+item.weapon_rifle.description	Drag to the weapon slot or choose Equip. Keep rifle ammo in your pockets to reload.	무기 칸에 드래그하거나 장비 착용을 눌러 장착합니다. 소총 탄약을 주머니에 넣어 재장전하세요.	Glissez-le dans l'emplacement d'arme ou choisissez Équiper. Gardez des munitions de fusil dans vos poches.
+item.weapon_shotgun.name	Shotgun	산탄총	Fusil à pompe
+item.weapon_shotgun.description	Drag to the weapon slot or choose Equip. Keep shotgun shells in your pockets to reload.	무기 칸에 드래그하거나 장비 착용을 눌러 장착합니다. 산탄총 탄약을 주머니에 넣어 재장전하세요.	Glissez-le dans l'emplacement d'arme ou choisissez Équiper. Gardez des cartouches de fusil à pompe dans vos poches.
+item.weapon_smg.name	Submachine gun	기관단총	Pistolet-mitrailleur
+item.weapon_smg.description	Drag to the weapon slot or choose Equip. Keep SMG ammo in your pockets to reload.	무기 칸에 드래그하거나 장비 착용을 눌러 장착합니다. 기관단총 탄약을 주머니에 넣어 재장전하세요.	Glissez-le dans l'emplacement d'arme ou choisissez Équiper. Gardez des munitions de pistolet-mitrailleur dans vos poches.
+container.abandoned	Abandoned parcels	버려진 짐	Colis abandonnés
+container.parcels	Supply parcels	보급품 묶음	Colis de ravitaillement
+container.military	Military supplies	군용 보급품	Fournitures militaires
+container.medical	Medical case	의료 상자	Mallette médicale
+container.field_medical	Field medical case	야전 의료 상자	Mallette médicale de terrain
+container.salvage	Salvage bin	재활용 부품함	Bac de récupération
+container.food	Food supplies	식량 상자	Provisions
+npc.sign	{0}\n<size=17>{1}</size>	{0}\n<size=17>{1}</size>	{0}\n<size=17>{1}</size>
+route.01	01 North Outpost	01 북쪽 전초기지	01 Avant-poste nord
+route.02	02 North Forest	02 북쪽 숲	02 Forêt du nord
+route.03	03 East Forest	03 동쪽 숲	03 Forêt de l'est
+route.04	04 East Checkpoint	04 동쪽 검문소	04 Poste de contrôle est
+route.05	05 South Trail	05 남쪽 오솔길	05 Sentier du sud
+route.06	06 South Bend	06 남쪽 굽잇길	06 Virage du sud
+route.07	07 West Salvage	07 서쪽 폐품장	07 Dépôt de l'ouest
+route.08	08 West Outpost	08 서쪽 전초기지	08 Avant-poste ouest
+route.distance	{0}  {1:F0} m	{0}  {1:F0} m	{0}  {1:F0} m
+route.north	N	북	N
+extraction.exit	EXIT {0:00}	탈출구 {0:00}	SORTIE {0:00}
+extraction.countdown	EXTRACTING · {0:F1} s\nStay inside the green ring	탈출 중 · {0:F1}초\n초록색 원 안에 머무르세요	EXTRACTION · {0:F1} s\nRestez dans le cercle vert
+extraction.unavailable	Cannot return: the hideout is unavailable.	하이드아웃을 불러올 수 없어 복귀하지 못했습니다.	Retour impossible : le refuge est indisponible.
+extraction.failed	Could not load the hideout.	하이드아웃을 불러오지 못했습니다.	Impossible de charger le refuge.
