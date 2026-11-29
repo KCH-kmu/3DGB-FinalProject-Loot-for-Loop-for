@@ -61,9 +61,9 @@ public static class WeaponPlayValidation
             next = EditorApplication.timeSinceStartup + .3;
             switch (step++)
             {
-                case 0: Input(false, Key.Digit1); break;
+                case 0: SelectForCheck(WeaponKind.Revolver); Input(false); break;
                 case 1:
-                    Require(weapons.SelectedKind == WeaponKind.Revolver, "1 selects revolver"); Input(true); break;
+                    Require(weapons.SelectedKind == WeaponKind.Revolver, "Select revolver"); Input(true); break;
                 case 2:
                     Require(weapons.Current.Loaded == 5 && target.Health == 66, "Revolver spends one round and damages target");
                     Require(weapons.LastPelletCount == 1 && weapons.LastDamageHits == 1, "Single hitscan ray hits enemy");
@@ -79,9 +79,9 @@ public static class WeaponPlayValidation
                     Object.Destroy(wall); Input(false, Key.R); next += 1.7; break;
                 case 6:
                     Require(weapons.Current.Loaded == 6 && weapons.Current.Reserve == 34, "R refills revolver from reserve");
-                    NewTarget(); Input(false, Key.Digit2); break;
+                    NewTarget(); SelectForCheck(WeaponKind.Rifle); Input(false); break;
                 case 7:
-                    Require(weapons.SelectedKind == WeaponKind.Rifle, "2 selects rifle"); Input(true); next = EditorApplication.timeSinceStartup + .04; break;
+                    Require(weapons.SelectedKind == WeaponKind.Rifle, "Select rifle"); Input(true); next = EditorApplication.timeSinceStartup + .04; break;
                 case 8: Input(false); next += .2; break;
                 case 9:
                     Require(weapons.Current.Loaded == 27 && weapons.Current.TotalShots == 3 && target.Health == 40, "Rifle emits exactly three rounds after a quick click");
@@ -90,9 +90,9 @@ public static class WeaponPlayValidation
                     Require(weapons.Current.Loaded == 24, "Second click starts one additional burst"); before = weapons.Current.TotalShots; next += .3; break;
                 case 11:
                     Require(weapons.Current.TotalShots == before, "Holding rifle does not repeat bursts");
-                    NewTarget(); Input(false, Key.Digit3); break;
+                    NewTarget(); SelectForCheck(WeaponKind.SubmachineGun); Input(false); break;
                 case 12:
-                    Require(weapons.SelectedKind == WeaponKind.SubmachineGun, "3 selects SMG"); Input(true, Key.D); break;
+                    Require(weapons.SelectedKind == WeaponKind.SubmachineGun, "Select SMG"); Input(true, Key.D); break;
                 case 13:
                     Require(weapons.Current.TotalShots >= 2 && weapons.Current.Loaded == 30 - weapons.Current.TotalShots, "SMG fires repeatedly while held");
                     Require(player.GetComponentInChildren<Animator>().GetCurrentAnimatorStateInfo(0).IsName("Walk_Shoot"), "Walking fire animation");
@@ -101,9 +101,9 @@ public static class WeaponPlayValidation
                     Require(player.GetComponentInChildren<Animator>().GetCurrentAnimatorStateInfo(0).IsName("Run_Shoot"), "Running fire animation");
                     Capture("03-smg.png"); Input(false); break;
                 case 15:
-                    before = weapons.Current.TotalShots; Input(false, Key.Digit4); Teleport(origin); NewTarget(true); break;
+                    before = weapons.Current.TotalShots; SelectForCheck(WeaponKind.Shotgun); Input(false); Teleport(origin); NewTarget(true); break;
                 case 16:
-                    Require(weapons.SelectedKind == WeaponKind.Shotgun && weapons.GetWeapon(WeaponKind.SubmachineGun).TotalShots == before, "4 selects shotgun and released SMG stops");
+                    Require(weapons.SelectedKind == WeaponKind.Shotgun && weapons.GetWeapon(WeaponKind.SubmachineGun).TotalShots == before, "Select shotgun and released SMG stops");
                     Input(true); next += 1; break;
                 case 17:
                     Require(weapons.Current.Loaded == 7 && weapons.LastPelletCount == 12 && weapons.Current.TotalPellets == 12, "One shell emits twelve pellets; holding does not repeat");
@@ -151,11 +151,17 @@ public static class WeaponPlayValidation
                     before = weapons.Current.TotalShots; player.GetComponent<RaidHealth>().Damage(1000); Input(true); break;
                 case 29:
                     Require(!weapons.CanControl && weapons.Current.TotalShots == before, "Death blocks weapon input");
-                    report.AppendLine("PASS real mouse/number/R inputs; semi/burst/auto/pellets; world cover and enemy damage; walk/run shooting; individual shell reload and interruption; UI/death guards; selected weapon/ammo persistence.");
+                    report.AppendLine("PASS real mouse/R inputs and explicit weapon selection; semi/burst/auto/pellets; world cover and enemy damage; walk/run shooting; individual shell reload and interruption; UI/death guards; selected weapon/ammo persistence.");
                     Finish(true); break;
             }
         }
         catch (Exception e) { report.AppendLine("FAIL step " + (step - 1) + ": " + e); Finish(false); }
+    }
+    static void SelectForCheck(WeaponKind kind)
+    {
+        WeaponItemValidation.EquipForCheck(inventory, kind);
+        inventory.Pockets.Clear();
+        inventory.Pockets.Add(weapons.Current.Definition.ammunition, new[] { 36, 90, 90, 24 }[(int)kind]);
     }
     static void NewTarget(bool wide = false)
     {

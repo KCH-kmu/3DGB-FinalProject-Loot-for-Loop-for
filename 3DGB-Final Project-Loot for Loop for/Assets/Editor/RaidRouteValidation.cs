@@ -49,7 +49,7 @@ public static class RaidRouteValidation
                     if (!player || !player.GetComponent<InventoryView>()) return;
                     bag = player.GetComponent<PlayerInventory>().Bag;
                     Require(bag.Stacks.Count == 0, "Start with an empty session bag.");
-                    var ammo = AssetDatabase.LoadAssetAtPath<LootItemDefinition>("Assets/Gameplay/InventoryItems/ammo.asset");
+                    var ammo = AssetDatabase.LoadAssetAtPath<LootItemDefinition>("Assets/Gameplay/InventoryItems/ammo_revolver.asset");
                     bag.Add(ammo, 7);
                     Deploy(); phase++; break;
                 case 2:

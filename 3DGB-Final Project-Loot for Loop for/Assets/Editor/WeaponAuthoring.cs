@@ -34,7 +34,8 @@ public static class WeaponAuthoring
             definition.spreadHalfAngle = new[] { .6f, 1.5f, 5f, 9f }[i];
             definition.damage = new[] { 34, 20, 12, 9 }[i];
             definition.range = new[] { 50f, 80f, 55f, 35f }[i];
-            definition.startingReserve = new[] { 36, 90, 90, 24 }[i];
+            definition.ammunition = AssetDatabase.LoadAssetAtPath<LootItemDefinition>(
+                "Assets/Gameplay/InventoryItems/ammo_" + new[] { "revolver", "rifle", "smg", "shotgun" }[i] + ".asset");
             float length = new[] { .45f, .9f, .65f, 1f }[i];
             definition.modelPrefab = Model(Models[i], length, report);
             definition.muzzleLocalPosition = new Vector3(0, .1f, length * .85f);

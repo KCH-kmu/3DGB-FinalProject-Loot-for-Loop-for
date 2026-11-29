@@ -152,10 +152,10 @@ public static class GridInventoryValidation
     {
         if (!Application.isPlaying) throw new InvalidOperationException("Use a fresh Hideout Play session.");
         var inventory = Object.FindAnyObjectByType<PlayerInventory>();
-        foreach (string id in new[] { "cloth", "parts", "scrap", "wire", "medical", "rations", "ammo", "bandage" })
+        foreach (string id in new[] { "cloth", "parts", "scrap", "wire", "medical", "rations", "ammo_revolver", "bandage" })
         {
             var item = AssetDatabase.LoadAssetAtPath<LootItemDefinition>("Assets/Gameplay/InventoryItems/" + id + ".asset");
-            inventory.Bag.Add(item, Mathf.Min(item.StackLimit, id == "ammo" ? 24 : 3));
+            inventory.Bag.Add(item, Mathf.Min(item.StackLimit, id == "ammo_revolver" ? 24 : 3));
         }
         inventory.Close(); inventory.Open(null);
         inventory.GetComponent<InventoryView>().Select(true, 1);

@@ -20,6 +20,7 @@ public static class InventoryLoadoutValidation
     static PlayerInventory inventory;
     static LootContainer crate;
     static EditorWindow gameView;
+    static float shellCycleStart;
 
     static InventoryLoadoutValidation()
     {
@@ -94,6 +95,8 @@ public static class InventoryLoadoutValidation
     public static void Batch()
     {
         Model();
+        AmmunitionValidation.Model();
+        WeaponItemValidation.Model();
         EditorSceneManager.OpenScene("Assets/Scenes/Hideout_Bunker.unity");
         SessionState.SetBool(Running, true);
         step = 0; next = 0; deadline = EditorApplication.timeSinceStartup + 120;
@@ -126,7 +129,8 @@ public static class InventoryLoadoutValidation
                     var health = inventory.GetComponent<RaidHealth>();
                     if (!health) health = inventory.gameObject.AddComponent<RaidHealth>();
                     health.health = 50;
-                    Require(inventory.Weapons.SelectWeapon(WeaponKind.Rifle), "Set initial weapon for hotkey isolation check");
+                    WeaponItemValidation.EquipForCheck(inventory, WeaponKind.Rifle);
+                    inventory.Bag.Clear();
                     inventory.Pockets.Add(Item("medical"), 2);
                     Require(inventory.UsePocket(0) && health.health == 85 && inventory.Pockets.At(0).quantity == 1, "Pocket consumes exactly one and heals");
                     Require(inventory.UsePocket(0) && health.health == 100, "Healing clamps to max");
@@ -138,7 +142,7 @@ public static class InventoryLoadoutValidation
                     var box = new GameObject("LoadoutPreviewCrate"); box.transform.position = inventory.transform.position + Vector3.right;
                     var encounter = box.AddComponent<RaidEncounter>(); encounter.isCrate = true; encounter.crateLabel = "보급 상자";
                     crate = box.AddComponent<LootContainer>(); crate.Contents.TryResize(60);
-                    crate.Contents.Add(Item("ammo"), 30); crate.Contents.Add(Item("medical"), 2);
+                    crate.Contents.Add(Item("ammo_revolver"), 30); crate.Contents.Add(Item("medical"), 2);
                     crate.Contents.Move(1, crate.Contents, 59, 2);
                     Require(inventory.Open(crate), "Open both inventories");
                     break;
@@ -221,12 +225,144 @@ public static class InventoryLoadoutValidation
                     inventory = Object.FindAnyObjectByType<PlayerInventory>();
                     if (!inventory || !inventory.Vitals || !inventory.GetComponent<TopDownPlayer>().InputEnabled) return;
                     Require(inventory.Secure.At(0).quantity == 2 && inventory.Pockets.Capacity == 10 && inventory.Secure.Capacity == 5, "Return to hideout preserves secure contents and progression");
-                    File.WriteAllText(Output + "/play-checks.txt", "PASS persistent hotbar above modal, independent wheel scrolling over pocket/bag/container slots, fixed secure storage, 60-slot container without pagination, equipment resizing, NPC expansion, 1/0 hotkeys, death and hideout retention.");
+                    WeaponItemValidation.EquipForCheck(inventory, WeaponKind.Revolver);
+                    inventory.Bag.Clear();
+                    Require(inventory.Weapons.Current.Tick(Time.time, true, true, false), "Spend one chambered round");
+                    inventory.Pockets.Add(Item("ammo_smg"), 12);
+                    inventory.Bag.Add(Item("ammo_revolver"), 20);
+                    inventory.Secure.Add(Item("ammo_revolver"), 7);
+                    InputSystem.QueueStateEvent(Mouse.current, new MouseState { position = new Vector2(Screen.width / 2, Screen.height / 2) });
+                    InputSystem.QueueStateEvent(Keyboard.current, new KeyboardState(Key.R));
+                    break;
+                case 10:
+                    Require(inventory.Weapons.Current.Loaded == 5 && !inventory.Weapons.Current.IsReloading && inventory.Weapons.AmmunitionDisplay == "5 / 0", "R and HUD ignore wrong pocket ammo plus matching bag/secure ammo");
+                    inventory.Bag.TransferSlotTo(0, inventory.Pockets, 5);
+                    Require(inventory.Weapons.AmmunitionDisplay == "5 / 5", "HUD immediately reflects pocket transfer");
+                    InputSystem.QueueStateEvent(Keyboard.current, new KeyboardState());
+                    break;
+                case 11:
+                    InputSystem.QueueStateEvent(Keyboard.current, new KeyboardState(Key.R));
+                    next = EditorApplication.timeSinceStartup + .5;
+                    break;
+                case 12:
+                    Require(inventory.Weapons.Current.IsReloading && inventory.Pockets.Count(Item("ammo_revolver")) == 5, "R starts delayed reload without prepayment");
+                    InputSystem.QueueStateEvent(Keyboard.current, new KeyboardState());
+                    Require(inventory.Open(null), "Open inventory to interrupt reload");
+                    next = EditorApplication.timeSinceStartup + 2.5;
+                    break;
+                case 13:
+                    Require(!inventory.Weapons.Current.IsReloading && inventory.Weapons.AmmunitionDisplay == "5 / 5", "Opening inventory cancels R reload without ammo loss");
+                    inventory.Close();
+                    break;
+                case 14:
+                    InputSystem.QueueStateEvent(Keyboard.current, new KeyboardState(Key.R));
+                    next = EditorApplication.timeSinceStartup + 2.5;
+                    break;
+                case 15:
+                    InputSystem.QueueStateEvent(Keyboard.current, new KeyboardState());
+                    Require(inventory.Weapons.AmmunitionDisplay == "6 / 4", "HUD displays loaded / pocket ammunition after real R reload");
+                    Require(inventory.Pockets.Count(Item("ammo_smg")) == 12 && inventory.Bag.Count(Item("ammo_revolver")) == 15 && inventory.Secure.Count(Item("ammo_revolver")) == 7, "Reload spends only matching pocket ammunition");
+                    ScreenCapture.CaptureScreenshot(Path.GetFullPath(Output + "/pocket-ammunition-hud.png"));
+                    next = EditorApplication.timeSinceStartup + 2;
+                    break;
+                case 16:
+                    inventory.Pockets.TransferSlotTo(1, inventory.Bag);
+                    Require(inventory.Weapons.AmmunitionDisplay == "6 / 0", "Moving ammunition out of hotkeys immediately removes reserve");
+                    Require(inventory.Open(null), "Open weapon equipment UI");
+                    inventory.Bag.Add(Item("weapon_smg"), 1);
+                    var smgSlot = inventory.Bag.Stacks.First(s => s.item == Item("weapon_smg")).Slot;
+                    var pointer = new PointerEventData(EventSystem.current) { position = new Vector2(Screen.width / 2, Screen.height / 2) };
+                    inventory.GetComponent<InventoryView>().BeginDrag(InventoryArea.Bag, smgSlot, pointer);
+                    ExecuteEvents.Execute(GameObject.Find("WeaponEquipment"), pointer, ExecuteEvents.dropHandler);
+                    Require(inventory.Weapons.SelectedKind == WeaponKind.SubmachineGun && inventory.Weapons.Current.Loaded == 0, "Dropping item on weapon slot equips empty SMG");
+                    Require(inventory.Bag.At(smgSlot).item == Item("weapon_revolver") && inventory.Bag.At(smgSlot).GetWeaponState(inventory.Pockets).Loaded == 6, "Drag exchange stores loaded old revolver in same bag slot");
+                    inventory.GetComponent<InventoryView>().BeginDrag(InventoryArea.Bag, 0, pointer);
+                    ExecuteEvents.Execute(GameObject.Find("WeaponEquipment"), pointer, ExecuteEvents.dropHandler);
+                    Require(inventory.Bag.At(0).item == Item("ammo_revolver") && inventory.Weapons.SelectedKind == WeaponKind.SubmachineGun, "Equipment drop rejects ammunition without loss");
+                    break;
+                case 17:
+                    Require(GameObject.Find("WeaponEquipment").transform.Find("Icon").GetComponent<Image>().sprite == inventory.Weapons.Current.Definition.icon, "Equipped slot updates to current weapon icon");
+                    GameObject.Find("WeaponEquipment").GetComponent<Button>().onClick.Invoke();
+                    Require(inventory.Weapons.Current == null && inventory.State.Weapon == null, "Clicking weapon slot unequips and disables gun");
+                    break;
+                case 18:
+                    var storedSmg = inventory.Bag.Stacks.First(s => s.item == Item("weapon_smg"));
+                    inventory.GetComponent<InventoryView>().Select(InventoryArea.Bag, storedSmg.Slot);
+                    GameObject.Find("EquipSelected").GetComponent<Button>().onClick.Invoke();
+                    Require(inventory.Weapons.SelectedKind == WeaponKind.SubmachineGun && inventory.Weapons.Current.Loaded == 0, "Details equip button equips same empty weapon instance");
+                    inventory.Close();
+                    break;
+                case 19:
+                    Require(!inventory.Weapons.SelectWeapon(WeaponKind.Rifle), "Cannot select a weapon not owned in inventory");
+                    AimPointer(false);
+                    InputSystem.QueueStateEvent(Keyboard.current, new KeyboardState(Key.R));
+                    next = EditorApplication.timeSinceStartup + .4;
+                    break;
+                case 20:
+                    var timer = inventory.GetComponent<ReloadProgressView>();
+                    Require(inventory.Weapons.Current.IsReloading && timer.IsVisible && timer.FillAmount > 0 && timer.FillAmount < 1, "Circular timer is visible during R reload");
+                    // Editor.update may observe new input before the player's LateUpdate.
+                    timer.SendMessage("LateUpdate");
+                    var timerScreenPoint = RectTransformUtility.WorldToScreenPoint(null, GameObject.Find("ReloadTimer").transform.position);
+                    Require(Vector2.Distance(timerScreenPoint, Mouse.current.position.ReadValue()) < 1, "Timer follows current mouse pointer: " + timerScreenPoint + " / " + Mouse.current.position.ReadValue());
+                    ScreenCapture.CaptureScreenshot(Path.GetFullPath(Output + "/reload-timer-smg.png"));
+                    InputSystem.QueueStateEvent(Keyboard.current, new KeyboardState());
+                    AimPointer(true);
+                    next = EditorApplication.timeSinceStartup + .3;
+                    break;
+                case 21:
+                    Require(inventory.Weapons.Current.Loaded == 0 && inventory.Weapons.Current.TotalShots == 0 && inventory.Weapons.Current.IsReloading, "Actual mouse firing is blocked during SMG reload");
+                    AimPointer(false);
+                    next = EditorApplication.timeSinceStartup + 2;
+                    break;
+                case 22:
+                    Require(inventory.Weapons.Current.Loaded == 12 && !inventory.GetComponent<ReloadProgressView>().IsVisible, "SMG uses pocket rounds and timer hides after completion");
+                    Require(inventory.Open(null), "Open inventory for shotgun exchange");
+                    inventory.Bag.Add(Item("weapon_shotgun"), 1);
+                    var shotgunSlot = inventory.Bag.Stacks.First(s => s.item == Item("weapon_shotgun")).Slot;
+                    Require(inventory.Equip(InventoryArea.Bag, shotgunSlot) && inventory.Weapons.Current.Loaded == 0, "Equip empty shotgun from inventory");
+                    inventory.Pockets.Add(Item("ammo_shotgun"), 4);
+                    inventory.Close();
+                    break;
+                case 23:
+                    AimPointer(false);
+                    InputSystem.QueueStateEvent(Keyboard.current, new KeyboardState(Key.R));
+                    next = EditorApplication.timeSinceStartup + .4;
+                    break;
+                case 24:
+                    Require(inventory.Weapons.Current.IsReloading && inventory.GetComponent<ReloadProgressView>().IsVisible && inventory.Weapons.Current.Loaded == 0, "Shotgun first-shell timer appears");
+                    ScreenCapture.CaptureScreenshot(Path.GetFullPath(Output + "/reload-timer-shotgun.png"));
+                    shellCycleStart = inventory.Weapons.Current.ReloadStartedAt;
+                    InputSystem.QueueStateEvent(Keyboard.current, new KeyboardState());
+                    next = EditorApplication.timeSinceStartup + inventory.Weapons.Current.ReloadRemaining(Time.time) + .08;
+                    break;
+                case 25:
+                    Require(inventory.Weapons.Current.Loaded == 1 && inventory.Weapons.Current.ReloadStartedAt > shellCycleStart && inventory.GetComponent<ReloadProgressView>().FillAmount < .5f, "Shotgun ring restarts after one shell insertion");
+                    AimPointer(true);
+                    next = EditorApplication.timeSinceStartup + .2;
+                    break;
+                case 26:
+                    Require(inventory.Weapons.Current.Loaded == 0 && !inventory.Weapons.Current.IsReloading && inventory.Weapons.Current.TotalPellets == 12 && inventory.Weapons.Current.Reserve == 3, "Shotgun fires loaded shell and interrupts next insertion");
+                    Require(!inventory.GetComponent<ReloadProgressView>().IsVisible, "Shotgun interruption hides timer");
+                    AimPointer(false);
+                    Require(inventory.Weapons.Current.StartReload(Time.time), "Start reload before equipment switch");
+                    var oldShotgun = inventory.Weapons.Current;
+                    Require(inventory.Open(null), "Open equipment while reloading");
+                    var revolverSlot = inventory.Bag.Stacks.First(s => s.item == Item("weapon_revolver")).Slot;
+                    Require(inventory.Equip(InventoryArea.Bag, revolverSlot) && inventory.Weapons.Current.Loaded == 6 && !oldShotgun.IsReloading, "Switching items cancels reload and restores stored magazine");
+                    break;
+                case 27:
+                    Require(!inventory.GetComponent<ReloadProgressView>().IsVisible, "Equipment change hides reload ring");
+                    File.WriteAllText(Output + "/play-checks.txt", "PASS inventory scrolling/progression/death; pocket-only R reload and HUD; actual weapon-slot drop, invalid drop, unequip and details equip; physical magazines; unowned weapon rejection; pointer-following reload ring; SMG firing lock; per-shell timer reset and shotgun interruption; switching cancels reload.");
                     Finish(0); return;
             }
             step++;
         }
         catch (Exception ex) { Debug.LogException(ex); File.WriteAllText(Output + "/play-checks.txt", "FAIL " + ex); Finish(1); }
+    }
+    static void AimPointer(bool fire)
+    {
+        InputSystem.QueueStateEvent(Mouse.current, new MouseState { position = new Vector2(Screen.width * .62f, Screen.height * .55f) }.WithButton(MouseButton.Left, fire));
     }
     static void Finish(int code)
     {
