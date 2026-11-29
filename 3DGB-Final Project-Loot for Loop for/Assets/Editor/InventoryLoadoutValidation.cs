@@ -21,6 +21,7 @@ public static class InventoryLoadoutValidation
     static LootContainer crate;
     static EditorWindow gameView;
     static float shellCycleStart;
+    static float baseBagHeight;
 
     static InventoryLoadoutValidation()
     {
@@ -156,12 +157,15 @@ public static class InventoryLoadoutValidation
                     break;
                 case 1:
                     Require(GameObject.Find("CharacterPortrait").GetComponent<RawImage>().texture != null, "Character portrait texture exists");
-                    Require(GameObject.Find("PocketSlot_2").GetComponent<InventoryGridSlot>().Available && !GameObject.Find("PocketSlot_3").GetComponent<InventoryGridSlot>().Available, "Locked pockets reject input");
-                    Require(!GameObject.Find("SecureSlot_2").GetComponent<InventoryGridSlot>().Available, "Locked secure slots reject input");
+                    Require(GameObject.Find("PocketSlot_2").GetComponent<InventoryGridSlot>().Available && GameObject.Find("PocketSlot_3") == null, "Only unlocked pockets are visible");
+                    Require(GameObject.Find("SecureSlot_1") != null && GameObject.Find("SecureSlot_2") == null, "Only unlocked secure slots are visible");
+                    Require(GameObject.Find("PocketViewport").GetComponent<ScrollRect>().content.rect.height == 72, "Locked pocket row occupies no scroll space");
                     Require(GameObject.Find("PocketHotbar").activeInHierarchy, "Hotbar remains visible with inventory open");
                     Require(GameObject.Find("PocketHotbar").transform.GetSiblingIndex() > GameObject.Find("InventoryOverlay").transform.GetSiblingIndex(), "Hotbar renders above the modal");
                     var securePosition = GameObject.Find("SecureSection").transform.position;
-                    CheckWheel("PocketViewport", "PocketSlot_0");
+                    Canvas.ForceUpdateCanvases();
+                    baseBagHeight = GameObject.Find("StorageViewport").GetComponent<RectTransform>().rect.height;
+                    Require(GameObject.Find("PocketViewport").GetComponent<RectTransform>().rect.height == 72, "Unlocked pocket row is fully visible");
                     CheckWheel("ContainerViewport", "LootSlot_0");
                     Require(GameObject.Find("SecureSection").transform.position == securePosition, "Secure storage stays fixed while other sections scroll");
                     Require(GameObject.Find("LootSlot_59").GetComponent<InventoryGridSlot>().SlotIndex == 59, "Container exposes every slot without pagination");
@@ -198,6 +202,10 @@ public static class InventoryLoadoutValidation
                     Require(inventory.Secure.Capacity == 5, "Secure thresholds expand live UI");
                     break;
                 case 4:
+                    Require(GameObject.Find("PocketSlot_9") != null && GameObject.Find("SecureSlot_4") != null, "Newly unlocked slots become visible");
+                    Canvas.ForceUpdateCanvases();
+                    Require(GameObject.Find("PocketViewport").GetComponent<RectTransform>().rect.height == 144, "Both pocket rows are fully visible");
+                    Require(Mathf.Abs(GameObject.Find("StorageViewport").GetComponent<RectTransform>().rect.height - (baseBagHeight - 72)) < .1f, "Second pocket row takes height from bag viewport");
                     var secureBeforeBagScroll = GameObject.Find("SecureSection").transform.position;
                     CheckWheel("StorageViewport", "BagSlot_0");
                     GameObject.Find("StorageViewport").GetComponent<ScrollRect>().verticalNormalizedPosition = 0;

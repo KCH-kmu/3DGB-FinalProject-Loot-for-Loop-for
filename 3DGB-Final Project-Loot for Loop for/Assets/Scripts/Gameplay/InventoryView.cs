@@ -199,7 +199,8 @@ public sealed class InventoryView : MonoBehaviour
         if (!personalPanel || !bagViewport) return;
         lastPanelSize = personalPanel.rect.size; lastPocketCapacity = owner.Pockets.Capacity;
         float desiredPocketHeight = Mathf.CeilToInt(owner.Pockets.Capacity / 5f) * 72;
-        float pocketHeight = Mathf.Min(desiredPocketHeight, Mathf.Clamp((lastPanelSize.y - 450) * .5f, 64, 144));
+        pocketContent.sizeDelta = new Vector2(364, desiredPocketHeight);
+        float pocketHeight = desiredPocketHeight;
         Place(pocketViewport, 18, 246, 364, pocketHeight);
         float bagTop = 246 + pocketHeight + 12;
         Place(bagCount.rectTransform, 18, bagTop, 364, 28);
@@ -371,10 +372,11 @@ public sealed class InventoryView : MonoBehaviour
     }
     void Fill(Slot slot, LootStack stack, bool valid)
     {
+        slot.button.gameObject.SetActive(valid);
         bool occupied = stack != null && stack.item;
         slot.button.interactable = valid;
         if (slot.input) slot.input.Available = valid;
-        slot.quantity.text = occupied ? "x" + stack.quantity : valid ? "" : "잠금";
+        slot.quantity.text = occupied ? "x" + stack.quantity : "";
         slot.quantity.color = occupied ? Color.white : Muted;
         slot.symbol.text = occupied && !stack.item.icon ? stack.item.symbol : "";
         slot.symbol.color = occupied ? stack.item.color : Color.clear;
