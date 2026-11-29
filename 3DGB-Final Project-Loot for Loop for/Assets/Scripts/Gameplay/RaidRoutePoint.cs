@@ -6,6 +6,7 @@ public sealed class RaidRoutePoint : MonoBehaviour
     [Min(.5f)] public float extractionRadius = 1.7f;
     public Renderer[] markers = System.Array.Empty<Renderer>();
     public Material dormantMaterial, entryMaterial, exitMaterial;
+    public Vector3 entrySupplyLocalPosition = new Vector3(0, 0, 1.8f);
     public bool IsExtraction { get; private set; }
 
     public void SetRole(bool entry, bool extraction)

@@ -8450,6 +8450,7 @@ MonoBehaviour:
   dormantMaterial: {fileID: 2100000, guid: c23edbcff2b973f40bc1c3a7eaaee8e1, type: 2}
   entryMaterial: {fileID: 2100000, guid: 87ca9751ba1473c4382e39c0dce08166, type: 2}
   exitMaterial: {fileID: 2100000, guid: de2385993ccb2f84fb33ba6ba133f70a, type: 2}
+  entrySupplyLocalPosition: {x: 0.00000166893, y: 0.20752007, z: 1.7999995}
 --- !u!4 &63245106
 Transform:
   m_ObjectHideFlags: 0
@@ -154070,6 +154071,7 @@ MonoBehaviour:
   - {fileID: 1662119073}
   hideoutScene: Hideout_Bunker
   extractionSeconds: 3
+  entrySupplyPrefab: {fileID: 3571624705070503470, guid: b7ea998ac9c869248a6812b43c97a4e7, type: 3}
 --- !u!114 &1188750437
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -165654,6 +165656,7 @@ MonoBehaviour:
   dormantMaterial: {fileID: 2100000, guid: c23edbcff2b973f40bc1c3a7eaaee8e1, type: 2}
   entryMaterial: {fileID: 2100000, guid: 87ca9751ba1473c4382e39c0dce08166, type: 2}
   exitMaterial: {fileID: 2100000, guid: de2385993ccb2f84fb33ba6ba133f70a, type: 2}
+  entrySupplyLocalPosition: {x: -0.0000004172325, y: 0.06035316, z: 1.8000014}
 --- !u!4 &1277491544
 Transform:
   m_ObjectHideFlags: 0
@@ -171626,6 +171629,7 @@ MonoBehaviour:
   dormantMaterial: {fileID: 2100000, guid: c23edbcff2b973f40bc1c3a7eaaee8e1, type: 2}
   entryMaterial: {fileID: 2100000, guid: 87ca9751ba1473c4382e39c0dce08166, type: 2}
   exitMaterial: {fileID: 2100000, guid: de2385993ccb2f84fb33ba6ba133f70a, type: 2}
+  entrySupplyLocalPosition: {x: -0.0000008940697, y: 0.12183845, z: 1.8000028}
 --- !u!4 &1328419828
 Transform:
   m_ObjectHideFlags: 0
@@ -181257,6 +181261,7 @@ MonoBehaviour:
   dormantMaterial: {fileID: 2100000, guid: c23edbcff2b973f40bc1c3a7eaaee8e1, type: 2}
   entryMaterial: {fileID: 2100000, guid: 87ca9751ba1473c4382e39c0dce08166, type: 2}
   exitMaterial: {fileID: 2100000, guid: de2385993ccb2f84fb33ba6ba133f70a, type: 2}
+  entrySupplyLocalPosition: {x: -0.00000166893, y: 0.049074292, z: 1.8000001}
 --- !u!4 &1393283234
 Transform:
   m_ObjectHideFlags: 0
@@ -209164,6 +209169,7 @@ MonoBehaviour:
   dormantMaterial: {fileID: 2100000, guid: c23edbcff2b973f40bc1c3a7eaaee8e1, type: 2}
   entryMaterial: {fileID: 2100000, guid: 87ca9751ba1473c4382e39c0dce08166, type: 2}
   exitMaterial: {fileID: 2100000, guid: de2385993ccb2f84fb33ba6ba133f70a, type: 2}
+  entrySupplyLocalPosition: {x: -0.0000011324883, y: 0.06466639, z: 1.7999985}
 --- !u!4 &1606113377
 Transform:
   m_ObjectHideFlags: 0
@@ -213085,6 +213091,7 @@ MonoBehaviour:
   dormantMaterial: {fileID: 2100000, guid: c23edbcff2b973f40bc1c3a7eaaee8e1, type: 2}
   entryMaterial: {fileID: 2100000, guid: 87ca9751ba1473c4382e39c0dce08166, type: 2}
   exitMaterial: {fileID: 2100000, guid: de2385993ccb2f84fb33ba6ba133f70a, type: 2}
+  entrySupplyLocalPosition: {x: 0.00000071525574, y: 0.016597152, z: 1.8000009}
 --- !u!4 &1640135157
 Transform:
   m_ObjectHideFlags: 0
@@ -215978,6 +215985,7 @@ MonoBehaviour:
   dormantMaterial: {fileID: 2100000, guid: c23edbcff2b973f40bc1c3a7eaaee8e1, type: 2}
   entryMaterial: {fileID: 2100000, guid: 87ca9751ba1473c4382e39c0dce08166, type: 2}
   exitMaterial: {fileID: 2100000, guid: de2385993ccb2f84fb33ba6ba133f70a, type: 2}
+  entrySupplyLocalPosition: {x: -0.00000011920929, y: -0.0015540123, z: 1.8000011}
 --- !u!4 &1662119074
 Transform:
   m_ObjectHideFlags: 0
@@ -233904,6 +233912,7 @@ MonoBehaviour:
   dormantMaterial: {fileID: 2100000, guid: c23edbcff2b973f40bc1c3a7eaaee8e1, type: 2}
   entryMaterial: {fileID: 2100000, guid: 87ca9751ba1473c4382e39c0dce08166, type: 2}
   exitMaterial: {fileID: 2100000, guid: de2385993ccb2f84fb33ba6ba133f70a, type: 2}
+  entrySupplyLocalPosition: {x: -0.00000059604645, y: 0.023176432, z: 1.7999967}
 --- !u!4 &1788540249
 Transform:
   m_ObjectHideFlags: 0

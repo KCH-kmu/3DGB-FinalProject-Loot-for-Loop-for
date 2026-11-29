@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.AI;
 
 [DefaultExecutionOrder(-150)]
 public sealed class RaidRouteDirector : MonoBehaviour
@@ -11,6 +12,8 @@ public sealed class RaidRouteDirector : MonoBehaviour
     [SerializeField] RaidRoutePoint[] points = Array.Empty<RaidRoutePoint>();
     [SerializeField] string hideoutScene = "Hideout_Bunker";
     [SerializeField, Min(.1f)] float extractionSeconds = 3;
+    [SerializeField] LootContainer entrySupplyPrefab;
+    public LootContainer EntrySupply { get; private set; }
     public IReadOnlyList<RaidRoutePoint> Points => points;
     public int SpawnIndex { get; private set; } = -1;
     public int[] ExitIndices { get; private set; } = Array.Empty<int>();
@@ -41,7 +44,42 @@ public sealed class RaidRouteDirector : MonoBehaviour
         SpawnIndex = new System.Random(Guid.NewGuid().GetHashCode()).Next(points.Length);
         ExitIndices = SelectOppositeExits(points.Select(p => p.transform.position).ToArray(), SpawnIndex);
         for (int i = 0; i < points.Length; i++) points[i].SetRole(i == SpawnIndex, ExitIndices.Contains(i));
+        CreateEntrySupply();
         Debug.Log($"RAID_ROUTE: entry={SpawnIndex + 1}; exits={string.Join(",", ExitIndices.Select(i => i + 1))}", this);
+    }
+
+    void CreateEntrySupply()
+    {
+        if (!entrySupplyPrefab)
+        {
+            Debug.LogError("Raid entry supply prefab is missing.", this);
+            return;
+        }
+        // Awake precedes PlayerInventory.Start's container discovery. Only the selected
+        // entry gets an instance; it is independent of the random world-loot quota.
+        // Positions are checked against navigation/obstacles when authoring. The
+        // scene's NavMeshSurface may not have enabled its data yet during Awake.
+        var position = SpawnPoint.transform.TransformPoint(SpawnPoint.entrySupplyLocalPosition);
+        EntrySupply = Instantiate(entrySupplyPrefab, position, SpawnPoint.transform.rotation, SpawnPoint.transform);
+        EntrySupply.name = "RaidEntrySupply";
+    }
+
+    public static bool TryGetSupplyPosition(RaidRoutePoint point, out Vector3 position)
+    {
+        Physics.SyncTransforms();
+        for (int i = 0; i < 16; i++)
+        {
+            var direction = Quaternion.AngleAxis(i * 22.5f, Vector3.up) * point.transform.forward;
+            var desired = point.transform.position + direction * 1.8f;
+            if (!NavMesh.SamplePosition(desired, out var hit, .35f, NavMesh.AllAreas)) continue;
+            if (Vector3.Distance(hit.position, point.transform.position) >= LootContainer.InteractionRange - .1f) continue;
+            if (Physics.CheckBox(hit.position + Vector3.up * .55f, new Vector3(.55f, .35f, .55f),
+                point.transform.rotation, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)) continue;
+            position = hit.position;
+            return true;
+        }
+        position = default;
+        return false;
     }
 
     // Rank by direction across the map center, then distance. Nearby exits on the
