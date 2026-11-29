@@ -63,6 +63,8 @@ public sealed class PlayerWeaponController : MonoBehaviour
     }
     void Update()
     {
+        // Facing follows the pointer even when idle, reloading, or unarmed.
+        if (CanControl) UpdateAim();
         if (Current == null) return;
         var mouse = Mouse.current; var keyboard = Keyboard.current;
         bool held = mouse != null && mouse.leftButton.isPressed;
@@ -74,7 +76,6 @@ public sealed class PlayerWeaponController : MonoBehaviour
             if (held) requireRelease = true;
             return;
         }
-        UpdateAim();
         bool pressed = !requireRelease && mouse != null && mouse.leftButton.wasPressedThisFrame;
         bool fireHeld = held && !requireRelease;
         IsAiming = fireHeld || Current.BurstRemaining > 0 || IsShooting;

@@ -22,6 +22,7 @@ public static class InventoryLoadoutValidation
     static EditorWindow gameView;
     static float shellCycleStart;
     static float baseBagHeight;
+    static Quaternion blockedFacing;
 
     static InventoryLoadoutValidation()
     {
@@ -95,6 +96,7 @@ public static class InventoryLoadoutValidation
     }
 
     // Invoked in a separate editor process; never saves scene changes or test inventory data.
+    [MenuItem("Tools/Gameplay/Inventory/Run Loadout Play Checks")]
     public static void Batch()
     {
         Model();
@@ -372,7 +374,28 @@ public static class InventoryLoadoutValidation
                     break;
                 case 27:
                     Require(!inventory.GetComponent<ReloadProgressView>().IsVisible, "Equipment change hides reload ring");
-                    File.WriteAllText(Output + "/play-checks.txt", "PASS inventory scrolling/progression/death; pocket-only R reload and HUD; actual weapon-slot drop, invalid drop, unequip and details equip; physical magazines; unowned weapon rejection; pointer-following reload ring; SMG firing lock; per-shell timer reset and shotgun interruption; switching cancels reload.");
+                    inventory.Close();
+                    InputSystem.QueueStateEvent(Mouse.current, new MouseState { position = new Vector2(Screen.width * .75f, Screen.height * .75f) });
+                    break;
+                case 28:
+                    CheckPointerFacing("Idle character faces pointer without firing");
+                    InputSystem.QueueStateEvent(Keyboard.current, new KeyboardState(Key.S, Key.LeftShift));
+                    break;
+                case 29:
+                    CheckPointerFacing("Sprinting movement does not override pointer facing");
+                    InputSystem.QueueStateEvent(Keyboard.current, new KeyboardState());
+                    Require(inventory.State.Unequip(InventoryEquipment.Weapon), "Unequip weapon for facing check");
+                    InputSystem.QueueStateEvent(Mouse.current, new MouseState { position = new Vector2(Screen.width * .25f, Screen.height * .65f) });
+                    break;
+                case 30:
+                    CheckPointerFacing("Unarmed character follows a new pointer direction");
+                    Require(inventory.Open(null), "Open UI for rotation blocking check");
+                    blockedFacing = inventory.transform.rotation;
+                    InputSystem.QueueStateEvent(Mouse.current, new MouseState { position = new Vector2(Screen.width * .8f, Screen.height * .25f) });
+                    break;
+                case 31:
+                    Require(Quaternion.Angle(blockedFacing, inventory.transform.rotation) < .1f, "Inventory interaction does not rotate character");
+                    File.WriteAllText(Output + "/play-checks.txt", "PASS inventory scrolling/progression/death; pocket-only R reload and HUD; weapon-slot equip/unequip; physical magazines; reload ring and shotgun interruption; pointer facing while idle, sprinting and unarmed; UI blocks rotation.");
                     Finish(0); return;
             }
             step++;
@@ -383,9 +406,15 @@ public static class InventoryLoadoutValidation
     {
         InputSystem.QueueStateEvent(Mouse.current, new MouseState { position = new Vector2(Screen.width * .62f, Screen.height * .55f) }.WithButton(MouseButton.Left, fire));
     }
+    static void CheckPointerFacing(string message)
+    {
+        var expected = Vector3.ProjectOnPlane(inventory.Weapons.AimDirection, Vector3.up).normalized;
+        Require(expected.sqrMagnitude > .9f && Vector3.Dot(inventory.transform.forward, expected) > .99f, message);
+    }
     static void Finish(int code)
     {
         SessionState.SetBool(Running, false); EditorApplication.update -= Tick;
-        EditorApplication.Exit(code);
+        if (Application.isBatchMode) EditorApplication.Exit(code);
+        else EditorApplication.isPlaying = false;
     }
 }

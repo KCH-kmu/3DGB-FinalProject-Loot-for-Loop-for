@@ -42,7 +42,8 @@ public sealed class TopDownPlayer : MonoBehaviour
             sprint = keyboard.leftShiftKey.isPressed || keyboard.rightShiftKey.isPressed;
         }
         Vector3 direction = new Vector3(input.x, 0, input.y).normalized;
-        Vector3 facing = weapons && weapons.IsAiming ? Vector3.ProjectOnPlane(weapons.AimDirection, Vector3.up) : direction;
+        Vector3 facing = canControl && weapons
+            ? Vector3.ProjectOnPlane(weapons.AimDirection, Vector3.up) : Vector3.zero;
         if (facing.sqrMagnitude > 0)
             transform.rotation = Quaternion.RotateTowards(transform.rotation,
                 Quaternion.LookRotation(facing), turnSpeed * Time.deltaTime);
