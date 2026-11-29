@@ -5,26 +5,39 @@ public sealed class WeaponState
 {
     public WeaponDefinition Definition { get; }
     public int Loaded { get; private set; }
-    public int Reserve { get; private set; }
+    // The pocket inventory is the only reserve: no separate or cached ammo counter.
+    LootInventory pockets;
+    public int Reserve => pockets.Count(Definition.ammunition);
     public int BurstRemaining { get; private set; }
     public bool IsReloading { get; private set; }
     public float ReloadDue { get; private set; }
+    public float ReloadStartedAt { get; private set; }
+    public float ReloadProgress(float now) => IsReloading ? Math.Clamp((now - ReloadStartedAt) / Math.Max(.001f, ReloadDue - ReloadStartedAt), 0, 1) : 0;
+    public float ReloadRemaining(float now) => IsReloading ? Math.Max(0, ReloadDue - now) : 0;
     public float LastShotTime { get; private set; } = float.NegativeInfinity;
     public int TotalShots { get; private set; }
     public int TotalPellets => TotalShots * Definition.Pellets;
     float nextShot;
 
-    public WeaponState(WeaponDefinition definition, int loaded = -1, int reserve = -1)
+    public WeaponState(WeaponDefinition definition, LootInventory pockets, int loaded = -1)
     {
         Definition = definition ? definition : throw new ArgumentNullException(nameof(definition));
+        this.pockets = pockets ?? throw new ArgumentNullException(nameof(pockets));
         Loaded = loaded < 0 ? definition.Capacity : Math.Min(loaded, definition.Capacity);
-        Reserve = reserve < 0 ? Math.Max(0, definition.startingReserve) : reserve;
+    }
+
+    public void BindPockets(LootInventory source)
+    {
+        if (source == null) throw new ArgumentNullException(nameof(source));
+        if (source == pockets) return;
+        pockets = source; IsReloading = false; BurstRemaining = 0;
     }
 
     public bool StartReload(float now)
     {
         if (IsReloading || BurstRemaining > 0 || Loaded == Definition.Capacity || Reserve == 0) return false;
         IsReloading = true;
+        ReloadStartedAt = now;
         ReloadDue = now + Math.Max(.05f, Definition.reloadSeconds) +
             (Definition.kind == WeaponKind.Shotgun ? Math.Max(0, Definition.shellReloadStartSeconds) : 0);
         return true;
@@ -39,9 +52,14 @@ public sealed class WeaponState
         if (IsReloading && now >= ReloadDue)
         {
             int amount = Definition.kind == WeaponKind.Shotgun ? 1 : Definition.Capacity - Loaded;
-            amount = Math.Min(amount, Reserve); Loaded += amount; Reserve -= amount;
+            // Deduct at completion (one shell at a time for shotguns). Cancellation never spends ammo.
+            Loaded += pockets.RemoveItem(Definition.ammunition, amount);
             IsReloading = Definition.kind == WeaponKind.Shotgun && Loaded < Definition.Capacity && Reserve > 0;
-            if (IsReloading) ReloadDue = now + Math.Max(.05f, Definition.reloadSeconds);
+            if (IsReloading)
+            {
+                ReloadStartedAt = now;
+                ReloadDue = now + Math.Max(.05f, Definition.reloadSeconds);
+            }
         }
         if (IsReloading && Definition.kind == WeaponKind.Shotgun && pressed && Loaded > 0)
             IsReloading = false;

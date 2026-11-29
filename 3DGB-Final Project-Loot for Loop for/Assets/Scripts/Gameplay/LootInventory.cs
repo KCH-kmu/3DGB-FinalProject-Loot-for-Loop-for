@@ -8,7 +8,17 @@ public sealed class LootStack
     public int quantity;
     // Runtime grid address; authored container entries only serialize item and quantity.
     public int Slot { get; internal set; } = -1;
+    [NonSerialized] WeaponState weaponState;
     public LootStack(LootItemDefinition item, int quantity) { this.item = item; this.quantity = quantity; }
+
+    // Magazine state belongs to this physical item, including while stored in a container.
+    public WeaponState GetWeaponState(LootInventory pockets, int initialLoaded = 0)
+    {
+        if (!item || item.equipment != InventoryEquipment.Weapon || !item.weapon) return null;
+        if (weaponState == null) weaponState = new WeaponState(item.weapon, pockets, initialLoaded);
+        else weaponState.BindPockets(pockets);
+        return weaponState;
+    }
 }
 
 public sealed class LootInventory
@@ -25,6 +35,30 @@ public sealed class LootInventory
     }
 
     public LootStack At(int slot) => Valid(slot) ? stacks.Find(s => s.Slot == slot) : null;
+
+    public int Count(LootItemDefinition item)
+    {
+        if (!item) return 0;
+        int count = 0;
+        foreach (var stack in stacks) if (stack.item == item) count += stack.quantity;
+        return count;
+    }
+
+    // Consume matching stacks in hotkey order and notify only after the complete change.
+    public int RemoveItem(LootItemDefinition item, int quantity)
+    {
+        if (!item || quantity <= 0) return 0;
+        int remaining = quantity;
+        for (int slot = 0; slot < Capacity && remaining > 0; slot++)
+        {
+            var stack = At(slot);
+            if (stack == null || stack.item != item) continue;
+            int removed = Math.Min(remaining, stack.quantity);
+            Reduce(stack, removed); remaining -= removed;
+        }
+        if (remaining != quantity) Changed?.Invoke();
+        return quantity - remaining;
+    }
     public bool TryResize(int capacity)
     {
         if (capacity < 0 || stacks.Count > capacity) return false;
@@ -45,6 +79,24 @@ public sealed class LootInventory
         Reduce(stack, removed);
         Changed?.Invoke();
         return removed;
+    }
+
+    public bool AddSingle(LootStack stack)
+    {
+        if (stack == null || !stack.item || stack.quantity != 1 || stack.Slot != -1 || stacks.Contains(stack)) return false;
+        int slot = FirstFree();
+        if (slot < 0) return false;
+        stack.Slot = slot; stacks.Add(stack); Changed?.Invoke(); return true;
+    }
+
+    public bool ExchangeSingle(int slot, LootStack replacement)
+    {
+        var old = At(slot);
+        if (old == null || old.quantity != 1 || (replacement != null &&
+            (!replacement.item || replacement.quantity != 1 || replacement.Slot != -1))) return false;
+        stacks.Remove(old); old.Slot = -1;
+        if (replacement != null) { replacement.Slot = slot; stacks.Add(replacement); }
+        Changed?.Invoke(); return true;
     }
 
     public void Clear()
@@ -103,6 +155,11 @@ public sealed class LootInventory
     {
         var source = At(slot);
         if (source == null || destination == null || destination == this || quantity <= 0) return 0;
+        if (source.item.equipment == InventoryEquipment.Weapon)
+        {
+            int empty = destination.FirstFree();
+            return empty < 0 ? 0 : Move(slot, destination, empty, 1);
+        }
         int moved = destination.AddInternal(source.item, Math.Min(quantity, source.quantity));
         if (moved == 0) return 0;
         Reduce(source, moved); Notify(destination);
@@ -116,7 +173,7 @@ public sealed class LootInventory
             (destination == this && sourceSlot == targetSlot)) return false;
         var target = destination.At(targetSlot);
         if (target == null) return true;
-        if (target.item == source.item) return target.quantity < source.item.StackLimit;
+        if (target.item == source.item && source.item.equipment != InventoryEquipment.Weapon) return target.quantity < source.item.StackLimit;
         return quantity == source.quantity;
     }
 
@@ -127,7 +184,7 @@ public sealed class LootInventory
         var source = At(sourceSlot);
         var target = destination.At(targetSlot);
         int moved = quantity;
-        if (target != null && target.item != source.item)
+        if (target != null && (target.item != source.item || source.item.equipment == InventoryEquipment.Weapon))
         {
             if (destination != this)
             {

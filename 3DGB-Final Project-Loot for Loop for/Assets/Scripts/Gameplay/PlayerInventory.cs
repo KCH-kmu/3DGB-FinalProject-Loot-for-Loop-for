@@ -7,7 +7,8 @@ using UnityEngine.InputSystem;
 public sealed class PlayerInventory : MonoBehaviour
 {
     static PlayerInventoryState session;
-    public PlayerInventoryState State => session ?? (session = new PlayerInventoryState(Resources.Load<LootItemDefinition>("StarterBackpack")));
+    public PlayerInventoryState State => session ?? (session = new PlayerInventoryState(
+        Resources.Load<LootItemDefinition>("StarterBackpack"), Resources.Load<WeaponCatalog>("WeaponCatalog")?.startingWeapon));
     public LootInventory Bag => State.Bag;
     public LootInventory Pockets => State.Pockets;
     public LootInventory Secure => State.Secure;
@@ -177,8 +178,10 @@ public sealed class PlayerInventory : MonoBehaviour
     }
 
     public bool Equip(InventoryArea area, int slot)
+        => Equip(InventoryFor(area), slot);
+
+    public bool Equip(LootInventory source, int slot)
     {
-        var source = InventoryFor(area);
         bool equipped = CanEdit(source) && State.EquipFrom(source, slot);
         view.SetStatus(equipped ? "장비를 착용했습니다." : "장비와 가방 공간을 확인하세요. 작은 가방은 내용물이 모두 들어가야 착용할 수 있습니다.");
         return equipped;

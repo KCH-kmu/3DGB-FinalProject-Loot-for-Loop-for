@@ -14,12 +14,18 @@ public sealed class PlayerInventoryState
     public LootInventory Secure { get; } = new LootInventory(BaseSecure);
     public LootItemDefinition Backpack { get; private set; }
     public LootItemDefinition Armor { get; private set; }
+    public LootStack Weapon { get; private set; }
     public event Action EquipmentChanged;
 
-    public PlayerInventoryState(LootItemDefinition starterBackpack)
+    public PlayerInventoryState(LootItemDefinition starterBackpack, LootItemDefinition starterWeapon = null)
     {
         Backpack = starterBackpack && starterBackpack.equipment == InventoryEquipment.Backpack ? starterBackpack : null;
         Bag = new LootInventory(Backpack ? Mathf.Max(1, Backpack.backpackSlots) : 0);
+        if (starterWeapon && starterWeapon.equipment == InventoryEquipment.Weapon && starterWeapon.weapon)
+        {
+            Weapon = new LootStack(starterWeapon, 1);
+            Weapon.GetWeaponState(Pockets, starterWeapon.weapon.Capacity);
+        }
     }
 
     public void ApplyNpcLevel(InventoryUpgrade upgrade, int level, IReadOnlyList<int> secureUnlockLevels = null)
@@ -42,6 +48,16 @@ public sealed class PlayerInventoryState
         var stack = source?.At(slot);
         if (stack == null || stack.quantity != 1 || stack.item.equipment == InventoryEquipment.None) return false;
         var item = stack.item;
+        if (item.equipment == InventoryEquipment.Weapon)
+        {
+            if (!item.weapon) return false;
+            var oldWeapon = Weapon;
+            Weapon = stack;
+            if (!source.ExchangeSingle(slot, oldWeapon)) { Weapon = oldWeapon; return false; }
+            Weapon.GetWeaponState(Pockets);
+            EquipmentChanged?.Invoke();
+            return true;
+        }
         var old = item.equipment == InventoryEquipment.Backpack ? Backpack : Armor;
         int capacity = item.equipment == InventoryEquipment.Backpack ? Mathf.Max(1, item.backpackSlots) : Bag.Capacity;
         int countAfterExchange = Bag.Stacks.Count - (source == Bag && !old ? 1 : 0);
@@ -55,6 +71,17 @@ public sealed class PlayerInventoryState
 
     public bool Unequip(InventoryEquipment equipment)
     {
+        if (equipment == InventoryEquipment.Weapon)
+        {
+            if (Weapon == null) return false;
+            var storage = Bag.Stacks.Count < Bag.Capacity ? Bag : Pockets.Stacks.Count < Pockets.Capacity ? Pockets :
+                Secure.Stacks.Count < Secure.Capacity ? Secure : null;
+            if (storage == null) return false;
+            var removed = Weapon; Weapon = null;
+            if (!storage.AddSingle(removed)) { Weapon = removed; return false; }
+            EquipmentChanged?.Invoke();
+            return true;
+        }
         var item = equipment == InventoryEquipment.Backpack ? Backpack : equipment == InventoryEquipment.Armor ? Armor : null;
         if (!item || (equipment == InventoryEquipment.Backpack && Bag.Stacks.Count > 0)) return false;
         // A removed backpack must fit outside itself.

@@ -18,7 +18,7 @@ public sealed class InventoryView : MonoBehaviour
     Text containerTitle, containerCount, bagCount, pocketCount, secureCount, status, prompt;
     Text detailName, detailDescription, detailQuantity, detailSymbol, ghostQuantity, ghostSymbol;
     Text weaponName, armorName, backpackName;
-    Image armorIcon, backpackIcon, detailIcon, ghostIcon;
+    Image weaponIcon, armorIcon, backpackIcon, detailIcon, ghostIcon;
     Text armorSymbol, backpackSymbol;
     RectTransform ghost, canvasRect, storageContent, bagGrid, secureSection, pocketHud;
     RectTransform personalPanel, pocketViewport, pocketContent, bagViewport, containerContent;
@@ -128,8 +128,12 @@ public sealed class InventoryView : MonoBehaviour
         Label(personal, "WeaponLabel", "무기", 150, 12, 64, 22, 14, TextAnchor.MiddleCenter);
         Label(personal, "ArmorLabel", "갑옷", 224, 12, 64, 22, 14, TextAnchor.MiddleCenter);
         Label(personal, "BackpackLabel", "가방", 298, 12, 84, 22, 14, TextAnchor.MiddleCenter);
-        var weapon = Box(personal, "WeaponEquipment", 150, 38, 64, 64, Background);
-        weaponName = Label(weapon, "WeaponName", "", 4, 4, 56, 56, 13, TextAnchor.MiddleCenter);
+        var weaponButton = ActionButton(personal, "WeaponEquipment", "", 150, 38, 64, 64, () => owner.Unequip(InventoryEquipment.Weapon));
+        var weapon = weaponButton.GetComponent<RectTransform>();
+        weapon.gameObject.AddComponent<InventoryEquipmentSlot>().Initialize(this, InventoryEquipment.Weapon);
+        weaponIcon = Box(weapon, "Icon", 4, 2, 56, 42, Color.white).GetComponent<Image>();
+        weaponIcon.preserveAspect = true; weaponIcon.raycastTarget = false;
+        weaponName = Label(weapon, "WeaponName", "", 2, 42, 60, 20, 11, TextAnchor.MiddleCenter);
         var armor = ActionButton(personal, "ArmorEquipment", "", 224, 38, 64, 64, () => owner.Unequip(InventoryEquipment.Armor));
         armorIcon = Box(armor.transform, "Icon", 8, 4, 48, 40, Color.white).GetComponent<Image>(); armorIcon.preserveAspect = true; armorIcon.raycastTarget = false;
         armorSymbol = Label(armor.transform, "Symbol", "", 4, 4, 56, 36, 20, TextAnchor.MiddleCenter);
@@ -280,7 +284,10 @@ public sealed class InventoryView : MonoBehaviour
             barFills[i].rectTransform.sizeDelta = new Vector2(222 * Mathf.Clamp01(values[i] / Mathf.Max(1, maxima[i])), 20);
             barLabels[i].text = names[i] + "  " + Mathf.CeilToInt(values[i]) + " / " + maxima[i];
         }
-        weaponName.text = owner.Weapons && owner.Weapons.Current != null ? owner.Weapons.Current.Definition.displayName : "미착용";
+        var weapon = owner.Weapons && owner.Weapons.Current != null ? owner.Weapons.Current.Definition : null;
+        weaponName.text = weapon ? weapon.displayName : "미착용";
+        weaponIcon.sprite = weapon ? weapon.icon : null;
+        weaponIcon.enabled = weaponIcon.sprite;
         EquipmentVisual(owner.State.Armor, armorIcon, armorSymbol, armorName);
         EquipmentVisual(owner.State.Backpack, backpackIcon, backpackSymbol, backpackName);
     }
@@ -390,7 +397,9 @@ public sealed class InventoryView : MonoBehaviour
         if (stack == null) return;
         detailName.text = stack.item.displayName;
         detailDescription.text = stack.item.description;
-        detailQuantity.text = "수량  " + stack.quantity + " / " + stack.item.StackLimit;
+        var weapon = stack.GetWeaponState(owner.Pockets);
+        detailQuantity.text = weapon != null ? "장탄  " + weapon.Loaded + " / " + weapon.Definition.Capacity :
+            "수량  " + stack.quantity + " / " + stack.item.StackLimit;
         detailIcon.sprite = stack.item.icon; detailIcon.enabled = stack.item.icon;
         detailSymbol.text = stack.item.icon ? "" : stack.item.symbol; detailSymbol.color = stack.item.color;
         transfer.interactable = !IsDragging;
@@ -462,6 +471,15 @@ public sealed class InventoryView : MonoBehaviour
         dragStack = null; dragInventory = null;
         if (ghost) ghost.gameObject.SetActive(false);
         if (modal && modal.activeSelf && owner.IsOpen) Refresh();
+    }
+    public void DropEquipment(InventoryEquipment equipment)
+    {
+        if (!IsDragging) return;
+        var source = dragInventory; int slot = dragSlot;
+        bool valid = DragValid() && dragStack.item.equipment == equipment && dragQuantity == 1;
+        CancelDrag();
+        if (valid) owner.Equip(source, slot);
+        else SetStatus("이 장비 칸에 착용할 수 없는 아이템입니다.");
     }
     Slot MakeSlot(Transform parent, string name, float x, float y, float size, InventoryArea area, int slot)
     {

@@ -8,10 +8,10 @@ using UnityEngine.InputSystem;
 [DisallowMultipleComponent]
 public sealed class PlayerWeaponController : MonoBehaviour
 {
-    static WeaponState[] sessionWeapons;
-    static int selected;
+    WeaponState current;
     TopDownPlayer player;
     PlayerInventory inventory;
+    PlayerInventoryState loadout;
     HideoutDialogue dialogue;
     WeaponCatalog catalog;
     Camera view;
@@ -21,7 +21,7 @@ public sealed class PlayerWeaponController : MonoBehaviour
     int tracerIndex;
     bool requireRelease;
     GUIStyle hudStyle;
-    public WeaponState Current => sessionWeapons == null ? null : sessionWeapons[selected];
+    public WeaponState Current => current;
     public WeaponKind SelectedKind => Current == null ? WeaponKind.Revolver : Current.Definition.kind;
     public Vector3 AimDirection { get; private set; } = Vector3.forward;
     public Vector3 AimPoint { get; private set; }
@@ -40,22 +40,11 @@ public sealed class PlayerWeaponController : MonoBehaviour
         }
     }
 
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    static void ResetSession() { sessionWeapons = null; selected = 0; }
     void Start()
     {
         player = GetComponent<TopDownPlayer>(); inventory = GetComponent<PlayerInventory>(); dialogue = GetComponent<HideoutDialogue>();
         view = Camera.main; catalog = Resources.Load<WeaponCatalog>("WeaponCatalog");
         if (!catalog || catalog.weapons == null || catalog.weapons.Length != 4) { Debug.LogError("Four-weapon catalog is missing."); enabled = false; return; }
-        if (sessionWeapons == null)
-        {
-            sessionWeapons = new WeaponState[4];
-            for (int i = 0; i < 4; i++)
-            {
-                if (!catalog.weapons[i] || (int)catalog.weapons[i].kind != i) throw new InvalidOperationException("Weapon catalog order must be Revolver/Rifle/SMG/Shotgun.");
-                sessionWeapons[i] = new WeaponState(catalog.weapons[i]);
-            }
-        }
         foreach (var bone in GetComponentsInChildren<Transform>())
             if (bone.name == "Index1.R") { grip = bone; break; }
         if (!grip) grip = transform;
@@ -68,7 +57,9 @@ public sealed class PlayerWeaponController : MonoBehaviour
             line.receiveShadows = false; line.enabled = false; tracers[i] = line;
         }
         requireRelease = Mouse.current != null && Mouse.current.leftButton.isPressed;
-        EquipVisual();
+        if (inventory) { loadout = inventory.State; loadout.EquipmentChanged += RefreshEquippedWeapon; }
+        RefreshEquippedWeapon();
+        gameObject.AddComponent<ReloadProgressView>().Initialize(this);
     }
     void Update()
     {
@@ -92,22 +83,38 @@ public sealed class PlayerWeaponController : MonoBehaviour
     }
     public bool SelectWeapon(WeaponKind kind)
     {
-        int index = (int)kind;
-        if (!CanControl || sessionWeapons == null || index < 0 || index >= 4) return false;
-        if (selected == index) return true;
-        Current.CancelActions(Time.time); selected = index;
-        requireRelease = Mouse.current != null && Mouse.current.leftButton.isPressed;
-        IsAiming = false; EquipVisual(); return true;
+        if (!CanControl || !inventory || (int)kind < 0 || (int)kind >= 4) return false;
+        if (Current != null && Current.Definition.kind == kind) return true;
+        foreach (var storage in new[] { inventory.Bag, inventory.Pockets, inventory.Secure })
+            foreach (var stack in storage.Stacks)
+                if (stack.item.equipment == InventoryEquipment.Weapon && stack.item.weapon && stack.item.weapon.kind == kind)
+                    return inventory.State.EquipFrom(storage, stack.Slot);
+        return false;
     }
     public WeaponState GetWeapon(WeaponKind kind)
     {
-        int index = (int)kind;
-        return sessionWeapons != null && index >= 0 && index < 4 ? sessionWeapons[index] : null;
+        if (Current != null && Current.Definition.kind == kind) return Current;
+        if (!inventory) return null;
+        foreach (var storage in new[] { inventory.Bag, inventory.Pockets, inventory.Secure })
+            foreach (var stack in storage.Stacks)
+                if (stack.item.equipment == InventoryEquipment.Weapon && stack.item.weapon && stack.item.weapon.kind == kind)
+                    return stack.GetWeaponState(inventory.Pockets);
+        return null;
+    }
+    void RefreshEquippedWeapon()
+    {
+        var equipped = inventory ? inventory.State.Weapon?.GetWeaponState(inventory.Pockets) : null;
+        if (current == equipped) return;
+        current?.CancelActions(Time.time);
+        current = equipped;
+        current?.CancelActions(Time.time);
+        requireRelease = Mouse.current != null && Mouse.current.leftButton.isPressed;
+        IsAiming = false; EquipVisual();
     }
     void EquipVisual()
     {
         if (visual) { visual.gameObject.SetActive(false); Destroy(visual.gameObject); }
-        if (Current.Definition.modelPrefab)
+        if (Current != null && Current.Definition.modelPrefab)
         {
             visual = Instantiate(Current.Definition.modelPrefab).transform;
             visual.SetParent(transform, false);
@@ -200,6 +207,10 @@ public sealed class PlayerWeaponController : MonoBehaviour
         if (visual) visual.gameObject.SetActive(false);
         foreach (var line in tracers) if (line) line.enabled = false;
     }
+    void OnDestroy()
+    {
+        if (loadout != null) loadout.EquipmentChanged -= RefreshEquippedWeapon;
+    }
     void OnGUI()
     {
         if (!CanControl || Current == null) return;
@@ -211,12 +222,14 @@ public sealed class PlayerWeaponController : MonoBehaviour
         }
         string reload = Current.IsReloading ? (SelectedKind == WeaponKind.Shotgun ? "  쉘 장전 중" : "  재장전 중") : "";
         GUI.Box(new Rect(Screen.width - 354, Screen.height - 124, 338, 108),
-            Current.Definition.displayName + "   " + Current.Loaded + " / " + Current.Definition.Capacity + reload +
-            "\n예비 탄약 " + Current.Reserve + "   ·   R 재장전", hudStyle);
+            Current.Definition.displayName + "   " + AmmunitionDisplay + reload +
+            "\nR 재장전", hudStyle);
         if (Mouse.current == null) return;
         var p = Mouse.current.position.ReadValue(); float y = Screen.height - p.y;
         var color = GUI.color; GUI.color = Current.Loaded > 0 ? new Color(1, .85f, .35f) : new Color(1, .3f, .3f);
         GUI.DrawTexture(new Rect(p.x - 6, y, 13, 1), Texture2D.whiteTexture);
         GUI.DrawTexture(new Rect(p.x, y - 6, 1, 13), Texture2D.whiteTexture); GUI.color = color;
     }
+
+    public string AmmunitionDisplay => Current == null ? "0 / 0" : Current.Loaded + " / " + Current.Reserve;
 }
