@@ -8,24 +8,29 @@ using UnityEngine.UI;
 // Storage addresses are independent from their visual order; a drag commits only on a valid drop.
 public sealed class InventoryView : MonoBehaviour
 {
-    static readonly Color Background = new Color(.055f, .073f, .09f, .72f);
-    static readonly Color PanelColor = new Color(.085f, .11f, .135f, .68f);
+    static readonly Color Background = new Color(.055f, .073f, .09f, .98f);
+    static readonly Color PanelColor = new Color(.085f, .11f, .135f, .96f);
     static readonly Color Accent = new Color(.53f, .86f, .63f);
     static readonly Color Muted = new Color(.65f, .72f, .77f);
     PlayerInventory owner;
     GameObject modal, containerPanel, detailsPanel;
+    GameObject shopPanel;
     Font font;
     Text containerTitle, containerCount, bagCount, pocketCount, secureCount, status, prompt;
     Text detailName, detailDescription, detailQuantity, detailSymbol, ghostQuantity, ghostSymbol;
     Text weaponName, armorName, backpackName;
+    Text moneyText;
     Image weaponIcon, armorIcon, backpackIcon, detailIcon, ghostIcon;
     Text armorSymbol, backpackSymbol;
+    Text shopTitle, shopStatus;
+    Text sellButtonText;
     RectTransform ghost, canvasRect, storageContent, bagGrid, secureSection, pocketHud;
     RectTransform personalPanel, pocketViewport, pocketContent, bagViewport, containerContent;
+    RectTransform shopContent;
     Vector2 lastPanelSize;
     int lastPocketCapacity = -1;
     InventoryPortrait portrait;
-    Button takeAll, transfer, split, use, equip;
+    Button takeAll, transfer, split, use, equip, sell;
     readonly List<Slot> lootSlots = new List<Slot>();
     readonly Slot[] pocketSlots = new Slot[10];
     readonly Slot[] secureSlots = new Slot[5];
@@ -74,19 +79,38 @@ public sealed class InventoryView : MonoBehaviour
         hint.GetComponent<Image>().raycastTarget = false;
         prompt = Label(hint, "Prompt", "", 8, 0, 544, 40, 16, TextAnchor.MiddleCenter);
 
-        var overlay = Box(canvasRect, "InventoryOverlay", 0, 0, 0, 0, new Color(0, 0, 0, .08f));
+        var overlay = Box(canvasRect, "InventoryOverlay", 0, 0, 0, 0, new Color(0, 0, 0, .65f));
         Stretch(overlay); modal = overlay.gameObject;
         Label(overlay, "Title", "인벤토리", 35, 88, 380, 44, 24);
+        //money
+        moneyText = Label(overlay, "MoneyText", "소지금: 0 G", 455, 88, 400, 44, 22); moneyText.color = new Color(1f, .85f, .35f);
+
         var close = ActionButton(overlay, "CloseInventory", "닫기  [ESC]", 0, 16, 140, 36, owner.Close);
         AnchorRight(close.GetComponent<RectTransform>(), 44, 92);
 
         var personal = Box(overlay, "PersonalInventory", 24, 64, 400, 0, PanelColor);
         personalPanel = personal;
         personal.anchorMin = new Vector2(0, 0); personal.anchorMax = new Vector2(0, 1);
-        personal.offsetMin = new Vector2(35, 50); personal.offsetMax = new Vector2(435, -135);
+        personal.offsetMin = new Vector2(35, 420); personal.offsetMax = new Vector2(435, -135);
         Box(personal, "Accent", 0, 0, 400, 3, Accent);
         BuildEquipment(personal);
-        BuildStorage(personal);
+
+        var storagePanel = Box(
+            overlay, "PersonalStorage",
+            0, 0, 400, 0, PanelColor
+        );
+
+        storagePanel.anchorMin = new Vector2(0, 0);
+        storagePanel.anchorMax = new Vector2(0, 1);
+
+        storagePanel.offsetMin = new Vector2(455, 50);
+        storagePanel.offsetMax = new Vector2(855, -135);
+
+        Box(storagePanel, "Accent", 0, 0, 400, 3, Accent);
+
+        personalPanel = storagePanel;
+
+        BuildStorage(storagePanel);
 
         var container = Box(overlay, "ContainerPanel", 0, 135, 400, 0, PanelColor);
         container.anchorMin = new Vector2(1, 0); container.anchorMax = Vector2.one;
@@ -100,6 +124,7 @@ public sealed class InventoryView : MonoBehaviour
         containerViewport.offsetMin = new Vector2(18, 72); containerViewport.offsetMax = new Vector2(-18, -60);
         takeAll = ActionButton(container, "TakeAll", "모두 가져오기", 0, 0, 364, 36, () => owner.TakeAll());
         Bottom(takeAll.GetComponent<RectTransform>(), 0, 18);
+        BuildShop(overlay);
         BuildDetails(overlay);
         var feedback = Box(overlay, "Feedback", 0, 0, 420, 64, Background);
         Bottom(feedback, 0, 156);
@@ -117,6 +142,166 @@ public sealed class InventoryView : MonoBehaviour
         ghostQuantity = Label(ghost, "Quantity", "", 4, 40, 56, 22, 14, TextAnchor.MiddleRight);
         ghost.gameObject.SetActive(false); modal.SetActive(false);
         RefreshHud();
+    }
+
+    void BuildShop(RectTransform overlay)
+    {
+        var panel = Box(
+            overlay,
+            "ShopPanel",
+            0, 0, 400, 0,
+            PanelColor
+        );
+
+        panel.anchorMin = new Vector2(1, 0);
+        panel.anchorMax = Vector2.one;
+
+        panel.offsetMin = new Vector2(-444, 82);
+        panel.offsetMax = new Vector2(-44, -135);
+
+        shopPanel = panel.gameObject;
+
+        Box(panel, "Accent", 0, 0, 400, 3, Accent);
+
+        shopTitle = Label(
+            panel, "ShopTitle",
+            "상점", 18, 10, 364, 34, 20
+        );
+
+        var viewport = MakeScrollViewport(
+            panel,
+            "ShopViewport",
+            364,
+            out shopContent
+        );
+
+        viewport.anchorMin = Vector2.zero;
+        viewport.anchorMax = Vector2.one;
+
+        viewport.offsetMin = new Vector2(18, 72);
+        viewport.offsetMax = new Vector2(-18, -60);
+
+        shopStatus = Label(
+            panel,
+            "ShopStatus",
+            "구매할 상품을 선택하세요.",
+            0, 0, 364, 40, 14,
+            TextAnchor.MiddleCenter
+        );
+
+        Bottom(shopStatus.rectTransform, 0, 18);
+
+        shopStatus.color = Accent;
+
+        shopPanel.SetActive(false);
+    }
+    void RefreshShop()
+    {
+        if (!shopPanel)
+            return;
+
+        HideoutNpc npc = owner.ActiveShop;
+
+        shopPanel.SetActive(npc != null);
+
+        if (!npc)
+            return;
+
+        shopTitle.text = npc.roleName;
+
+        foreach (Transform child in shopContent)
+        {
+            child.gameObject.SetActive(false);
+            Destroy(child.gameObject);
+        }
+
+        int row = 0;
+
+        if (npc.shopItems != null)
+        {
+            foreach (var item in npc.shopItems)
+            {
+                if (!item)
+                    continue;
+
+                LootItemDefinition product = item;
+
+                var itemRow = Box(
+                    shopContent,
+                    "ShopItem_" + row,
+                    0, row * 88, 356, 80,
+                    Background
+                );
+
+                var icon = Box(
+                    itemRow,
+                    "ItemIcon",
+                    8, 8, 64, 64,
+                    Color.white
+                ).GetComponent<Image>();
+
+                icon.sprite = product.icon;
+                icon.preserveAspect = true;
+                icon.enabled = product.icon != null;
+                icon.raycastTarget = false;
+
+                if (!product.icon)
+                {
+                    Label(
+                        itemRow,
+                        "Symbol",
+                        product.symbol,
+                        8, 8, 64, 64, 24,
+                        TextAnchor.MiddleCenter
+                    ).color = product.color;
+                }
+
+                Label(
+                    itemRow,
+                    "ItemName",
+                    product.displayName,
+                    84, 8, 180, 30, 16
+                );
+
+                Label(
+                    itemRow,
+                    "ItemPrice",
+                    $"{product.buyPrice:N0} G",
+                    84, 40, 170, 28, 15
+                ).color = new Color(1f, .85f, .35f);
+
+                ActionButton(
+                    itemRow,
+                    "BuyButton",
+                    "구매",
+                    270, 22, 76, 36,
+                    () =>
+                    {
+                        bool success = owner.TryBuyItem(
+                            product,
+                            out string message
+                        );
+
+                        shopStatus.text = message;
+
+                        shopStatus.color = success
+                            ? new Color(.4f, 1f, .6f)
+                            : new Color(1f, .35f, .35f);
+                    }
+                );
+
+                row++;
+            }
+        }
+
+        shopContent.sizeDelta =
+            new Vector2(364, row * 88);
+
+        shopContent.anchoredPosition = Vector2.zero;
+
+        shopStatus.text = row == 0
+            ? "판매 상품이 없습니다."
+            : "구매할 상품을 선택하세요.";
     }
 
     void BuildEquipment(RectTransform personal)
@@ -153,7 +338,7 @@ public sealed class InventoryView : MonoBehaviour
 
     void BuildStorage(RectTransform personal)
     {
-        pocketCount = Label(personal, "PocketCount", "", 18, 214, 364, 28, 17);
+        pocketCount = Label(personal, "PocketCount", "", 18, 20, 364, 28, 17);
         pocketViewport = MakeScrollViewport(personal, "PocketViewport", 364, out pocketContent);
         pocketContent.sizeDelta = new Vector2(364, 144);
         for (int i = 0; i < 10; i++)
@@ -163,7 +348,7 @@ public sealed class InventoryView : MonoBehaviour
         bagGrid = Box(storageContent, "BackpackGrid", 0, 0, 364, 0, Color.clear);
         // Secure storage is a sibling of the scroll areas and never moves with their content.
         secureSection = Box(personal, "SecureSection", 0, 0, 364, 124, Color.clear);
-        Bottom(secureSection, 0, 14);
+        Bottom(secureSection, 0, 90);
         secureCount = Label(secureSection, "SecureCount", "", 0, 0, 364, 28, 17);
         for (int i = 0; i < 5; i++)
             secureSlots[i] = MakeSlot(secureSection, "SecureSlot_" + i, i * 72, 32, 64, InventoryArea.Secure, i);
@@ -197,15 +382,29 @@ public sealed class InventoryView : MonoBehaviour
     void LayoutStorage()
     {
         if (!personalPanel || !bagViewport) return;
-        lastPanelSize = personalPanel.rect.size; lastPocketCapacity = owner.Pockets.Capacity;
-        float desiredPocketHeight = Mathf.CeilToInt(owner.Pockets.Capacity / 5f) * 72;
-        pocketContent.sizeDelta = new Vector2(364, desiredPocketHeight);
+
+        lastPanelSize = personalPanel.rect.size;
+        lastPocketCapacity = owner.Pockets.Capacity;
+
+        float desiredPocketHeight =
+            Mathf.CeilToInt(owner.Pockets.Capacity / 5f) * 72;
+
+        pocketContent.sizeDelta =
+            new Vector2(364, desiredPocketHeight);
+
         float pocketHeight = desiredPocketHeight;
-        Place(pocketViewport, 18, 246, 364, pocketHeight);
-        float bagTop = 246 + pocketHeight + 12;
+
+        Place(pocketViewport, 18, 52, 364, pocketHeight);
+
+        float bagTop = 52 + pocketHeight + 12;
+
         Place(bagCount.rectTransform, 18, bagTop, 364, 28);
-        bagViewport.anchorMin = Vector2.zero; bagViewport.anchorMax = Vector2.one;
-        bagViewport.offsetMin = new Vector2(18, 152); bagViewport.offsetMax = new Vector2(-18, -(bagTop + 32));
+
+        bagViewport.anchorMin = Vector2.zero;
+        bagViewport.anchorMax = Vector2.one;
+
+        bagViewport.offsetMin = new Vector2(18, 228);
+        bagViewport.offsetMax = new Vector2(-18, -(bagTop + 32));
     }
 
     void RebuildBag()
@@ -239,7 +438,7 @@ public sealed class InventoryView : MonoBehaviour
 
     void BuildDetails(RectTransform overlay)
     {
-        var details = Box(overlay, "ItemDetails", 0, 0, 380, 230, PanelColor);
+        var details = Box(overlay, "ItemDetails", 0, 0, 380, 280, PanelColor);
         Bottom(details, 0, 232); detailsPanel = details.gameObject;
         detailIcon = Box(details, "Icon", 14, 14, 48, 48, Color.white).GetComponent<Image>(); detailIcon.preserveAspect = true;
         detailSymbol = Label(details, "Symbol", "", 14, 14, 48, 48, 22, TextAnchor.MiddleCenter);
@@ -250,6 +449,22 @@ public sealed class InventoryView : MonoBehaviour
         split = ActionButton(details, "SplitSelected", "절반 나누기", 196, 148, 170, 32, () => Split(selectedArea, selectedSlot));
         use = ActionButton(details, "UseSelected", "주머니 아이템 사용", 14, 190, 170, 28, () => owner.UsePocket(selectedSlot));
         equip = ActionButton(details, "EquipSelected", "장비 착용", 196, 190, 170, 28, () => owner.Equip(selectedArea, selectedSlot));
+        sell = ActionButton(details, "SellSelected", "판매하기", 14, 230, 352, 36, () =>
+        {
+            if (IsDragging) return;
+            bool success = owner.TrySellItem(selectedArea, selectedSlot, out string message);
+            if (shopStatus != null)
+            {
+                shopStatus.text = message;
+                shopStatus.color = success
+                ? new Color(.4f, 1f, .6f)
+                : new Color(1f, .35f, .35f);
+            }
+        }
+        );
+        sellButtonText = sell.GetComponentInChildren<Text>();
+        sell.GetComponent<Image>().color = new Color(.25f, .42f, .32f, 1f);
+        sell.gameObject.SetActive(false);
     }
 
     void BuildPocketHud()
@@ -332,6 +547,7 @@ public sealed class InventoryView : MonoBehaviour
         containerContent.anchoredPosition = Vector2.zero;
         SetStatus("");
         Refresh(); portrait.Show(owner.transform);
+        RefreshShop();
     }
     public void Hide() { CancelDrag(); modal.SetActive(false); portrait.Release(); }
     void OnDisable() { if (ghost) CancelDrag(); if (portrait) portrait.Release(); }
@@ -348,6 +564,10 @@ public sealed class InventoryView : MonoBehaviour
     }
     public void Refresh()
     {
+        if (moneyText != null && owner != null)
+        {
+            moneyText.text = $"소지금: {owner.State.Money:N0} G";
+        }
         RebuildBag();
         var container = owner.OpenContainer;
         containerPanel.SetActive(container != null);
@@ -408,6 +628,15 @@ public sealed class InventoryView : MonoBehaviour
         split.interactable = stack.quantity > 1 && inventory.Stacks.Count < inventory.Capacity && !IsDragging;
         use.interactable = selectedArea == InventoryArea.Pockets && stack.item.IsConsumable && !IsDragging;
         equip.interactable = stack.item.equipment != InventoryEquipment.None && !IsDragging;
+        bool showSell = owner.IsShopOpen && selectedArea == InventoryArea.Bag;
+        sell.gameObject.SetActive(showSell);
+        sell.interactable = showSell && stack.item.sellPrice > 0 && !IsDragging;
+        if (sellButtonText != null)
+        {
+            sellButtonText.text = stack.item.sellPrice > 0
+        ? $"판매하기 (+{stack.item.sellPrice:N0} G)"
+        : "판매 불가";
+        }
     }
     public void Quick(InventoryArea area, int slot)
     {
@@ -495,7 +724,7 @@ public sealed class InventoryView : MonoBehaviour
     Slot MakeVisualSlot(Transform parent, string name, float x, float y, float size)
     {
         var button = ActionButton(parent, name, "", x, y, size, size, () => { });
-        button.GetComponent<Image>().color = new Color(.13f, .17f, .21f, .32f);
+        button.GetComponent<Image>().color = new Color(.13f, .17f, .21f, .95f);
         var marker = Box(button.transform, "Category", 0, 0, size, 2, Accent).GetComponent<Image>(); marker.raycastTarget = false;
         var icon = Box(button.transform, "Icon", 6, 6, size - 12, size - 12, Color.white).GetComponent<Image>();
         icon.preserveAspect = true; icon.raycastTarget = false;

@@ -5,6 +5,13 @@ public sealed class HideoutNpc : MonoBehaviour
     public string npcId;
     public string displayName;
     public string roleName;
+    //NPC
+    [Header("Shop Settings")]
+
+    public bool hasShop = false;
+
+    public LootItemDefinition[] shopItems;
+
     [TextArea(2, 5)] public string[] dialogue;
     public Transform interactionPoint;
     public Color accent = Color.white;

@@ -81,6 +81,17 @@ public sealed class HideoutDialogue : MonoBehaviour
         view.Show(CurrentNpc, Page);
     }
 
+    public void OpenShop()
+    {
+        if (!IsOpen || !CurrentNpc.hasShop || !inventory)
+            return;
+
+        HideoutNpc npc = CurrentNpc;
+
+        Close();
+
+        inventory.OpenShop(npc);
+    }
     public void Close()
     {
         if (!CurrentNpc && (view == null || !view.WindowVisible)) return;

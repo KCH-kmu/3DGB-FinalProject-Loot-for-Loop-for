@@ -15,6 +15,8 @@ public sealed class PlayerInventory : MonoBehaviour
     public PlayerVitals Vitals { get; private set; }
     public PlayerWeaponController Weapons => GetComponent<PlayerWeaponController>();
     public LootContainer OpenContainer { get; private set; }
+    public HideoutNpc ActiveShop { get; private set; } //현재 거래중인 NPC를 저장하는 변수
+    public bool IsShopOpen => ActiveShop != null && IsOpen;
     public bool IsOpen { get; private set; }
     public bool IsBlocking => IsOpen || closedFrame == Time.frameCount;
     TopDownPlayer player;
@@ -91,7 +93,7 @@ public sealed class PlayerInventory : MonoBehaviour
 
     public bool Open(LootContainer container)
     {
-        if (IsOpen || !view || !player.InputEnabled || (dialogue && dialogue.IsBlocking)) return false;
+        if (IsOpen || !view || !player.InputEnabled || (dialogue && dialogue.IsBlocking && !ActiveShop)) return false;
         var health = GetComponent<RaidHealth>();
         if (health && health.health <= 0) return false;
         if (container && !container.CanOpen(player)) return false;
@@ -107,11 +109,161 @@ public sealed class PlayerInventory : MonoBehaviour
         return true;
     }
 
+    //shop open
+    public bool OpenShop(HideoutNpc npc)
+    {
+        if (!npc || !npc.hasShop || IsOpen)
+            return false;
+
+        if (dialogue && dialogue.IsOpen)
+            return false;
+
+        if (!npc.CanTalk(player))
+            return false;
+
+        ActiveShop = npc;
+
+        if (!Open(null))
+        {
+            ActiveShop = null;
+            return false;
+        }
+
+        return true;
+    }
+    public bool TryBuyItem( LootItemDefinition item, out string message)
+    {
+        // 상점 이용 가능 여부
+        if (!IsShopOpen || !item)
+        {
+            message = "현재 구매할 수 없습니다.";
+            return false;
+        }
+
+        // 실제 판매 상품인지 확인
+        if (ActiveShop.shopItems == null ||
+            System.Array.IndexOf(
+                ActiveShop.shopItems, item) < 0)
+        {
+            message = "판매하지 않는 상품입니다.";
+            return false;
+        }
+
+        int price = item.buyPrice;
+
+        // 잘못된 가격 확인
+        if (price <= 0)
+        {
+            message = "잘못된 상품 가격입니다.";
+            return false;
+        }
+
+        // 소지금 확인
+        if (State.Money < price)
+        {
+            message = "소지금이 부족합니다.";
+            return false;
+        }
+
+        // 소지금 차감
+        if (!State.TrySpendMoney(price))
+        {
+            message = "결제에 실패했습니다.";
+            return false;
+        }
+
+        // 가방에 아이템 추가
+        int added = Bag.Add(item, 1);
+
+        // 가방 공간 부족 시 환불
+        if (added != 1)
+        {
+            State.AddMoney(price);
+
+            Refresh();
+
+            message = "가방 공간이 부족합니다.";
+            return false;
+        }
+
+        // 인벤토리 UI 갱신
+        Refresh();
+
+        message =
+            $"{item.displayName} 구매 완료 (-{price:N0} G)";
+
+        return true;
+    }
+    public bool TrySellItem( InventoryArea area, int slot, out string message)
+    {
+        // 상점 이용 여부 확인
+        if (!IsShopOpen)
+        {
+            message = "상점 이용 중에만 판매할 수 있습니다.";
+            return false;
+        }
+
+        // 가방에 있는 아이템만 판매 가능
+        if (area != InventoryArea.Bag)
+        {
+            message = "가방에 있는 아이템만 판매할 수 있습니다.";
+            return false;
+        }
+
+        // 선택한 슬롯의 아이템 확인
+        LootStack stack = Bag.At(slot);
+
+        if (stack == null || !stack.item || stack.quantity <= 0)
+        {
+            message = "판매할 아이템이 없습니다.";
+            return false;
+        }
+
+        LootItemDefinition item = stack.item;
+
+        int price = item.sellPrice;
+
+        // 판매 가능 여부 확인
+        if (price <= 0)
+        {
+            message = "판매할 수 없는 아이템입니다.";
+            return false;
+        }
+
+        // 소지금 범위 초과 방지
+        if (State.Money > int.MaxValue - price)
+        {
+            message = "소지금 한도를 초과합니다.";
+            return false;
+        }
+
+        // 선택한 슬롯에서 아이템 1개 제거
+        int removed = Bag.Remove(slot, 1);
+
+        if (removed != 1)
+        {
+            message = "아이템 판매에 실패했습니다.";
+            return false;
+        }
+
+        // 판매 금액 지급
+        State.AddMoney(price);
+
+        // 인벤토리 갱신
+        Refresh();
+
+        message =
+            $"{item.displayName} 판매 완료 (+{price:N0} G)";
+
+        return true;
+    }
+
     public void Close()
     {
         if (!IsOpen) return;
         if (OpenContainer) OpenContainer.Contents.Changed -= Refresh;
         OpenContainer = null;
+        ActiveShop = null;
         viewingContainer = false;
         IsOpen = false;
         closedFrame = Time.frameCount;

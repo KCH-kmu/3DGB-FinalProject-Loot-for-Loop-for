@@ -10,6 +10,7 @@ public sealed class HideoutDialogueView : MonoBehaviour
     GameObject window, hint;
     Text title, body, next, progress, prompt;
     Image stripe;
+    GameObject shopButton;
     public bool WindowVisible => window && window.activeSelf;
 
     public void Initialize(HideoutDialogue dialogue, Font dialogueFont)
@@ -38,6 +39,11 @@ public sealed class HideoutDialogueView : MonoBehaviour
         progress = Label(card, "Page", 28, 198, 470, 32, 15);
         Button(card, "CloseDialogue", "닫기 [ESC]", 690, 20, 142, 36, owner.Close);
         next = Button(card, "NextDialogue", "다음 [E]", 654, 190, 178, 42, owner.Advance);
+        //newxt = Button
+        var tradeText = Button( card, "OpenShop","거래하기", 460, 190, 178, 42, owner.OpenShop);
+
+        shopButton = tradeText.transform.parent.gameObject;
+        shopButton.SetActive(false);
         Hide();
     }
 
@@ -50,6 +56,7 @@ public sealed class HideoutDialogueView : MonoBehaviour
         int count = Mathf.Max(1, npc.dialogue == null ? 0 : npc.dialogue.Length);
         progress.text = "하이드아웃 주민   ·   " + (page + 1) + " / " + count;
         next.text = page + 1 < count ? "다음 [E]" : "대화 마치기 [E]";
+        shopButton.SetActive(npc.hasShop);
     }
     public void Hide() { window.SetActive(false); hint.SetActive(false); }
     public void SetPrompt(HideoutNpc npc)

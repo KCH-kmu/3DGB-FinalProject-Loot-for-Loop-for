@@ -16,6 +16,32 @@ public sealed class PlayerInventoryState
     public LootItemDefinition Armor { get; private set; }
     public LootStack Weapon { get; private set; }
     public event Action EquipmentChanged;
+    // 플레이어 소지금
+    public int Money { get; private set; } = 1000;
+
+    public event Action<int> MoneyChanged;
+
+    // 소지금 증가
+    public void AddMoney(int amount)
+    {
+        if (amount <= 0) return;
+
+        Money += amount;
+        MoneyChanged?.Invoke(Money);
+    }
+
+    // 소지금 사용
+    public bool TrySpendMoney(int amount)
+    {
+        if (amount <= 0 || Money < amount)
+            return false;
+
+        Money -= amount;
+        MoneyChanged?.Invoke(Money);
+
+        return true;
+    }
+
 
     public PlayerInventoryState(LootItemDefinition starterBackpack, LootItemDefinition starterWeapon = null)
     {
