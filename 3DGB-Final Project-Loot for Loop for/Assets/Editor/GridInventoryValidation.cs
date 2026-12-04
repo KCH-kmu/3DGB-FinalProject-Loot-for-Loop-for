@@ -109,7 +109,9 @@ public static class GridInventoryValidation
         {
             pointer.button = PointerEventData.InputButton.Right;
             ExecuteEvents.Execute(source, pointer, ExecuteEvents.pointerClickHandler);
-            Require(bag.At(0) != null && bag.At(15).quantity == quantity - quantity / 2, "Right click splits");
+            Require(inventory.GetComponent<InventoryView>().IsContextMenuOpen && bag.At(0) == null, "Right click opens menu without splitting");
+            GameObject.Find("ContextSplit").GetComponent<Button>().onClick.Invoke();
+            Require(bag.At(0) != null && bag.At(15).quantity == quantity - quantity / 2, "Context menu splits");
             Drag(Cell(true, 0), Cell(true, 15));
             Require(bag.At(0) == null && stack.quantity == quantity, "Drag merges split stack");
         }

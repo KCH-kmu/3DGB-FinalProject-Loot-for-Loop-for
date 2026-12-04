@@ -128,7 +128,7 @@ public static class InventoryValidation
                     moved = crate.Contents.Stacks[0].quantity;
                     ExecuteEvents.Execute(button.gameObject, pointer, ExecuteEvents.pointerClickHandler);
                     Require(inventory.Bag.Stacks.Count == 0, "Single click selects without moving items.");
-                    ExecuteEvents.Execute(GameObject.Find("TransferSelected"), pointer, ExecuteEvents.pointerClickHandler);
+                    inventory.GetComponent<InventoryView>().Quick(InventoryArea.Container, 0);
                     Require(inventory.Bag.Stacks.Sum(s => s.quantity) == moved, "Selected item action transfers stack into bag.");
                     Require(crate.Contents.Stacks.Sum(s => s.quantity) + moved == expected, "Click removes same quantity from container.");
                     GridInventoryValidation.OpenContainer(inventory, crate);

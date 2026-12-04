@@ -309,8 +309,8 @@ public static class InventoryLoadoutValidation
                 case 18:
                     var storedSmg = inventory.Bag.Stacks.First(s => s.item == Item("weapon_smg"));
                     inventory.GetComponent<InventoryView>().Select(InventoryArea.Bag, storedSmg.Slot);
-                    GameObject.Find("EquipSelected").GetComponent<Button>().onClick.Invoke();
-                    Require(inventory.Weapons.SelectedKind == WeaponKind.SubmachineGun && inventory.Weapons.Current.Loaded == 0, "Details equip button equips same empty weapon instance");
+                    inventory.GetComponent<InventoryView>().QuickEquip(InventoryArea.Bag, storedSmg.Slot);
+                    Require(inventory.Weapons.SelectedKind == WeaponKind.SubmachineGun && inventory.Weapons.Current.Loaded == 0, "Quick equip equips same empty weapon instance");
                     inventory.Close();
                     break;
                 case 19:
