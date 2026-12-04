@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc98f4bebaf767a48840e96277ce203e, type: 3}
+  m_Name: raspberry
+  m_EditorClassIdentifier: Assembly-CSharp::LootItemDefinition
+  itemId: raspberry
+  category: Food
+  functionalityPending: 0
+  displayName: "라즈베리"
+  description: "섭취하면 허기를 회복합니다."
+  symbol: IT
+  color: {r: 1, g: 1, b: 1, a: 1}
+  icon: {fileID: 21300000, guid: 67a8bc900ea003243a0eabbf9cf123cb, type: 3}
+  maxStack: 5
+  equipment: 0
+  weapon: {fileID: 0}
+  backpackSlots: 16
+  restoreHealth: 0
+  restoreHunger: 15
+  restoreHydration: 0

@@ -13,10 +13,17 @@ MonoBehaviour:
   m_Name: bandage
   m_EditorClassIdentifier: Assembly-CSharp::LootItemDefinition
   itemId: bandage
+  category: Medicine
+  functionalityPending: 0
   displayName: Bandages
   description: Clean dressings for injuries.
   symbol: +B
   color: {r: 0.95, g: 0.65, b: 0.61, a: 1}
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: a6697252668b4a6a8087673b74410e01, type: 3}
   maxStack: 5
+  equipment: 0
+  weapon: {fileID: 0}
+  backpackSlots: 16
   restoreHealth: 15
+  restoreHunger: 0
+  restoreHydration: 0

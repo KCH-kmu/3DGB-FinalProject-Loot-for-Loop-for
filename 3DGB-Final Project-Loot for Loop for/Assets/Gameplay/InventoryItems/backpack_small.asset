@@ -13,13 +13,16 @@ MonoBehaviour:
   m_Name: backpack_small
   m_EditorClassIdentifier: Assembly-CSharp::LootItemDefinition
   itemId: backpack_small
-  displayName: 소형 가방
-  description: 8칸을 제공하는 가방입니다.
-  symbol: '8'
+  category: Equipment
+  functionalityPending: 0
+  displayName: "\uC18C\uD615 \uAC00\uBC29"
+  description: "8\uCE78\uC744 \uC81C\uACF5\uD558\uB294 \uAC00\uBC29\uC785\uB2C8\uB2E4."
+  symbol: 8
   color: {r: 0.53, g: 0.86, b: 0.63, a: 1}
   icon: {fileID: 0}
   maxStack: 1
   equipment: 2
+  weapon: {fileID: 0}
   backpackSlots: 8
   restoreHealth: 0
   restoreHunger: 0

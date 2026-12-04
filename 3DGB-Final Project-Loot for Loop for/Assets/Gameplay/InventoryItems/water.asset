@@ -13,13 +13,16 @@ MonoBehaviour:
   m_Name: water
   m_EditorClassIdentifier: Assembly-CSharp::LootItemDefinition
   itemId: water
-  displayName: 식수
-  description: 주머니에서 사용하면 수분을 30 회복합니다.
-  symbol: 'WT'
+  category: Food
+  functionalityPending: 0
+  displayName: "\uC2DD\uC218"
+  description: "\uC8FC\uBA38\uB2C8\uC5D0\uC11C \uC0AC\uC6A9\uD558\uBA74 \uC218\uBD84\uC744 30 \uD68C\uBCF5\uD569\uB2C8\uB2E4."
+  symbol: WT
   color: {r: 0.53, g: 0.86, b: 0.63, a: 1}
   icon: {fileID: 0}
   maxStack: 5
   equipment: 0
+  weapon: {fileID: 0}
   backpackSlots: 0
   restoreHealth: 0
   restoreHunger: 0

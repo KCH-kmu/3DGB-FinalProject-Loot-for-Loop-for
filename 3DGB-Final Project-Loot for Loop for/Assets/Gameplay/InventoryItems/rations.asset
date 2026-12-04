@@ -13,10 +13,17 @@ MonoBehaviour:
   m_Name: rations
   m_EditorClassIdentifier: Assembly-CSharp::LootItemDefinition
   itemId: rations
+  category: Food
+  functionalityPending: 0
   displayName: Rations
   description: Packaged food for long raids.
   symbol: FD
   color: {r: 0.58, g: 0.82, b: 0.43, a: 1}
   icon: {fileID: 21300000, guid: f994e34a68eddac45a328534b32af9cf, type: 3}
   maxStack: 5
+  equipment: 0
+  weapon: {fileID: 0}
+  backpackSlots: 16
+  restoreHealth: 0
   restoreHunger: 25
+  restoreHydration: 0

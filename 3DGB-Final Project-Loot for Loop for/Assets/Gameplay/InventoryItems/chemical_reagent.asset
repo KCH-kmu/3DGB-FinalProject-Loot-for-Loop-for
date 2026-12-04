@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc98f4bebaf767a48840e96277ce203e, type: 3}
+  m_Name: chemical_reagent
+  m_EditorClassIdentifier: Assembly-CSharp::LootItemDefinition
+  itemId: chemical_reagent
+  category: MedicalMaterial
+  functionalityPending: 0
+  displayName: "화학 시약"
+  description: "제작용 재료입니다. 제작 기능은 준비 중입니다."
+  symbol: IT
+  color: {r: 1, g: 1, b: 1, a: 1}
+  icon: {fileID: 21300000, guid: 8aca7638e4401684fbe8ecce4ee647ea, type: 3}
+  maxStack: 10
+  equipment: 0
+  weapon: {fileID: 0}
+  backpackSlots: 16
+  restoreHealth: 0
+  restoreHunger: 0
+  restoreHydration: 0

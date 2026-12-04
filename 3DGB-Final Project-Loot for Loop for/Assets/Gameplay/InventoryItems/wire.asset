@@ -13,9 +13,17 @@ MonoBehaviour:
   m_Name: wire
   m_EditorClassIdentifier: Assembly-CSharp::LootItemDefinition
   itemId: wire
+  category: Material
+  functionalityPending: 0
   displayName: Wire
   description: Electrical wire for crafting.
   symbol: WR
   color: {r: 0.85, g: 0.59, b: 0.37, a: 1}
   icon: {fileID: 21300000, guid: a699cb300becaf841bff4f546e428843, type: 3}
   maxStack: 10
+  equipment: 0
+  weapon: {fileID: 0}
+  backpackSlots: 16
+  restoreHealth: 0
+  restoreHunger: 0
+  restoreHydration: 0

@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc98f4bebaf767a48840e96277ce203e, type: 3}
+  m_Name: hook
+  m_EditorClassIdentifier: Assembly-CSharp::LootItemDefinition
+  itemId: hook
+  category: Tool
+  functionalityPending: 1
+  displayName: "갈고리"
+  description: "작업용 도구 또는 부품입니다. 전용 작업 기능은 아직 구현되지 않았습니다."
+  symbol: IT
+  color: {r: 1, g: 1, b: 1, a: 1}
+  icon: {fileID: 21300000, guid: eb135c4c64c451c48bd17b7f3a59211f, type: 3}
+  maxStack: 1
+  equipment: 0
+  weapon: {fileID: 0}
+  backpackSlots: 16
+  restoreHealth: 0
+  restoreHunger: 0
+  restoreHydration: 0

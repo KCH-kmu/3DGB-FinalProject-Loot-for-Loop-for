@@ -13,9 +13,17 @@ MonoBehaviour:
   m_Name: cloth
   m_EditorClassIdentifier: Assembly-CSharp::LootItemDefinition
   itemId: cloth
+  category: Material
+  functionalityPending: 0
   displayName: Cloth
   description: Fabric salvaged for crafting.
   symbol: CL
   color: {r: 0.71, g: 0.75, b: 0.82, a: 1}
   icon: {fileID: 21300000, guid: 19dd5f0a501bbe74b9f397253529247e, type: 3}
   maxStack: 10
+  equipment: 0
+  weapon: {fileID: 0}
+  backpackSlots: 16
+  restoreHealth: 0
+  restoreHunger: 0
+  restoreHydration: 0

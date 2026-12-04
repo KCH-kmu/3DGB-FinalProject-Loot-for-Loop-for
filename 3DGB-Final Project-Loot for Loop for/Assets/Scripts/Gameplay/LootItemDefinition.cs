@@ -6,6 +6,8 @@ public enum InventoryEquipment { None, Armor, Backpack, Weapon }
 public sealed class LootItemDefinition : ScriptableObject
 {
     public string itemId;
+    public string category;
+    public bool functionalityPending;
     public string displayName;
     [TextArea] public string description;
     public string symbol;
