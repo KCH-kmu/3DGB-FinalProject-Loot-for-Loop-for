@@ -20,3 +20,25 @@ Sprites, max texture size 512, no mipmaps, uncompressed RGBA, clamp wrapping.
 WeaponDefinition.icon and WeaponDefinition.ammoIcon map each weapon class
 to its images. WeaponDefinition.ammunition references the matching inventory
 item. Reloads consume only matching ammunition held in the pocket inventory.
+
+armor.png and backpack_small.png: generated with the built-in OpenAI imagegen
+tool on 2026-12-04. Each is assigned exclusively to the corresponding item.
+Transparent single Sprites, max texture size 256, no mipmaps.
+Prompt: olive green tactical body armor vest, front three-quarter view,
+stylized painterly low-poly survival inventory icon, readable at 64 pixels,
+transparent background, no text, person, frame, or floor shadow.
+Prompt: compact tan canvas survival backpack, rounded flap, front pocket,
+brown buckles and shoulder straps, three-quarter view, matching stylized
+low-poly icon, transparent background, no text, person, frame, or floor shadow.
+
+backpack_large.png and backpack_starter.png: generated with the built-in
+OpenAI imagegen tool on 2026-12-04. Separate images, each exclusive to its item.
+Transparent single Sprites, max texture size 256, no mipmaps.
+Prompt: large forest-green expedition rucksack with external frame, side
+pockets and orange sleeping mat on top; three-quarter front view, painterly
+low-poly survival icon, crisp silhouette, warm top-left light, readable at
+64px, transparent background, no person, text, frame, or floor shadow.
+Prompt: medium slate-blue basic zippered daypack, broad front pocket,
+charcoal straps and small brown diamond patch without lettering; same
+three-quarter low-poly style and transparent background, readable at 64px,
+no person, text, frame, or floor shadow.

@@ -24,7 +24,7 @@ MonoBehaviour:
   description: "16\uCE78\uC744 \uC81C\uACF5\uD558\uB294 \uAC00\uBC29\uC785\uB2C8\uB2E4."
   symbol: 16
   color: {r: 0.53, g: 0.86, b: 0.63, a: 1}
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 7299839c1aa39684f805863c05cb0a55, type: 3}
   maxStack: 1
   equipment: 2
   weapon: {fileID: 0}
