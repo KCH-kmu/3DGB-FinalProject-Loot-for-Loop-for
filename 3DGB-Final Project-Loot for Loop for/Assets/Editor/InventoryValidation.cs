@@ -213,7 +213,14 @@ public static class InventoryValidation
     static int ExpectedContainers()
     {
         var spawner = Object.FindAnyObjectByType<RaidLootSpawner>();
-        return Mathf.RoundToInt(spawner.Candidates.Count * spawner.ContainerFraction);
+        int quota = Mathf.RoundToInt(spawner.Candidates.Count * spawner.ContainerFraction);
+        Require(spawner.ActiveCount == quota && spawner.Candidates.Count(c => c && c.gameObject.activeInHierarchy) == quota,
+            "Random container candidates maintain their own quota.");
+        var route = Object.FindAnyObjectByType<RaidRouteDirector>();
+        Require(route && route.EntrySupply && route.EntrySupply.gameObject.activeInHierarchy,
+            "Selected entry has its additional supply container.");
+        ContainerLootValidation.ActiveRaid();
+        return quota + 1;
     }
 
     static void Teleport(Vector3 position, Quaternion rotation)
