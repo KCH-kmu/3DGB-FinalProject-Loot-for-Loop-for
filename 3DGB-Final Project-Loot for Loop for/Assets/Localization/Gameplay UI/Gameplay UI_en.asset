@@ -1304,6 +1304,40 @@ MonoBehaviour:
     m_Localized: Rare
     m_Metadata:
       m_Items: []
+  - m_Id: 1723823269941248
+    m_Localized: Information
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1723823345438720
+    m_Localized: Discard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1723823345438721
+    m_Localized: Discarded {0} x{1}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1725098040561664
+    m_Localized: Use
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1725098074116096
+    m_Localized: Split
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1728105293615104
+    m_Localized: DESCRIPTION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1728105322975232
+    m_Localized: 'Ctrl + Click: Quick move  |  Alt + Click: Equip
+
+      Right click: Actions  |  Ctrl + Drag: Split'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1728105322975233
+    m_Localized: 'Capacity: {0} slots'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

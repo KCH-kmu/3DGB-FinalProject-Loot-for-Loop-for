@@ -321,3 +321,11 @@ item.waterskin.description	Crafting, delivery and sale item. No special use func
 rarity.Common	Common	일반	Commun
 rarity.Uncommon	Uncommon	고급	Peu commun
 rarity.Rare	Rare	희귀	Rare
+inventory.info	Information	정보	Informations
+inventory.discard	Discard	버리기	Jeter
+status.discarded	Discarded {0} x{1}.	{0} {1}개를 버렸습니다.	{0} x{1} jeté(s).
+inventory.context_use	Use	사용	Utiliser
+inventory.context_split	Split	분할	Diviser
+inventory.description	DESCRIPTION	설명	DESCRIPTION
+inventory.shortcuts	Ctrl + Click: Quick move  |  Alt + Click: Equip\nRight click: Actions  |  Ctrl + Drag: Split	Ctrl + 클릭: 빠른 이동  |  Alt + 클릭: 장착\n우클릭: 행동 메뉴  |  Ctrl + 드래그: 분할	Ctrl + clic : Transférer | Alt + clic : Équiper\nClic droit : Actions | Ctrl + glisser : Diviser
+inventory.capacity	Capacity: {0} slots	수납 공간: {0}칸	Capacité : {0} cases

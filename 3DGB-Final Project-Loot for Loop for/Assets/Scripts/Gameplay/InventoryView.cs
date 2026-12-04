@@ -17,10 +17,8 @@ public sealed class InventoryView : MonoBehaviour
     Font font;
     readonly Dictionary<Text, string> localizedLabels = new Dictionary<Text, string>();
     int localeRevision = -1;
-    string statusKey = "";
-    object[] statusArguments = System.Array.Empty<object>();
-    Text containerTitle, containerCount, bagCount, pocketCount, secureCount, status, prompt;
-    Text detailName, detailDescription, detailQuantity, detailSymbol, ghostQuantity, ghostSymbol;
+    Text containerTitle, containerCount, bagCount, pocketCount, secureCount, prompt;
+    Text detailName, detailDescription, detailQuantity, detailSymbol, detailStats, ghostQuantity, ghostSymbol;
     Text weaponName, armorName, backpackName;
     Image weaponIcon, armorIcon, backpackIcon, detailIcon, ghostIcon;
     Text armorSymbol, backpackSymbol;
@@ -29,7 +27,7 @@ public sealed class InventoryView : MonoBehaviour
     Vector2 lastPanelSize;
     int lastPocketCapacity = -1;
     InventoryPortrait portrait;
-    Button takeAll, transfer, split, use, equip;
+    Button takeAll;
     readonly List<Slot> lootSlots = new List<Slot>();
     readonly Slot[] pocketSlots = new Slot[10];
     readonly Slot[] secureSlots = new Slot[5];
@@ -38,11 +36,20 @@ public sealed class InventoryView : MonoBehaviour
     readonly Image[] barFills = new Image[3];
     readonly Text[] barLabels = new Text[3];
     int selectedSlot = -1;
+    LootStack inspectedStack;
     InventoryArea selectedArea;
     LootInventory dragInventory;
     LootStack dragStack;
     int dragSlot, dragQuantity, dragOriginalQuantity;
     public bool IsDragging => dragStack != null;
+    RectTransform contextMenu;
+    GameObject contextLayer;
+    Button contextUse, contextSplit;
+    LootInventory contextInventory;
+    LootStack contextStack;
+    InventoryArea contextArea;
+    int contextSlot, contextQuantity;
+    public bool IsContextMenuOpen => contextLayer && contextLayer.activeSelf;
 
     sealed class Slot
     {
@@ -103,13 +110,10 @@ public sealed class InventoryView : MonoBehaviour
         takeAll = ActionButton(container, "TakeAll", "inventory.take_all", 0, 0, 364, 36, () => owner.TakeAll());
         Bottom(takeAll.GetComponent<RectTransform>(), 0, 18);
         BuildDetails(overlay);
-        var feedback = Box(overlay, "Feedback", 0, 0, 420, 94, Background);
-        Bottom(feedback, 0, 156);
-        status = Label(feedback, "Status", "", 12, 6, 396, 82, 14, TextAnchor.MiddleCenter);
-        status.color = Accent;
 
         // Above the modal in draw/raycast order, with a dedicated bottom band.
         BuildPocketHud();
+        BuildContextMenu();
 
         ghost = Box(canvasRect, "DraggedItem", 0, 0, 64, 64, new Color(.12f, .19f, .23f, .9f));
         ghost.anchorMin = ghost.anchorMax = ghost.pivot = new Vector2(.5f, .5f);
@@ -150,6 +154,76 @@ public sealed class InventoryView : MonoBehaviour
             var bar = Box(personal, "VitalBar_" + i, 150, 118 + i * 28, 222, 20, Background);
             barFills[i] = Box(bar, "Fill", 0, 0, 222, 20, colors[i]).GetComponent<Image>();
             barLabels[i] = Label(bar, "Value", "", 4, 0, 214, 20, 12, TextAnchor.MiddleCenter);
+        }
+    }
+
+    void BuildContextMenu()
+    {
+        var layer = Box(canvasRect, "ItemContextLayer", 0, 0, 0, 0, Color.clear);
+        Stretch(layer); contextLayer = layer.gameObject;
+        var dismiss = contextLayer.AddComponent<EventTrigger>();
+        var entry = new EventTrigger.Entry { eventID = EventTriggerType.PointerClick };
+        entry.callback.AddListener(_ => CloseContextMenu()); dismiss.triggers.Add(entry);
+        contextMenu = Box(layer, "ItemContextMenu", 0, 0, 180, 160, new Color(.055f, .073f, .09f, .98f));
+        string[] keys = { "inventory.info", "inventory.context_use", "inventory.context_split", "inventory.discard" };
+        string[] names = { "ContextInfo", "ContextUse", "ContextSplit", "ContextDiscard" };
+        for (int i = 0; i < keys.Length; i++)
+        {
+            int action = i;
+            var button = ActionButton(contextMenu, names[i], keys[i], 4, 4 + i * 38, 172, 38, () => ContextAction(action));
+            var label = button.GetComponentInChildren<Text>();
+            label.alignment = TextAnchor.MiddleLeft;
+            label.rectTransform.offsetMin += new Vector2(10, 0);
+            if (i == 1) contextUse = button;
+            if (i == 2) contextSplit = button;
+            if (i == 3) label.color = new Color(1, .55f, .5f);
+        }
+        contextLayer.SetActive(false);
+    }
+
+    public void OpenContextMenu(InventoryArea area, int slot, Vector2 screenPosition)
+    {
+        CloseContextMenu();
+        if (IsDragging) return;
+        var source = owner.InventoryFor(area);
+        if (!owner.CanEdit(source)) return;
+        var stack = source.At(slot);
+        if (stack == null) return;
+        Select(area, slot);
+        detailsPanel.SetActive(false);
+        contextInventory = source; contextStack = stack; contextArea = area;
+        contextSlot = slot; contextQuantity = stack.quantity;
+        contextUse.interactable = stack.item.IsConsumable;
+        contextSplit.interactable = stack.quantity > 1 && source.Stacks.Count < source.Capacity;
+        contextLayer.SetActive(true); contextLayer.transform.SetAsLastSibling();
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, screenPosition, null, out var point);
+        var bounds = canvasRect.rect;
+        contextMenu.anchoredPosition = new Vector2(
+            Mathf.Clamp(point.x - bounds.xMin, 0, Mathf.Max(0, bounds.width - contextMenu.rect.width)),
+            -Mathf.Clamp(bounds.yMax - point.y, 0, Mathf.Max(0, bounds.height - contextMenu.rect.height)));
+    }
+
+    public void CloseContextMenu()
+    {
+        if (contextLayer) contextLayer.SetActive(false);
+        contextInventory = null; contextStack = null;
+    }
+
+    void ContextAction(int action)
+    {
+        // Capture and validate the exact stack: a stale menu must never affect a replacement item.
+        var source = contextInventory; var stack = contextStack;
+        var area = contextArea; int slot = contextSlot;
+        bool valid = IsContextMenuOpen && stack != null && owner.InventoryFor(area) == source &&
+            source.At(slot) == stack && stack.quantity == contextQuantity;
+        CloseContextMenu();
+        if (!valid || !owner.CanEdit(source)) return;
+        switch (action)
+        {
+            case 0: Inspect(area, slot); break;
+            case 1: owner.UseSlot(area, slot); break;
+            case 2: Split(area, slot); break;
+            case 3: owner.DiscardSlot(area, slot); break;
         }
     }
 
@@ -240,17 +314,24 @@ public sealed class InventoryView : MonoBehaviour
 
     void BuildDetails(RectTransform overlay)
     {
-        var details = Box(overlay, "ItemDetails", 0, 0, 380, 266, PanelColor);
-        Bottom(details, 0, 266); detailsPanel = details.gameObject;
-        detailIcon = Box(details, "Icon", 14, 14, 48, 48, Color.white).GetComponent<Image>(); detailIcon.preserveAspect = true;
-        detailSymbol = Label(details, "Symbol", "", 14, 14, 48, 48, 22, TextAnchor.MiddleCenter);
-        detailName = Label(details, "Name", "", 76, 12, 290, 30, 20);
-        detailQuantity = Label(details, "Quantity", "", 76, 42, 290, 24, 14);
-        detailDescription = Label(details, "Description", "", 14, 76, 352, 100, 15);
-        transfer = ActionButton(details, "TransferSelected", "inventory.transfer", 14, 182, 170, 32, () => Quick(selectedArea, selectedSlot));
-        split = ActionButton(details, "SplitSelected", "inventory.split", 196, 182, 170, 32, () => Split(selectedArea, selectedSlot));
-        use = ActionButton(details, "UseSelected", "inventory.use", 14, 224, 170, 28, () => owner.UsePocket(selectedSlot));
-        equip = ActionButton(details, "EquipSelected", "inventory.equip", 196, 224, 170, 28, () => owner.Equip(selectedArea, selectedSlot));
+        var details = Box(overlay, "ItemDetails", 0, 0, 380, 342, new Color(.055f, .073f, .09f, .97f));
+        details.anchorMin = details.anchorMax = details.pivot = new Vector2(.5f, .5f);
+        details.anchoredPosition = Vector2.zero; detailsPanel = details.gameObject;
+        Box(details, "Header", 0, 0, 380, 46, new Color(.12f, .16f, .19f, 1));
+        detailName = Label(details, "Name", "", 16, 8, 312, 30, 20);
+        ActionButton(details, "CloseDetails", "×", 340, 7, 32, 32, () => { selectedSlot = -1; Refresh(); });
+        var preview = Box(details, "ItemPreview", 16, 62, 104, 104, new Color(.13f, .17f, .21f, 1));
+        detailIcon = Box(preview, "Icon", 8, 8, 88, 88, Color.white).GetComponent<Image>();
+        detailIcon.preserveAspect = true; detailIcon.raycastTarget = false;
+        detailSymbol = Label(preview, "Symbol", "", 8, 8, 88, 88, 24, TextAnchor.MiddleCenter);
+        detailQuantity = Label(details, "Quantity", "", 136, 62, 228, 48, 15);
+        detailStats = Label(details, "Stats", "", 136, 116, 228, 50, 14);
+        detailStats.color = Accent;
+        Box(details, "Divider", 16, 180, 348, 1, new Color(.3f, .37f, .42f, 1));
+        Label(details, "DescriptionHeading", "inventory.description", 16, 190, 348, 22, 13);
+        detailDescription = Label(details, "Description", "", 16, 218, 348, 62, 15, TextAnchor.UpperLeft);
+        Box(details, "Footer", 0, 294, 380, 48, new Color(.10f, .13f, .16f, 1));
+        Label(details, "Shortcuts", "inventory.shortcuts", 16, 300, 348, 36, 12);
     }
 
     void BuildPocketHud()
@@ -274,7 +355,7 @@ public sealed class InventoryView : MonoBehaviour
         {
             localeRevision = GameplayLocalization.Revision;
             foreach (var pair in localizedLabels) pair.Key.text = GameplayLocalization.Text(pair.Value);
-            Refresh(); RefreshStatus();
+            Refresh();
         }
         if (personalPanel.rect.size != lastPanelSize || owner.Pockets.Capacity != lastPocketCapacity) LayoutStorage();
         if (owner.IsOpen) UpdateVitals();
@@ -332,7 +413,7 @@ public sealed class InventoryView : MonoBehaviour
     static string Hotkey(int slot) => ((slot + 1) % 10).ToString();
     public void Show()
     {
-        selectedSlot = -1; CancelDrag(); modal.SetActive(true);
+        selectedSlot = -1; inspectedStack = null; CancelDrag(); modal.SetActive(true);
         prompt.transform.parent.gameObject.SetActive(false);
         storageContent.anchoredPosition = Vector2.zero;
         pocketContent.anchoredPosition = Vector2.zero;
@@ -340,18 +421,11 @@ public sealed class InventoryView : MonoBehaviour
         SetStatus("");
         Refresh(); portrait.Show(owner.transform);
     }
-    public void Hide() { CancelDrag(); modal.SetActive(false); portrait.Release(); }
+    public void Hide() { inspectedStack = null; CloseContextMenu(); CancelDrag(); modal.SetActive(false); portrait.Release(); }
     void OnDisable() { if (ghost) CancelDrag(); if (portrait) portrait.Release(); }
     public void SetStatus(string key, params object[] arguments)
     {
-        statusKey = key; statusArguments = arguments; RefreshStatus();
-    }
-    void RefreshStatus()
-    {
-        if (!status) return;
-        string message = string.IsNullOrEmpty(statusKey) ? "" : GameplayLocalization.Text(statusKey, statusArguments);
-        status.text = message;
-        status.transform.parent.gameObject.SetActive(!string.IsNullOrEmpty(message));
+        // Inventory actions are reflected by their slots; no on-screen action notifications.
     }
     public void SetPrompt(LootContainer container, bool available)
     {
@@ -359,6 +433,7 @@ public sealed class InventoryView : MonoBehaviour
     }
     public void Refresh()
     {
+        CloseContextMenu();
         RebuildBag();
         var container = owner.OpenContainer;
         containerPanel.SetActive(container != null);
@@ -400,27 +475,46 @@ public sealed class InventoryView : MonoBehaviour
     public void Select(InventoryArea area, int slot)
     {
         if (IsDragging) return;
+        inspectedStack = null;
         selectedArea = area; selectedSlot = slot; Refresh();
+    }
+    public void Inspect(InventoryArea area, int slot)
+    {
+        if (IsDragging || !owner.CanEdit(owner.InventoryFor(area))) return;
+        selectedArea = area; selectedSlot = slot;
+        inspectedStack = owner.InventoryFor(area)?.At(slot);
+        Refresh();
     }
     void UpdateDetails()
     {
         var inventory = owner.InventoryFor(selectedArea);
         var stack = inventory?.At(selectedSlot);
-        detailsPanel.SetActive(stack != null && !IsDragging);
-        if (stack == null) return;
+        bool visible = stack != null && stack == inspectedStack && !IsDragging;
+        detailsPanel.SetActive(visible);
+        if (!visible) return;
         detailName.text = GameplayLocalization.ItemName(stack.item);
         detailName.color = stack.item.RarityColor;
         detailDescription.text = GameplayLocalization.ItemDescription(stack.item);
         var weapon = stack.GetWeaponState(owner.Pockets);
         detailQuantity.text = weapon != null ? GameplayLocalization.Text("inventory.loaded", weapon.Loaded, weapon.Definition.Capacity) :
             GameplayLocalization.Text("inventory.quantity", stack.quantity, stack.item.StackLimit);
-        detailQuantity.text = GameplayLocalization.Text("rarity." + stack.item.rarity) + " · " + detailQuantity.text;
+        detailQuantity.text = GameplayLocalization.Text("rarity." + stack.item.rarity) + "\n" + detailQuantity.text;
+        var item = stack.item;
+        var stats = new List<string>();
+        if (item.restoreHealth > 0) stats.Add(GameplayLocalization.Text("inventory.health") + " +" + item.restoreHealth);
+        if (item.restoreHunger > 0) stats.Add(GameplayLocalization.Text("inventory.hunger") + " +" + item.restoreHunger);
+        if (item.restoreHydration > 0) stats.Add(GameplayLocalization.Text("inventory.hydration") + " +" + item.restoreHydration);
+        if (item.equipment == InventoryEquipment.Backpack) stats.Add(GameplayLocalization.Text("inventory.capacity", item.backpackSlots));
+        if (weapon != null) stats.Add(GameplayLocalization.WeaponName(weapon.Definition));
+        detailStats.text = string.Join("\n", stats);
         detailIcon.sprite = stack.item.icon; detailIcon.enabled = stack.item.icon;
         detailSymbol.text = stack.item.icon ? "" : stack.item.symbol; detailSymbol.color = stack.item.color;
-        transfer.interactable = !IsDragging;
-        split.interactable = stack.quantity > 1 && inventory.Stacks.Count < inventory.Capacity && !IsDragging;
-        use.interactable = selectedArea == InventoryArea.Pockets && stack.item.IsConsumable && !IsDragging;
-        equip.interactable = stack.item.equipment != InventoryEquipment.None && !IsDragging;
+    }
+    public void QuickEquip(InventoryArea area, int slot)
+    {
+        if (IsDragging) return;
+        CloseContextMenu();
+        owner.Equip(area, slot);
     }
     public void Quick(InventoryArea area, int slot)
     {
@@ -436,6 +530,8 @@ public sealed class InventoryView : MonoBehaviour
     }
     public void BeginDrag(InventoryArea area, int slot, PointerEventData pointer)
     {
+        inspectedStack = null;
+        CloseContextMenu();
         CancelDrag();
         var inventory = owner.InventoryFor(area);
         var stack = inventory?.At(slot);
@@ -501,7 +597,10 @@ public sealed class InventoryView : MonoBehaviour
         var cell = MakeVisualSlot(parent, name, x, y, size);
         var input = cell.button.gameObject.AddComponent<InventoryGridSlot>();
         input.Initialize(this, area, slot); cell.input = input;
-        cell.button.onClick.AddListener(() => Select(input.Area, input.SlotIndex));
+        cell.button.onClick.AddListener(() => {
+            var keyboard = Keyboard.current;
+            if (keyboard == null || (!keyboard.ctrlKey.isPressed && !keyboard.altKey.isPressed)) Select(input.Area, input.SlotIndex);
+        });
         if (area == InventoryArea.Pockets) cell.key.text = Hotkey(slot);
         return cell;
     }

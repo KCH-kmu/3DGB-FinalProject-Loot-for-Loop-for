@@ -96,6 +96,8 @@ public sealed class PlayerInventory : MonoBehaviour
         if (!alive) HandleDeath();
         if (IsOpen)
         {
+            if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame && view.IsContextMenuOpen)
+            { view.CloseContextMenu(); return; }
             if (!alive || !player.InputEnabled || (viewingContainer && (!OpenContainer || !OpenContainer.CanOpen(player))) ||
                 (keyboard != null && (keyboard.escapeKey.wasPressedThisFrame ||
                  keyboard.tabKey.wasPressedThisFrame || keyboard.eKey.wasPressedThisFrame))) Close();
@@ -233,14 +235,38 @@ public sealed class PlayerInventory : MonoBehaviour
         var health = GetComponent<RaidHealth>();
         if (!player || !player.InputEnabled || (health && health.health <= 0) || (dialogue && dialogue.IsBlocking) ||
             (!IsOpen && IsBlocking)) return false;
-        var stack = Pockets.At(slot);
+        return Consume(Pockets, slot);
+    }
+
+    public bool UseSlot(InventoryArea area, int slot)
+    {
+        var source = InventoryFor(area);
+        return CanEdit(source) && Consume(source, slot);
+    }
+
+    public int DiscardSlot(InventoryArea area, int slot)
+    {
+        var source = InventoryFor(area);
+        if (!CanEdit(source)) return 0;
+        var stack = source.At(slot);
+        if (stack == null) return 0;
+        int quantity = stack.quantity;
+        var item = stack.item;
+        source.Remove(slot, quantity);
+        view.SetStatus("status.discarded", item, quantity);
+        return quantity;
+    }
+
+    bool Consume(LootInventory source, int slot)
+    {
+        var stack = source.At(slot);
         if (stack == null || !Vitals || !Vitals.TryConsume(stack.item))
         {
             if (view) view.SetStatus("status.cannot_use");
             return false;
         }
         var usedItem = stack.item;
-        Pockets.Remove(slot, 1);
+        source.Remove(slot, 1);
         if (view) view.SetStatus("status.used", usedItem);
         return true;
     }

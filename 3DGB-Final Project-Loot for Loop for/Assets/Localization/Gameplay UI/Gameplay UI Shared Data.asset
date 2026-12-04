@@ -1299,6 +1299,38 @@ MonoBehaviour:
     m_Key: rarity.Rare
     m_Metadata:
       m_Items: []
+  - m_Id: 1723823269941248
+    m_Key: inventory.info
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1723823345438720
+    m_Key: inventory.discard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1723823345438721
+    m_Key: status.discarded
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1725098040561664
+    m_Key: inventory.context_use
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1725098074116096
+    m_Key: inventory.context_split
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1728105293615104
+    m_Key: inventory.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1728105322975232
+    m_Key: inventory.shortcuts
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1728105322975233
+    m_Key: inventory.capacity
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

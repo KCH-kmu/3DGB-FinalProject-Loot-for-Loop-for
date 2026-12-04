@@ -1304,6 +1304,38 @@ MonoBehaviour:
     m_Localized: Rare
     m_Metadata:
       m_Items: []
+  - m_Id: 1723823269941248
+    m_Localized: Informations
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1723823345438720
+    m_Localized: Jeter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1723823345438721
+    m_Localized: "{0} x{1} jet\xE9(s)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1725098040561664
+    m_Localized: Utiliser
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1725098074116096
+    m_Localized: Diviser
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1728105293615104
+    m_Localized: DESCRIPTION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1728105322975232
+    m_Localized: "Ctrl + clic : Transf\xE9rer | Alt + clic : \xC9quiper\nClic droit : Actions | Ctrl + glisser : Diviser"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1728105322975233
+    m_Localized: "Capacit\xE9 : {0} cases"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
