@@ -15,8 +15,13 @@ MonoBehaviour:
   itemId: adrenaline_shot
   category: Medicine
   functionalityPending: 1
-  displayName: "아드레날린 주사"
-  description: "의료용 소모품입니다. 전용 상태이상 효과는 아직 구현되지 않았습니다."
+  rarity: 1
+  uses: 13
+  availableInLoot: 0
+  minLootQuantity: 1
+  maxLootQuantity: 3
+  displayName: "\uC544\uB4DC\uB808\uB0A0\uB9B0 \uC8FC\uC0AC"
+  description: "\uC774\uBC88 \uBC84\uC804\uC5D0\uC11C\uB294 \uC0AC\uC6A9 \uBC0F \uD68D\uB4DD \uB300\uC0C1\uC5D0\uC11C \uC81C\uC678\uB41C \uC758\uB8CC\uD488\uC785\uB2C8\uB2E4."
   symbol: IT
   color: {r: 1, g: 1, b: 1, a: 1}
   icon: {fileID: 21300000, guid: dd1e9b89943a4292a9e2a36d63310881, type: 3}

@@ -15,8 +15,13 @@ MonoBehaviour:
   itemId: coconut
   category: Food
   functionalityPending: 0
-  displayName: "코코넛"
-  description: "섭취하면 허기를 회복합니다."
+  rarity: 0
+  uses: 13
+  availableInLoot: 1
+  minLootQuantity: 1
+  maxLootQuantity: 3
+  displayName: "\uCF54\uCF54\uB11B"
+  description: "\uC12D\uCDE8\uD558\uBA74 \uD5C8\uAE30\uB97C \uD68C\uBCF5\uD569\uB2C8\uB2E4."
   symbol: IT
   color: {r: 1, g: 1, b: 1, a: 1}
   icon: {fileID: 21300000, guid: f5d349130bcc6cf4787884bff2f95df7, type: 3}

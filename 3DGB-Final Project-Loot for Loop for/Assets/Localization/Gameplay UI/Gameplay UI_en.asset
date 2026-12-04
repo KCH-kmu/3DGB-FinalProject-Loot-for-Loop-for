@@ -419,11 +419,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 875106306
-    m_Localized: Rations
+    m_Localized: Potato
     m_Metadata:
       m_Items: []
   - m_Id: 875106307
-    m_Localized: Packaged food for long raids.
+    m_Localized: Cooking ingredient; cannot be consumed directly.
     m_Metadata:
       m_Items: []
   - m_Id: 875106308
@@ -617,7 +617,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924027314178
-    m_Localized: Item function is not implemented yet.
+    m_Localized: Reserved medical item; not usable or obtainable in this version.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924027314179
@@ -633,7 +633,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924027314182
-    m_Localized: Item function is not implemented yet.
+    m_Localized: Crafting, delivery and sale item. No special use function.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508480
@@ -657,7 +657,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508485
-    m_Localized: Consume to restore hunger.
+    m_Localized: Cooking ingredient; cannot be consumed directly.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508486
@@ -697,7 +697,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508495
-    m_Localized: Item function is not implemented yet.
+    m_Localized: Crafting, delivery and sale item. No special use function.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508496
@@ -713,7 +713,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508499
-    m_Localized: Consume to restore hunger.
+    m_Localized: Cooking ingredient; cannot be consumed directly.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508500
@@ -801,7 +801,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702800
-    m_Localized: Item function is not implemented yet.
+    m_Localized: Crafting, delivery and sale item. No special use function.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702801
@@ -857,7 +857,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702814
-    m_Localized: Item function is not implemented yet.
+    m_Localized: Crafting, delivery and sale item. No special use function.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702815
@@ -873,7 +873,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702818
-    m_Localized: Item function is not implemented yet.
+    m_Localized: Crafting, delivery and sale item. No special use function.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702819
@@ -897,7 +897,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702824
-    m_Localized: Item function is not implemented yet.
+    m_Localized: Crafting, delivery and sale item. No special use function.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702825
@@ -905,7 +905,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702826
-    m_Localized: Item function is not implemented yet.
+    m_Localized: Crafting, delivery and sale item. No special use function.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702827
@@ -969,7 +969,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702842
-    m_Localized: Item function is not implemented yet.
+    m_Localized: Reserved medical item; not usable or obtainable in this version.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702843
@@ -985,7 +985,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897089
-    m_Localized: Item function is not implemented yet.
+    m_Localized: Crafting, delivery and sale item. No special use function.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897090
@@ -1025,7 +1025,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897099
-    m_Localized: Item function is not implemented yet.
+    m_Localized: Crafting, delivery and sale item. No special use function.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897100
@@ -1033,7 +1033,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897101
-    m_Localized: Item function is not implemented yet.
+    m_Localized: Crafting, delivery and sale item. No special use function.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897102
@@ -1089,7 +1089,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897115
-    m_Localized: Item function is not implemented yet.
+    m_Localized: Crafting, delivery and sale item. No special use function.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897116
@@ -1097,7 +1097,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897117
-    m_Localized: Item function is not implemented yet.
+    m_Localized: Crafting, delivery and sale item. No special use function.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897118
@@ -1121,7 +1121,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897123
-    m_Localized: Item function is not implemented yet.
+    m_Localized: Reserved medical item; not usable or obtainable in this version.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897124
@@ -1161,7 +1161,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897133
-    m_Localized: Item function is not implemented yet.
+    m_Localized: Reserved medical item; not usable or obtainable in this version.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897134
@@ -1169,7 +1169,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897135
-    m_Localized: Consume to restore hunger.
+    m_Localized: Cooking ingredient; cannot be consumed directly.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924044091392
@@ -1185,7 +1185,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924044091395
-    m_Localized: Item function is not implemented yet.
+    m_Localized: Crafting, delivery and sale item. No special use function.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924044091396
@@ -1202,6 +1202,106 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1667924044091399
     m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090004525056
+    m_Localized: Cookies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022528
+    m_Localized: Restores hunger or hydration. Provides no additional buff.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022529
+    m_Localized: Chocolate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022530
+    m_Localized: Restores hunger or hydration. Provides no additional buff.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022531
+    m_Localized: Candy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022532
+    m_Localized: Restores hunger or hydration. Provides no additional buff.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022533
+    m_Localized: Chips
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022534
+    m_Localized: Restores hunger or hydration. Provides no additional buff.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022535
+    m_Localized: Donut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022536
+    m_Localized: Restores hunger or hydration. Provides no additional buff.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022537
+    m_Localized: Canned cola
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022538
+    m_Localized: Restores hunger or hydration. Provides no additional buff.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022539
+    m_Localized: Canned soda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022540
+    m_Localized: Restores hunger or hydration. Provides no additional buff.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022541
+    m_Localized: Energy drink
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022542
+    m_Localized: Restores hunger or hydration. Provides no additional buff.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022543
+    m_Localized: Bottled soda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022544
+    m_Localized: Restores hunger or hydration. Provides no additional buff.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022545
+    m_Localized: Juice carton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022546
+    m_Localized: Restores hunger or hydration. Provides no additional buff.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022547
+    m_Localized: Milk carton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022548
+    m_Localized: Restores hunger or hydration. Provides no additional buff.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022549
+    m_Localized: Common
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022550
+    m_Localized: Uncommon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022551
+    m_Localized: Rare
     m_Metadata:
       m_Items: []
   references:

@@ -409,10 +409,12 @@ public sealed class InventoryView : MonoBehaviour
         detailsPanel.SetActive(stack != null && !IsDragging);
         if (stack == null) return;
         detailName.text = GameplayLocalization.ItemName(stack.item);
+        detailName.color = stack.item.RarityColor;
         detailDescription.text = GameplayLocalization.ItemDescription(stack.item);
         var weapon = stack.GetWeaponState(owner.Pockets);
         detailQuantity.text = weapon != null ? GameplayLocalization.Text("inventory.loaded", weapon.Loaded, weapon.Definition.Capacity) :
             GameplayLocalization.Text("inventory.quantity", stack.quantity, stack.item.StackLimit);
+        detailQuantity.text = GameplayLocalization.Text("rarity." + stack.item.rarity) + " · " + detailQuantity.text;
         detailIcon.sprite = stack.item.icon; detailIcon.enabled = stack.item.icon;
         detailSymbol.text = stack.item.icon ? "" : stack.item.symbol; detailSymbol.color = stack.item.color;
         transfer.interactable = !IsDragging;

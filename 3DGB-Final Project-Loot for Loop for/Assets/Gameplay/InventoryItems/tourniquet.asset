@@ -15,8 +15,13 @@ MonoBehaviour:
   itemId: tourniquet
   category: Medicine
   functionalityPending: 1
-  displayName: "지혈대"
-  description: "의료용 소모품입니다. 전용 상태이상 효과는 아직 구현되지 않았습니다."
+  rarity: 1
+  uses: 13
+  availableInLoot: 0
+  minLootQuantity: 1
+  maxLootQuantity: 3
+  displayName: "\uC9C0\uD608\uB300"
+  description: "\uC774\uBC88 \uBC84\uC804\uC5D0\uC11C\uB294 \uC0AC\uC6A9 \uBC0F \uD68D\uB4DD \uB300\uC0C1\uC5D0\uC11C \uC81C\uC678\uB41C \uC758\uB8CC\uD488\uC785\uB2C8\uB2E4."
   symbol: IT
   color: {r: 1, g: 1, b: 1, a: 1}
   icon: {fileID: 21300000, guid: 6940a42297034b6d84bd909a56c31f04, type: 3}

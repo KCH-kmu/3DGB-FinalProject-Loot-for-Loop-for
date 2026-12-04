@@ -15,6 +15,11 @@ MonoBehaviour:
   itemId: armor
   category: Equipment
   functionalityPending: 0
+  rarity: 1
+  uses: 28
+  availableInLoot: 1
+  minLootQuantity: 1
+  maxLootQuantity: 1
   displayName: "\uAE30\uBCF8 \uAC11\uC637"
   description: "\uCC29\uC6A9\uD560 \uC218 \uC788\uB294 \uAC11\uC637\uC785\uB2C8\uB2E4."
   symbol: AR

@@ -13,17 +13,22 @@ MonoBehaviour:
   m_Name: turnip
   m_EditorClassIdentifier: Assembly-CSharp::LootItemDefinition
   itemId: turnip
-  category: Food
+  category: Ingredient
   functionalityPending: 0
-  displayName: "순무"
-  description: "섭취하면 허기를 회복합니다."
+  rarity: 0
+  uses: 14
+  availableInLoot: 1
+  minLootQuantity: 1
+  maxLootQuantity: 3
+  displayName: "\uC21C\uBB34"
+  description: "\uC870\uB9AC \uC7AC\uB8CC\uC785\uB2C8\uB2E4. \uC9C1\uC811 \uC12D\uCDE8\uD560 \uC218 \uC5C6\uC2B5\uB2C8\uB2E4."
   symbol: IT
   color: {r: 1, g: 1, b: 1, a: 1}
   icon: {fileID: 21300000, guid: e3607c44d24087d4f8fda6a53631a3d6, type: 3}
-  maxStack: 5
+  maxStack: 10
   equipment: 0
   weapon: {fileID: 0}
   backpackSlots: 16
   restoreHealth: 0
-  restoreHunger: 15
+  restoreHunger: 0
   restoreHydration: 0

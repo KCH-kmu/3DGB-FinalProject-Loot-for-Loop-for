@@ -15,6 +15,11 @@ MonoBehaviour:
   itemId: ammo_shotgun
   category: Ammunition
   functionalityPending: 0
+  rarity: 0
+  uses: 14
+  availableInLoot: 1
+  minLootQuantity: 6
+  maxLootQuantity: 12
   displayName: "\uC0B0\uD0C4\uCD1D \uD0C4\uC57D"
   description: "\uC0B0\uD0C4\uCD1D \uD0C4\uC57D \uC804\uC6A9\uC785\uB2C8\uB2E4. \uC8FC\uBA38\uB2C8\uC5D0 \uB123\uC73C\uBA74 \uC7AC\uC7A5\uC804\uD560 \uB54C \uC0AC\uC6A9\uD569\uB2C8\uB2E4."
   symbol: SHL

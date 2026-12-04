@@ -1199,6 +1199,106 @@ MonoBehaviour:
     m_Key: item.wood.description
     m_Metadata:
       m_Items: []
+  - m_Id: 1680090004525056
+    m_Key: item.cookies.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022528
+    m_Key: item.cookies.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022529
+    m_Key: item.chocolate_bar.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022530
+    m_Key: item.chocolate_bar.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022531
+    m_Key: item.candy.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022532
+    m_Key: item.candy.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022533
+    m_Key: item.chips.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022534
+    m_Key: item.chips.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022535
+    m_Key: item.donut.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022536
+    m_Key: item.donut.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022537
+    m_Key: item.cola_can.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022538
+    m_Key: item.cola_can.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022539
+    m_Key: item.soda_can.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022540
+    m_Key: item.soda_can.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022541
+    m_Key: item.energy_drink.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022542
+    m_Key: item.energy_drink.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022543
+    m_Key: item.soda_bottle.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022544
+    m_Key: item.soda_bottle.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022545
+    m_Key: item.juice_carton.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022546
+    m_Key: item.juice_carton.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022547
+    m_Key: item.milk_carton.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022548
+    m_Key: item.milk_carton.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022549
+    m_Key: rarity.Common
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022550
+    m_Key: rarity.Uncommon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022551
+    m_Key: rarity.Rare
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

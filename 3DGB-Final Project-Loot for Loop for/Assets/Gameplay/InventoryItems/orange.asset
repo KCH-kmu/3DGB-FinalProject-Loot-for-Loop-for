@@ -15,8 +15,13 @@ MonoBehaviour:
   itemId: orange
   category: Food
   functionalityPending: 0
-  displayName: "오렌지"
-  description: "섭취하면 허기를 회복합니다."
+  rarity: 0
+  uses: 13
+  availableInLoot: 1
+  minLootQuantity: 1
+  maxLootQuantity: 3
+  displayName: "\uC624\uB80C\uC9C0"
+  description: "\uC12D\uCDE8\uD558\uBA74 \uD5C8\uAE30\uB97C \uD68C\uBCF5\uD569\uB2C8\uB2E4."
   symbol: IT
   color: {r: 1, g: 1, b: 1, a: 1}
   icon: {fileID: 21300000, guid: fce918f49438a024b88a86c90a60a60a, type: 3}

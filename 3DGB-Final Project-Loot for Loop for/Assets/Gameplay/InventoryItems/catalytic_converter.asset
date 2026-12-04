@@ -15,8 +15,13 @@ MonoBehaviour:
   itemId: catalytic_converter
   category: Trade
   functionalityPending: 0
-  displayName: "촉매 변환기"
-  description: "판매 및 임무 납품용 전리품입니다. 거래와 임무 기능은 준비 중입니다."
+  rarity: 2
+  uses: 14
+  availableInLoot: 1
+  minLootQuantity: 1
+  maxLootQuantity: 3
+  displayName: "\uCD09\uB9E4 \uBCC0\uD658\uAE30"
+  description: "\uD310\uB9E4 \uBC0F \uC784\uBB34 \uB0A9\uD488\uC6A9 \uC804\uB9AC\uD488\uC785\uB2C8\uB2E4. \uAC70\uB798\uC640 \uC784\uBB34 \uAE30\uB2A5\uC740 \uC900\uBE44 \uC911\uC785\uB2C8\uB2E4."
   symbol: IT
   color: {r: 1, g: 1, b: 1, a: 1}
   icon: {fileID: 21300000, guid: dd9911358fa1bd64cb8e22a8f882a144, type: 3}

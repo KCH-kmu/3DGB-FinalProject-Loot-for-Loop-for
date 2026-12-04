@@ -15,8 +15,13 @@ MonoBehaviour:
   itemId: leather
   category: Material
   functionalityPending: 0
-  displayName: "가죽"
-  description: "제작용 재료입니다. 제작 기능은 준비 중입니다."
+  rarity: 0
+  uses: 14
+  availableInLoot: 1
+  minLootQuantity: 1
+  maxLootQuantity: 3
+  displayName: "\uAC00\uC8FD"
+  description: "\uC81C\uC791\uC6A9 \uC7AC\uB8CC\uC785\uB2C8\uB2E4. \uC81C\uC791 \uAE30\uB2A5\uC740 \uC900\uBE44 \uC911\uC785\uB2C8\uB2E4."
   symbol: IT
   color: {r: 1, g: 1, b: 1, a: 1}
   icon: {fileID: 21300000, guid: 5059b7f5c18747c4e9a17876b84e71d3, type: 3}

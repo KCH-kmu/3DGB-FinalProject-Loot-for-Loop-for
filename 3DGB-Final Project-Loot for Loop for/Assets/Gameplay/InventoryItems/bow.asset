@@ -13,14 +13,19 @@ MonoBehaviour:
   m_Name: bow
   m_EditorClassIdentifier: Assembly-CSharp::LootItemDefinition
   itemId: bow
-  category: Survival
-  functionalityPending: 1
-  displayName: "활"
-  description: "탐험용 물품입니다. 전용 사용 기능은 아직 구현되지 않았습니다."
+  category: SupplyMaterial
+  functionalityPending: 0
+  rarity: 0
+  uses: 14
+  availableInLoot: 1
+  minLootQuantity: 1
+  maxLootQuantity: 3
+  displayName: "\uD65C"
+  description: "\uC81C\uC791\xB7\uB0A9\uD488\xB7\uD310\uB9E4\uC6A9 \uBB3C\uD488\uC785\uB2C8\uB2E4. \uBCC4\uB3C4\uC758 \uC0AC\uC6A9 \uAE30\uB2A5\uC740 \uC5C6\uC2B5\uB2C8\uB2E4."
   symbol: IT
   color: {r: 1, g: 1, b: 1, a: 1}
   icon: {fileID: 21300000, guid: f7e4e14e275195249885b61d04bf95e0, type: 3}
-  maxStack: 1
+  maxStack: 10
   equipment: 0
   weapon: {fileID: 0}
   backpackSlots: 16
