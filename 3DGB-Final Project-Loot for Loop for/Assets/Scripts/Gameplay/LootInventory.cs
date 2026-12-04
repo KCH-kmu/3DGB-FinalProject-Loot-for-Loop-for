@@ -36,6 +36,14 @@ public sealed class LootInventory
 
     public LootStack At(int slot) => Valid(slot) ? stacks.Find(s => s.Slot == slot) : null;
 
+    // Persistence restores exact grid positions without merging physical weapon instances.
+    internal void RestoreStack(LootStack stack, int slot)
+    {
+        if (stack == null || !stack.item || stack.quantity < 1 || stack.quantity > stack.item.StackLimit || !Valid(slot) || At(slot) != null)
+            throw new ArgumentException("Invalid saved inventory stack.");
+        stack.Slot = slot; stacks.Add(stack);
+    }
+
     public int Count(LootItemDefinition item)
     {
         if (!item) return 0;

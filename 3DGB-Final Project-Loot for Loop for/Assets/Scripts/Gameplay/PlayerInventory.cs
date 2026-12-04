@@ -7,8 +7,32 @@ using UnityEngine.InputSystem;
 public sealed class PlayerInventory : MonoBehaviour
 {
     static PlayerInventoryState session;
-    public PlayerInventoryState State => session ?? (session = new PlayerInventoryState(
-        Resources.Load<LootItemDefinition>("StarterBackpack"), Resources.Load<WeaponCatalog>("WeaponCatalog")?.startingWeapon));
+    static InventorySaveStore saveStore;
+    public static string SavePath
+    {
+        get
+        {
+#if LFL_BUILD_QA
+            if (!string.IsNullOrEmpty(InventoryBuildProbe.SaveOverride)) return InventoryBuildProbe.SaveOverride;
+#endif
+#if UNITY_EDITOR
+            string testPath = UnityEditor.SessionState.GetString("InventorySave.TestPath", "");
+            if (!string.IsNullOrEmpty(testPath)) return testPath;
+#endif
+            return System.IO.Path.Combine(Application.persistentDataPath, Application.isEditor ? "inventory-editor.json" : "inventory.json");
+        }
+    }
+    public PlayerInventoryState State
+    {
+        get
+        {
+            if (session != null) return session;
+            saveStore = new InventorySaveStore(SavePath);
+            session = saveStore.Load(ItemCatalog.Load()) ?? new PlayerInventoryState(
+                Resources.Load<LootItemDefinition>("StarterBackpack"), Resources.Load<WeaponCatalog>("WeaponCatalog")?.startingWeapon);
+            return session;
+        }
+    }
     public LootInventory Bag => State.Bag;
     public LootInventory Pockets => State.Pockets;
     public LootInventory Secure => State.Secure;
@@ -26,11 +50,23 @@ public sealed class PlayerInventory : MonoBehaviour
     bool viewingContainer;
     HideoutDialogue dialogue;
     bool handledDeath;
+    float nextSave;
     static readonly Key[] pocketKeys = { Key.Digit1, Key.Digit2, Key.Digit3, Key.Digit4, Key.Digit5,
         Key.Digit6, Key.Digit7, Key.Digit8, Key.Digit9, Key.Digit0 };
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    static void ResetSession() => session = null;
+    static void ResetSession() { session = null; saveStore = null; }
+
+    // LateUpdate runs after inventory transfers, equipment exchanges and weapon reload ticks.
+    void LateUpdate()
+    {
+        if (Time.unscaledTime < nextSave) return;
+        nextSave = Time.unscaledTime + 1f;
+        SaveNow();
+    }
+    public bool SaveNow() => session != null && saveStore != null && saveStore.Save(session, ItemCatalog.Load());
+    void OnApplicationPause(bool paused) { if (paused) SaveNow(); }
+    void OnApplicationQuit() => SaveNow();
 
     void Start()
     {
@@ -215,6 +251,7 @@ public sealed class PlayerInventory : MonoBehaviour
         handledDeath = true;
         Close();
         State.LoseUnsecuredItems();
+        SaveNow();
     }
 
     void ApplyUpgrade(InventoryUpgrade upgrade, int level)
@@ -229,7 +266,7 @@ public sealed class PlayerInventory : MonoBehaviour
     }
 
     void Refresh() { if (view && IsOpen) view.Refresh(); }
-    void OnDisable() => Close();
+    void OnDisable() { Close(); SaveNow(); }
     void OnDestroy()
     {
         Close(); HideoutProgression.Changed -= ApplyUpgrade;
