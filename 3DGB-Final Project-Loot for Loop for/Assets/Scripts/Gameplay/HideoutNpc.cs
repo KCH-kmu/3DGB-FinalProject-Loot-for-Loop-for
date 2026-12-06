@@ -13,6 +13,9 @@ public sealed class HideoutNpc : MonoBehaviour
 
     public LootItemDefinition[] shopItems;
 
+    [Header("Quest Settings")]
+    public QuestDefinition[] quests;
+
     [Header("Stock Settings")]
     [Min(0)] public int defaultMaxStock = 10;
     [Min(1)] public float restockSeconds = 300f;

@@ -13,6 +13,8 @@ public sealed class InventorySaveStore
     [Serializable] public sealed class SaveData
     {
         public int version;
+        public int money;
+        public QuestProgressEntry[] quests;
         public string backpackId, armorId;
         public StackData weapon;
         public int pocketCapacity, secureCapacity;
@@ -24,7 +26,7 @@ public sealed class InventorySaveStore
     public string LastError { get; private set; }
     string lastPayload;
     bool recoverBackup;
-    const int Version = 1;
+    const int Version = 2;
     sealed class IncompatibleSaveException : Exception { public IncompatibleSaveException(Exception inner) : base(inner.Message, inner) { } }
     public InventorySaveStore(string path) { Path = path; }
     static string Hash(string payload)
@@ -39,7 +41,7 @@ public sealed class InventorySaveStore
     {
         StackData[] Area(LootInventory inventory) => inventory.Stacks.OrderBy(s => s.Slot).Select(s => CaptureStack(s, state.Pockets)).ToArray();
         return JsonUtility.ToJson(new SaveData {
-            version = Version, backpackId = state.Backpack ? state.Backpack.itemId : "", armorId = state.Armor ? state.Armor.itemId : "",
+            version = Version, money = state.Money, quests = state.Quests.Capture(), backpackId = state.Backpack ? state.Backpack.itemId : "", armorId = state.Armor ? state.Armor.itemId : "",
             weapon = CaptureStack(state.Weapon, state.Pockets), pocketCapacity = state.Pockets.Capacity, secureCapacity = state.Secure.Capacity,
             bag = Area(state.Bag), pockets = Area(state.Pockets), secure = Area(state.Secure)
         });
@@ -47,7 +49,7 @@ public sealed class InventorySaveStore
     public static PlayerInventoryState Decode(string payload, ItemCatalog catalog)
     {
         var data = JsonUtility.FromJson<SaveData>(payload);
-        if (data == null || data.version != Version) throw new InvalidDataException("Unsupported inventory save version.");
+        if (data == null || (data.version != 1 && data.version != Version)) throw new InvalidDataException("Unsupported inventory save version.");
         if (!catalog || catalog.items == null || catalog.items.Any(i => !i || string.IsNullOrWhiteSpace(i.itemId)) || catalog.items.GroupBy(i => i.itemId).Any(g => g.Count() != 1))
             throw new InvalidDataException("Invalid item catalog.");
         var ids = catalog.items.ToDictionary(i => i.itemId, StringComparer.Ordinal);
@@ -65,6 +67,12 @@ public sealed class InventorySaveStore
             data.secureCapacity < PlayerInventoryState.BaseSecure || data.secureCapacity > PlayerInventoryState.MaxSecure ||
             (backpack && (backpack.backpackSlots < 1 || backpack.backpackSlots > 1024))) throw new InvalidDataException("Invalid saved capacity.");
         var state = PlayerInventoryState.Restore(backpack, armor, null, data.pocketCapacity, data.secureCapacity);
+        if (data.version == Version)
+        {
+            if (data.money < 0) throw new InvalidDataException("Invalid saved money.");
+            state.RestoreMoney(data.money);
+            state.Quests.Restore(data.quests);
+        }
         LootStack Stack(StackData saved)
         {
             if (saved == null) throw new InvalidDataException("Missing stack.");

@@ -129,6 +129,45 @@ public sealed class LootInventory
         return -1;
     }
 
+    // Keep original stack references so rollback preserves physical weapons and slots.
+    internal bool TryQuestExchange(QuestDefinition quest, out Action rollback)
+    {
+        rollback = null;
+        if (!quest || !quest.IsValid) return false;
+        var original = stacks.ToArray();
+        var quantities = new int[original.Length];
+        var slots = new int[original.Length];
+        for (int i = 0; i < original.Length; i++)
+        { quantities[i] = original[i].quantity; slots[i] = original[i].Slot; }
+        Action restore = () => {
+            foreach (var stack in stacks) stack.Slot = -1;
+            stacks.Clear();
+            for (int i = 0; i < original.Length; i++)
+            { original[i].quantity = quantities[i]; original[i].Slot = slots[i]; stacks.Add(original[i]); }
+        };
+        foreach (var entry in quest.requiredItems)
+            if (Count(entry.item) < entry.quantity) return false;
+        foreach (var entry in quest.requiredItems)
+        {
+            int remaining = entry.quantity;
+            for (int slot = 0; slot < Capacity && remaining > 0; slot++)
+            {
+                var stack = At(slot);
+                if (stack == null || stack.item != entry.item) continue;
+                int removed = Math.Min(remaining, stack.quantity);
+                Reduce(stack, removed); remaining -= removed;
+            }
+        }
+        if (quest.rewardItems != null)
+            foreach (var entry in quest.rewardItems)
+                if (AvailableSpace(entry.item) < entry.quantity || AddInternal(entry.item, entry.quantity) != entry.quantity)
+                { restore(); return false; }
+        rollback = restore;
+        return true;
+    }
+
+    internal void NotifyQuestExchange() => Changed?.Invoke();
+
     public int AvailableSpace(LootItemDefinition item)
     {
         if (!item) return 0;

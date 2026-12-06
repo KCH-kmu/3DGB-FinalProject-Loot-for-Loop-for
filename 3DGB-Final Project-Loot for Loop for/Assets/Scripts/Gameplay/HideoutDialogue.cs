@@ -16,6 +16,8 @@ public sealed class HideoutDialogue : MonoBehaviour
     PlayerInventory inventory;
     HideoutNpc[] npcs;
     HideoutDialogueView view;
+    QuestView questView;
+    public bool IsQuestOpen => questView && questView.Visible;
     int closedFrame = -1;
     bool cursorWasVisible;
     CursorLockMode cursorWasLocked;
@@ -27,12 +29,14 @@ public sealed class HideoutDialogue : MonoBehaviour
         npcs = FindObjectsByType<HideoutNpc>(FindObjectsSortMode.None);
         view = gameObject.AddComponent<HideoutDialogueView>();
         view.Initialize(this, koreanFont);
+        questView = gameObject.AddComponent<QuestView>();
+        questView.Initialize(this, koreanFont);
     }
 
     void Update()
     {
         if (!view) return;
-        if (view.WindowVisible && !CurrentNpc) { Close(); return; }
+        if ((view.WindowVisible || IsQuestOpen) && !CurrentNpc) { Close(); return; }
         var health = GetComponent<RaidHealth>();
         bool available = player.InputEnabled && (!health || health.health > 0);
         var keyboard = Keyboard.current;
@@ -42,7 +46,7 @@ public sealed class HideoutDialogue : MonoBehaviour
             if (keyboard != null)
             {
                 if (keyboard.escapeKey.wasPressedThisFrame) Close();
-                else if (keyboard.eKey.wasPressedThisFrame) Advance();
+                else if (!IsQuestOpen && keyboard.eKey.wasPressedThisFrame) Advance();
             }
             return;
         }
@@ -75,7 +79,7 @@ public sealed class HideoutDialogue : MonoBehaviour
 
     public void Advance()
     {
-        if (!IsOpen) return;
+        if (!IsOpen || IsQuestOpen) return;
         if (!player.InputEnabled || !CurrentNpc.CanTalk(player)) { Close(); return; }
         if (++Page >= (CurrentNpc.dialogue == null ? 0 : CurrentNpc.dialogue.Length)) { Close(); return; }
         view.Show(CurrentNpc, Page);
@@ -83,7 +87,7 @@ public sealed class HideoutDialogue : MonoBehaviour
 
     public void OpenShop()
     {
-        if (!IsOpen || !CurrentNpc.hasShop || !inventory)
+        if (!IsOpen || IsQuestOpen || !CurrentNpc.hasShop || !inventory)
             return;
 
         HideoutNpc npc = CurrentNpc;
@@ -92,12 +96,56 @@ public sealed class HideoutDialogue : MonoBehaviour
 
         inventory.OpenShop(npc);
     }
+    public QuestStatus GetQuestStatus(QuestDefinition quest)
+        => inventory && quest ? inventory.State.Quests.GetStatus(quest.questId) : QuestStatus.NotAccepted;
+
+    public int QuestItemCount(LootItemDefinition item) => inventory && item ? inventory.Bag.Count(item) : 0;
+
+    public bool CanSubmitQuest(QuestDefinition quest)
+        => IsQuestOpen && CurrentNpc && inventory && quest && CurrentNpc.quests != null &&
+           System.Array.IndexOf(CurrentNpc.quests, quest) >= 0 && inventory.State.Quests.CanSubmit(quest, inventory.Bag);
+
+    public bool TrySubmitQuest(QuestDefinition quest, out string message)
+    {
+        var health = GetComponent<RaidHealth>();
+        if (!CanSubmitQuest(quest) || !player.InputEnabled ||
+            (health && health.health <= 0) || !CurrentNpc.CanTalk(player))
+        { message = "퀘스트를 제출할 수 없습니다."; return false; }
+        return inventory.State.TryFinishQuest(quest, inventory.SaveNow, out message);
+    }
+
+    public bool TryAcceptQuest(QuestDefinition quest, out string message)
+    {
+        var health = GetComponent<RaidHealth>();
+        if (!IsQuestOpen || !CurrentNpc || !inventory || !player.InputEnabled ||
+            (health && health.health <= 0) || !CurrentNpc.CanTalk(player) || !quest || !quest.IsValid ||
+            CurrentNpc.quests == null || System.Array.IndexOf(CurrentNpc.quests, quest) < 0)
+        { message = "퀘스트를 수락할 수 없습니다."; return false; }
+        var progress = inventory.State.Quests;
+        if (!progress.TryAccept(quest))
+        { message = "이미 수락하거나 완료한 퀘스트입니다."; return false; }
+        if (!inventory.SaveNow())
+        {
+            progress.CancelAcceptance(quest.questId);
+            message = "저장 실패: 퀘스트를 수락하지 못했습니다."; return false;
+        }
+        message = "퀘스트를 수락했습니다."; return true;
+    }
+
+    public void OpenQuests()
+    {
+        if (!IsOpen || IsQuestOpen || !questView || !QuestView.HasQuests(CurrentNpc) || !player.InputEnabled || !CurrentNpc.CanTalk(player)) return;
+        view.Hide();
+        questView.Show(CurrentNpc);
+    }
+
     public void Close()
     {
-        if (!CurrentNpc && (view == null || !view.WindowVisible)) return;
+        if (!CurrentNpc && (view == null || !view.WindowVisible) && !IsQuestOpen) return;
         CurrentNpc = null; NearbyNpc = null; closedFrame = Time.frameCount;
         Cursor.lockState = cursorWasLocked; Cursor.visible = cursorWasVisible;
         if (view) view.Hide();
+        if (questView) questView.Hide();
     }
 
     void OnDisable() => Close();

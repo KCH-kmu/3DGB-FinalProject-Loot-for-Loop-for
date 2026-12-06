@@ -16,12 +16,40 @@ public sealed class PlayerInventoryState
     public LootItemDefinition Armor { get; private set; }
     public LootStack Weapon { get; private set; }
     public event Action EquipmentChanged;
-    // �÷��̾� ������
+    // 플레이어 소지금
     public int Money { get; private set; } = 1000;
 
     public event Action<int> MoneyChanged;
+    public QuestProgressState Quests { get; } = new QuestProgressState();
+    internal void RestoreMoney(int amount) => Money = amount;
 
-    // ������ ����
+    internal bool TryFinishQuest(QuestDefinition quest, Func<bool> save, out string message)
+    {
+        if (!Quests.CanSubmit(quest, Bag) || save == null)
+        { message = "제출 조건을 충족하지 못했습니다."; return false; }
+        if (quest.rewardMoney > int.MaxValue - Money)
+        { message = "소지금 한도를 초과합니다."; return false; }
+        if (!Bag.TryQuestExchange(quest, out Action rollback))
+        { message = "보상 아이템을 넣을 가방 공간이 부족합니다."; return false; }
+        int oldMoney = Money;
+        if (!Quests.TryComplete(quest))
+        { rollback(); message = "퀘스트 완료 처리에 실패했습니다."; return false; }
+        Money += quest.rewardMoney;
+        bool saved;
+        try { saved = save(); }
+        catch (Exception ex) { Debug.LogException(ex); saved = false; }
+        if (!saved)
+        {
+            rollback(); Money = oldMoney; Quests.UndoCompletion(quest.questId);
+            message = "저장 실패: 아이템과 소지금을 복구했습니다."; return false;
+        }
+        Bag.NotifyQuestExchange();
+        if (Money != oldMoney) MoneyChanged?.Invoke(Money);
+        message = "퀘스트를 완료했습니다. 보상이 지급되었습니다.";
+        return true;
+    }
+
+    // 소지금 증가
     public void AddMoney(int amount)
     {
         if (amount <= 0) return;
@@ -30,7 +58,7 @@ public sealed class PlayerInventoryState
         MoneyChanged?.Invoke(Money);
     }
 
-    // ������ ���
+    // 소지금 사용
     public bool TrySpendMoney(int amount)
     {
         if (amount <= 0 || Money < amount)

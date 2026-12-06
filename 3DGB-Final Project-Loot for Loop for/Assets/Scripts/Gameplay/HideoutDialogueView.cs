@@ -10,7 +10,7 @@ public sealed class HideoutDialogueView : MonoBehaviour
     GameObject window, hint;
     Text title, body, next, progress, prompt;
     Image stripe;
-    GameObject shopButton;
+    GameObject shopButton, questButton;
     int localeRevision = -1;
     public bool WindowVisible => window && window.activeSelf;
 
@@ -37,13 +37,15 @@ public sealed class HideoutDialogueView : MonoBehaviour
         title = Label(card, "Speaker", 28, 20, 660, 36, 24);
         body = Label(card, "DialogueText", 28, 70, 804, 96, 21);
         body.alignment = TextAnchor.UpperLeft;
-        progress = Label(card, "Page", 28, 198, 470, 32, 15);
+        progress = Label(card, "Page", 28, 198, 220, 32, 15);
         Button(card, "CloseDialogue", "닫기 [ESC]", 690, 20, 142, 36, owner.Close);
         next = Button(card, "NextDialogue", "다음 [E]", 654, 190, 178, 42, owner.Advance);
         var tradeText = Button( card, "OpenShop","거래하기", 460, 190, 178, 42, owner.OpenShop);
 
         shopButton = tradeText.transform.parent.gameObject;
         shopButton.SetActive(false);
+        questButton = Button(card, "OpenQuests", "퀘스트", 266, 190, 178, 42, owner.OpenQuests).transform.parent.gameObject;
+        questButton.SetActive(false);
         Hide();
     }
 
@@ -57,12 +59,13 @@ public sealed class HideoutDialogueView : MonoBehaviour
         progress.text = GameplayLocalization.Text("dialogue.page", page + 1, count);
         next.text = GameplayLocalization.Text(page + 1 < count ? "dialogue.next" : "dialogue.finish");
         shopButton.SetActive(npc.hasShop);
+        questButton.SetActive(QuestView.HasQuests(npc));
     }
     void Update()
     {
         if (localeRevision == GameplayLocalization.Revision) return;
         localeRevision = GameplayLocalization.Revision;
-        if (owner && owner.IsOpen) Show(owner.CurrentNpc, owner.Page);
+        if (owner && owner.IsOpen && !owner.IsQuestOpen) Show(owner.CurrentNpc, owner.Page);
     }
     public void Hide() { window.SetActive(false); hint.SetActive(false); }
     public void SetPrompt(HideoutNpc npc)
