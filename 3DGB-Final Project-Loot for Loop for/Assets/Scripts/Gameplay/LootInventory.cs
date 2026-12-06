@@ -129,6 +129,23 @@ public sealed class LootInventory
         return -1;
     }
 
+    public int AvailableSpace(LootItemDefinition item)
+    {
+        if (!item) return 0;
+        long space = (long)(Capacity - stacks.Count) * item.StackLimit;
+        foreach (var stack in stacks)
+            if (stack.item == item) space += Math.Max(0, item.StackLimit - stack.quantity);
+        return (int)Math.Min(int.MaxValue, space);
+    }
+
+    public bool TryAddExact(LootItemDefinition item, int quantity)
+    {
+        if (quantity <= 0 || AvailableSpace(item) < quantity) return false;
+        AddInternal(item, quantity);
+        Changed?.Invoke();
+        return true;
+    }
+
     public int Add(LootItemDefinition item, int quantity)
     {
         int added = AddInternal(item, quantity);

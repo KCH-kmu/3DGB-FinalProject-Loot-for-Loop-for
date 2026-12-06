@@ -98,6 +98,8 @@ public sealed class PlayerInventory : MonoBehaviour
         if (!alive) HandleDeath();
         if (IsOpen)
         {
+            if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame && view.IsTradeQuantityOpen)
+            { view.CloseTradeQuantity(); return; }
             if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame && view.IsContextMenuOpen)
             { view.CloseContextMenu(); return; }
             if (!alive || !player.InputEnabled || (viewingContainer && (!OpenContainer || !OpenContainer.CanOpen(player))) ||
@@ -169,130 +171,51 @@ public sealed class PlayerInventory : MonoBehaviour
 
         return true;
     }
-    public bool TryBuyItem( LootItemDefinition item, out string message)
+    public int MaxBuyQuantity(LootItemDefinition item)
     {
-        // 상점 이용 가능 여부
-        if (!IsShopOpen || !item)
-        {
-            message = "현재 구매할 수 없습니다.";
-            return false;
-        }
+        if (!IsShopOpen || !item || item.buyPrice <= 0 || ActiveShop.shopItems == null ||
+            System.Array.IndexOf(ActiveShop.shopItems, item) < 0) return 0;
+        return Mathf.Min(State.Money / item.buyPrice, Bag.AvailableSpace(item));
+    }
 
-        // 실제 판매 상품인지 확인
-        if (ActiveShop.shopItems == null ||
-            System.Array.IndexOf(
-                ActiveShop.shopItems, item) < 0)
-        {
-            message = "판매하지 않는 상품입니다.";
-            return false;
-        }
+    public int MaxSellQuantity(InventoryArea area, int slot)
+    {
+        if (!IsShopOpen || area != InventoryArea.Bag) return 0;
+        var stack = Bag.At(slot);
+        if (stack == null || !stack.item || stack.item.sellPrice <= 0) return 0;
+        return Mathf.Min(stack.quantity, (int.MaxValue - State.Money) / stack.item.sellPrice);
+    }
 
-        int price = item.buyPrice;
+    public bool TryBuyItem(LootItemDefinition item, out string message)
+        => TryBuyItem(item, 1, out message);
 
-        // 잘못된 가격 확인
-        if (price <= 0)
-        {
-            message = "잘못된 상품 가격입니다.";
-            return false;
-        }
-
-        // 소지금 확인
-        if (State.Money < price)
-        {
-            message = "소지금이 부족합니다.";
-            return false;
-        }
-
-        // 소지금 차감
-        if (!State.TrySpendMoney(price))
-        {
-            message = "결제에 실패했습니다.";
-            return false;
-        }
-
-        // 가방에 아이템 추가
-        int added = Bag.Add(item, 1);
-
-        // 가방 공간 부족 시 환불
-        if (added != 1)
-        {
-            State.AddMoney(price);
-
-            Refresh();
-
-            message = "가방 공간이 부족합니다.";
-            return false;
-        }
-
-        // 인벤토리 UI 갱신
-        Refresh();
-
-        message =
-            $"{item.displayName} 구매 완료 (-{price:N0} G)";
-
+    public bool TryBuyItem(LootItemDefinition item, int quantity, out string message)
+    {
+        if (quantity <= 0 || quantity > MaxBuyQuantity(item))
+        { message = "구매 불가: 상품, 소지금 또는 가방 공간을 확인하세요."; return false; }
+        int total = item.buyPrice * quantity;
+        if (!State.TrySpendMoney(total))
+        { message = "결제에 실패했습니다."; return false; }
+        if (!Bag.TryAddExact(item, quantity))
+        { State.AddMoney(total); Refresh(); message = "가방 공간이 부족합니다."; return false; }
+        Refresh(); SaveNow();
+        message = $"{GameplayLocalization.ItemName(item)} {quantity}개 구매 완료 (-{total:N0} G)";
         return true;
     }
-    public bool TrySellItem( InventoryArea area, int slot, out string message)
+
+    public bool TrySellItem(InventoryArea area, int slot, out string message)
+        => TrySellItem(area, slot, 1, out message);
+
+    public bool TrySellItem(InventoryArea area, int slot, int quantity, out string message)
     {
-        // 상점 이용 여부 확인
-        if (!IsShopOpen)
-        {
-            message = "상점 이용 중에만 판매할 수 있습니다.";
-            return false;
-        }
-
-        // 가방에 있는 아이템만 판매 가능
-        if (area != InventoryArea.Bag)
-        {
-            message = "가방에 있는 아이템만 판매할 수 있습니다.";
-            return false;
-        }
-
-        // 선택한 슬롯의 아이템 확인
-        LootStack stack = Bag.At(slot);
-
-        if (stack == null || !stack.item || stack.quantity <= 0)
-        {
-            message = "판매할 아이템이 없습니다.";
-            return false;
-        }
-
-        LootItemDefinition item = stack.item;
-
-        int price = item.sellPrice;
-
-        // 판매 가능 여부 확인
-        if (price <= 0)
-        {
-            message = "판매할 수 없는 아이템입니다.";
-            return false;
-        }
-
-        // 소지금 범위 초과 방지
-        if (State.Money > int.MaxValue - price)
-        {
-            message = "소지금 한도를 초과합니다.";
-            return false;
-        }
-
-        // 선택한 슬롯에서 아이템 1개 제거
-        int removed = Bag.Remove(slot, 1);
-
-        if (removed != 1)
-        {
-            message = "아이템 판매에 실패했습니다.";
-            return false;
-        }
-
-        // 판매 금액 지급
-        State.AddMoney(price);
-
-        // 인벤토리 갱신
-        Refresh();
-
-        message =
-            $"{item.displayName} 판매 완료 (+{price:N0} G)";
-
+        if (quantity <= 0 || quantity > MaxSellQuantity(area, slot))
+        { message = "판매 불가: 보유 수량 또는 판매 가격을 확인하세요."; return false; }
+        var item = Bag.At(slot).item;
+        int total = item.sellPrice * quantity;
+        Bag.Remove(slot, quantity);
+        State.AddMoney(total);
+        Refresh(); SaveNow();
+        message = $"{GameplayLocalization.ItemName(item)} {quantity}개 판매 완료 (+{total:N0} G)";
         return true;
     }
 

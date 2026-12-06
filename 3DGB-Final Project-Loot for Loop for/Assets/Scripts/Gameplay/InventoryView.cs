@@ -152,6 +152,7 @@ public sealed class InventoryView : MonoBehaviour
         // Above the modal in draw/raycast order, with a dedicated bottom band.
         BuildPocketHud();
         BuildContextMenu();
+        BuildTradeQuantity();
 
         ghost = Box(canvasRect, "DraggedItem", 0, 0, 64, 64, new Color(.12f, .19f, .23f, .9f));
         ghost.anchorMin = ghost.anchorMax = ghost.pivot = new Vector2(.5f, .5f);
@@ -296,16 +297,7 @@ public sealed class InventoryView : MonoBehaviour
                     270, 22, 76, 36,
                     () =>
                     {
-                        bool success = owner.TryBuyItem(
-                            product,
-                            out string message
-                        );
-
-                        shopStatus.text = message;
-
-                        shopStatus.color = success
-                            ? new Color(.4f, 1f, .6f)
-                            : new Color(1f, .35f, .35f);
+                        OpenTradeQuantity(product, false);
                     }
                 );
 
@@ -321,6 +313,93 @@ public sealed class InventoryView : MonoBehaviour
         shopStatus.text = row == 0
             ? "판매 상품이 없습니다."
             : "구매할 상품을 선택하세요.";
+    }
+
+    GameObject tradeLayer;
+    Text tradeTitle, tradeCount, tradeTotal, tradeBalance, tradeLimit;
+    Button tradeConfirm;
+    LootItemDefinition tradeItem;
+    LootStack tradeStack;
+    HideoutNpc tradeNpc;
+    bool tradeSelling;
+    int tradeSlot, tradeQuantity;
+    public bool IsTradeQuantityOpen => tradeLayer && tradeLayer.activeSelf;
+
+    void BuildTradeQuantity()
+    {
+        var layer = Box(canvasRect, "TradeQuantityLayer", 0, 0, 0, 0, new Color(0, 0, 0, .65f));
+        Stretch(layer); tradeLayer = layer.gameObject;
+        var panel = Box(layer, "TradeQuantityPanel", 0, 0, 440, 330, new Color(.055f, .073f, .09f, 1));
+        panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(.5f, .5f);
+        panel.anchoredPosition = Vector2.zero;
+        tradeTitle = Label(panel, "Title", "", 16, 12, 408, 42, 22, TextAnchor.MiddleCenter);
+        tradeLimit = Label(panel, "Limit", "", 16, 58, 408, 32, 16, TextAnchor.MiddleCenter);
+        ActionButton(panel, "Min", "MIN", 16, 104, 70, 42, () => SetTradeQuantity(1));
+        ActionButton(panel, "Minus", "-", 94, 104, 64, 42, () => SetTradeQuantity(tradeQuantity - 1));
+        tradeCount = Label(panel, "Count", "", 164, 104, 112, 42, 24, TextAnchor.MiddleCenter);
+        ActionButton(panel, "Plus", "+", 282, 104, 64, 42, () => SetTradeQuantity(tradeQuantity < int.MaxValue ? tradeQuantity + 1 : tradeQuantity));
+        ActionButton(panel, "Max", "MAX", 354, 104, 70, 42, () => SetTradeQuantity(TradeMaximum()));
+        tradeTotal = Label(panel, "Total", "", 20, 162, 400, 40, 20);
+        tradeBalance = Label(panel, "Balance", "", 20, 206, 400, 36, 17);
+        tradeConfirm = ActionButton(panel, "Confirm", "거래 확정", 16, 266, 200, 44, ConfirmTrade);
+        ActionButton(panel, "Cancel", "취소 [ESC]", 224, 266, 200, 44, CloseTradeQuantity);
+        tradeLayer.SetActive(false);
+    }
+
+    void OpenTradeQuantity(LootItemDefinition item, bool selling)
+    {
+        if (!owner.IsShopOpen || IsDragging || !item) return;
+        CloseContextMenu();
+        tradeItem = item; tradeSelling = selling; tradeNpc = owner.ActiveShop;
+        tradeSlot = selectedSlot; tradeStack = selling ? owner.Bag.At(tradeSlot) : null;
+        tradeQuantity = 1;
+        tradeLayer.SetActive(true); tradeLayer.transform.SetAsLastSibling();
+        UpdateTradeQuantity();
+    }
+
+    int TradeMaximum()
+    {
+        if (!owner.IsShopOpen || owner.ActiveShop != tradeNpc || !tradeItem) return 0;
+        if (!tradeSelling) return owner.MaxBuyQuantity(tradeItem);
+        if (tradeStack == null || owner.Bag.At(tradeSlot) != tradeStack || tradeStack.item != tradeItem) return 0;
+        return owner.MaxSellQuantity(InventoryArea.Bag, tradeSlot);
+    }
+
+    void SetTradeQuantity(int quantity)
+    {
+        tradeQuantity = quantity; UpdateTradeQuantity();
+    }
+
+    void UpdateTradeQuantity()
+    {
+        int max = TradeMaximum();
+        tradeQuantity = max == 0 ? 0 : Mathf.Clamp(tradeQuantity, 1, max);
+        int price = tradeItem ? (tradeSelling ? tradeItem.sellPrice : tradeItem.buyPrice) : 0;
+        long total = (long)price * tradeQuantity;
+        tradeTitle.text = GameplayLocalization.ItemName(tradeItem) + (tradeSelling ? " 판매" : " 구매");
+        tradeLimit.text = $"개당 {price:N0} G / 최대 {max:N0}개";
+        tradeCount.text = tradeQuantity.ToString("N0");
+        tradeTotal.text = $"총 거래 금액: {total:N0} G";
+        tradeBalance.text = $"거래 후 소지금: {owner.State.Money + (tradeSelling ? total : -total):N0} G";
+        tradeConfirm.interactable = tradeQuantity > 0 && tradeQuantity <= max;
+    }
+
+    public void CloseTradeQuantity()
+    {
+        if (tradeLayer) tradeLayer.SetActive(false);
+        tradeItem = null; tradeStack = null; tradeNpc = null;
+    }
+
+    void ConfirmTrade()
+    {
+        if (!IsTradeQuantityOpen || tradeQuantity <= 0 || tradeQuantity > TradeMaximum()) return;
+        string message;
+        bool success = tradeSelling
+            ? owner.TrySellItem(InventoryArea.Bag, tradeSlot, tradeQuantity, out message)
+            : owner.TryBuyItem(tradeItem, tradeQuantity, out message);
+        shopStatus.text = message;
+        shopStatus.color = success ? Accent : new Color(1, .35f, .35f);
+        if (success) CloseTradeQuantity(); else UpdateTradeQuantity();
     }
 
     void BuildEquipment(RectTransform personal)
@@ -548,14 +627,9 @@ public sealed class InventoryView : MonoBehaviour
         sell = ActionButton(details, "SellSelected", "판매하기", 14, 348, 352, 36, () =>
         {
             if (IsDragging) return;
-            bool success = owner.TrySellItem(selectedArea, selectedSlot, out string message);
-            if (shopStatus != null)
-            {
-                shopStatus.text = message;
-                shopStatus.color = success
-                ? new Color(.4f, 1f, .6f)
-                : new Color(1f, .35f, .35f);
-            }
+            var stack = owner.Bag.At(selectedSlot);
+            if (selectedArea == InventoryArea.Bag && stack != null)
+                OpenTradeQuantity(stack.item, true);
         }
         );
         sellButtonText = sell.GetComponentInChildren<Text>();
@@ -588,6 +662,7 @@ public sealed class InventoryView : MonoBehaviour
         }
         if (personalPanel.rect.size != lastPanelSize || owner.Pockets.Capacity != lastPocketCapacity) LayoutStorage();
         if (owner.IsOpen) UpdateVitals();
+        if (IsTradeQuantityOpen) UpdateTradeQuantity();
         RefreshHud();
     }
     void UpdateVitals()
@@ -651,7 +726,7 @@ public sealed class InventoryView : MonoBehaviour
         Refresh(); portrait.Show(owner.transform);
         RefreshShop();
     }
-    public void Hide() { inspectedStack = null; CloseContextMenu(); CancelDrag(); modal.SetActive(false); portrait.Release(); }
+    public void Hide() { CloseTradeQuantity(); inspectedStack = null; CloseContextMenu(); CancelDrag(); modal.SetActive(false); portrait.Release(); }
     void OnDisable() { if (ghost) CancelDrag(); if (portrait) portrait.Release(); }
     public void SetStatus(string key, params object[] arguments)
     {
