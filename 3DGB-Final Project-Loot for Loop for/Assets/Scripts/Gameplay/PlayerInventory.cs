@@ -182,7 +182,7 @@ public sealed class PlayerInventory : MonoBehaviour
     {
         if (!IsShopOpen || area != InventoryArea.Bag) return 0;
         var stack = Bag.At(slot);
-        if (stack == null || !stack.item || stack.item.sellPrice <= 0) return 0;
+        if (stack == null || !ActiveShop.AcceptsItem(stack.item)) return 0;
         return Mathf.Min(stack.quantity, (int.MaxValue - State.Money) / stack.item.sellPrice);
     }
 
@@ -208,6 +208,9 @@ public sealed class PlayerInventory : MonoBehaviour
 
     public bool TrySellItem(InventoryArea area, int slot, int quantity, out string message)
     {
+        if (IsShopOpen && area == InventoryArea.Bag && Bag.At(slot) != null &&
+            !ActiveShop.AcceptsItem(Bag.At(slot).item))
+        { message = "이 상점에서는 매입하지 않는 품목입니다."; return false; }
         if (quantity <= 0 || quantity > MaxSellQuantity(area, slot))
         { message = "판매 불가: 보유 수량 또는 판매 가격을 확인하세요."; return false; }
         var item = Bag.At(slot).item;

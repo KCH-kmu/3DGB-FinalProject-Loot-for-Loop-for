@@ -13,6 +13,23 @@ public sealed class HideoutNpc : MonoBehaviour
 
     public LootItemDefinition[] shopItems;
 
+    [Header("Buyback Settings")]
+    public bool buyAllItems = true;
+    public string[] acceptedCategories;
+    public LootItemDefinition[] acceptedItems;
+
+    public bool AcceptsItem(LootItemDefinition item)
+    {
+        if (!hasShop || !item || item.sellPrice <= 0) return false;
+        if (buyAllItems) return true;
+        if (acceptedItems != null && System.Array.IndexOf(acceptedItems, item) >= 0) return true;
+        if (acceptedCategories != null && !string.IsNullOrWhiteSpace(item.category))
+            foreach (string category in acceptedCategories)
+                if (!string.IsNullOrWhiteSpace(category) && string.Equals(category.Trim(), item.category.Trim(), System.StringComparison.OrdinalIgnoreCase))
+                    return true;
+        return false;
+    }
+
     [TextArea(2, 5)] public string[] dialogue;
     public Transform interactionPoint;
     public Color accent = Color.white;

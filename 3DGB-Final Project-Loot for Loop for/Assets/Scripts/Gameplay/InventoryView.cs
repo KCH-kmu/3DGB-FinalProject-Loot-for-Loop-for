@@ -822,12 +822,13 @@ public sealed class InventoryView : MonoBehaviour
         detailSymbol.text = stack.item.icon ? "" : stack.item.symbol; detailSymbol.color = stack.item.color;
         bool showSell = owner.IsShopOpen && selectedArea == InventoryArea.Bag;
         sell.gameObject.SetActive(showSell);
-        sell.interactable = showSell && stack.item.sellPrice > 0 && !IsDragging;
+        bool accepted = showSell && owner.ActiveShop.AcceptsItem(stack.item);
+        sell.interactable = accepted && owner.MaxSellQuantity(selectedArea, selectedSlot) > 0 && !IsDragging;
         if (sellButtonText != null)
         {
-            sellButtonText.text = stack.item.sellPrice > 0
-        ? $"판매하기 (+{stack.item.sellPrice:N0} G)"
-        : "판매 불가";
+            sellButtonText.text = !accepted ? "이 상점에서는 매입하지 않는 품목입니다."
+                : owner.MaxSellQuantity(selectedArea, selectedSlot) == 0 ? "판매 불가: 소지금 한도"
+                : $"판매하기 (+{stack.item.sellPrice:N0} G)";
         }
     }
     public void QuickEquip(InventoryArea area, int slot)
