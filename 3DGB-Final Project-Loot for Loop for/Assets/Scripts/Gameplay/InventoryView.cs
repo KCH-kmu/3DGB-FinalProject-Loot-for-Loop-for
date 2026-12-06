@@ -26,7 +26,14 @@ public sealed class InventoryView : MonoBehaviour
     Text moneyText;
     Image weaponIcon, armorIcon, backpackIcon, detailIcon, ghostIcon;
     Text armorSymbol, backpackSymbol;
-    Text shopTitle, shopStatus;
+    Text shopTitle, shopStatus, restockText;
+    readonly List<ShopRow> shopRows = new List<ShopRow>();
+    sealed class ShopRow
+    {
+        public LootItemDefinition item;
+        public Text stock, buttonText;
+        public Button button;
+    }
     Text sellButtonText;
     RectTransform ghost, canvasRect, storageContent, bagGrid, secureSection, pocketHud;
     RectTransform personalPanel, pocketViewport, pocketContent, bagViewport, containerContent;
@@ -198,7 +205,7 @@ public sealed class InventoryView : MonoBehaviour
         viewport.anchorMin = Vector2.zero;
         viewport.anchorMax = Vector2.one;
 
-        viewport.offsetMin = new Vector2(18, 72);
+        viewport.offsetMin = new Vector2(18, 96);
         viewport.offsetMax = new Vector2(-18, -60);
 
         shopStatus = Label(
@@ -212,6 +219,8 @@ public sealed class InventoryView : MonoBehaviour
         Bottom(shopStatus.rectTransform, 0, 18);
 
         shopStatus.color = Accent;
+        restockText = Label(panel, "RestockTime", "", 0, 0, 364, 24, 14, TextAnchor.MiddleCenter);
+        Bottom(restockText.rectTransform, 0, 62);
 
         shopPanel.SetActive(false);
     }
@@ -229,6 +238,7 @@ public sealed class InventoryView : MonoBehaviour
 
         shopTitle.text = GameplayLocalization.Text("npc." + npc.npcId + ".role");
 
+        shopRows.Clear();
         foreach (Transform child in shopContent)
         {
             child.gameObject.SetActive(false);
@@ -287,10 +297,11 @@ public sealed class InventoryView : MonoBehaviour
                     itemRow,
                     "ItemPrice",
                     $"{product.buyPrice:N0} G",
-                    84, 40, 170, 28, 15
+                    84, 34, 170, 22, 15
                 ).color = new Color(1f, .85f, .35f);
 
-                ActionButton(
+                var stockLabel = Label(itemRow, "Stock", "", 84, 56, 180, 20, 13);
+                var buyButton = ActionButton(
                     itemRow,
                     "BuyButton",
                     "구매",
@@ -301,6 +312,7 @@ public sealed class InventoryView : MonoBehaviour
                     }
                 );
 
+                shopRows.Add(new ShopRow { item = product, stock = stockLabel, button = buyButton, buttonText = buyButton.GetComponentInChildren<Text>() });
                 row++;
             }
         }
@@ -313,6 +325,24 @@ public sealed class InventoryView : MonoBehaviour
         shopStatus.text = row == 0
             ? "판매 상품이 없습니다."
             : "구매할 상품을 선택하세요.";
+        UpdateShopStock();
+    }
+
+    void UpdateShopStock()
+    {
+        if (!owner.IsShopOpen || !shopPanel.activeSelf) return;
+        var npc = owner.ActiveShop;
+        foreach (var row in shopRows)
+        {
+            int limit = npc.StockLimit(row.item);
+            int available = ShopStockState.Available(npc, row.item);
+            row.stock.text = limit < 0 ? "재고: 무제한" : $"재고: {available:N0} / {limit:N0}";
+            row.stock.color = available == 0 ? new Color(1, .35f, .35f) : Muted;
+            row.button.interactable = available > 0 && row.item.buyPrice > 0;
+            row.buttonText.text = available == 0 ? "품절" : "구매";
+        }
+        int seconds = ShopStockState.SecondsRemaining(npc);
+        restockText.text = $"다음 재입고: {seconds / 60:00}:{seconds % 60:00}";
     }
 
     GameObject tradeLayer;
@@ -662,6 +692,7 @@ public sealed class InventoryView : MonoBehaviour
         }
         if (personalPanel.rect.size != lastPanelSize || owner.Pockets.Capacity != lastPocketCapacity) LayoutStorage();
         if (owner.IsOpen) UpdateVitals();
+        if (owner.IsShopOpen) UpdateShopStock();
         if (IsTradeQuantityOpen) UpdateTradeQuantity();
         RefreshHud();
     }

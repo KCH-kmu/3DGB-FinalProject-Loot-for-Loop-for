@@ -175,7 +175,7 @@ public sealed class PlayerInventory : MonoBehaviour
     {
         if (!IsShopOpen || !item || item.buyPrice <= 0 || ActiveShop.shopItems == null ||
             System.Array.IndexOf(ActiveShop.shopItems, item) < 0) return 0;
-        return Mathf.Min(State.Money / item.buyPrice, Bag.AvailableSpace(item));
+        return Mathf.Min(State.Money / item.buyPrice, Bag.AvailableSpace(item), ShopStockState.Available(ActiveShop, item));
     }
 
     public int MaxSellQuantity(InventoryArea area, int slot)
@@ -191,13 +191,18 @@ public sealed class PlayerInventory : MonoBehaviour
 
     public bool TryBuyItem(LootItemDefinition item, int quantity, out string message)
     {
+        if (IsShopOpen && item && quantity > ShopStockState.Available(ActiveShop, item))
+        { message = "상품 재고가 부족합니다."; return false; }
         if (quantity <= 0 || quantity > MaxBuyQuantity(item))
         { message = "구매 불가: 상품, 소지금 또는 가방 공간을 확인하세요."; return false; }
         int total = item.buyPrice * quantity;
         if (!State.TrySpendMoney(total))
         { message = "결제에 실패했습니다."; return false; }
+        var npc = ActiveShop;
+        if (!ShopStockState.TryTake(npc, item, quantity))
+        { State.AddMoney(total); message = "상품 재고가 부족합니다."; return false; }
         if (!Bag.TryAddExact(item, quantity))
-        { State.AddMoney(total); Refresh(); message = "가방 공간이 부족합니다."; return false; }
+        { ShopStockState.Return(npc, item, quantity); State.AddMoney(total); Refresh(); message = "가방 공간이 부족합니다."; return false; }
         Refresh(); SaveNow();
         message = $"{GameplayLocalization.ItemName(item)} {quantity}개 구매 완료 (-{total:N0} G)";
         return true;

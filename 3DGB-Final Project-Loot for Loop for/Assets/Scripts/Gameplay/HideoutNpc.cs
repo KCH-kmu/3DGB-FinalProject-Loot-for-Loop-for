@@ -13,6 +13,20 @@ public sealed class HideoutNpc : MonoBehaviour
 
     public LootItemDefinition[] shopItems;
 
+    [Header("Stock Settings")]
+    [Min(0)] public int defaultMaxStock = 10;
+    [Min(1)] public float restockSeconds = 300f;
+    public ShopStockOverride[] stockOverrides;
+
+    public int StockLimit(LootItemDefinition item)
+    {
+        if (stockOverrides != null)
+            foreach (var entry in stockOverrides)
+                if (entry != null && entry.item == item)
+                    return entry.unlimited ? -1 : Mathf.Max(0, entry.maxStock);
+        return Mathf.Max(0, defaultMaxStock);
+    }
+
     [Header("Buyback Settings")]
     public bool buyAllItems = true;
     public string[] acceptedCategories;
@@ -41,6 +55,7 @@ public sealed class HideoutNpc : MonoBehaviour
     void Start()
     {
         SetLevel(startingLevel);
+        if (hasShop) ShopStockState.Initialize(this);
         var plate = transform.Find("NameplateText/Label");
         // Existing stations place the nameplate beneath the counter.
         if (plate) nameplate = plate.GetComponent<Text>();
