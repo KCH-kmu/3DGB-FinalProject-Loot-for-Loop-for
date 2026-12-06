@@ -128,7 +128,7 @@ public static class InventoryValidation
                     moved = crate.Contents.Stacks[0].quantity;
                     ExecuteEvents.Execute(button.gameObject, pointer, ExecuteEvents.pointerClickHandler);
                     Require(inventory.Bag.Stacks.Count == 0, "Single click selects without moving items.");
-                    ExecuteEvents.Execute(GameObject.Find("TransferSelected"), pointer, ExecuteEvents.pointerClickHandler);
+                    inventory.GetComponent<InventoryView>().Quick(InventoryArea.Container, 0);
                     Require(inventory.Bag.Stacks.Sum(s => s.quantity) == moved, "Selected item action transfers stack into bag.");
                     Require(crate.Contents.Stacks.Sum(s => s.quantity) + moved == expected, "Click removes same quantity from container.");
                     GridInventoryValidation.OpenContainer(inventory, crate);
@@ -155,10 +155,10 @@ public static class InventoryValidation
                     InputSystem.QueueStateEvent(Keyboard.current, new KeyboardState());
                     break;
                 case 6:
-                    InputSystem.QueueStateEvent(Keyboard.current, new KeyboardState(Key.I));
+                    InputSystem.QueueStateEvent(Keyboard.current, new KeyboardState(Key.Tab));
                     break;
                 case 7:
-                    Require(inventory.IsOpen && !inventory.OpenContainer, "I opens backpack independently.");
+                    Require(inventory.IsOpen && !inventory.OpenContainer, "Tab opens backpack independently.");
                     InputSystem.QueueStateEvent(Keyboard.current, new KeyboardState());
                     inventory.Close();
                     Require(inventory.Open(crate) && crate.Contents.Stacks.Count == 0, "Empty container reopens without refilling.");
@@ -213,7 +213,14 @@ public static class InventoryValidation
     static int ExpectedContainers()
     {
         var spawner = Object.FindAnyObjectByType<RaidLootSpawner>();
-        return Mathf.RoundToInt(spawner.Candidates.Count * spawner.ContainerFraction);
+        int quota = Mathf.RoundToInt(spawner.Candidates.Count * spawner.ContainerFraction);
+        Require(spawner.ActiveCount == quota && spawner.Candidates.Count(c => c && c.gameObject.activeInHierarchy) == quota,
+            "Random container candidates maintain their own quota.");
+        var route = Object.FindAnyObjectByType<RaidRouteDirector>();
+        Require(route && route.EntrySupply && route.EntrySupply.gameObject.activeInHierarchy,
+            "Selected entry has its additional supply container.");
+        ContainerLootValidation.ActiveRaid();
+        return quota + 1;
     }
 
     static void Teleport(Vector3 position, Quaternion rotation)

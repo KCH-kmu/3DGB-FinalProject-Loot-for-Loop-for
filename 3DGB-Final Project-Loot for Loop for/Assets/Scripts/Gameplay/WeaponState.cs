@@ -47,8 +47,10 @@ public sealed class WeaponState
         if (BurstRemaining > 0) nextShot = Math.Max(nextShot, now + Definition.burstCooldown);
         BurstRemaining = 0; IsReloading = false;
     }
-    public bool Tick(float now, bool pressed, bool held, bool reload)
+    public bool Tick(float now, bool pressed, bool held, bool reload, bool consumeAmmunition = true)
     {
+        // Hideout practice never spends reserve ammo, even if reload was requested.
+        if (!consumeAmmunition) { IsReloading = false; reload = false; }
         if (IsReloading && now >= ReloadDue)
         {
             int amount = Definition.kind == WeaponKind.Shotgun ? 1 : Definition.Capacity - Loaded;
@@ -66,12 +68,13 @@ public sealed class WeaponState
         if (IsReloading) return false;
         if (reload && StartReload(now)) return false;
         if (now < nextShot) return false;
-        if (Definition.kind == WeaponKind.Rifle && pressed && BurstRemaining == 0 && Loaded > 0)
-            BurstRemaining = Math.Min(3, Loaded);
+        if (Definition.kind == WeaponKind.Rifle && pressed && BurstRemaining == 0 && (Loaded > 0 || !consumeAmmunition))
+            BurstRemaining = consumeAmmunition ? Math.Min(3, Loaded) : 3;
         bool wantsShot = Definition.kind == WeaponKind.Rifle ? BurstRemaining > 0 :
             Definition.kind == WeaponKind.SubmachineGun ? held : pressed;
-        if (!wantsShot || Loaded <= 0) { if (Loaded == 0) BurstRemaining = 0; return false; }
-        Loaded--; TotalShots++; LastShotTime = now;
+        if (!wantsShot || (consumeAmmunition && Loaded <= 0)) { if (consumeAmmunition && Loaded == 0) BurstRemaining = 0; return false; }
+        if (consumeAmmunition) Loaded--;
+        TotalShots++; LastShotTime = now;
         if (BurstRemaining > 0) BurstRemaining--;
         nextShot = now + Math.Max(.02f, Definition.shotInterval);
         if (Definition.kind == WeaponKind.Rifle && BurstRemaining == 0)

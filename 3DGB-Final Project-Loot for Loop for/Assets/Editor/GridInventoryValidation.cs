@@ -59,10 +59,26 @@ public static class GridInventoryValidation
     }
 
     static GameObject Cell(bool bag, int slot) => GameObject.Find((bag ? "BagSlot_" : "LootSlot_") + slot);
-    static PointerEventData Pointer(GameObject target) => new PointerEventData(EventSystem.current) {
-        position = RectTransformUtility.WorldToScreenPoint(null, target.transform.position + new Vector3(40, -40, 0)),
-        button = PointerEventData.InputButton.Left
-    };
+    static PointerEventData Pointer(GameObject target)
+    {
+        // Storage is scrollable: expose the requested cell before sending pointer events.
+        Canvas.ForceUpdateCanvases();
+        var rect = target.GetComponent<RectTransform>();
+        var scroll = target.GetComponentInParent<ScrollRect>();
+        if (scroll && scroll.content.rect.height > scroll.viewport.rect.height)
+        {
+            var center = scroll.viewport.InverseTransformPoint(rect.TransformPoint(rect.rect.center));
+            float half = rect.rect.height * .5f;
+            float adjustment = center.y < scroll.viewport.rect.yMin + half ? scroll.viewport.rect.yMin + half - center.y :
+                center.y > scroll.viewport.rect.yMax - half ? scroll.viewport.rect.yMax - half - center.y : 0;
+            scroll.content.anchoredPosition += Vector2.up * adjustment;
+            Canvas.ForceUpdateCanvases();
+        }
+        return new PointerEventData(EventSystem.current) {
+            position = RectTransformUtility.WorldToScreenPoint(null, rect.TransformPoint(rect.rect.center)),
+            button = PointerEventData.InputButton.Left
+        };
+    }
     static void Drag(GameObject source, GameObject target)
     {
         var pointer = Pointer(source);
@@ -72,7 +88,8 @@ public static class GridInventoryValidation
         ExecuteEvents.Execute(source, pointer, ExecuteEvents.dragHandler);
         var hits = new System.Collections.Generic.List<RaycastResult>();
         EventSystem.current.RaycastAll(pointer, hits);
-        Require(hits.Count > 0 && hits[0].gameObject == target, "Ghost does not block the drop target");
+        Require(hits.Count > 0 && hits[0].gameObject == target, "Drop target " + target.name + " is unobstructed; actual=" +
+            (hits.Count > 0 ? hits[0].gameObject.name : "none"));
         ExecuteEvents.Execute(target, pointer, ExecuteEvents.dropHandler);
         ExecuteEvents.Execute(source, pointer, ExecuteEvents.endDragHandler);
     }
@@ -92,7 +109,9 @@ public static class GridInventoryValidation
         {
             pointer.button = PointerEventData.InputButton.Right;
             ExecuteEvents.Execute(source, pointer, ExecuteEvents.pointerClickHandler);
-            Require(bag.At(0) != null && bag.At(15).quantity == quantity - quantity / 2, "Right click splits");
+            Require(inventory.GetComponent<InventoryView>().IsContextMenuOpen && bag.At(0) == null, "Right click opens menu without splitting");
+            GameObject.Find("ContextSplit").GetComponent<Button>().onClick.Invoke();
+            Require(bag.At(0) != null && bag.At(15).quantity == quantity - quantity / 2, "Context menu splits");
             Drag(Cell(true, 0), Cell(true, 15));
             Require(bag.At(0) == null && stack.quantity == quantity, "Drag merges split stack");
         }

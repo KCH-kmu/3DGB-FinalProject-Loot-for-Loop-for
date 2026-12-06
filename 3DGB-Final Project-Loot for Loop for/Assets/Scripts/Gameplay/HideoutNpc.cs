@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public sealed class HideoutNpc : MonoBehaviour
 {
@@ -18,7 +19,29 @@ public sealed class HideoutNpc : MonoBehaviour
     public InventoryUpgrade inventoryUpgrade;
     [Min(1)] public int startingLevel = 1;
     public int Level => HideoutProgression.Level(npcId);
-    void Start() => SetLevel(startingLevel);
+    Text nameplate;
+    int localeRevision = -1;
+    void Start()
+    {
+        SetLevel(startingLevel);
+        var plate = transform.Find("NameplateText/Label");
+        // Existing stations place the nameplate beneath the counter.
+        if (plate) nameplate = plate.GetComponent<Text>();
+        if (!nameplate) nameplate = GetComponentInChildren<Text>(true);
+        if (nameplate)
+        {
+            nameplate.resizeTextForBestFit = true;
+            nameplate.resizeTextMinSize = 14; nameplate.resizeTextMaxSize = 26;
+        }
+        RefreshNameplate();
+    }
+    void Update() => RefreshNameplate();
+    void RefreshNameplate()
+    {
+        if (!nameplate || localeRevision == GameplayLocalization.Revision) return;
+        localeRevision = GameplayLocalization.Revision;
+        nameplate.text = GameplayLocalization.Text("npc.sign", GameplayLocalization.Text("npc." + npcId + ".role"), GameplayLocalization.Text("npc." + npcId + ".name"));
+    }
     public void SetLevel(int level) => HideoutProgression.SetLevel(npcId, inventoryUpgrade, level);
     public const float InteractionRange = 1.65f;
 

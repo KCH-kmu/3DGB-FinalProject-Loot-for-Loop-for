@@ -11,6 +11,7 @@ public sealed class HideoutDialogueView : MonoBehaviour
     Text title, body, next, progress, prompt;
     Image stripe;
     GameObject shopButton;
+    int localeRevision = -1;
     public bool WindowVisible => window && window.activeSelf;
 
     public void Initialize(HideoutDialogue dialogue, Font dialogueFont)
@@ -39,7 +40,6 @@ public sealed class HideoutDialogueView : MonoBehaviour
         progress = Label(card, "Page", 28, 198, 470, 32, 15);
         Button(card, "CloseDialogue", "닫기 [ESC]", 690, 20, 142, 36, owner.Close);
         next = Button(card, "NextDialogue", "다음 [E]", 654, 190, 178, 42, owner.Advance);
-        //newxt = Button
         var tradeText = Button( card, "OpenShop","거래하기", 460, 190, 178, 42, owner.OpenShop);
 
         shopButton = tradeText.transform.parent.gameObject;
@@ -50,19 +50,24 @@ public sealed class HideoutDialogueView : MonoBehaviour
     public void Show(HideoutNpc npc, int page)
     {
         hint.SetActive(false); window.SetActive(true);
-        title.text = npc.displayName + "  /  " + npc.roleName;
+        title.text = GameplayLocalization.Text("dialogue.speaker", GameplayLocalization.Text("npc." + npc.npcId + ".name"), GameplayLocalization.Text("npc." + npc.npcId + ".role"));
         stripe.color = npc.accent; title.color = npc.accent;
-        body.text = npc.dialogue != null && page < npc.dialogue.Length ? npc.dialogue[page] : "반가워요.";
+        body.text = npc.dialogue != null && page < npc.dialogue.Length ? GameplayLocalization.Text("npc." + npc.npcId + ".line." + page) : GameplayLocalization.Text("dialogue.greeting");
         int count = Mathf.Max(1, npc.dialogue == null ? 0 : npc.dialogue.Length);
-        progress.text = "하이드아웃 주민   ·   " + (page + 1) + " / " + count;
-        next.text = page + 1 < count ? "다음 [E]" : "대화 마치기 [E]";
+        progress.text = GameplayLocalization.Text("dialogue.page", page + 1, count);
+        next.text = GameplayLocalization.Text(page + 1 < count ? "dialogue.next" : "dialogue.finish");
         shopButton.SetActive(npc.hasShop);
+    }
+    void Update()
+    {
+        if (localeRevision == GameplayLocalization.Revision) return;
+        localeRevision = GameplayLocalization.Revision;
+        if (owner && owner.IsOpen) Show(owner.CurrentNpc, owner.Page);
     }
     public void Hide() { window.SetActive(false); hint.SetActive(false); }
     public void SetPrompt(HideoutNpc npc)
     {
-        hint.SetActive(npc && !owner.IsOpen);
-        if (npc) prompt.text = "[E] 대화: " + npc.displayName + "  ·  " + npc.roleName;
+        hint.SetActive(false);
     }
 
     RectTransform Panel(Transform parent, string name, float width, float height, float bottom)
@@ -78,6 +83,7 @@ public sealed class HideoutDialogueView : MonoBehaviour
         Place(go.GetComponent<RectTransform>(), x, y, width, height);
         var text = go.GetComponent<Text>(); text.font = font; text.fontSize = size; text.color = new Color(.94f, .93f, .86f);
         text.alignment = TextAnchor.MiddleLeft; text.raycastTarget = false;
+        text.resizeTextForBestFit = true; text.resizeTextMinSize = 14; text.resizeTextMaxSize = size;
         return text;
     }
     Text Button(Transform parent, string name, string caption, float x, float y, float width, float height, UnityEngine.Events.UnityAction action)

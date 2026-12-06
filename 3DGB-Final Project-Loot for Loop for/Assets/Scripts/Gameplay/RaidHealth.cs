@@ -7,6 +7,7 @@ public class RaidHealth : MonoBehaviour
     [Min(1)] public int maxHealth = 100;
     float hurtUntil;
     bool returning;
+    GUIStyle messageStyle, buttonStyle;
 
     public void Heal(int amount) { if (health > 0 && amount > 0) health = Mathf.Min(maxHealth, health + amount); }
     public void Damage(int amount)
@@ -34,8 +35,13 @@ public class RaidHealth : MonoBehaviour
         var inventory = GetComponent<PlayerInventory>();
         if (!inventory || !inventory.IsOpen)
         {
-            GUI.Box(new Rect(16, 80, 220, 45), health > 0 ? "HP: " + health : "Defeated - secure items kept");
-            if (health <= 0 && GUI.Button(new Rect(16, 132, 220, 40), returning ? "Returning..." : "Return to Hideout")) ReturnToHideout();
+            if (health <= 0)
+            {
+                if (messageStyle == null) messageStyle = GameplayLocalization.MessageStyle(GUI.skin.box);
+                if (buttonStyle == null) buttonStyle = GameplayLocalization.MessageStyle(GUI.skin.button);
+                GUI.Box(new Rect(16, 80, 420, 60), GameplayLocalization.Text("death.defeated"), messageStyle);
+                if (GUI.Button(new Rect(16, 148, 420, 44), GameplayLocalization.Text(returning ? "loading.returning" : "death.return"), buttonStyle)) ReturnToHideout();
+            }
         }
         if (Time.time < hurtUntil)
         {

@@ -43,6 +43,13 @@ public sealed class PlayerInventoryState
     }
 
 
+    internal static PlayerInventoryState Restore(LootItemDefinition backpack, LootItemDefinition armor, LootStack weapon, int pockets, int secure)
+    {
+        var result = new PlayerInventoryState(backpack) { Armor = armor, Weapon = weapon };
+        result.Pockets.TryResize(pockets); result.Secure.TryResize(secure);
+        return result;
+    }
+
     public PlayerInventoryState(LootItemDefinition starterBackpack, LootItemDefinition starterWeapon = null)
     {
         Backpack = starterBackpack && starterBackpack.equipment == InventoryEquipment.Backpack ? starterBackpack : null;

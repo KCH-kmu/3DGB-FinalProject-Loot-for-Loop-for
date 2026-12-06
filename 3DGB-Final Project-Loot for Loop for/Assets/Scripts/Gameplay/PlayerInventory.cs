@@ -7,8 +7,32 @@ using UnityEngine.InputSystem;
 public sealed class PlayerInventory : MonoBehaviour
 {
     static PlayerInventoryState session;
-    public PlayerInventoryState State => session ?? (session = new PlayerInventoryState(
-        Resources.Load<LootItemDefinition>("StarterBackpack"), Resources.Load<WeaponCatalog>("WeaponCatalog")?.startingWeapon));
+    static InventorySaveStore saveStore;
+    public static string SavePath
+    {
+        get
+        {
+#if LFL_BUILD_QA
+            if (!string.IsNullOrEmpty(InventoryBuildProbe.SaveOverride)) return InventoryBuildProbe.SaveOverride;
+#endif
+#if UNITY_EDITOR
+            string testPath = UnityEditor.SessionState.GetString("InventorySave.TestPath", "");
+            if (!string.IsNullOrEmpty(testPath)) return testPath;
+#endif
+            return System.IO.Path.Combine(Application.persistentDataPath, Application.isEditor ? "inventory-editor.json" : "inventory.json");
+        }
+    }
+    public PlayerInventoryState State
+    {
+        get
+        {
+            if (session != null) return session;
+            saveStore = new InventorySaveStore(SavePath);
+            session = saveStore.Load(ItemCatalog.Load()) ?? new PlayerInventoryState(
+                Resources.Load<LootItemDefinition>("StarterBackpack"), Resources.Load<WeaponCatalog>("WeaponCatalog")?.startingWeapon);
+            return session;
+        }
+    }
     public LootInventory Bag => State.Bag;
     public LootInventory Pockets => State.Pockets;
     public LootInventory Secure => State.Secure;
@@ -28,11 +52,23 @@ public sealed class PlayerInventory : MonoBehaviour
     bool viewingContainer;
     HideoutDialogue dialogue;
     bool handledDeath;
+    float nextSave;
     static readonly Key[] pocketKeys = { Key.Digit1, Key.Digit2, Key.Digit3, Key.Digit4, Key.Digit5,
         Key.Digit6, Key.Digit7, Key.Digit8, Key.Digit9, Key.Digit0 };
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    static void ResetSession() => session = null;
+    static void ResetSession() { session = null; saveStore = null; }
+
+    // LateUpdate runs after inventory transfers, equipment exchanges and weapon reload ticks.
+    void LateUpdate()
+    {
+        if (Time.unscaledTime < nextSave) return;
+        nextSave = Time.unscaledTime + 1f;
+        SaveNow();
+    }
+    public bool SaveNow() => session != null && saveStore != null && saveStore.Save(session, ItemCatalog.Load());
+    void OnApplicationPause(bool paused) { if (paused) SaveNow(); }
+    void OnApplicationQuit() => SaveNow();
 
     void Start()
     {
@@ -62,15 +98,17 @@ public sealed class PlayerInventory : MonoBehaviour
         if (!alive) HandleDeath();
         if (IsOpen)
         {
+            if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame && view.IsContextMenuOpen)
+            { view.CloseContextMenu(); return; }
             if (!alive || !player.InputEnabled || (viewingContainer && (!OpenContainer || !OpenContainer.CanOpen(player))) ||
                 (keyboard != null && (keyboard.escapeKey.wasPressedThisFrame ||
-                 keyboard.iKey.wasPressedThisFrame || keyboard.eKey.wasPressedThisFrame))) Close();
+                 keyboard.tabKey.wasPressedThisFrame || keyboard.eKey.wasPressedThisFrame))) Close();
             return;
         }
         var nearest = alive && player.InputEnabled ? NearestContainer() : null;
         view.SetPrompt(nearest, alive && player.InputEnabled && (!dialogue || !dialogue.NearbyNpc));
         if (!alive || !player.InputEnabled || keyboard == null || closedFrame == Time.frameCount) return;
-        if (keyboard.iKey.wasPressedThisFrame) Open(null);
+        if (keyboard.tabKey.wasPressedThisFrame) Open(null);
         else if (keyboard.eKey.wasPressedThisFrame && nearest) Open(nearest);
         else if (!keyboard.altKey.isPressed && !keyboard.ctrlKey.isPressed)
             for (int i = 0; i < Pockets.Capacity; i++)
@@ -276,7 +314,7 @@ public sealed class PlayerInventory : MonoBehaviour
     {
         if (!CanTransfer()) return 0;
         int moved = OpenContainer.Contents.TransferTo(index, Bag);
-        view.SetStatus(moved > 0 ? $"{moved}개를 가방으로 옮겼습니다." : "가방이 가득 찼습니다. 아이템은 상자에 남습니다.");
+        view.SetStatus(moved > 0 ? "status.taken" : "status.bag_full", moved);
         return moved;
     }
 
@@ -284,8 +322,7 @@ public sealed class PlayerInventory : MonoBehaviour
     {
         if (!CanTransfer()) return 0;
         int moved = OpenContainer.Contents.TransferAllTo(Bag);
-        view.SetStatus(OpenContainer.Contents.Stacks.Count == 0 ? "상자의 아이템을 모두 가져왔습니다." :
-            $"{moved}개를 옮겼습니다. 가방이 가득 차 나머지는 상자에 남습니다.");
+        view.SetStatus(OpenContainer.Contents.Stacks.Count == 0 ? "status.taken_all" : "status.taken_partial", moved);
         return moved;
     }
 
@@ -335,14 +372,14 @@ public sealed class PlayerInventory : MonoBehaviour
     public bool Equip(LootInventory source, int slot)
     {
         bool equipped = CanEdit(source) && State.EquipFrom(source, slot);
-        view.SetStatus(equipped ? "장비를 착용했습니다." : "장비와 가방 공간을 확인하세요. 작은 가방은 내용물이 모두 들어가야 착용할 수 있습니다.");
+        view.SetStatus(equipped ? "status.equipped" : "status.cannot_equip");
         return equipped;
     }
 
     public void Unequip(InventoryEquipment equipment)
     {
         bool removed = CanEdit(Bag) && State.Unequip(equipment);
-        view.SetStatus(removed ? "장비를 벗어 보관했습니다." : "보관할 빈칸이 필요합니다. 가방은 내용물을 먼저 비워 주세요.");
+        view.SetStatus(removed ? "status.unequipped" : "status.cannot_unequip");
     }
 
     public bool UsePocket(int slot)
@@ -350,15 +387,39 @@ public sealed class PlayerInventory : MonoBehaviour
         var health = GetComponent<RaidHealth>();
         if (!player || !player.InputEnabled || (health && health.health <= 0) || (dialogue && dialogue.IsBlocking) ||
             (!IsOpen && IsBlocking)) return false;
-        var stack = Pockets.At(slot);
+        return Consume(Pockets, slot);
+    }
+
+    public bool UseSlot(InventoryArea area, int slot)
+    {
+        var source = InventoryFor(area);
+        return CanEdit(source) && Consume(source, slot);
+    }
+
+    public int DiscardSlot(InventoryArea area, int slot)
+    {
+        var source = InventoryFor(area);
+        if (!CanEdit(source)) return 0;
+        var stack = source.At(slot);
+        if (stack == null) return 0;
+        int quantity = stack.quantity;
+        var item = stack.item;
+        source.Remove(slot, quantity);
+        view.SetStatus("status.discarded", item, quantity);
+        return quantity;
+    }
+
+    bool Consume(LootInventory source, int slot)
+    {
+        var stack = source.At(slot);
         if (stack == null || !Vitals || !Vitals.TryConsume(stack.item))
         {
-            if (view) view.SetStatus("사용 가능한 소모품이 없거나 상태가 이미 가득 찼습니다.");
+            if (view) view.SetStatus("status.cannot_use");
             return false;
         }
-        string name = stack.item.displayName;
-        Pockets.Remove(slot, 1);
-        if (view) view.SetStatus(name + "을(를) 사용했습니다.");
+        var usedItem = stack.item;
+        source.Remove(slot, 1);
+        if (view) view.SetStatus("status.used", usedItem);
         return true;
     }
 
@@ -368,6 +429,7 @@ public sealed class PlayerInventory : MonoBehaviour
         handledDeath = true;
         Close();
         State.LoseUnsecuredItems();
+        SaveNow();
     }
 
     void ApplyUpgrade(InventoryUpgrade upgrade, int level)
@@ -382,7 +444,7 @@ public sealed class PlayerInventory : MonoBehaviour
     }
 
     void Refresh() { if (view && IsOpen) view.Refresh(); }
-    void OnDisable() => Close();
+    void OnDisable() { Close(); SaveNow(); }
     void OnDestroy()
     {
         Close(); HideoutProgression.Changed -= ApplyUpgrade;

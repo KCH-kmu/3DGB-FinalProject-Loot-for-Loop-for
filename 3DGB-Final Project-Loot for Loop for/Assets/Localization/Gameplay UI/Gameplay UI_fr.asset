@@ -1,0 +1,1341 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Gameplay UI_fr
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: fr
+  m_SharedData: {fileID: 11400000, guid: 4399ee40c7f946041a551400590793be, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 787025920
+    m_Localized: Inventaire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134784
+    m_Localized: Arme
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134785
+    m_Localized: Armure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134786
+    m_Localized: Sac
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134787
+    m_Localized: Tout prendre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134788
+    m_Localized: "Transf\xE9rer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134789
+    m_Localized: Diviser
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134790
+    m_Localized: Utiliser
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134791
+    m_Localized: "\xC9quiper"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134792
+    m_Localized: "Sant\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134793
+    m_Localized: Faim
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134794
+    m_Localized: Hydratation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134795
+    m_Localized: Aucun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134796
+    m_Localized: '{0}  {1} / {2}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134797
+    m_Localized: '{0} piles'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134798
+    m_Localized: Sac  {0} / {1} places
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134799
+    m_Localized: "Sac  {0} / {1} \xB7 Aucun \xE9quip\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134800
+    m_Localized: Poches  {0} / 10
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134801
+    m_Localized: "Conteneur s\xE9curis\xE9  {0} / 5"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134802
+    m_Localized: "Charg\xE9es  {0} / {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134803
+    m_Localized: "Quantit\xE9  {0} / {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134804
+    m_Localized: "{0} objet(s) transf\xE9r\xE9(s)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134805
+    m_Localized: "V\xE9rifiez qu'une place est libre \xE0 destination."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134806
+    m_Localized: "{0} objet(s) plac\xE9(s) dans une case libre."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134807
+    m_Localized: Il faut au moins deux objets et une case libre.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134808
+    m_Localized: "D\xE9placement impossible. Les objets restent \xE0 leur place."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134809
+    m_Localized: "Cet objet ne peut pas \xEAtre \xE9quip\xE9 ici."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134810
+    m_Localized: "{0} objet(s) plac\xE9(s) dans le sac."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134811
+    m_Localized: Le sac est plein. Les objets restent dans la caisse.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134812
+    m_Localized: "Tous les objets de la caisse ont \xE9t\xE9 r\xE9cup\xE9r\xE9s."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134813
+    m_Localized: "{0} objet(s) transf\xE9r\xE9(s). Sac plein : le reste demeure dans la caisse."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134814
+    m_Localized: "\xC9quipement \xE9quip\xE9."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134815
+    m_Localized: "V\xE9rifiez l'\xE9quipement et l'espace libre. Le nouveau sac doit pouvoir tout contenir."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134816
+    m_Localized: "\xC9quipement retir\xE9 et rang\xE9."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134817
+    m_Localized: Il faut une case libre. Videz le sac avant de le retirer.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134818
+    m_Localized: "Aucun consommable utilisable, ou la jauge est d\xE9j\xE0 pleine."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134819
+    m_Localized: "Objet utilis\xE9 : {0}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134820
+    m_Localized: 'Suite [E]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134821
+    m_Localized: 'Terminer [E]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134822
+    m_Localized: "Habitant du refuge \xB7 {0} / {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134823
+    m_Localized: '{0} / {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134824
+    m_Localized: Ravi de vous voir.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134825
+    m_Localized: "Vous avez succomb\xE9 \u2014 objets s\xE9curis\xE9s conserv\xE9s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134826
+    m_Localized: Retour au refuge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134827
+    m_Localized: "Retour au refuge\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134828
+    m_Localized: "Chargement de la for\xEAt\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134829
+    m_Localized: Caisse de butin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134830
+    m_Localized: "Ravitaillement de d\xE9part"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134831
+    m_Localized: Revolver
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134832
+    m_Localized: Fusil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134833
+    m_Localized: Pistolet-mitrailleur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134834
+    m_Localized: "Fusil \xE0 pompe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134835
+    m_Localized: Renard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134836
+    m_Localized: "\xC9picerie"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134837
+    m_Localized: "Bon retour ! Vous \xEAtes sorti de la for\xEAt sain et sauf. M\xEAme les petits objets peuvent \xEAtre des tr\xE9sors pour quelqu'un."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134838
+    m_Localized: "Je tiens l'\xE9picerie. Pour l'instant, nous pouvons discuter. Plus tard, je vous aiderai \xE0 acheter et \xE0 vendre des objets."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134839
+    m_Localized: Cerf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134840
+    m_Localized: Infirmerie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134841
+    m_Localized: "Vous \xEAtes bless\xE9 ? Ici, vous pouvez souffler un peu. Prenez soin de vous avant de repartir."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134842
+    m_Localized: "Voici l'infirmerie. Les soins et les fournitures m\xE9dicales ne sont pas encore disponibles, mais discutons un peu."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912000
+    m_Localized: Alpaga
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912001
+    m_Localized: Habillement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912002
+    m_Localized: "Bonjour ! Pour l'aventure, il faut un sac solide et des v\xEAtements confortables. Quel voyage pr\xE9parez-vous ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912003
+    m_Localized: "Je m'occupe de l'habillement. Je vous aiderai bient\xF4t \xE0 choisir sacs et v\xEAtements. Pour l'instant, je pr\xE9pare la boutique."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912004
+    m_Localized: "\xC2ne"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912005
+    m_Localized: "Entrep\xF4t"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912006
+    m_Localized: "Vous \xEAtes bien charg\xE9 ! S\xE9parez ce que vous emportez de ce que vous laissez : le voyage sera plus l\xE9ger."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912007
+    m_Localized: "Voici l'entrep\xF4t. Le stockage n'est pas encore disponible. Appuyez sur Tab pour consulter votre inventaire."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912008
+    m_Localized: Loup
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912009
+    m_Localized: Armurerie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912010
+    m_Localized: "Te voil\xE0. En for\xEAt, \xEAtre pr\xE9par\xE9, c'est survivre. V\xE9rifie ton \xE9quipement et tes munitions avant de partir."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912011
+    m_Localized: "Je tiens l'armurerie. Le commerce d'armes et de munitions n'est pas encore pr\xEAt. Faisons connaissance en attendant."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912012
+    m_Localized: Taureau
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912013
+    m_Localized: Atelier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912014
+    m_Localized: "Bienvenue ! Du vieux mat\xE9riel bien entretenu peut durer longtemps. Rep\xE8re les pi\xE8ces qui pourraient servir."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912015
+    m_Localized: "Voici l'atelier. La fabrication et les r\xE9parations ne sont pas encore disponibles. Reviens quand l'\xE9tabli sera pr\xEAt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912016
+    m_Localized: Grand cerf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912017
+    m_Localized: Bureau des missions
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912018
+    m_Localized: "Heureux de te revoir sain et sauf. La for\xEAt rec\xE8le encore bien des chemins et des histoires inconnus."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912019
+    m_Localized: "Je dirige le bureau des missions. De nouvelles missions et des guides arriveront bient\xF4t. Passe me voir de temps en temps."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912020
+    m_Localized: Shiba inu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912021
+    m_Localized: Accueil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912022
+    m_Localized: "Bienvenue au refuge ! Ici, vous pr\xE9parez votre prochaine aventure et faites connaissance avec les habitants."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912023
+    m_Localized: "\xC0 gauche : vie quotidienne et ravitaillement. \xC0 droite : combat et exploration. Le portail bleu de la pi\xE8ce avant m\xE8ne au raid."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912024
+    m_Localized: Sac standard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912025
+    m_Localized: Un sac offrant 16 places.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912026
+    m_Localized: Grand sac
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912027
+    m_Localized: Un sac offrant 28 places.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912028
+    m_Localized: Petit sac
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912029
+    m_Localized: Un sac offrant 8 places.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912030
+    m_Localized: Armure standard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912031
+    m_Localized: "Une armure \xE0 \xE9quiper."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912032
+    m_Localized: Bandages
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912033
+    m_Localized: Des pansements propres pour les blessures.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912034
+    m_Localized: Tissu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912035
+    m_Localized: "Du tissu r\xE9cup\xE9r\xE9 pour la fabrication."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912036
+    m_Localized: Antidouleurs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912037
+    m_Localized: "Restaure la sant\xE9. Les effets antidouleur sp\xE9cifiques ne sont pas encore impl\xE9ment\xE9s."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106304
+    m_Localized: "Pi\xE8ces d\xE9tach\xE9es"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106305
+    m_Localized: "Des composants m\xE9caniques pour les r\xE9parations."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106306
+    m_Localized: Pomme de terre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106307
+    m_Localized: "Ingr\xE9dient de cuisine, non consommable directement."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106308
+    m_Localized: Ferraille
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106309
+    m_Localized: "Du m\xE9tal r\xE9cup\xE9r\xE9 sur du mat\xE9riel abandonn\xE9."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106310
+    m_Localized: Eau potable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106311
+    m_Localized: Restaure 30 points d'hydratation depuis les poches.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106312
+    m_Localized: "Fil \xE9lectrique"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106313
+    m_Localized: "Du fil \xE9lectrique pour la fabrication."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106314
+    m_Localized: Munitions de revolver
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106315
+    m_Localized: Munitions de revolver. Gardez-les dans vos poches pour recharger.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106316
+    m_Localized: Munitions de fusil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106317
+    m_Localized: Munitions de fusil. Gardez-les dans vos poches pour recharger.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106318
+    m_Localized: "Cartouches de fusil \xE0 pompe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106319
+    m_Localized: "Cartouches de fusil \xE0 pompe. Gardez-les dans vos poches pour recharger."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106320
+    m_Localized: Munitions de pistolet-mitrailleur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106321
+    m_Localized: Munitions de pistolet-mitrailleur. Gardez-les dans vos poches pour recharger.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106322
+    m_Localized: Revolver
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106323
+    m_Localized: "Glissez-le dans l'emplacement d'arme ou choisissez \xC9quiper. Gardez des munitions de revolver dans vos poches."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106324
+    m_Localized: Fusil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106325
+    m_Localized: "Glissez-le dans l'emplacement d'arme ou choisissez \xC9quiper. Gardez des munitions de fusil dans vos poches."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106326
+    m_Localized: "Fusil \xE0 pompe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106327
+    m_Localized: "Glissez-le dans l'emplacement d'arme ou choisissez \xC9quiper. Gardez des cartouches de fusil \xE0 pompe dans vos poches."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106328
+    m_Localized: Pistolet-mitrailleur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106329
+    m_Localized: "Glissez-le dans l'emplacement d'arme ou choisissez \xC9quiper. Gardez des munitions de pistolet-mitrailleur dans vos poches."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106330
+    m_Localized: "Colis abandonn\xE9s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106331
+    m_Localized: Colis de ravitaillement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106332
+    m_Localized: Fournitures militaires
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106333
+    m_Localized: "Mallette m\xE9dicale"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106334
+    m_Localized: "Mallette m\xE9dicale de terrain"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106335
+    m_Localized: "Bac de r\xE9cup\xE9ration"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106336
+    m_Localized: Provisions
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2549606846464
+    m_Localized: '{0}
+
+      <size=17>{1}</size>'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2549678149632
+    m_Localized: 01 Avant-poste nord
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2549678149633
+    m_Localized: "02 For\xEAt du nord"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2549678149634
+    m_Localized: "03 For\xEAt de l'est"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2549678149635
+    m_Localized: "04 Poste de contr\xF4le est"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2549678149636
+    m_Localized: 05 Sentier du sud
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2549678149637
+    m_Localized: 06 Virage du sud
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2549678149638
+    m_Localized: "07 D\xE9p\xF4t de l'ouest"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2549678149639
+    m_Localized: 08 Avant-poste ouest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2549678149640
+    m_Localized: '{0}  {1:F0} m'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2549678149641
+    m_Localized: N
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2549678149642
+    m_Localized: SORTIE {0:00}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2549678149643
+    m_Localized: "EXTRACTION \xB7 {0:F1} s\nRestez dans le cercle vert"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2549678149644
+    m_Localized: 'Retour impossible : le refuge est indisponible.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2549678149645
+    m_Localized: Impossible de charger le refuge.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667923972788224
+    m_Localized: Acorn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924027314176
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924027314177
+    m_Localized: Adrenaline Shot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924027314178
+    m_Localized: "Objet m\xE9dical r\xE9serv\xE9, non utilisable et exclu du butin dans cette version."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924027314179
+    m_Localized: Antler
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924027314180
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924027314181
+    m_Localized: Axe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924027314182
+    m_Localized: "Objet de fabrication, livraison et vente. Aucune fonction sp\xE9ciale."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508480
+    m_Localized: Battery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508481
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508482
+    m_Localized: Beans
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508483
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508484
+    m_Localized: Beet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508485
+    m_Localized: "Ingr\xE9dient de cuisine, non consommable directement."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508486
+    m_Localized: Blue Crystal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508487
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508488
+    m_Localized: Blueberry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508489
+    m_Localized: Consume to restore hunger.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508490
+    m_Localized: Boiled Egg
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508491
+    m_Localized: Consume to restore hunger.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508492
+    m_Localized: Bolt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508493
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508494
+    m_Localized: Bow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508495
+    m_Localized: "Objet de fabrication, livraison et vente. Aucune fonction sp\xE9ciale."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508496
+    m_Localized: Car Battery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508497
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508498
+    m_Localized: Carrot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508499
+    m_Localized: "Ingr\xE9dient de cuisine, non consommable directement."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508500
+    m_Localized: Catalytic Converter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508501
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508502
+    m_Localized: Chain
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508503
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508504
+    m_Localized: Chemical Reagent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702784
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702785
+    m_Localized: Cherry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702786
+    m_Localized: Consume to restore hunger.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702787
+    m_Localized: Chili
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702788
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702789
+    m_Localized: Coal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702790
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702791
+    m_Localized: Coconut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702792
+    m_Localized: Consume to restore hunger.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702793
+    m_Localized: Copper Plate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702794
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702795
+    m_Localized: Feather
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702796
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702797
+    m_Localized: Firstaid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702798
+    m_Localized: Consume to restore health.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702799
+    m_Localized: Fishing Rod
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702800
+    m_Localized: "Objet de fabrication, livraison et vente. Aucune fonction sp\xE9ciale."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702801
+    m_Localized: Floppy Disk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702802
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702803
+    m_Localized: Gauze
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702804
+    m_Localized: Consume to restore health.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702805
+    m_Localized: Gold Bar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702806
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702807
+    m_Localized: Gold Coin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702808
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702809
+    m_Localized: Grain Seed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702810
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702811
+    m_Localized: Green Ingot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702812
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702813
+    m_Localized: Hammer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702814
+    m_Localized: "Objet de fabrication, livraison et vente. Aucune fonction sp\xE9ciale."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702815
+    m_Localized: Herbs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702816
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702817
+    m_Localized: Hook
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702818
+    m_Localized: "Objet de fabrication, livraison et vente. Aucune fonction sp\xE9ciale."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702819
+    m_Localized: Horn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702820
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702821
+    m_Localized: Ifak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702822
+    m_Localized: Consume to restore health.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702823
+    m_Localized: Key
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702824
+    m_Localized: "Objet de fabrication, livraison et vente. Aucune fonction sp\xE9ciale."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702825
+    m_Localized: Knife
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702826
+    m_Localized: "Objet de fabrication, livraison et vente. Aucune fonction sp\xE9ciale."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702827
+    m_Localized: Leather
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702828
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702829
+    m_Localized: Lightbulb
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702830
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702831
+    m_Localized: Magnet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702832
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702833
+    m_Localized: Medicinal Bark
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702834
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702835
+    m_Localized: Medicinal Root
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702836
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702837
+    m_Localized: Medkit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702838
+    m_Localized: Consume to restore health.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702839
+    m_Localized: Memory Card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702840
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702841
+    m_Localized: Morphine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702842
+    m_Localized: "Objet m\xE9dical r\xE9serv\xE9, non utilisable et exclu du butin dans cette version."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702843
+    m_Localized: Motor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702844
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897088
+    m_Localized: Nail
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897089
+    m_Localized: "Objet de fabrication, livraison et vente. Aucune fonction sp\xE9ciale."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897090
+    m_Localized: Necklace
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897091
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897092
+    m_Localized: Olive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897093
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897094
+    m_Localized: Optical Disk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897095
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897096
+    m_Localized: Orange
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897097
+    m_Localized: Consume to restore hunger.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897098
+    m_Localized: Pickaxe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897099
+    m_Localized: "Objet de fabrication, livraison et vente. Aucune fonction sp\xE9ciale."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897100
+    m_Localized: Pouch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897101
+    m_Localized: "Objet de fabrication, livraison et vente. Aucune fonction sp\xE9ciale."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897102
+    m_Localized: Processor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897103
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897104
+    m_Localized: Pumpkin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897105
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897106
+    m_Localized: Ram
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897107
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897108
+    m_Localized: Raspberry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897109
+    m_Localized: Consume to restore hunger.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897110
+    m_Localized: Red Crystal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897111
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897112
+    m_Localized: Rope
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897113
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897114
+    m_Localized: Shovel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897115
+    m_Localized: "Objet de fabrication, livraison et vente. Aucune fonction sp\xE9ciale."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897116
+    m_Localized: Sickle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897117
+    m_Localized: "Objet de fabrication, livraison et vente. Aucune fonction sp\xE9ciale."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897118
+    m_Localized: Silver Bar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897119
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897120
+    m_Localized: Solar Panel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897121
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897122
+    m_Localized: Splint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897123
+    m_Localized: "Objet m\xE9dical r\xE9serv\xE9, non utilisable et exclu du butin dans cette version."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897124
+    m_Localized: Spring
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897125
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897126
+    m_Localized: Star Ornament
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897127
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897128
+    m_Localized: Stone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897129
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897130
+    m_Localized: Storage Drive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897131
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897132
+    m_Localized: Tourniquet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897133
+    m_Localized: "Objet m\xE9dical r\xE9serv\xE9, non utilisable et exclu du butin dans cette version."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897134
+    m_Localized: Turnip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897135
+    m_Localized: "Ingr\xE9dient de cuisine, non consommable directement."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924044091392
+    m_Localized: Usb Drive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924044091393
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924044091394
+    m_Localized: Waterskin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924044091395
+    m_Localized: "Objet de fabrication, livraison et vente. Aucune fonction sp\xE9ciale."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924044091396
+    m_Localized: Wheat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924044091397
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924044091398
+    m_Localized: Wood
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924044091399
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090004525056
+    m_Localized: Biscuits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022528
+    m_Localized: "Restaure la sati\xE9t\xE9 ou l'hydratation. Aucun bonus suppl\xE9mentaire."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022529
+    m_Localized: Chocolat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022530
+    m_Localized: "Restaure la sati\xE9t\xE9 ou l'hydratation. Aucun bonus suppl\xE9mentaire."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022531
+    m_Localized: Bonbons
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022532
+    m_Localized: "Restaure la sati\xE9t\xE9 ou l'hydratation. Aucun bonus suppl\xE9mentaire."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022533
+    m_Localized: Chips
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022534
+    m_Localized: "Restaure la sati\xE9t\xE9 ou l'hydratation. Aucun bonus suppl\xE9mentaire."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022535
+    m_Localized: Beignet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022536
+    m_Localized: "Restaure la sati\xE9t\xE9 ou l'hydratation. Aucun bonus suppl\xE9mentaire."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022537
+    m_Localized: Cola en canette
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022538
+    m_Localized: "Restaure la sati\xE9t\xE9 ou l'hydratation. Aucun bonus suppl\xE9mentaire."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022539
+    m_Localized: Soda en canette
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022540
+    m_Localized: "Restaure la sati\xE9t\xE9 ou l'hydratation. Aucun bonus suppl\xE9mentaire."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022541
+    m_Localized: "Boisson \xE9nergisante"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022542
+    m_Localized: "Restaure la sati\xE9t\xE9 ou l'hydratation. Aucun bonus suppl\xE9mentaire."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022543
+    m_Localized: Soda en bouteille
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022544
+    m_Localized: "Restaure la sati\xE9t\xE9 ou l'hydratation. Aucun bonus suppl\xE9mentaire."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022545
+    m_Localized: Brique de jus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022546
+    m_Localized: "Restaure la sati\xE9t\xE9 ou l'hydratation. Aucun bonus suppl\xE9mentaire."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022547
+    m_Localized: Brique de lait
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022548
+    m_Localized: "Restaure la sati\xE9t\xE9 ou l'hydratation. Aucun bonus suppl\xE9mentaire."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022549
+    m_Localized: Commun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022550
+    m_Localized: Peu commun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022551
+    m_Localized: Rare
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1723823269941248
+    m_Localized: Informations
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1723823345438720
+    m_Localized: Jeter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1723823345438721
+    m_Localized: "{0} x{1} jet\xE9(s)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1725098040561664
+    m_Localized: Utiliser
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1725098074116096
+    m_Localized: Diviser
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1728105293615104
+    m_Localized: DESCRIPTION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1728105322975232
+    m_Localized: "Ctrl + clic : Transf\xE9rer | Alt + clic : \xC9quiper\nClic droit : Actions | Ctrl + glisser : Diviser"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1728105322975233
+    m_Localized: "Capacit\xE9 : {0} cases"
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

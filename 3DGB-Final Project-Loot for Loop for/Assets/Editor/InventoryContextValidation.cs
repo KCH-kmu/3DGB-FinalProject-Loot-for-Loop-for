@@ -1,0 +1,84 @@
+using System;
+using System.IO;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+
+public static class InventoryContextValidation
+{
+    static double deadline;
+    static void WaitForLocalization()
+    {
+        EditorApplication.QueuePlayerLoopUpdate();
+        if (!EditorApplication.isPlaying || EditorApplication.timeSinceStartup > deadline)
+        { EditorApplication.update -= WaitForLocalization; throw new Exception("Context preview localization timeout"); }
+        if (!GameplayLocalization.Ready) return;
+        EditorApplication.update -= WaitForLocalization;
+        Run();
+    }
+    static void Require(bool condition, string message) { if (!condition) throw new Exception(message); }
+    [MenuItem("Tools/Gameplay/Inventory/Validate Context Menu In Preview")]
+    public static void Run()
+    {
+        Require(EditorApplication.isPlaying && SessionState.GetString("InventorySave.TestPath", "").Contains("preview-"), "Use isolated icon preview session");
+        if (!GameplayLocalization.Ready)
+        {
+            deadline = EditorApplication.timeSinceStartup + 30;
+            EditorApplication.update -= WaitForLocalization;
+            EditorApplication.update += WaitForLocalization;
+            return;
+        }
+        var owner = UnityEngine.Object.FindAnyObjectByType<PlayerInventory>();
+        var view = owner.GetComponent<InventoryView>();
+        var catalog = ItemCatalog.Load();
+        owner.Bag.Clear(); owner.Bag.Add(catalog.Find("bandage"), 5);
+        owner.Open(null); Canvas.ForceUpdateCanvases();
+        void Open(Vector2 point)
+        {
+            ExecuteEvents.Execute(GameObject.Find("BagSlot_0"), new PointerEventData(EventSystem.current) {
+                button = PointerEventData.InputButton.Right, position = point
+            }, ExecuteEvents.pointerClickHandler);
+            Require(view.IsContextMenuOpen, "Right click opens menu");
+            Canvas.ForceUpdateCanvases();
+        }
+        void Click(string name) => GameObject.Find(name).GetComponent<Button>().onClick.Invoke();
+        Open(new Vector2(Screen.width - 1, 1));
+        Require(owner.Bag.At(0).quantity == 5, "Opening must not split");
+        var menu = GameObject.Find("ItemContextMenu").GetComponent<RectTransform>();
+        var corners = new Vector3[4]; menu.GetWorldCorners(corners);
+        foreach (var corner in corners) Require(corner.x >= -1 && corner.y >= -1 && corner.x <= Screen.width + 1 && corner.y <= Screen.height + 1, "Menu is inside screen");
+        string[] labels = { "ContextInfo", "ContextUse", "ContextSplit", "ContextDiscard" };
+        float y = float.PositiveInfinity;
+        foreach (var label in labels) { float next = GameObject.Find(label).transform.position.y; Require(next < y, "Vertical action order"); y = next; }
+        foreach (var label in labels)
+        {
+            var button = GameObject.Find(label);
+            Require(!string.IsNullOrWhiteSpace(button.GetComponentInChildren<Text>().text), "Menu labels are localized");
+        }
+        Click("ContextInfo"); Require(!view.IsContextMenuOpen && GameObject.Find("ItemDetails"), "Information opens details");
+        Open(new Vector2(200, 300)); Click("ContextSplit");
+        Require(owner.Bag.At(0).quantity == 3 && owner.Bag.At(1).quantity == 2, "Odd split preserves total");
+        var raidHealth = owner.GetComponent<RaidHealth>();
+        if (!raidHealth) raidHealth = owner.gameObject.AddComponent<RaidHealth>();
+        raidHealth.health = raidHealth.maxHealth - 30;
+        int health = owner.Vitals.Health;
+        Open(new Vector2(200, 300)); Click("ContextUse");
+        Require(owner.Bag.At(0).quantity == 2 && owner.Vitals.Health > health, "Use from bag heals and consumes one");
+        Open(new Vector2(200, 300)); Click("ContextDiscard");
+        Require(owner.Bag.At(0) == null && owner.Bag.At(1).quantity == 2, "Discard removes only chosen stack");
+        owner.Bag.Add(catalog.Find("weapon_rifle"), 1);
+        Open(new Vector2(200, 300));
+        Require(!GameObject.Find("ContextUse").GetComponent<Button>().interactable && !GameObject.Find("ContextSplit").GetComponent<Button>().interactable, "Invalid actions disabled");
+        var staleButton = GameObject.Find("ContextDiscard").GetComponent<Button>();
+        owner.Bag.Remove(0, 1); owner.Bag.Add(catalog.Find("armor"), 1);
+        staleButton.onClick.Invoke(); Require(owner.Bag.At(0).item.itemId == "armor", "Stale menu cannot discard replacement");
+        Open(new Vector2(200, 300));
+        ExecuteEvents.Execute(GameObject.Find("ItemContextLayer"), new PointerEventData(EventSystem.current), ExecuteEvents.pointerClickHandler);
+        Require(!view.IsContextMenuOpen && owner.IsOpen, "Outside click dismisses only menu");
+        Open(new Vector2(200, 300)); owner.Close(); Require(!view.IsContextMenuOpen, "Inventory close dismisses menu");
+        owner.Open(null); Open(new Vector2(Screen.width - 1, 1));
+        File.WriteAllText("../.utmp/WeaponIcons/context-check.txt", "PASS right click, vertical order, screen bounds, info, use, split, discard, disabled actions, stale target, outside click, close cleanup.");
+        Debug.Log("INVENTORY_CONTEXT: PASS");
+    }
+}

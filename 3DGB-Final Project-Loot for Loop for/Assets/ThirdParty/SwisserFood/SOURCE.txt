@@ -1,0 +1,9 @@
+SwisserFood - selected ready-to-eat foods and drinks
+Source: https://github.com/SwisserDev/fivem-inventory-icons
+Original files: png-256/<filename>.png
+License: CC0-1.0 (LICENSE.txt). Publisher discloses AI-generated images.
+Imported: 2026-12-04. Original 256x256 transparent PNGs, unmodified.
+12 icons: cookies, chocolate_bar, candy, chips_bag, donut, water_bottle,
+kurkakola, sprunk, energy_drink, soda_bottle, juice_carton, milk_carton.
+water_bottle is assigned to the existing water item. The other 11 are new items.
+One icon per item. No canned-food image was identified in the selected catalog.

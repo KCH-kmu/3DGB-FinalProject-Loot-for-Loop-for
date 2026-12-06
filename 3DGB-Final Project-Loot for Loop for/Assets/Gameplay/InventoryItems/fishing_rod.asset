@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc98f4bebaf767a48840e96277ce203e, type: 3}
+  m_Name: fishing_rod
+  m_EditorClassIdentifier: Assembly-CSharp::LootItemDefinition
+  itemId: fishing_rod
+  category: SupplyMaterial
+  functionalityPending: 0
+  rarity: 0
+  uses: 14
+  availableInLoot: 1
+  minLootQuantity: 1
+  maxLootQuantity: 3
+  displayName: "\uB09A\uC2EF\uB300"
+  description: "\uC81C\uC791\xB7\uB0A9\uD488\xB7\uD310\uB9E4\uC6A9 \uBB3C\uD488\uC785\uB2C8\uB2E4. \uBCC4\uB3C4\uC758 \uC0AC\uC6A9 \uAE30\uB2A5\uC740 \uC5C6\uC2B5\uB2C8\uB2E4."
+  symbol: IT
+  color: {r: 1, g: 1, b: 1, a: 1}
+  icon: {fileID: 21300000, guid: 33468e02372df0c4ba271c4d178e6c0f, type: 3}
+  maxStack: 10
+  equipment: 0
+  weapon: {fileID: 0}
+  backpackSlots: 16
+  restoreHealth: 0
+  restoreHunger: 0
+  restoreHydration: 0

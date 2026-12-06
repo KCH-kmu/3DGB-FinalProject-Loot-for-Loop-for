@@ -65,7 +65,7 @@ public static class HideoutNpcValidation
                 case 2:
                     Require(dialogue.CurrentNpc == npc && dialogue.Page == 0 && !inventory.IsOpen, "E opens only NPC dialogue.");
                     Require(!inventory.Open(null), "Inventory cannot open during dialogue.");
-                    lockedPosition = player.transform.position; Keys(Key.W, Key.I);
+                    lockedPosition = player.transform.position; Keys(Key.W, Key.Tab);
                     break;
                 case 3:
                     Require(dialogue.IsOpen && !inventory.IsOpen && Vector3.Distance(lockedPosition, player.transform.position) < .08f, "Movement and inventory stay locked.");
@@ -79,7 +79,7 @@ public static class HideoutNpcValidation
                 case 7:
                     Require(!dialogue.IsOpen && !inventory.IsOpen, "Final E closes without reopening another UI.");
                     Require(Cursor.visible == oldCursor && Cursor.lockState == oldLock, "Cursor restored."); Keys();
-                    Report.AppendLine("PASS " + npc.npcId + ": E opens / advances / closes, movement locked, I blocked, cursor restored.");
+                    Report.AppendLine("PASS " + npc.npcId + ": E opens / advances / closes, movement locked, Tab blocked, cursor restored.");
                     if (++index < npcs.Length) step = 0;
                     break;
                 case 8:
@@ -91,9 +91,10 @@ public static class HideoutNpcValidation
                     var button = GameObject.Find("NextDialogue").GetComponent<Button>();
                     ExecuteEvents.Execute(button.gameObject, new PointerEventData(EventSystem.current), ExecuteEvents.pointerClickHandler);
                     Require(dialogue.Page == 1, "UI next button advances.");
-                    button = GameObject.Find("CloseDialogue").GetComponent<Button>();
+                    Require(!GameObject.Find("CloseDialogue"), "Removed close button stays absent.");
+                    Require(button.GetComponent<Image>().color.a == 0, "Next/finish button background is transparent.");
                     ExecuteEvents.Execute(button.gameObject, new PointerEventData(EventSystem.current), ExecuteEvents.pointerClickHandler);
-                    Require(!dialogue.IsOpen, "UI close button closes.");
+                    Require(!dialogue.IsOpen, "UI finish button closes.");
                     break;
                 case 11:
                     Teleport(new Vector3(0, .08f, 0)); break;
@@ -106,7 +107,7 @@ public static class HideoutNpcValidation
                 case 14:
                     Require(dialogue.Open(npc), "Open for range-close check."); Teleport(new Vector3(0, .08f, 0)); break;
                 case 15:
-                    Require(!dialogue.IsOpen, "Moving away closes conversation."); Keys(Key.I); break;
+                    Require(!dialogue.IsOpen, "Moving away closes conversation."); Keys(Key.Tab); break;
                 case 16:
                     Require(inventory.IsOpen, "Inventory still opens normally away from NPCs."); Keys(); break;
                 case 17:
@@ -119,7 +120,7 @@ public static class HideoutNpcValidation
                     Require(dialogue.Open(npc), "Open for external-input lock check."); player.InputEnabled = false; break;
                 case 21:
                     Require(!dialogue.IsOpen, "Scene transition input lock closes conversation."); player.InputEnabled = true;
-                    Report.AppendLine("PASS Escape, next/close buttons, out-of-range and back-side rejection, range/disable/input-lock close, normal inventory recovery.");
+                    Report.AppendLine("PASS Escape, transparent next/finish button, removed close button, out-of-range and back-side rejection, range/disable/input-lock close, normal inventory recovery.");
                     foreach (var resident in npcs)
                     {
                         var animal = resident.GetComponentInChildren<Animator>();

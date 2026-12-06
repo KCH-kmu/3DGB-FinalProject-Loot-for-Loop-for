@@ -1,15 +1,48 @@
 using System;
 using UnityEngine;
 
+public enum LootContainerKind { Automatic, Mixed, Medical, Food, Military, Salvage, FixedSupply }
+
 [DisallowMultipleComponent]
 [RequireComponent(typeof(RaidEncounter))]
 public sealed class LootContainer : MonoBehaviour
 {
     [SerializeField] LootStack[] startingContents = Array.Empty<LootStack>();
+    [SerializeField] LootContainerKind lootKind;
     LootInventory contents;
     RaidEncounter encounter;
     public const float InteractionRange = 2.5f;
     public string Label => (encounter ? encounter : encounter = GetComponent<RaidEncounter>()).crateLabel;
+    public LootContainerKind LootKind => lootKind == LootContainerKind.Automatic ? KindForLabel(Label) : lootKind;
+    public static LootContainerKind KindForLabel(string label) => label switch
+    {
+        "Medical case" or "Field medical case" => LootContainerKind.Medical,
+        "Food supplies" => LootContainerKind.Food,
+        "Military supplies" => LootContainerKind.Military,
+        "Salvage bin" => LootContainerKind.Salvage,
+        "시작 보급 상자" => LootContainerKind.FixedSupply,
+        _ => LootContainerKind.Mixed
+    };
+    public string LocalizedLabel
+    {
+        get
+        {
+            // Map existing authored crate labels without changing encounter/save identifiers.
+            string key = Label switch
+            {
+                "시작 보급 상자" => "supply",
+                "Abandoned parcels" => "abandoned",
+                "Supply parcels" => "parcels",
+                "Military supplies" => "military",
+                "Medical case" => "medical",
+                "Field medical case" => "field_medical",
+                "Salvage bin" => "salvage",
+                "Food supplies" => "food",
+                _ => "loot"
+            };
+            return GameplayLocalization.Text("container." + key);
+        }
+    }
     public bool HasBeenOpened { get; private set; }
     public LootInventory Contents
     {
@@ -32,6 +65,13 @@ public sealed class LootContainer : MonoBehaviour
         if (Application.isPlaying) throw new InvalidOperationException("Configure loot in Edit mode.");
         startingContents = entries;
         contents = null;
+    }
+
+    public void RollRaidContents(ItemLootSettings.Pool pool, System.Random random)
+    {
+        if (LootKind == LootContainerKind.FixedSupply) throw new InvalidOperationException("Entry supplies must retain their fixed contents.");
+        if (contents != null || HasBeenOpened) throw new InvalidOperationException("Cannot reroll an initialized container.");
+        startingContents = pool.Roll(Mathf.Max(1, startingContents.Length), random);
     }
 
     public bool CanOpen(TopDownPlayer player)

@@ -13,13 +13,21 @@ MonoBehaviour:
   m_Name: backpack_large
   m_EditorClassIdentifier: Assembly-CSharp::LootItemDefinition
   itemId: backpack_large
-  displayName: 대형 가방
-  description: 28칸을 제공하는 가방입니다.
-  symbol: '28'
+  category: Equipment
+  functionalityPending: 0
+  rarity: 2
+  uses: 28
+  availableInLoot: 1
+  minLootQuantity: 1
+  maxLootQuantity: 1
+  displayName: "\uB300\uD615 \uAC00\uBC29"
+  description: "28\uCE78\uC744 \uC81C\uACF5\uD558\uB294 \uAC00\uBC29\uC785\uB2C8\uB2E4."
+  symbol: 28
   color: {r: 0.53, g: 0.86, b: 0.63, a: 1}
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 24f9621097a81024dab212f24090a39b, type: 3}
   maxStack: 1
   equipment: 2
+  weapon: {fileID: 0}
   backpackSlots: 28
   restoreHealth: 0
   restoreHunger: 0

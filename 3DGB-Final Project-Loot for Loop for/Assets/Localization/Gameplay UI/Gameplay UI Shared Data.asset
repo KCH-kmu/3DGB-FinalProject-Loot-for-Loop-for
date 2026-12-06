@@ -1,0 +1,1344 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Gameplay UI Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: Gameplay UI
+  m_TableCollectionNameGuidString: 4399ee40c7f946041a551400590793be
+  m_Entries:
+  - m_Id: 787025920
+    m_Key: inventory.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134784
+    m_Key: inventory.weapon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134785
+    m_Key: inventory.armor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134786
+    m_Key: inventory.backpack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134787
+    m_Key: inventory.take_all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134788
+    m_Key: inventory.transfer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134789
+    m_Key: inventory.split
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134790
+    m_Key: inventory.use
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134791
+    m_Key: inventory.equip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134792
+    m_Key: inventory.health
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134793
+    m_Key: inventory.hunger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134794
+    m_Key: inventory.hydration
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134795
+    m_Key: inventory.unequipped
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134796
+    m_Key: inventory.vital
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134797
+    m_Key: inventory.stacks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134798
+    m_Key: inventory.bag_count
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134799
+    m_Key: inventory.no_bag
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134800
+    m_Key: inventory.pockets
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134801
+    m_Key: inventory.secure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134802
+    m_Key: inventory.loaded
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134803
+    m_Key: inventory.quantity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134804
+    m_Key: status.moved
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134805
+    m_Key: status.no_space
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134806
+    m_Key: status.split
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134807
+    m_Key: status.cannot_split
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134808
+    m_Key: status.cannot_move
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134809
+    m_Key: status.wrong_equipment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134810
+    m_Key: status.taken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134811
+    m_Key: status.bag_full
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134812
+    m_Key: status.taken_all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134813
+    m_Key: status.taken_partial
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134814
+    m_Key: status.equipped
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134815
+    m_Key: status.cannot_equip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134816
+    m_Key: status.unequipped
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134817
+    m_Key: status.cannot_unequip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134818
+    m_Key: status.cannot_use
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134819
+    m_Key: status.used
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134820
+    m_Key: dialogue.next
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134821
+    m_Key: dialogue.finish
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134822
+    m_Key: dialogue.page
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134823
+    m_Key: dialogue.speaker
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134824
+    m_Key: dialogue.greeting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134825
+    m_Key: death.defeated
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134826
+    m_Key: death.return
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134827
+    m_Key: loading.returning
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134828
+    m_Key: loading.forest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134829
+    m_Key: container.loot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134830
+    m_Key: container.supply
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134831
+    m_Key: weapon.Revolver
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134832
+    m_Key: weapon.Rifle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134833
+    m_Key: weapon.SubmachineGun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134834
+    m_Key: weapon.Shotgun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134835
+    m_Key: npc.fox.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134836
+    m_Key: npc.fox.role
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134837
+    m_Key: npc.fox.line.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134838
+    m_Key: npc.fox.line.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134839
+    m_Key: npc.deer.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134840
+    m_Key: npc.deer.role
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134841
+    m_Key: npc.deer.line.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 854134842
+    m_Key: npc.deer.line.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912000
+    m_Key: npc.alpaca.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912001
+    m_Key: npc.alpaca.role
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912002
+    m_Key: npc.alpaca.line.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912003
+    m_Key: npc.alpaca.line.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912004
+    m_Key: npc.donkey.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912005
+    m_Key: npc.donkey.role
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912006
+    m_Key: npc.donkey.line.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912007
+    m_Key: npc.donkey.line.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912008
+    m_Key: npc.wolf.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912009
+    m_Key: npc.wolf.role
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912010
+    m_Key: npc.wolf.line.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912011
+    m_Key: npc.wolf.line.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912012
+    m_Key: npc.bull.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912013
+    m_Key: npc.bull.role
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912014
+    m_Key: npc.bull.line.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912015
+    m_Key: npc.bull.line.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912016
+    m_Key: npc.stag.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912017
+    m_Key: npc.stag.role
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912018
+    m_Key: npc.stag.line.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912019
+    m_Key: npc.stag.line.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912020
+    m_Key: npc.shibainu.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912021
+    m_Key: npc.shibainu.role
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912022
+    m_Key: npc.shibainu.line.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912023
+    m_Key: npc.shibainu.line.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912024
+    m_Key: item.backpack_starter.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912025
+    m_Key: item.backpack_starter.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912026
+    m_Key: item.backpack_large.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912027
+    m_Key: item.backpack_large.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912028
+    m_Key: item.backpack_small.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912029
+    m_Key: item.backpack_small.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912030
+    m_Key: item.armor.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912031
+    m_Key: item.armor.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912032
+    m_Key: item.bandage.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912033
+    m_Key: item.bandage.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912034
+    m_Key: item.cloth.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912035
+    m_Key: item.cloth.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912036
+    m_Key: item.medical.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 870912037
+    m_Key: item.medical.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106304
+    m_Key: item.parts.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106305
+    m_Key: item.parts.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106306
+    m_Key: item.rations.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106307
+    m_Key: item.rations.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106308
+    m_Key: item.scrap.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106309
+    m_Key: item.scrap.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106310
+    m_Key: item.water.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106311
+    m_Key: item.water.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106312
+    m_Key: item.wire.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106313
+    m_Key: item.wire.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106314
+    m_Key: item.ammo_revolver.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106315
+    m_Key: item.ammo_revolver.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106316
+    m_Key: item.ammo_rifle.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106317
+    m_Key: item.ammo_rifle.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106318
+    m_Key: item.ammo_shotgun.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106319
+    m_Key: item.ammo_shotgun.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106320
+    m_Key: item.ammo_smg.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106321
+    m_Key: item.ammo_smg.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106322
+    m_Key: item.weapon_revolver.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106323
+    m_Key: item.weapon_revolver.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106324
+    m_Key: item.weapon_rifle.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106325
+    m_Key: item.weapon_rifle.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106326
+    m_Key: item.weapon_shotgun.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106327
+    m_Key: item.weapon_shotgun.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106328
+    m_Key: item.weapon_smg.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106329
+    m_Key: item.weapon_smg.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106330
+    m_Key: container.abandoned
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106331
+    m_Key: container.parcels
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106332
+    m_Key: container.military
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106333
+    m_Key: container.medical
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106334
+    m_Key: container.field_medical
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106335
+    m_Key: container.salvage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 875106336
+    m_Key: container.food
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2549606846464
+    m_Key: npc.sign
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2549678149632
+    m_Key: route.01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2549678149633
+    m_Key: route.02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2549678149634
+    m_Key: route.03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2549678149635
+    m_Key: route.04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2549678149636
+    m_Key: route.05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2549678149637
+    m_Key: route.06
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2549678149638
+    m_Key: route.07
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2549678149639
+    m_Key: route.08
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2549678149640
+    m_Key: route.distance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2549678149641
+    m_Key: route.north
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2549678149642
+    m_Key: extraction.exit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2549678149643
+    m_Key: extraction.countdown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2549678149644
+    m_Key: extraction.unavailable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2549678149645
+    m_Key: extraction.failed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667923972788224
+    m_Key: item.acorn.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924027314176
+    m_Key: item.acorn.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924027314177
+    m_Key: item.adrenaline_shot.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924027314178
+    m_Key: item.adrenaline_shot.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924027314179
+    m_Key: item.antler.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924027314180
+    m_Key: item.antler.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924027314181
+    m_Key: item.axe.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924027314182
+    m_Key: item.axe.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508480
+    m_Key: item.battery.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508481
+    m_Key: item.battery.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508482
+    m_Key: item.beans.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508483
+    m_Key: item.beans.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508484
+    m_Key: item.beet.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508485
+    m_Key: item.beet.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508486
+    m_Key: item.blue_crystal.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508487
+    m_Key: item.blue_crystal.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508488
+    m_Key: item.blueberry.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508489
+    m_Key: item.blueberry.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508490
+    m_Key: item.boiled_egg.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508491
+    m_Key: item.boiled_egg.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508492
+    m_Key: item.bolt.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508493
+    m_Key: item.bolt.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508494
+    m_Key: item.bow.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508495
+    m_Key: item.bow.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508496
+    m_Key: item.car_battery.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508497
+    m_Key: item.car_battery.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508498
+    m_Key: item.carrot.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508499
+    m_Key: item.carrot.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508500
+    m_Key: item.catalytic_converter.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508501
+    m_Key: item.catalytic_converter.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508502
+    m_Key: item.chain.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508503
+    m_Key: item.chain.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508504
+    m_Key: item.chemical_reagent.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702784
+    m_Key: item.chemical_reagent.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702785
+    m_Key: item.cherry.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702786
+    m_Key: item.cherry.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702787
+    m_Key: item.chili.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702788
+    m_Key: item.chili.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702789
+    m_Key: item.coal.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702790
+    m_Key: item.coal.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702791
+    m_Key: item.coconut.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702792
+    m_Key: item.coconut.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702793
+    m_Key: item.copper_plate.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702794
+    m_Key: item.copper_plate.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702795
+    m_Key: item.feather.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702796
+    m_Key: item.feather.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702797
+    m_Key: item.firstaid.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702798
+    m_Key: item.firstaid.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702799
+    m_Key: item.fishing_rod.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702800
+    m_Key: item.fishing_rod.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702801
+    m_Key: item.floppy_disk.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702802
+    m_Key: item.floppy_disk.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702803
+    m_Key: item.gauze.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702804
+    m_Key: item.gauze.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702805
+    m_Key: item.gold_bar.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702806
+    m_Key: item.gold_bar.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702807
+    m_Key: item.gold_coin.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702808
+    m_Key: item.gold_coin.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702809
+    m_Key: item.grain_seed.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702810
+    m_Key: item.grain_seed.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702811
+    m_Key: item.green_ingot.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702812
+    m_Key: item.green_ingot.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702813
+    m_Key: item.hammer.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702814
+    m_Key: item.hammer.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702815
+    m_Key: item.herbs.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702816
+    m_Key: item.herbs.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702817
+    m_Key: item.hook.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702818
+    m_Key: item.hook.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702819
+    m_Key: item.horn.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702820
+    m_Key: item.horn.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702821
+    m_Key: item.ifak.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702822
+    m_Key: item.ifak.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702823
+    m_Key: item.key.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702824
+    m_Key: item.key.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702825
+    m_Key: item.knife.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702826
+    m_Key: item.knife.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702827
+    m_Key: item.leather.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702828
+    m_Key: item.leather.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702829
+    m_Key: item.lightbulb.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702830
+    m_Key: item.lightbulb.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702831
+    m_Key: item.magnet.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702832
+    m_Key: item.magnet.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702833
+    m_Key: item.medicinal_bark.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702834
+    m_Key: item.medicinal_bark.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702835
+    m_Key: item.medicinal_root.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702836
+    m_Key: item.medicinal_root.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702837
+    m_Key: item.medkit.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702838
+    m_Key: item.medkit.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702839
+    m_Key: item.memory_card.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702840
+    m_Key: item.memory_card.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702841
+    m_Key: item.morphine.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702842
+    m_Key: item.morphine.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702843
+    m_Key: item.motor.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702844
+    m_Key: item.motor.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897088
+    m_Key: item.nail.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897089
+    m_Key: item.nail.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897090
+    m_Key: item.necklace.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897091
+    m_Key: item.necklace.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897092
+    m_Key: item.olive.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897093
+    m_Key: item.olive.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897094
+    m_Key: item.optical_disk.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897095
+    m_Key: item.optical_disk.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897096
+    m_Key: item.orange.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897097
+    m_Key: item.orange.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897098
+    m_Key: item.pickaxe.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897099
+    m_Key: item.pickaxe.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897100
+    m_Key: item.pouch.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897101
+    m_Key: item.pouch.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897102
+    m_Key: item.processor.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897103
+    m_Key: item.processor.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897104
+    m_Key: item.pumpkin.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897105
+    m_Key: item.pumpkin.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897106
+    m_Key: item.ram.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897107
+    m_Key: item.ram.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897108
+    m_Key: item.raspberry.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897109
+    m_Key: item.raspberry.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897110
+    m_Key: item.red_crystal.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897111
+    m_Key: item.red_crystal.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897112
+    m_Key: item.rope.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897113
+    m_Key: item.rope.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897114
+    m_Key: item.shovel.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897115
+    m_Key: item.shovel.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897116
+    m_Key: item.sickle.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897117
+    m_Key: item.sickle.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897118
+    m_Key: item.silver_bar.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897119
+    m_Key: item.silver_bar.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897120
+    m_Key: item.solar_panel.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897121
+    m_Key: item.solar_panel.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897122
+    m_Key: item.splint.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897123
+    m_Key: item.splint.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897124
+    m_Key: item.spring.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897125
+    m_Key: item.spring.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897126
+    m_Key: item.star_ornament.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897127
+    m_Key: item.star_ornament.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897128
+    m_Key: item.stone.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897129
+    m_Key: item.stone.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897130
+    m_Key: item.storage_drive.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897131
+    m_Key: item.storage_drive.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897132
+    m_Key: item.tourniquet.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897133
+    m_Key: item.tourniquet.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897134
+    m_Key: item.turnip.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897135
+    m_Key: item.turnip.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924044091392
+    m_Key: item.usb_drive.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924044091393
+    m_Key: item.usb_drive.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924044091394
+    m_Key: item.waterskin.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924044091395
+    m_Key: item.waterskin.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924044091396
+    m_Key: item.wheat.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924044091397
+    m_Key: item.wheat.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924044091398
+    m_Key: item.wood.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924044091399
+    m_Key: item.wood.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090004525056
+    m_Key: item.cookies.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022528
+    m_Key: item.cookies.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022529
+    m_Key: item.chocolate_bar.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022530
+    m_Key: item.chocolate_bar.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022531
+    m_Key: item.candy.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022532
+    m_Key: item.candy.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022533
+    m_Key: item.chips.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022534
+    m_Key: item.chips.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022535
+    m_Key: item.donut.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022536
+    m_Key: item.donut.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022537
+    m_Key: item.cola_can.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022538
+    m_Key: item.cola_can.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022539
+    m_Key: item.soda_can.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022540
+    m_Key: item.soda_can.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022541
+    m_Key: item.energy_drink.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022542
+    m_Key: item.energy_drink.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022543
+    m_Key: item.soda_bottle.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022544
+    m_Key: item.soda_bottle.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022545
+    m_Key: item.juice_carton.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022546
+    m_Key: item.juice_carton.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022547
+    m_Key: item.milk_carton.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022548
+    m_Key: item.milk_carton.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022549
+    m_Key: rarity.Common
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022550
+    m_Key: rarity.Uncommon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022551
+    m_Key: rarity.Rare
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1723823269941248
+    m_Key: inventory.info
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1723823345438720
+    m_Key: inventory.discard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1723823345438721
+    m_Key: status.discarded
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1725098040561664
+    m_Key: inventory.context_use
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1725098074116096
+    m_Key: inventory.context_split
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1728105293615104
+    m_Key: inventory.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1728105322975232
+    m_Key: inventory.shortcuts
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1728105322975233
+    m_Key: inventory.capacity
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 8280243514167787594
+  references:
+    version: 2
+    RefIds:
+    - rid: 8280243514167787594
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1795952224467

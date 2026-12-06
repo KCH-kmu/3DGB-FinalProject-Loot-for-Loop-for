@@ -20,8 +20,13 @@ public sealed class InventoryGridSlot : MonoBehaviour, IBeginDragHandler, IDragH
     public void OnPointerClick(PointerEventData e)
     {
         if (!Available) return;
-        if (e.button == PointerEventData.InputButton.Right) view.Split(Area, SlotIndex);
-        else if (e.button == PointerEventData.InputButton.Left &&
-            (e.clickCount == 2 || (Keyboard.current != null && Keyboard.current.shiftKey.isPressed))) view.Quick(Area, SlotIndex);
+        if (e.button == PointerEventData.InputButton.Right) view.OpenContextMenu(Area, SlotIndex, e.position);
+        else if (e.button == PointerEventData.InputButton.Left)
+        {
+            var keyboard = Keyboard.current;
+            if (keyboard != null && keyboard.ctrlKey.isPressed) view.Quick(Area, SlotIndex);
+            else if (keyboard != null && keyboard.altKey.isPressed) view.QuickEquip(Area, SlotIndex);
+            else if (e.clickCount == 2) view.Inspect(Area, SlotIndex);
+        }
     }
 }
