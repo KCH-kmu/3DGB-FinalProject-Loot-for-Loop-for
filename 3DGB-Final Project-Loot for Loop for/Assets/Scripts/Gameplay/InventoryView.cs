@@ -4,12 +4,14 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.UI;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 // Storage addresses are independent from their visual order; a drag commits only on a valid drop.
 public sealed class InventoryView : MonoBehaviour
 {
-    static readonly Color Background = new Color(.055f, .073f, .09f, .98f);
-    static readonly Color PanelColor = new Color(.085f, .11f, .135f, .96f);
+    bool isHideout;
+    Color Background => new Color(.055f, .073f, .09f, isHideout ? .98f : .72f);
+    Color PanelColor => new Color(.085f, .11f, .135f, isHideout ? .96f : .68f);
     static readonly Color Accent = new Color(.53f, .86f, .63f);
     static readonly Color Muted = new Color(.65f, .72f, .77f);
     PlayerInventory owner;
@@ -67,6 +69,7 @@ public sealed class InventoryView : MonoBehaviour
     public void Initialize(PlayerInventory inventory)
     {
         owner = inventory;
+        isHideout = SceneManager.GetActiveScene().name == "Hideout_Bunker";
         var settings = Resources.Load<InventoryUiSettings>("InventoryUiSettings");
         font = settings && settings.font ? settings.font : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
         var canvasObject = new GameObject("InventoryCanvas", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
@@ -90,11 +93,12 @@ public sealed class InventoryView : MonoBehaviour
         hint.GetComponent<Image>().raycastTarget = false;
         prompt = Label(hint, "Prompt", "", 8, 0, 544, 40, 16, TextAnchor.MiddleCenter);
 
-        var overlay = Box(canvasRect, "InventoryOverlay", 0, 0, 0, 0, new Color(0, 0, 0, .65f));
+        var overlay = Box(canvasRect, "InventoryOverlay", 0, 0, 0, 0, new Color(0, 0, 0, isHideout ? .65f : .08f));
         Stretch(overlay); modal = overlay.gameObject;
         Label(overlay, "Title", "inventory.title", 35, 88, 380, 44, 24);
         //money
         moneyText = Label(overlay, "MoneyText", "소지금: 0 G", 455, 88, 400, 44, 22); moneyText.color = new Color(1f, .85f, .35f);
+        moneyText.gameObject.SetActive(isHideout);
 
         var close = ActionButton(overlay, "CloseInventory", "닫기  [ESC]", 0, 16, 140, 36, owner.Close);
         AnchorRight(close.GetComponent<RectTransform>(), 44, 92);
@@ -102,26 +106,33 @@ public sealed class InventoryView : MonoBehaviour
         var personal = Box(overlay, "PersonalInventory", 24, 64, 400, 0, PanelColor);
         personalPanel = personal;
         personal.anchorMin = new Vector2(0, 0); personal.anchorMax = new Vector2(0, 1);
-        personal.offsetMin = new Vector2(35, 420); personal.offsetMax = new Vector2(435, -135);
+        personal.offsetMin = new Vector2(35, isHideout ? 420 : 50); personal.offsetMax = new Vector2(435, -135);
         Box(personal, "Accent", 0, 0, 400, 3, Accent);
         BuildEquipment(personal);
 
-        var storagePanel = Box(
-            overlay, "PersonalStorage",
-            0, 0, 400, 0, PanelColor
-        );
+        if (isHideout)
+        {
+            var storagePanel = Box(
+                overlay, "PersonalStorage",
+                0, 0, 400, 0, PanelColor
+            );
 
-        storagePanel.anchorMin = new Vector2(0, 0);
-        storagePanel.anchorMax = new Vector2(0, 1);
+            storagePanel.anchorMin = new Vector2(0, 0);
+            storagePanel.anchorMax = new Vector2(0, 1);
 
-        storagePanel.offsetMin = new Vector2(455, 50);
-        storagePanel.offsetMax = new Vector2(855, -135);
+            storagePanel.offsetMin = new Vector2(455, 50);
+            storagePanel.offsetMax = new Vector2(855, -135);
 
-        Box(storagePanel, "Accent", 0, 0, 400, 3, Accent);
+            Box(storagePanel, "Accent", 0, 0, 400, 3, Accent);
 
-        personalPanel = storagePanel;
+            personalPanel = storagePanel;
 
-        BuildStorage(storagePanel);
+            BuildStorage(storagePanel);
+        }
+        else
+        {
+            BuildStorage(personal);
+        }
 
         var container = Box(overlay, "ContainerPanel", 0, 135, 400, 0, PanelColor);
         container.anchorMin = new Vector2(1, 0); container.anchorMax = Vector2.one;
@@ -416,7 +427,7 @@ public sealed class InventoryView : MonoBehaviour
 
     void BuildStorage(RectTransform personal)
     {
-        pocketCount = Label(personal, "PocketCount", "", 18, 20, 364, 28, 17);
+        pocketCount = Label(personal, "PocketCount", "", 18, isHideout ? 20 : 214, 364, 28, 17);
         pocketViewport = MakeScrollViewport(personal, "PocketViewport", 364, out pocketContent);
         pocketContent.sizeDelta = new Vector2(364, 144);
         for (int i = 0; i < 10; i++)
@@ -426,7 +437,7 @@ public sealed class InventoryView : MonoBehaviour
         bagGrid = Box(storageContent, "BackpackGrid", 0, 0, 364, 0, Color.clear);
         // Secure storage is a sibling of the scroll areas and never moves with their content.
         secureSection = Box(personal, "SecureSection", 0, 0, 364, 124, Color.clear);
-        Bottom(secureSection, 0, 90);
+        Bottom(secureSection, 0, isHideout ? 90 : 14);
         secureCount = Label(secureSection, "SecureCount", "", 0, 0, 364, 28, 17);
         for (int i = 0; i < 5; i++)
             secureSlots[i] = MakeSlot(secureSection, "SecureSlot_" + i, i * 72, 32, 64, InventoryArea.Secure, i);
@@ -471,16 +482,17 @@ public sealed class InventoryView : MonoBehaviour
 
         float pocketHeight = desiredPocketHeight;
 
-        Place(pocketViewport, 18, 52, 364, pocketHeight);
+        float pocketTop = isHideout ? 52 : 246;
+        Place(pocketViewport, 18, pocketTop, 364, pocketHeight);
 
-        float bagTop = 52 + pocketHeight + 12;
+        float bagTop = pocketTop + pocketHeight + 12;
 
         Place(bagCount.rectTransform, 18, bagTop, 364, 28);
 
         bagViewport.anchorMin = Vector2.zero;
         bagViewport.anchorMax = Vector2.one;
 
-        bagViewport.offsetMin = new Vector2(18, 228);
+        bagViewport.offsetMin = new Vector2(18, isHideout ? 228 : 152);
         bagViewport.offsetMax = new Vector2(-18, -(bagTop + 32));
     }
 
@@ -840,7 +852,7 @@ public sealed class InventoryView : MonoBehaviour
     Slot MakeVisualSlot(Transform parent, string name, float x, float y, float size)
     {
         var button = ActionButton(parent, name, "", x, y, size, size, () => { });
-        button.GetComponent<Image>().color = new Color(.13f, .17f, .21f, .95f);
+        button.GetComponent<Image>().color = new Color(.13f, .17f, .21f, isHideout ? .95f : .32f);
         var marker = Box(button.transform, "Category", 0, 0, size, 2, Accent).GetComponent<Image>(); marker.raycastTarget = false;
         var icon = Box(button.transform, "Icon", 6, 6, size - 12, size - 12, Color.white).GetComponent<Image>();
         icon.preserveAspect = true; icon.raycastTarget = false;
