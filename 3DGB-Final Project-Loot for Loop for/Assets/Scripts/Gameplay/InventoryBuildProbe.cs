@@ -98,6 +98,9 @@ public sealed class InventoryBuildProbe : MonoBehaviour
             Check(!File.Exists(SaveOverride), "Isolated fresh save");
             yield return Scene("Hideout_Bunker");
             var c = ItemCatalog.Load(); var state = inventory.State;
+            Check(HideoutProgression.SetLevel("qa.medic", InventoryUpgrade.Pockets, 8), "Persist NPC upgrade");
+            Check(HideoutProgression.SetProgress("qa.medic", "quest.delivery.count", 4), "Persist NPC counter");
+            Check(HideoutProgression.SetFlag("qa.trader", "intro.completed", true), "Persist NPC flag");
             state.ApplyNpcLevel(InventoryUpgrade.Pockets, 8); state.ApplyNpcLevel(InventoryUpgrade.Secure, 8, new[] { 2, 3, 4 });
             var equipment = new LootInventory(2); equipment.Add(c.Find("backpack_large"), 1); equipment.Add(c.Find("armor"), 1);
             Check(state.EquipFrom(equipment, 0) && state.EquipFrom(equipment, 1), "Equip bag and armor");
@@ -116,6 +119,9 @@ public sealed class InventoryBuildProbe : MonoBehaviour
         {
             Check(File.Exists(SaveOverride), "Save exists from previous process");
             yield return Scene("Hideout_Bunker");
+            Check(HideoutProgression.Level("qa.medic") == 8 && HideoutProgression.UpgradeLevel(InventoryUpgrade.Pockets) == 8 &&
+                HideoutProgression.GetProgress("qa.medic", "quest.delivery.count") == 4 && HideoutProgression.GetFlag("qa.trader", "intro.completed"),
+                "NPC progress restored across independent processes: level, upgrade, counter, flag");
             Check(InventorySaveStore.Capture(inventory.State) == File.ReadAllText(Path.Combine(root, "expected.json")),
                 "Exact restart restoration: items, quantities, slots, equipment, stored/equipped magazines and upgraded capacities");
             ScreenCapture.CaptureScreenshot(Path.Combine(root, "restart.png")); yield return new WaitForSeconds(.5f);

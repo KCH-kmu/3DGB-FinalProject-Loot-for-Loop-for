@@ -64,7 +64,11 @@ public sealed class PlayerInventory : MonoBehaviour
         nextSave = Time.unscaledTime + 1f;
         SaveNow();
     }
-    public bool SaveNow() => session != null && saveStore != null && saveStore.Save(session, ItemCatalog.Load());
+    public bool SaveNow()
+    {
+        bool npcSaved = HideoutProgression.SaveNow();
+        return session != null && saveStore != null && saveStore.Save(session, ItemCatalog.Load()) && npcSaved;
+    }
     void OnApplicationPause(bool paused) { if (paused) SaveNow(); }
     void OnApplicationQuit() => SaveNow();
 
