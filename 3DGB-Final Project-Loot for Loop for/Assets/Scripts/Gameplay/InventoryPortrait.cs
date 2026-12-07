@@ -39,7 +39,7 @@ public sealed class InventoryPortrait : MonoBehaviour
     {
         if (transforms.TryGetValue(source, out var copy)) return copy;
         var parent = CopyTransform(source.parent);
-        copy = new GameObject(source.name + "_Portrait").transform;
+        copy = new GameObject(source.name).transform;
         copy.gameObject.layer = PortraitLayer;
         copy.SetParent(parent, false);
         copy.localPosition = source.localPosition;
@@ -98,6 +98,26 @@ public sealed class InventoryPortrait : MonoBehaviour
             if (!hasBounds) { bounds = renderer.bounds; hasBounds = true; } else bounds.Encapsulate(renderer.bounds);
         }
         if (!hasBounds) { ClearStage(); return; }
+        // Evaluate only the visual clone. Never freeze or rewind the live player's Animator.
+        var sourceAnimator = player.GetComponentInChildren<Animator>();
+        if (sourceAnimator && sourceAnimator.runtimeAnimatorController)
+        {
+            var pose = CopyTransform(sourceAnimator.transform).gameObject.AddComponent<Animator>();
+            pose.avatar = sourceAnimator.avatar;
+            pose.runtimeAnimatorController = sourceAnimator.runtimeAnimatorController;
+            pose.applyRootMotion = false;
+            pose.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+            pose.Rebind();
+            int idle = Animator.StringToHash("Base Layer.Idle");
+            if (pose.HasState(0, idle)) { pose.Play(idle, 0, 0); pose.Update(0); }
+            pose.enabled = false;
+            hasBounds = false;
+            foreach (var renderer in stage.GetComponentsInChildren<Renderer>())
+            {
+                if (!hasBounds) { bounds = renderer.bounds; hasBounds = true; }
+                else bounds.Encapsulate(renderer.bounds);
+            }
+        }
         texture = new RenderTexture(320, headOnly ? 320 : 480, 24, RenderTextureFormat.ARGB32) { name = "InventoryPortraitTexture" };
         texture.Create(); display.texture = texture;
         var cameraObject = new GameObject("PortraitCamera", typeof(Camera));
