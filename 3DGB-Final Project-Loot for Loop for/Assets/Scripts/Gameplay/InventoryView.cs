@@ -164,9 +164,9 @@ public sealed class InventoryView : MonoBehaviour
         var dismiss = contextLayer.AddComponent<EventTrigger>();
         var entry = new EventTrigger.Entry { eventID = EventTriggerType.PointerClick };
         entry.callback.AddListener(_ => CloseContextMenu()); dismiss.triggers.Add(entry);
-        contextMenu = Box(layer, "ItemContextMenu", 0, 0, 180, 160, new Color(.055f, .073f, .09f, .98f));
-        string[] keys = { "inventory.info", "inventory.context_use", "inventory.context_split", "inventory.discard" };
-        string[] names = { "ContextInfo", "ContextUse", "ContextSplit", "ContextDiscard" };
+        contextMenu = Box(layer, "ItemContextMenu", 0, 0, 180, 122, new Color(.055f, .073f, .09f, .98f));
+        string[] keys = { "inventory.info", "inventory.context_use", "inventory.context_split" };
+        string[] names = { "ContextInfo", "ContextUse", "ContextSplit" };
         for (int i = 0; i < keys.Length; i++)
         {
             int action = i;
@@ -176,7 +176,6 @@ public sealed class InventoryView : MonoBehaviour
             label.rectTransform.offsetMin += new Vector2(10, 0);
             if (i == 1) contextUse = button;
             if (i == 2) contextSplit = button;
-            if (i == 3) label.color = new Color(1, .55f, .5f);
         }
         contextLayer.SetActive(false);
     }
@@ -223,7 +222,6 @@ public sealed class InventoryView : MonoBehaviour
             case 0: Inspect(area, slot); break;
             case 1: owner.UseSlot(area, slot); break;
             case 2: Split(area, slot); break;
-            case 3: owner.DiscardSlot(area, slot); break;
         }
     }
 
@@ -319,7 +317,7 @@ public sealed class InventoryView : MonoBehaviour
         details.anchoredPosition = Vector2.zero; detailsPanel = details.gameObject;
         Box(details, "Header", 0, 0, 380, 46, new Color(.12f, .16f, .19f, 1));
         detailName = Label(details, "Name", "", 16, 8, 312, 30, 20);
-        ActionButton(details, "CloseDetails", "×", 340, 7, 32, 32, () => { selectedSlot = -1; Refresh(); });
+        ActionButton(details, "CloseDetails", "×", 340, 7, 32, 32, CloseDetails);
         var preview = Box(details, "ItemPreview", 16, 62, 104, 104, new Color(.13f, .17f, .21f, 1));
         detailIcon = Box(preview, "Icon", 8, 8, 88, 88, Color.white).GetComponent<Image>();
         detailIcon.preserveAspect = true; detailIcon.raycastTarget = false;
@@ -421,8 +419,9 @@ public sealed class InventoryView : MonoBehaviour
         SetStatus("");
         Refresh(); portrait.Show(owner.transform);
     }
-    public void Hide() { inspectedStack = null; CloseContextMenu(); CancelDrag(); modal.SetActive(false); portrait.Release(); }
-    void OnDisable() { if (ghost) CancelDrag(); if (portrait) portrait.Release(); }
+    public void CloseDetails() { inspectedStack = null; selectedSlot = -1; if (detailsPanel) detailsPanel.SetActive(false); }
+    public void Hide() { CloseDetails(); CloseContextMenu(); CancelDrag(); modal.SetActive(false); portrait.Release(); }
+    void OnDisable() { CloseDetails(); CloseContextMenu(); if (ghost) CancelDrag(); if (modal) modal.SetActive(false); if (portrait) portrait.Release(); }
     public void SetStatus(string key, params object[] arguments)
     {
         // Inventory actions are reflected by their slots; no on-screen action notifications.

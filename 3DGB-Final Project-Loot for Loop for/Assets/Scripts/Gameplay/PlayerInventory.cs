@@ -248,19 +248,6 @@ public sealed class PlayerInventory : MonoBehaviour
         return CanEdit(source) && Consume(source, slot);
     }
 
-    public int DiscardSlot(InventoryArea area, int slot)
-    {
-        var source = InventoryFor(area);
-        if (!CanEdit(source)) return 0;
-        var stack = source.At(slot);
-        if (stack == null) return 0;
-        int quantity = stack.quantity;
-        var item = stack.item;
-        source.Remove(slot, quantity);
-        view.SetStatus("status.discarded", item, quantity);
-        return quantity;
-    }
-
     bool Consume(LootInventory source, int slot)
     {
         var stack = source.At(slot);

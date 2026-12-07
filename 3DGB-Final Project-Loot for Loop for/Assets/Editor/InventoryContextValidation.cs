@@ -48,7 +48,8 @@ public static class InventoryContextValidation
         var menu = GameObject.Find("ItemContextMenu").GetComponent<RectTransform>();
         var corners = new Vector3[4]; menu.GetWorldCorners(corners);
         foreach (var corner in corners) Require(corner.x >= -1 && corner.y >= -1 && corner.x <= Screen.width + 1 && corner.y <= Screen.height + 1, "Menu is inside screen");
-        string[] labels = { "ContextInfo", "ContextUse", "ContextSplit", "ContextDiscard" };
+        string[] labels = { "ContextInfo", "ContextUse", "ContextSplit" };
+        Require(!GameObject.Find("ContextDiscard"), "Discard is excluded from this build");
         float y = float.PositiveInfinity;
         foreach (var label in labels) { float next = GameObject.Find(label).transform.position.y; Require(next < y, "Vertical action order"); y = next; }
         foreach (var label in labels)
@@ -57,6 +58,18 @@ public static class InventoryContextValidation
             Require(!string.IsNullOrWhiteSpace(button.GetComponentInChildren<Text>().text), "Menu labels are localized");
         }
         Click("ContextInfo"); Require(!view.IsContextMenuOpen && GameObject.Find("ItemDetails"), "Information opens details");
+        Click("CloseDetails"); Require(!GameObject.Find("ItemDetails"), "Close button hides details");
+        for (int i = 0; i < 10; i++)
+        {
+            view.Inspect(InventoryArea.Bag, 0);
+            Require(GameObject.Find("ItemDetails"), "Explicit inspect opens details");
+            owner.Close(); owner.Open(null);
+            Require(!GameObject.Find("ItemDetails") && !view.IsContextMenuOpen, "Reopening never restores stale details");
+        }
+        view.Inspect(InventoryArea.Bag, 0);
+        view.enabled = false;
+        Require(!GameObject.Find("ItemDetails") && !view.IsContextMenuOpen, "Disable cleans overlays");
+        view.enabled = true; owner.Close(); owner.Open(null);
         Open(new Vector2(200, 300)); Click("ContextSplit");
         Require(owner.Bag.At(0).quantity == 3 && owner.Bag.At(1).quantity == 2, "Odd split preserves total");
         var raidHealth = owner.GetComponent<RaidHealth>();
@@ -65,20 +78,19 @@ public static class InventoryContextValidation
         int health = owner.Vitals.Health;
         Open(new Vector2(200, 300)); Click("ContextUse");
         Require(owner.Bag.At(0).quantity == 2 && owner.Vitals.Health > health, "Use from bag heals and consumes one");
-        Open(new Vector2(200, 300)); Click("ContextDiscard");
-        Require(owner.Bag.At(0) == null && owner.Bag.At(1).quantity == 2, "Discard removes only chosen stack");
+        owner.Bag.Remove(0, 2);
         owner.Bag.Add(catalog.Find("weapon_rifle"), 1);
         Open(new Vector2(200, 300));
         Require(!GameObject.Find("ContextUse").GetComponent<Button>().interactable && !GameObject.Find("ContextSplit").GetComponent<Button>().interactable, "Invalid actions disabled");
-        var staleButton = GameObject.Find("ContextDiscard").GetComponent<Button>();
+        var staleButton = GameObject.Find("ContextInfo").GetComponent<Button>();
         owner.Bag.Remove(0, 1); owner.Bag.Add(catalog.Find("armor"), 1);
-        staleButton.onClick.Invoke(); Require(owner.Bag.At(0).item.itemId == "armor", "Stale menu cannot discard replacement");
+        staleButton.onClick.Invoke(); Require(owner.Bag.At(0).item.itemId == "armor" && !GameObject.Find("ItemDetails"), "Stale menu cannot inspect replacement");
         Open(new Vector2(200, 300));
         ExecuteEvents.Execute(GameObject.Find("ItemContextLayer"), new PointerEventData(EventSystem.current), ExecuteEvents.pointerClickHandler);
         Require(!view.IsContextMenuOpen && owner.IsOpen, "Outside click dismisses only menu");
         Open(new Vector2(200, 300)); owner.Close(); Require(!view.IsContextMenuOpen, "Inventory close dismisses menu");
         owner.Open(null); Open(new Vector2(Screen.width - 1, 1));
-        File.WriteAllText("../.utmp/WeaponIcons/context-check.txt", "PASS right click, vertical order, screen bounds, info, use, split, discard, disabled actions, stale target, outside click, close cleanup.");
+        File.WriteAllText("../.utmp/WeaponIcons/context-check.txt", "PASS right click, vertical order, screen bounds, info, use, split, no discard, disabled actions, stale target, outside click, close button, 10 reopen cycles, disable cleanup.");
         Debug.Log("INVENTORY_CONTEXT: PASS");
     }
 }
