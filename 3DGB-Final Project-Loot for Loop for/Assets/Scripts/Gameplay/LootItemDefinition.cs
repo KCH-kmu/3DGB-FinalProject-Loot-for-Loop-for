@@ -21,6 +21,13 @@ public sealed class LootItemDefinition : ScriptableObject
     public string symbol;
     public Color color = Color.white;
     public Sprite icon;
+    [Header("Trade Settings")]
+
+    [Min(0)]
+    public int buyPrice = 100;
+
+    [Min(0)]
+    public int sellPrice = 50;
     [Min(1)] public int maxStack = 10;
     public InventoryEquipment equipment;
     public WeaponDefinition weapon;

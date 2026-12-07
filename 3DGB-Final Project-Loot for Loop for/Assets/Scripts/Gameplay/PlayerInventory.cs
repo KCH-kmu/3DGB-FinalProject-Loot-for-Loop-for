@@ -39,6 +39,8 @@ public sealed class PlayerInventory : MonoBehaviour
     public PlayerVitals Vitals { get; private set; }
     public PlayerWeaponController Weapons => GetComponent<PlayerWeaponController>();
     public LootContainer OpenContainer { get; private set; }
+    public HideoutNpc ActiveShop { get; private set; } //현재 거래중인 NPC를 저장하는 변수
+    public bool IsShopOpen => ActiveShop != null && IsOpen;
     public bool IsOpen { get; private set; }
     public bool IsBlocking => IsOpen || closedFrame == Time.frameCount;
     TopDownPlayer player;
@@ -67,8 +69,11 @@ public sealed class PlayerInventory : MonoBehaviour
     public bool SaveNow()
     {
         bool npcSaved = HideoutProgression.SaveNow();
-        return session != null && saveStore != null && saveStore.Save(session, ItemCatalog.Load()) && npcSaved;
+        return SaveInventoryNow() && npcSaved;
     }
+    // Quests and trades live entirely in this file; unrelated NPC save failures must
+    // never roll back an inventory transaction that has already reached disk.
+    public bool SaveInventoryNow() => session != null && saveStore != null && saveStore.Save(session, ItemCatalog.Load());
     void OnApplicationPause(bool paused) { if (paused) SaveNow(); }
     void OnApplicationQuit() => SaveNow();
 
@@ -100,6 +105,8 @@ public sealed class PlayerInventory : MonoBehaviour
         if (!alive) HandleDeath();
         if (IsOpen)
         {
+            if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame && view.IsTradeQuantityOpen)
+            { view.CloseTradeQuantity(); return; }
             if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame && view.IsContextMenuOpen)
             { view.CloseContextMenu(); return; }
             if (!alive || !player.InputEnabled || (viewingContainer && (!OpenContainer || !OpenContainer.CanOpen(player))) ||
@@ -133,7 +140,7 @@ public sealed class PlayerInventory : MonoBehaviour
 
     public bool Open(LootContainer container)
     {
-        if (IsOpen || !view || !player.InputEnabled || (dialogue && dialogue.IsBlocking)) return false;
+        if (IsOpen || !view || !player.InputEnabled || (dialogue && dialogue.IsBlocking && !ActiveShop)) return false;
         var health = GetComponent<RaidHealth>();
         if (health && health.health <= 0) return false;
         if (container && !container.CanOpen(player)) return false;
@@ -149,11 +156,107 @@ public sealed class PlayerInventory : MonoBehaviour
         return true;
     }
 
+    //shop open
+    public bool OpenShop(HideoutNpc npc)
+    {
+        if (!npc || !npc.hasShop || IsOpen)
+            return false;
+
+        if (dialogue && dialogue.IsOpen)
+            return false;
+
+        if (!npc.CanTalk(player))
+            return false;
+
+        ActiveShop = npc;
+
+        if (!Open(null))
+        {
+            ActiveShop = null;
+            return false;
+        }
+
+        return true;
+    }
+    public int MaxBuyQuantity(LootItemDefinition item)
+    {
+        if (!IsShopOpen || !item || item.buyPrice <= 0 || ActiveShop.shopItems == null ||
+            System.Array.IndexOf(ActiveShop.shopItems, item) < 0) return 0;
+        return Mathf.Min(State.Money / item.buyPrice, Bag.AvailableSpace(item), ShopStockState.Available(ActiveShop, item));
+    }
+
+    public int MaxSellQuantity(InventoryArea area, int slot)
+    {
+        if (!IsShopOpen || area != InventoryArea.Bag) return 0;
+        var stack = Bag.At(slot);
+        if (stack == null || !ActiveShop.AcceptsItem(stack.item)) return 0;
+        return Mathf.Min(stack.quantity, (int.MaxValue - State.Money) / stack.item.sellPrice);
+    }
+
+    public bool TryBuyItem(LootItemDefinition item, out string message)
+        => TryBuyItem(item, 1, out message);
+
+    public bool TryBuyItem(LootItemDefinition item, int quantity, out string message)
+    {
+        if (IsShopOpen && item && quantity > ShopStockState.Available(ActiveShop, item))
+        { message = "상품 재고가 부족합니다."; return false; }
+        if (quantity <= 0 || quantity > MaxBuyQuantity(item))
+        { message = "구매 불가: 상품, 소지금 또는 가방 공간을 확인하세요."; return false; }
+        int total = item.buyPrice * quantity;
+        var npc = ActiveShop;
+        if (!ShopStockState.TryTake(npc, item, quantity, out var restoreStock))
+        { message = "상품 재고가 부족합니다."; return false; }
+        if (!Bag.TryTradeExchange(item, quantity, -1, out var restoreBag))
+        { restoreStock(); message = "가방 공간이 부족합니다."; return false; }
+        if (!CommitTrade(-total, restoreBag, restoreStock))
+        { message = "저장 실패: 구매를 취소하고 아이템, 소지금과 재고를 복구했습니다."; return false; }
+        message = $"{GameplayLocalization.ItemName(item)} {quantity}개 구매 완료 (-{total:N0} G)";
+        return true;
+    }
+
+    public bool TrySellItem(InventoryArea area, int slot, out string message)
+        => TrySellItem(area, slot, 1, out message);
+
+    public bool TrySellItem(InventoryArea area, int slot, int quantity, out string message)
+    {
+        if (IsShopOpen && area == InventoryArea.Bag && Bag.At(slot) != null &&
+            !ActiveShop.AcceptsItem(Bag.At(slot).item))
+        { message = "이 상점에서는 매입하지 않는 품목입니다."; return false; }
+        if (quantity <= 0 || quantity > MaxSellQuantity(area, slot))
+        { message = "판매 불가: 보유 수량 또는 판매 가격을 확인하세요."; return false; }
+        var item = Bag.At(slot).item;
+        int total = item.sellPrice * quantity;
+        if (!Bag.TryTradeExchange(item, quantity, slot, out var restoreBag))
+        { message = "판매할 아이템이 변경되었습니다."; return false; }
+        if (!CommitTrade(total, restoreBag, null))
+        { message = "저장 실패: 판매를 취소하고 아이템과 소지금을 복구했습니다."; return false; }
+        message = $"{GameplayLocalization.ItemName(item)} {quantity}개 판매 완료 (+{total:N0} G)";
+        return true;
+    }
+
+    bool CommitTrade(int moneyDelta, System.Action restoreBag, System.Action restoreStock)
+    {
+        int oldMoney = State.Money;
+        State.RestoreMoney(oldMoney + moneyDelta);
+        bool saved;
+        try { saved = SaveInventoryNow(); }
+        catch (System.Exception ex) { Debug.LogException(ex); saved = false; }
+        if (!saved)
+        {
+            restoreBag(); restoreStock?.Invoke(); State.RestoreMoney(oldMoney);
+            Refresh(); return false;
+        }
+        Bag.NotifyExchange();
+        State.NotifyMoneyChanged();
+        Refresh(); return true;
+    }
+
     public void Close()
     {
         if (!IsOpen) return;
         if (OpenContainer) OpenContainer.Contents.Changed -= Refresh;
         OpenContainer = null;
+        ActiveShop = null;
         viewingContainer = false;
         IsOpen = false;
         closedFrame = Time.frameCount;

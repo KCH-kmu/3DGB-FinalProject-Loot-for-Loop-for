@@ -6,6 +6,47 @@ public sealed class HideoutNpc : MonoBehaviour
     public string npcId;
     public string displayName;
     public string roleName;
+    //NPC
+    [Header("Shop Settings")]
+
+    public bool hasShop = false;
+
+    public LootItemDefinition[] shopItems;
+
+    [Header("Quest Settings")]
+    public QuestDefinition[] quests;
+
+    [Header("Stock Settings")]
+    [Min(0)] public int defaultMaxStock = 10;
+    [Min(1)] public float restockSeconds = 300f;
+    public ShopStockOverride[] stockOverrides;
+
+    public int StockLimit(LootItemDefinition item)
+    {
+        if (stockOverrides != null)
+            foreach (var entry in stockOverrides)
+                if (entry != null && entry.item == item)
+                    return entry.unlimited ? -1 : Mathf.Max(0, entry.maxStock);
+        return Mathf.Max(0, defaultMaxStock);
+    }
+
+    [Header("Buyback Settings")]
+    public bool buyAllItems = true;
+    public string[] acceptedCategories;
+    public LootItemDefinition[] acceptedItems;
+
+    public bool AcceptsItem(LootItemDefinition item)
+    {
+        if (!hasShop || !item || item.sellPrice <= 0) return false;
+        if (buyAllItems) return true;
+        if (acceptedItems != null && System.Array.IndexOf(acceptedItems, item) >= 0) return true;
+        if (acceptedCategories != null && !string.IsNullOrWhiteSpace(item.category))
+            foreach (string category in acceptedCategories)
+                if (!string.IsNullOrWhiteSpace(category) && string.Equals(category.Trim(), item.category.Trim(), System.StringComparison.OrdinalIgnoreCase))
+                    return true;
+        return false;
+    }
+
     [TextArea(2, 5)] public string[] dialogue;
     public Transform interactionPoint;
     public Color accent = Color.white;
@@ -17,6 +58,7 @@ public sealed class HideoutNpc : MonoBehaviour
     void Start()
     {
         SetLevel(startingLevel);
+        if (hasShop) ShopStockState.Initialize(this);
         var plate = transform.Find("NameplateText/Label");
         // Existing stations place the nameplate beneath the counter.
         if (plate) nameplate = plate.GetComponent<Text>();
