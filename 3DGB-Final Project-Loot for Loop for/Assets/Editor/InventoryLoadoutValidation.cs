@@ -162,7 +162,7 @@ public static class InventoryLoadoutValidation
                     Require(GameObject.Find("PocketSlot_2").GetComponent<InventoryGridSlot>().Available && GameObject.Find("PocketSlot_3") == null, "Only unlocked pockets are visible");
                     Require(GameObject.Find("SecureSlot_1") != null && GameObject.Find("SecureSlot_2") == null, "Only unlocked secure slots are visible");
                     Require(GameObject.Find("PocketViewport").GetComponent<ScrollRect>().content.rect.height == 72, "Locked pocket row occupies no scroll space");
-                    Require(GameObject.Find("PocketHotbar") == null, "Hotbar is hidden while a container is open");
+                    Require(GameObject.Find("PocketHotbar") == null, "Hotbar is hidden while the inventory is open");
                     var securePosition = GameObject.Find("SecureSection").transform.position;
                     Canvas.ForceUpdateCanvases();
                     baseBagHeight = GameObject.Find("StorageViewport").GetComponent<RectTransform>().rect.height;
@@ -213,7 +213,7 @@ public static class InventoryLoadoutValidation
                     GameObject.Find("ContainerViewport").GetComponent<ScrollRect>().verticalNormalizedPosition = 0;
                     Canvas.ForceUpdateCanvases();
                     Require(GameObject.Find("SecureSection").transform.position == secureBeforeBagScroll, "Secure storage stays fixed after bag expansion and scrolling");
-                    // The hotbar itself is hidden while a container is open; its ten hotkeys must still be enabled.
+                    // The hotbar itself is hidden while the inventory is open; its ten hotkeys must still be enabled.
                     Require(GameObject.Find("InventoryCanvas").transform.Find("PocketHotbar/PocketHotkey_9").gameObject.activeSelf, "All ten hotkeys are enabled after expansion");
                     break;
                 case 5:
