@@ -12,6 +12,9 @@ public sealed class PlayerInventoryState
     public LootInventory Bag { get; }
     public LootInventory Pockets { get; } = new LootInventory(BasePockets);
     public LootInventory Secure { get; } = new LootInventory(BaseSecure);
+    // Hideout storage (보관소). Never carried into a raid, so it survives death.
+    public const int StashCapacity = 30;
+    public LootInventory Stash { get; } = new LootInventory(StashCapacity);
     public LootItemDefinition Backpack { get; private set; }
     public LootItemDefinition Armor { get; private set; }
     public LootStack Weapon { get; private set; }

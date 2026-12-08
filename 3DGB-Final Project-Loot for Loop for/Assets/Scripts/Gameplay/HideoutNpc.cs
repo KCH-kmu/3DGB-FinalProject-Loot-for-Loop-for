@@ -1,11 +1,15 @@
 using UnityEngine;
 using UnityEngine.UI;
 
+// Extra interaction shown as a dialogue button for NPCs without a shop.
+public enum NpcService { None, Stash, Guide }
+
 public sealed class HideoutNpc : MonoBehaviour
 {
     public string npcId;
     public string displayName;
     public string roleName;
+    public NpcService service = NpcService.None;
     //NPC
     [Header("Shop Settings")]
 

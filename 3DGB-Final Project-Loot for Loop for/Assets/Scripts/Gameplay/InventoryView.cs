@@ -780,13 +780,14 @@ public sealed class InventoryView : MonoBehaviour
         CloseContextMenu();
         RebuildBag();
         var container = owner.OpenContainer;
-        containerPanel.SetActive(container != null);
-        var contents = container ? container.Contents : null;
+        var contents = owner.ContainerInventory;
+        containerPanel.SetActive(contents != null);
         int count = contents == null ? 0 : contents.Stacks.Count;
         RebuildContainer(contents == null ? 0 : contents.Capacity);
         if (owner.Pockets.Capacity != lastPocketCapacity) LayoutStorage();
-        containerTitle.text = container ? container.LocalizedLabel : "";
-        containerCount.text = container ? GameplayLocalization.Text("inventory.stacks", count) : "";
+        containerTitle.text = container ? container.LocalizedLabel : owner.IsStashOpen ? "보관함" : "";
+        containerCount.text = container ? GameplayLocalization.Text("inventory.stacks", count)
+            : owner.IsStashOpen ? $"{count} / {contents.Capacity}" : "";
         bagCount.text = GameplayLocalization.Text(owner.State.Backpack ? "inventory.bag_count" : "inventory.no_bag", owner.Bag.Stacks.Count, owner.Bag.Capacity);
         pocketCount.text = GameplayLocalization.Text("inventory.pockets", owner.Pockets.Capacity);
         secureCount.text = GameplayLocalization.Text("inventory.secure", owner.Secure.Capacity);

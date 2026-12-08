@@ -4936,6 +4936,7 @@ MonoBehaviour:
   npcId: stag
   displayName: "\uC218\uC0AC\uC2B4"
   roleName: "\uC784\uBB34\uC18C"
+  service: 0
   hasShop: 0
   shopItems: []
   quests:
@@ -6479,6 +6480,7 @@ MonoBehaviour:
   npcId: wolf
   displayName: "\uB291\uB300"
   roleName: "\uBB34\uAE30\uC810"
+  service: 0
   hasShop: 1
   shopItems:
   - {fileID: 11400000, guid: e1f1afdceb9fe2d4cad22f5347d8b955, type: 2}
@@ -9463,6 +9465,7 @@ MonoBehaviour:
   npcId: fox
   displayName: "\uC5EC\uC6B0"
   roleName: "\uC7A1\uD654\uC810"
+  service: 0
   hasShop: 1
   shopItems:
   - {fileID: 11400000, guid: 8ca98a4f12aa486c84dd5d238b6650c2, type: 2}
@@ -13614,6 +13617,7 @@ MonoBehaviour:
   npcId: donkey
   displayName: "\uB2F9\uB098\uADC0"
   roleName: "\uBCF4\uAD00\uC18C"
+  service: 1
   hasShop: 0
   shopItems: []
   quests:
@@ -14862,6 +14866,7 @@ MonoBehaviour:
   npcId: alpaca
   displayName: "\uC54C\uD30C\uCE74"
   roleName: "\uC758\uB958\uC810"
+  service: 0
   hasShop: 1
   shopItems:
   - {fileID: 11400000, guid: 9f2da106c0ff4fe8889ed140c14a52d6, type: 2}
@@ -17703,6 +17708,7 @@ MonoBehaviour:
   npcId: bull
   displayName: "\uD669\uC18C"
   roleName: "\uC791\uC5C5\uC7A5"
+  service: 0
   hasShop: 1
   shopItems:
   - {fileID: 11400000, guid: 458ae57f098945148c61f93da90b0a4c, type: 2}
@@ -18472,6 +18478,7 @@ MonoBehaviour:
   npcId: deer
   displayName: "\uC0AC\uC2B4"
   roleName: "\uC758\uBB34\uC2E4"
+  service: 0
   hasShop: 1
   shopItems:
   - {fileID: 11400000, guid: c50636ba7100d0d4e93f679efe8f996e, type: 2}
@@ -18695,6 +18702,7 @@ MonoBehaviour:
   npcId: shibainu
   displayName: "\uC2DC\uBC14\uACAC"
   roleName: "\uC548\uB0B4\uC18C"
+  service: 0
   hasShop: 0
   shopItems: []
   quests:

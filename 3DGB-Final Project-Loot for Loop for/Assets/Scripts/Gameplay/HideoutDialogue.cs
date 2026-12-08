@@ -144,6 +144,18 @@ public sealed class HideoutDialogue : MonoBehaviour
         questView.Show(CurrentNpc);
     }
 
+    // 보관소 opens the inventory with the stash beside it.
+    public void OpenService()
+    {
+        if (!IsOpen || IsQuestOpen || !player.InputEnabled || !CurrentNpc.CanTalk(player)) return;
+        HideoutNpc npc = CurrentNpc;
+        if (npc.service == NpcService.Stash && inventory)
+        {
+            Close();
+            inventory.OpenStash(npc);
+        }
+    }
+
     public void Close()
     {
         if (!CurrentNpc && (view == null || !view.WindowVisible) && !IsQuestOpen) return;

@@ -41,6 +41,12 @@ public sealed class PlayerInventory : MonoBehaviour
     public LootContainer OpenContainer { get; private set; }
     public HideoutNpc ActiveShop { get; private set; } //현재 거래중인 NPC를 저장하는 변수
     public bool IsShopOpen => ActiveShop != null && IsOpen;
+    // 보관소 창고: the stash fills the container panel while it is open.
+    public HideoutNpc ActiveStash { get; private set; }
+    public bool IsStashOpen => ActiveStash != null && IsOpen;
+    public LootInventory Stash => State.Stash;
+    public LootInventory ContainerInventory => OpenContainer ? OpenContainer.Contents : ActiveStash ? Stash : null;
+    bool StashOutOfReach => ActiveStash && !ActiveStash.CanTalk(player);
     public bool IsOpen { get; private set; }
     public bool IsBlocking => IsOpen || closedFrame == Time.frameCount;
     TopDownPlayer player;
@@ -109,7 +115,7 @@ public sealed class PlayerInventory : MonoBehaviour
             { view.CloseTradeQuantity(); return; }
             if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame && view.IsContextMenuOpen)
             { view.CloseContextMenu(); return; }
-            if (!alive || !player.InputEnabled || (viewingContainer && (!OpenContainer || !OpenContainer.CanOpen(player))) ||
+            if (!alive || !player.InputEnabled || (viewingContainer && (!OpenContainer || !OpenContainer.CanOpen(player))) || StashOutOfReach ||
                 (keyboard != null && (keyboard.escapeKey.wasPressedThisFrame ||
                  keyboard.tabKey.wasPressedThisFrame || keyboard.eKey.wasPressedThisFrame))) Close();
             return;
@@ -140,7 +146,7 @@ public sealed class PlayerInventory : MonoBehaviour
 
     public bool Open(LootContainer container)
     {
-        if (IsOpen || !view || !player.InputEnabled || (dialogue && dialogue.IsBlocking && !ActiveShop)) return false;
+        if (IsOpen || !view || !player.InputEnabled || (dialogue && dialogue.IsBlocking && !ActiveShop && !ActiveStash)) return false;
         var health = GetComponent<RaidHealth>();
         if (health && health.health <= 0) return false;
         if (container && !container.CanOpen(player)) return false;
@@ -178,6 +184,19 @@ public sealed class PlayerInventory : MonoBehaviour
 
         return true;
     }
+
+    // 보관소: opens the inventory with the stash in the container panel.
+    public bool OpenStash(HideoutNpc npc)
+    {
+        if (!npc || npc.service != NpcService.Stash || IsOpen || (dialogue && dialogue.IsOpen) || !npc.CanTalk(player))
+            return false;
+        ActiveStash = npc;
+        if (!Open(null)) { ActiveStash = null; return false; }
+        Stash.Changed += Refresh;
+        Refresh();
+        return true;
+    }
+
     public int MaxBuyQuantity(LootItemDefinition item)
     {
         if (!IsShopOpen || !item || item.buyPrice <= 0 || ActiveShop.shopItems == null ||
@@ -261,6 +280,8 @@ public sealed class PlayerInventory : MonoBehaviour
         if (OpenContainer) OpenContainer.Contents.Changed -= Refresh;
         OpenContainer = null;
         ActiveShop = null;
+        if (ActiveStash) Stash.Changed -= Refresh;
+        ActiveStash = null;
         viewingContainer = false;
         IsOpen = false;
         closedFrame = Time.frameCount;
@@ -272,7 +293,7 @@ public sealed class PlayerInventory : MonoBehaviour
     public int Take(int index)
     {
         if (!CanTransfer()) return 0;
-        int moved = OpenContainer.Contents.TransferTo(index, Bag);
+        int moved = ContainerInventory.TransferTo(index, Bag);
         view.SetStatus(moved > 0 ? "status.taken" : "status.bag_full", moved);
         return moved;
     }
@@ -280,8 +301,8 @@ public sealed class PlayerInventory : MonoBehaviour
     public int TakeAll()
     {
         if (!CanTransfer()) return 0;
-        int moved = OpenContainer.Contents.TransferAllTo(Bag);
-        view.SetStatus(OpenContainer.Contents.Stacks.Count == 0 ? "status.taken_all" : "status.taken_partial", moved);
+        int moved = ContainerInventory.TransferAllTo(Bag);
+        view.SetStatus(ContainerInventory.Stacks.Count == 0 ? "status.taken_all" : "status.taken_partial", moved);
         return moved;
     }
 
@@ -293,7 +314,7 @@ public sealed class PlayerInventory : MonoBehaviour
             case InventoryArea.Bag: return Bag;
             case InventoryArea.Pockets: return Pockets;
             case InventoryArea.Secure: return Secure;
-            default: return OpenContainer ? OpenContainer.Contents : null;
+            default: return ContainerInventory;
         }
     }
 
@@ -301,9 +322,9 @@ public sealed class PlayerInventory : MonoBehaviour
     {
         var health = GetComponent<RaidHealth>();
         if (!IsOpen || !player.InputEnabled || (health && health.health <= 0) || (dialogue && dialogue.IsBlocking) ||
-            (viewingContainer && (!OpenContainer || !OpenContainer.CanOpen(player)))) { Close(); return false; }
+            (viewingContainer && (!OpenContainer || !OpenContainer.CanOpen(player))) || StashOutOfReach) { Close(); return false; }
         return inventory != null && (inventory == Bag || inventory == Pockets || inventory == Secure ||
-            (OpenContainer && inventory == OpenContainer.Contents));
+            inventory == ContainerInventory);
     }
 
     public int MoveSlot(LootInventory source, int sourceSlot, LootInventory destination, int targetSlot, int quantity)
@@ -321,7 +342,7 @@ public sealed class PlayerInventory : MonoBehaviour
     {
         var source = InventoryFor(area);
         var destination = area == InventoryArea.Container ? Bag :
-            OpenContainer ? OpenContainer.Contents : area == InventoryArea.Bag ? Pockets : Bag;
+            ContainerInventory ?? (area == InventoryArea.Bag ? Pockets : Bag);
         return CanEdit(source) && CanEdit(destination) ? source.TransferSlotTo(slot, destination) : 0;
     }
 
@@ -390,7 +411,7 @@ public sealed class PlayerInventory : MonoBehaviour
 
     bool CanTransfer()
     {
-        return OpenContainer && CanEdit(Bag) && CanEdit(OpenContainer.Contents);
+        return ContainerInventory != null && CanEdit(Bag) && CanEdit(ContainerInventory);
     }
 
     void Refresh() { if (view && IsOpen) view.Refresh(); }

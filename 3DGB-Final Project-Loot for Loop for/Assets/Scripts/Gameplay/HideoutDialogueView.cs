@@ -10,7 +10,8 @@ public sealed class HideoutDialogueView : MonoBehaviour
     GameObject window, hint;
     Text title, body, next, progress, prompt;
     Image stripe;
-    GameObject shopButton, questButton;
+    GameObject shopButton, questButton, serviceButton;
+    Text serviceText;
     int localeRevision = -1;
     public bool WindowVisible => window && window.activeSelf;
 
@@ -48,6 +49,10 @@ public sealed class HideoutDialogueView : MonoBehaviour
         shopButton.SetActive(false);
         questButton = Button(card, "OpenQuests", "퀘스트", 266, 190, 178, 42, owner.OpenQuests).transform.parent.gameObject;
         questButton.SetActive(false);
+        // Same slot as the trade button: NPCs with a service have no shop.
+        serviceText = Button(card, "OpenService", "", 460, 190, 178, 42, owner.OpenService);
+        serviceButton = serviceText.transform.parent.gameObject;
+        serviceButton.SetActive(false);
         Hide();
     }
 
@@ -64,6 +69,8 @@ public sealed class HideoutDialogueView : MonoBehaviour
         next.text = GameplayLocalization.Text(page + 1 < count ? "dialogue.next" : "dialogue.finish");
         shopButton.SetActive(npc.hasShop);
         questButton.SetActive(QuestView.HasQuests(npc));
+        serviceButton.SetActive(!npc.hasShop && npc.service != NpcService.None);
+        serviceText.text = npc.service == NpcService.Stash ? "보관함 열기" : "안내 보기";
     }
     void Update()
     {
