@@ -404,7 +404,7 @@ public sealed class InventoryView : MonoBehaviour
     {
         int max = TradeMaximum();
         tradeQuantity = max == 0 ? 0 : Mathf.Clamp(tradeQuantity, 1, max);
-        int price = tradeItem ? (tradeSelling ? tradeItem.sellPrice : tradeItem.buyPrice) : 0;
+        int price = tradeItem ? (tradeSelling ? owner.SellPrice(tradeItem) : tradeItem.buyPrice) : 0;
         long total = (long)price * tradeQuantity;
         tradeTitle.text = GameplayLocalization.ItemName(tradeItem) + (tradeSelling ? " 판매" : " 구매");
         tradeLimit.text = $"개당 {price:N0} G / 최대 {max:N0}개";
@@ -867,7 +867,7 @@ public sealed class InventoryView : MonoBehaviour
         {
             sellButtonText.text = !accepted ? "이 상점에서는 매입하지 않는 품목입니다."
                 : owner.MaxSellQuantity(selectedArea, selectedSlot) == 0 ? "판매 불가: 소지금 한도"
-                : $"판매하기 (+{stack.item.sellPrice:N0} G)";
+                : $"판매하기 (+{owner.SellPrice(stack.item):N0} G)";
         }
     }
     public void QuickEquip(InventoryArea area, int slot)

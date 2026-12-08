@@ -189,9 +189,13 @@ public sealed class PlayerInventory : MonoBehaviour
     {
         if (!IsShopOpen || area != InventoryArea.Bag) return 0;
         var stack = Bag.At(slot);
-        if (stack == null || !ActiveShop.AcceptsItem(stack.item)) return 0;
-        return Mathf.Min(stack.quantity, (int.MaxValue - State.Money) / stack.item.sellPrice);
+        int price = stack == null ? 0 : SellPrice(stack.item);
+        if (price <= 0) return 0;
+        return Mathf.Min(stack.quantity, (int.MaxValue - State.Money) / price);
     }
+
+    // What the open shop pays per item (specialty shops pay full price, the general store less).
+    public int SellPrice(LootItemDefinition item) => IsShopOpen && ActiveShop ? ActiveShop.BuybackPrice(item) : 0;
 
     public bool TryBuyItem(LootItemDefinition item, out string message)
         => TryBuyItem(item, 1, out message);
@@ -225,7 +229,7 @@ public sealed class PlayerInventory : MonoBehaviour
         if (quantity <= 0 || quantity > MaxSellQuantity(area, slot))
         { message = "판매 불가: 보유 수량 또는 판매 가격을 확인하세요."; return false; }
         var item = Bag.At(slot).item;
-        int total = item.sellPrice * quantity;
+        int total = SellPrice(item) * quantity;
         if (!Bag.TryTradeExchange(item, quantity, slot, out var restoreBag))
         { message = "판매할 아이템이 변경되었습니다."; return false; }
         if (!CommitTrade(total, restoreBag, null))

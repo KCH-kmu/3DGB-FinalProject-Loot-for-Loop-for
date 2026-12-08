@@ -25,6 +25,8 @@ MonoBehaviour:
   symbol: AR
   color: {r: 0.53, g: 0.86, b: 0.63, a: 1}
   icon: {fileID: 21300000, guid: 7398642b1c48d7a4c842893eb54b5fab, type: 3}
+  buyPrice: 1200
+  sellPrice: 600
   maxStack: 1
   equipment: 1
   weapon: {fileID: 0}

@@ -25,6 +25,8 @@ MonoBehaviour:
   symbol: FD
   color: {r: 0.58, g: 0.82, b: 0.43, a: 1}
   icon: {fileID: 21300000, guid: f994e34a68eddac45a328534b32af9cf, type: 3}
+  buyPrice: 20
+  sellPrice: 10
   maxStack: 10
   equipment: 0
   weapon: {fileID: 0}

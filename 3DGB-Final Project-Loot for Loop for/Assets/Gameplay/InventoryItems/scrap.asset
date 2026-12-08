@@ -25,6 +25,8 @@ MonoBehaviour:
   symbol: MT
   color: {r: 0.65, g: 0.71, b: 0.77, a: 1}
   icon: {fileID: 21300000, guid: 2337afa6daf510649a97d0ff4b7706a7, type: 3}
+  buyPrice: 25
+  sellPrice: 13
   maxStack: 10
   equipment: 0
   weapon: {fileID: 0}

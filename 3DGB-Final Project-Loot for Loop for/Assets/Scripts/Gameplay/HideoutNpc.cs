@@ -35,16 +35,31 @@ public sealed class HideoutNpc : MonoBehaviour
     public string[] acceptedCategories;
     public LootItemDefinition[] acceptedItems;
 
+    // With buyAllItems on, accepted items/categories are this shop's specialty and get full price;
+    // everything else is bought at generalBuybackRate (e.g. a general store paying 70%).
+    [Range(0f, 1f)] public float generalBuybackRate = 1f;
+
     public bool AcceptsItem(LootItemDefinition item)
     {
         if (!hasShop || !item || item.sellPrice <= 0) return false;
-        if (buyAllItems) return true;
+        return buyAllItems || IsSpecialty(item);
+    }
+
+    bool IsSpecialty(LootItemDefinition item)
+    {
         if (acceptedItems != null && System.Array.IndexOf(acceptedItems, item) >= 0) return true;
         if (acceptedCategories != null && !string.IsNullOrWhiteSpace(item.category))
             foreach (string category in acceptedCategories)
                 if (!string.IsNullOrWhiteSpace(category) && string.Equals(category.Trim(), item.category.Trim(), System.StringComparison.OrdinalIgnoreCase))
                     return true;
         return false;
+    }
+
+    public int BuybackPrice(LootItemDefinition item)
+    {
+        if (!AcceptsItem(item)) return 0;
+        if (IsSpecialty(item)) return item.sellPrice;
+        return Mathf.Max(1, Mathf.RoundToInt(item.sellPrice * generalBuybackRate));
     }
 
     [TextArea(2, 5)] public string[] dialogue;

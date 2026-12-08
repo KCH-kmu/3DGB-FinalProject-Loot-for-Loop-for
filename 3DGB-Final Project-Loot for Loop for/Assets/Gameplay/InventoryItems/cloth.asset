@@ -25,6 +25,8 @@ MonoBehaviour:
   symbol: CL
   color: {r: 0.71, g: 0.75, b: 0.82, a: 1}
   icon: {fileID: 21300000, guid: 19dd5f0a501bbe74b9f397253529247e, type: 3}
+  buyPrice: 30
+  sellPrice: 15
   maxStack: 10
   equipment: 0
   weapon: {fileID: 0}

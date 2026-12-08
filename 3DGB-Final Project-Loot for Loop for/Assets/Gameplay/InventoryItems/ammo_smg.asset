@@ -25,6 +25,8 @@ MonoBehaviour:
   symbol: SMG
   color: {r: 0.95, g: 0.75, b: 0.35, a: 1}
   icon: {fileID: 21300000, guid: bd01f487179dc3c409b2a746851e9e52, type: 3}
+  buyPrice: 5
+  sellPrice: 3
   maxStack: 60
   equipment: 0
   weapon: {fileID: 0}

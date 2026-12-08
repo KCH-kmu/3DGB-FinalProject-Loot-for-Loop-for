@@ -25,6 +25,8 @@ MonoBehaviour:
   symbol: IT
   color: {r: 1, g: 1, b: 1, a: 1}
   icon: {fileID: 21300000, guid: 508365fcd7cf97843b3db2d5e37d2702, type: 3}
+  buyPrice: 25
+  sellPrice: 13
   maxStack: 5
   equipment: 0
   weapon: {fileID: 0}

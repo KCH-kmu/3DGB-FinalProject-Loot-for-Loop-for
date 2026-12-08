@@ -25,6 +25,8 @@ MonoBehaviour:
   symbol: WT
   color: {r: 0.53, g: 0.86, b: 0.63, a: 1}
   icon: {fileID: 21300000, guid: c783afca15c9b174ba9e1bc127f1edc4, type: 3}
+  buyPrice: 30
+  sellPrice: 15
   maxStack: 5
   equipment: 0
   weapon: {fileID: 0}

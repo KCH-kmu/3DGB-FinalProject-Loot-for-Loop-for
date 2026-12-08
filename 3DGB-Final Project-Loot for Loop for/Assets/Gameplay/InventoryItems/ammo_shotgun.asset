@@ -25,6 +25,8 @@ MonoBehaviour:
   symbol: SHL
   color: {r: 0.95, g: 0.75, b: 0.35, a: 1}
   icon: {fileID: 21300000, guid: 386aab3c64edfc340bc96677ae697109, type: 3}
+  buyPrice: 8
+  sellPrice: 4
   maxStack: 60
   equipment: 0
   weapon: {fileID: 0}
