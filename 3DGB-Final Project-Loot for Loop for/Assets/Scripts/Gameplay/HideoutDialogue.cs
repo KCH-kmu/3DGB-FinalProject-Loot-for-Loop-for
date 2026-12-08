@@ -17,7 +17,9 @@ public sealed class HideoutDialogue : MonoBehaviour
     HideoutNpc[] npcs;
     HideoutDialogueView view;
     QuestView questView;
-    public bool IsQuestOpen => questView && questView.Visible;
+    GuideView guideView;
+    public bool IsQuestOpen => (questView && questView.Visible) || IsGuideOpen;
+    public bool IsGuideOpen => guideView && guideView.Visible;
     int closedFrame = -1;
     bool cursorWasVisible;
     CursorLockMode cursorWasLocked;
@@ -31,6 +33,8 @@ public sealed class HideoutDialogue : MonoBehaviour
         view.Initialize(this, koreanFont);
         questView = gameObject.AddComponent<QuestView>();
         questView.Initialize(this, koreanFont);
+        guideView = gameObject.AddComponent<GuideView>();
+        guideView.Initialize(this, koreanFont);
     }
 
     void Update()
@@ -144,7 +148,7 @@ public sealed class HideoutDialogue : MonoBehaviour
         questView.Show(CurrentNpc);
     }
 
-    // 보관소 opens the inventory with the stash beside it.
+    // 보관소 opens the inventory with the stash beside it; 안내소 opens the guide window.
     public void OpenService()
     {
         if (!IsOpen || IsQuestOpen || !player.InputEnabled || !CurrentNpc.CanTalk(player)) return;
@@ -153,6 +157,11 @@ public sealed class HideoutDialogue : MonoBehaviour
         {
             Close();
             inventory.OpenStash(npc);
+        }
+        else if (npc.service == NpcService.Guide && guideView)
+        {
+            view.Hide();
+            guideView.Show(npc);
         }
     }
 
@@ -163,6 +172,7 @@ public sealed class HideoutDialogue : MonoBehaviour
         Cursor.lockState = cursorWasLocked; Cursor.visible = cursorWasVisible;
         if (view) view.Hide();
         if (questView) questView.Hide();
+        if (guideView) guideView.Hide();
     }
 
     void OnDisable() => Close();

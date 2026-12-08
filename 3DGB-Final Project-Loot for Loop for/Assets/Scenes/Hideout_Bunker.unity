@@ -18702,7 +18702,7 @@ MonoBehaviour:
   npcId: shibainu
   displayName: "\uC2DC\uBC14\uACAC"
   roleName: "\uC548\uB0B4\uC18C"
-  service: 0
+  service: 2
   hasShop: 0
   shopItems: []
   quests:
