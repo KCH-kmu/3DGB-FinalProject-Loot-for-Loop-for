@@ -725,7 +725,9 @@ public sealed class InventoryView : MonoBehaviour
         if (!pocketHud) return;
         var dialogue = owner.GetComponent<HideoutDialogue>();
         bool canUse = owner.Vitals && owner.Vitals.Health > 0 && (!dialogue || !dialogue.IsBlocking) && !IsDragging;
-        pocketHud.gameObject.SetActive(true);
+        // Hide the background hotbar while trading, looting a container or talking to an NPC.
+        bool interacting = owner.IsShopOpen || (owner.IsOpen && owner.OpenContainer) || (dialogue && dialogue.IsOpen);
+        pocketHud.gameObject.SetActive(!interacting);
         // Keep expanded hotkeys inside the central gap, even on narrower screens.
         float availableWidth = Mathf.Max(180, canvasRect.rect.width - 2 * 444 - 24);
         float slotSize = Mathf.Min(70, (availableWidth - 8) / owner.Pockets.Capacity - 8);
