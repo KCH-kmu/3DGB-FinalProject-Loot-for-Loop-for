@@ -6478,16 +6478,43 @@ MonoBehaviour:
   npcId: wolf
   displayName: "\uB291\uB300"
   roleName: "\uBB34\uAE30\uC810"
-  hasShop: 0
-  shopItems: []
+  hasShop: 1
+  shopItems:
+  - {fileID: 11400000, guid: e1f1afdceb9fe2d4cad22f5347d8b955, type: 2}
+  - {fileID: 11400000, guid: 6675262e62e8b2b4bb8746f19c99fc35, type: 2}
+  - {fileID: 11400000, guid: a4e8a04664b8db14eacb804ad4e88a03, type: 2}
+  - {fileID: 11400000, guid: 4519d20a13e238d4bb2a9b9d870a6073, type: 2}
+  - {fileID: 11400000, guid: 9ac6070f6aad09240ba73540e081c336, type: 2}
+  - {fileID: 11400000, guid: ba59e0c37151403f8a2fa4ed4c0850af, type: 2}
+  - {fileID: 11400000, guid: 916b68e4fa6c42cea96bd2a078f50817, type: 2}
+  - {fileID: 11400000, guid: 928ebed1fad6459db6a255741942ed90, type: 2}
   quests:
   - {fileID: 11400000, guid: 13617dae7ac442c483302895822a2bb9, type: 2}
-  defaultMaxStock: 10
+  defaultMaxStock: 60
   restockSeconds: 300
-  stockOverrides: []
-  buyAllItems: 1
-  acceptedCategories: []
-  acceptedItems: []
+  stockOverrides:
+  - item: {fileID: 11400000, guid: e1f1afdceb9fe2d4cad22f5347d8b955, type: 2}
+    maxStock: 2
+    unlimited: 0
+  - item: {fileID: 11400000, guid: 6675262e62e8b2b4bb8746f19c99fc35, type: 2}
+    maxStock: 1
+    unlimited: 0
+  - item: {fileID: 11400000, guid: a4e8a04664b8db14eacb804ad4e88a03, type: 2}
+    maxStock: 1
+    unlimited: 0
+  - item: {fileID: 11400000, guid: 4519d20a13e238d4bb2a9b9d870a6073, type: 2}
+    maxStock: 1
+    unlimited: 0
+  buyAllItems: 0
+  acceptedCategories:
+  - Ammunition
+  acceptedItems:
+  - {fileID: 11400000, guid: e1f1afdceb9fe2d4cad22f5347d8b955, type: 2}
+  - {fileID: 11400000, guid: 6675262e62e8b2b4bb8746f19c99fc35, type: 2}
+  - {fileID: 11400000, guid: a4e8a04664b8db14eacb804ad4e88a03, type: 2}
+  - {fileID: 11400000, guid: 4519d20a13e238d4bb2a9b9d870a6073, type: 2}
+  - {fileID: 11400000, guid: 689c64de12bd47e78cfbd1e37235d23a, type: 2}
+  - {fileID: 11400000, guid: 0c99f3ee5618478c8110f02bee0d7c61, type: 2}
   dialogue:
   - "\uC654\uAD70. \uC232\uC5D0\uC11C\uB294 \uC900\uBE44\uAC00 \uACE7 \uC0DD\uC874\uC774\uC9C0. \uCD9C\uBC1C\uD558\uAE30 \uC804\uC5D0 \uC7A5\uBE44\uC640 \uD0C4\uC57D\uC744 \uB2E4\uC2DC \uD655\uC778\uD574 \uB46C."
   - "\uB098\uB294 \uBB34\uAE30\uC810\uC744 \uB9E1\uACE0 \uC788\uB2E4. \uBB34\uAE30\uC640 \uD0C4\uC57D \uAC70\uB798\uB294 \uC900\uBE44 \uC911\uC774\uC57C. \uC624\uB298\uC740 \uC5BC\uAD74\uBD80\uD130 \uC775\uD600 \uB450\uC790\uACE0."
@@ -14812,16 +14839,42 @@ MonoBehaviour:
   npcId: alpaca
   displayName: "\uC54C\uD30C\uCE74"
   roleName: "\uC758\uB958\uC810"
-  hasShop: 0
-  shopItems: []
+  hasShop: 1
+  shopItems:
+  - {fileID: 11400000, guid: 9f2da106c0ff4fe8889ed140c14a52d6, type: 2}
+  - {fileID: 11400000, guid: 5d115d98cfc048b7bbcac41bbbda9bf4, type: 2}
+  - {fileID: 11400000, guid: edd7c178e6194c35a2fbed608c1c3f50, type: 2}
+  - {fileID: 11400000, guid: 857b1fbf378b4bdca2b75e2bd13228d0, type: 2}
+  - {fileID: 11400000, guid: 63a1e3586fac2024487610d1f49e7a1a, type: 2}
+  - {fileID: 11400000, guid: 0004d55cacb445bf918960b9b56f1179, type: 2}
   quests:
   - {fileID: 11400000, guid: d0fb97fbfdb1483aa46723fda7f9760e, type: 2}
   defaultMaxStock: 10
   restockSeconds: 300
-  stockOverrides: []
-  buyAllItems: 1
+  stockOverrides:
+  - item: {fileID: 11400000, guid: 9f2da106c0ff4fe8889ed140c14a52d6, type: 2}
+    maxStock: 2
+    unlimited: 0
+  - item: {fileID: 11400000, guid: 5d115d98cfc048b7bbcac41bbbda9bf4, type: 2}
+    maxStock: 1
+    unlimited: 0
+  - item: {fileID: 11400000, guid: edd7c178e6194c35a2fbed608c1c3f50, type: 2}
+    maxStock: 2
+    unlimited: 0
+  - item: {fileID: 11400000, guid: 857b1fbf378b4bdca2b75e2bd13228d0, type: 2}
+    maxStock: 3
+    unlimited: 0
+  buyAllItems: 0
   acceptedCategories: []
-  acceptedItems: []
+  acceptedItems:
+  - {fileID: 11400000, guid: 9f2da106c0ff4fe8889ed140c14a52d6, type: 2}
+  - {fileID: 11400000, guid: 5d115d98cfc048b7bbcac41bbbda9bf4, type: 2}
+  - {fileID: 11400000, guid: edd7c178e6194c35a2fbed608c1c3f50, type: 2}
+  - {fileID: 11400000, guid: 857b1fbf378b4bdca2b75e2bd13228d0, type: 2}
+  - {fileID: 11400000, guid: 63a1e3586fac2024487610d1f49e7a1a, type: 2}
+  - {fileID: 11400000, guid: 0004d55cacb445bf918960b9b56f1179, type: 2}
+  - {fileID: 11400000, guid: f235e0ea75c84e6d8e405296f13f7d09, type: 2}
+  - {fileID: 11400000, guid: 74450471b16b4e27976d3c5ce5e957ae, type: 2}
   dialogue:
   - "\uBC18\uAC00\uC6CC\uC694! \uBAA8\uD5D8\uC5D0\uB294 \uD2BC\uD2BC\uD55C \uAC00\uBC29\uACFC \uD3B8\uC548\uD55C \uC637\uC774 \uD544\uC694\uD558\uC8E0. \uC5B4\uB5A4 \uC5EC\uD589\uC744 \uC900\uBE44\uD558\uACE0 \uC788\uB098\uC694?"
   - "\uB098\uB294 \uC758\uB958\uC810 \uB2F4\uB2F9\uC774\uC5D0\uC694. \uAC00\uBC29\uACFC \uC758\uB958\uB97C \uACE0\uB974\uB294 \uC77C\uC740 \uB098\uC911\uC5D0 \uB3C4\uC640\uB4DC\uB9B4\uAC8C\uC694. \uC9C0\uAE08\uC740 \uAC00\uAC8C\uB97C \uC900\uBE44\uD558\uACE0 \uC788\uC5B4\uC694."
@@ -17626,15 +17679,33 @@ MonoBehaviour:
   npcId: bull
   displayName: "\uD669\uC18C"
   roleName: "\uC791\uC5C5\uC7A5"
-  hasShop: 0
-  shopItems: []
+  hasShop: 1
+  shopItems:
+  - {fileID: 11400000, guid: 458ae57f098945148c61f93da90b0a4c, type: 2}
+  - {fileID: 11400000, guid: 17d4510164bd4d67a0d1d31219e8bc85, type: 2}
+  - {fileID: 11400000, guid: 47d38b02fedb4fed988922068aaabee4, type: 2}
+  - {fileID: 11400000, guid: a507dab7b55640c18e07df84a87f756a, type: 2}
+  - {fileID: 11400000, guid: 52f3f723eb4f7ab4fa207c8224ea980c, type: 2}
+  - {fileID: 11400000, guid: f235e0ea75c84e6d8e405296f13f7d09, type: 2}
+  - {fileID: 11400000, guid: 33715bf8912b41fe835621f52848ec57, type: 2}
+  - {fileID: 11400000, guid: 3aa8ad6880b2ac140b6e6c93acdde257, type: 2}
+  - {fileID: 11400000, guid: 1db0a9254d6120140b5c2a5589a438fb, type: 2}
   quests:
   - {fileID: 11400000, guid: c9557cb674cc4d9db4f42929c658cf53, type: 2}
   defaultMaxStock: 10
   restockSeconds: 300
-  stockOverrides: []
-  buyAllItems: 1
-  acceptedCategories: []
+  stockOverrides:
+  - item: {fileID: 11400000, guid: 458ae57f098945148c61f93da90b0a4c, type: 2}
+    maxStock: 2
+    unlimited: 0
+  - item: {fileID: 11400000, guid: 1db0a9254d6120140b5c2a5589a438fb, type: 2}
+    maxStock: 5
+    unlimited: 0
+  buyAllItems: 0
+  acceptedCategories:
+  - Material
+  - SupplyMaterial
+  - Electronics
   acceptedItems: []
   dialogue:
   - "\uC5B4\uC11C \uC624\uAC8C! \uB0A1\uC740 \uC7A5\uBE44\uB3C4 \uC798 \uC190\uBCF4\uBA74 \uC624\uB798 \uC4F8 \uC218 \uC788\uC9C0. \uC4F8 \uB9CC\uD55C \uBD80\uD488\uC744 \uBC1C\uACAC\uD558\uBA74 \uAE30\uC5B5\uD574 \uB450\uAC8C."
