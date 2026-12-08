@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6c811877af9c214db5ca451f9e52981, type: 3}
+  m_Name: Quest_GuideFirstSupplies
+  m_EditorClassIdentifier: Assembly-CSharp::QuestDefinition
+  questId: quest_guide_01
+  questName: "첫 탐사 보급품"
+  description: "처음 숲에 나서는 주민들을 위해 식수 2개와 감자 2개를 모아 오세요."
+  requiredItems:
+  - item: {fileID: 11400000, guid: 8ca98a4f12aa486c84dd5d238b6650c2, type: 2}
+    quantity: 2
+  - item: {fileID: 11400000, guid: 9a77925ff0835ea45bc05f3637c58ff4, type: 2}
+    quantity: 2
+  rewardMoney: 150
+  rewardItems:
+  - item: {fileID: 11400000, guid: 183470feb0106ac4c82c8f84d9b2e807, type: 2}
+    quantity: 2

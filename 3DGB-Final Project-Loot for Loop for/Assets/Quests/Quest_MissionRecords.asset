@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6c811877af9c214db5ca451f9e52981, type: 3}
+  m_Name: Quest_MissionRecords
+  m_EditorClassIdentifier: Assembly-CSharp::QuestDefinition
+  questId: quest_mission_01
+  questName: "숲의 기록 회수"
+  description: "숲 곳곳에 남은 옛 기록을 모으고 있네. 플로피 디스크, 메모리 카드, USB 메모리를 1개씩 찾아 주게."
+  requiredItems:
+  - item: {fileID: 11400000, guid: f3efed97dc014a58b7c699c7c4aa0751, type: 2}
+    quantity: 1
+  - item: {fileID: 11400000, guid: c65774d4bd6d426e827a362cf413b5f5, type: 2}
+    quantity: 1
+  - item: {fileID: 11400000, guid: 9f2bdfb26f184fd5ac4d3e36ff6bb728, type: 2}
+    quantity: 1
+  rewardMoney: 800
+  rewardItems: []

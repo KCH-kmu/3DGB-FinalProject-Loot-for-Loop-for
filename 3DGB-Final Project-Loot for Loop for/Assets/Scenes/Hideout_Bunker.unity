@@ -4938,7 +4938,8 @@ MonoBehaviour:
   roleName: "\uC784\uBB34\uC18C"
   hasShop: 0
   shopItems: []
-  quests: []
+  quests:
+  - {fileID: 11400000, guid: f7c24a6394ff45168ef6b29e0dba5517, type: 2}
   defaultMaxStock: 10
   restockSeconds: 300
   stockOverrides: []
@@ -6479,7 +6480,8 @@ MonoBehaviour:
   roleName: "\uBB34\uAE30\uC810"
   hasShop: 0
   shopItems: []
-  quests: []
+  quests:
+  - {fileID: 11400000, guid: 13617dae7ac442c483302895822a2bb9, type: 2}
   defaultMaxStock: 10
   restockSeconds: 300
   stockOverrides: []
@@ -9438,7 +9440,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 928ebed1fad6459db6a255741942ed90, type: 2}
   - {fileID: 11400000, guid: ba59e0c37151403f8a2fa4ed4c0850af, type: 2}
   quests:
-  - {fileID: 11400000, guid: d02050068337e5a4bbf761a771e22cd9, type: 2}
+  - {fileID: 11400000, guid: ffa855308c9f4cfb83439c77eb4a24e4, type: 2}
   defaultMaxStock: 10
   restockSeconds: 300
   stockOverrides: []
@@ -13565,7 +13567,8 @@ MonoBehaviour:
   roleName: "\uBCF4\uAD00\uC18C"
   hasShop: 0
   shopItems: []
-  quests: []
+  quests:
+  - {fileID: 11400000, guid: e163b562b06b4555bd8c8f3d4f2559ed, type: 2}
   defaultMaxStock: 10
   restockSeconds: 300
   stockOverrides: []
@@ -14811,7 +14814,8 @@ MonoBehaviour:
   roleName: "\uC758\uB958\uC810"
   hasShop: 0
   shopItems: []
-  quests: []
+  quests:
+  - {fileID: 11400000, guid: d0fb97fbfdb1483aa46723fda7f9760e, type: 2}
   defaultMaxStock: 10
   restockSeconds: 300
   stockOverrides: []
@@ -17624,7 +17628,8 @@ MonoBehaviour:
   roleName: "\uC791\uC5C5\uC7A5"
   hasShop: 0
   shopItems: []
-  quests: []
+  quests:
+  - {fileID: 11400000, guid: c9557cb674cc4d9db4f42929c658cf53, type: 2}
   defaultMaxStock: 10
   restockSeconds: 300
   stockOverrides: []
@@ -18375,7 +18380,8 @@ MonoBehaviour:
   shopItems:
   - {fileID: 11400000, guid: c50636ba7100d0d4e93f679efe8f996e, type: 2}
   - {fileID: 11400000, guid: 8703a2da62aa446db85807acade23685, type: 2}
-  quests: []
+  quests:
+  - {fileID: 11400000, guid: d02050068337e5a4bbf761a771e22cd9, type: 2}
   defaultMaxStock: 10
   restockSeconds: 300
   stockOverrides: []
@@ -18579,7 +18585,8 @@ MonoBehaviour:
   roleName: "\uC548\uB0B4\uC18C"
   hasShop: 0
   shopItems: []
-  quests: []
+  quests:
+  - {fileID: 11400000, guid: 93c38674cba74e0792bd618109138d53, type: 2}
   defaultMaxStock: 10
   restockSeconds: 300
   stockOverrides: []
