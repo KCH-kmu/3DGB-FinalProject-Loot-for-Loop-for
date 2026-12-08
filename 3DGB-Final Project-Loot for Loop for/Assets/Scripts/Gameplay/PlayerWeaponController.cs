@@ -8,6 +8,13 @@ using UnityEngine.InputSystem;
 [DisallowMultipleComponent]
 public sealed class PlayerWeaponController : MonoBehaviour
 {
+    const float FistRange = 1.65f;
+    const int FistDamage = 10;
+    const float FistDuration = .7f;
+    const float FistWindupTime = .12f;
+    const float FistHitTime = .28f;
+    const float FistCooldown = 1f;
+
     WeaponState current;
     TopDownPlayer player;
     PlayerInventory inventory;
@@ -15,18 +22,27 @@ public sealed class PlayerWeaponController : MonoBehaviour
     HideoutDialogue dialogue;
     WeaponCatalog catalog;
     Camera view;
+    Animator bodyAnimator;
     Transform grip, visual;
+    Transform leftUpperArm, leftLowerArm, leftHand;
+    Transform rightUpperArm, rightLowerArm, rightHand;
+    Vector3 idleLeftUpperDirection, idleLeftLowerDirection;
+    bool hasIdleArmPose;
     readonly LineRenderer[] tracers = new LineRenderer[48];
     readonly float[] tracerUntil = new float[48];
     int tracerIndex;
     bool requireRelease;
+    bool punching, punchHitApplied;
+    float punchStartedAt, nextPunchAt;
 
     public WeaponState Current => current;
+    public float AttackRange => Current != null ? Current.Definition.range : FistRange;
     public bool ConsumesAmmunition => gameObject.scene.name != "Hideout_Bunker";
     public WeaponKind SelectedKind => Current == null ? WeaponKind.Revolver : Current.Definition.kind;
     public Vector3 AimDirection { get; private set; } = Vector3.forward;
     public Vector3 AimPoint { get; private set; }
     public bool IsAiming { get; private set; }
+    public bool IsPunching => punching;
     public bool IsShooting => CanControl && Current != null && !Current.IsReloading &&
         (Current.BurstRemaining > 0 || Time.time - Current.LastShotTime < .16f);
     public int LastPelletCount { get; private set; }
@@ -46,8 +62,19 @@ public sealed class PlayerWeaponController : MonoBehaviour
         player = GetComponent<TopDownPlayer>(); inventory = GetComponent<PlayerInventory>(); dialogue = GetComponent<HideoutDialogue>();
         view = Camera.main; catalog = Resources.Load<WeaponCatalog>("WeaponCatalog");
         if (!catalog || catalog.weapons == null || catalog.weapons.Length != 4) { Debug.LogError("Four-weapon catalog is missing."); enabled = false; return; }
+        bodyAnimator = GetComponentInChildren<Animator>();
         foreach (var bone in GetComponentsInChildren<Transform>())
-            if (bone.name == "Index1.R") { grip = bone; break; }
+        {
+            switch (bone.name)
+            {
+                case "UpperArm.L": leftUpperArm = bone; break;
+                case "LowerArm.L": leftLowerArm = bone; break;
+                case "Index1.L": leftHand = bone; break;
+                case "UpperArm.R": rightUpperArm = bone; break;
+                case "LowerArm.R": rightLowerArm = bone; break;
+                case "Index1.R": rightHand = grip = bone; break;
+            }
+        }
         if (!grip) grip = transform;
         for (int i = 0; i < tracers.Length; i++)
         {
@@ -67,15 +94,19 @@ public sealed class PlayerWeaponController : MonoBehaviour
     {
         // Facing follows the pointer even when idle, reloading, or unarmed.
         if (CanControl) UpdateAim();
-        if (Current == null) return;
         var mouse = Mouse.current; var keyboard = Keyboard.current;
         bool held = mouse != null && mouse.leftButton.isPressed;
         bool overUi = EventSystem.current && EventSystem.current.IsPointerOverGameObject();
         if (!held) requireRelease = false;
         if (!CanControl || overUi)
         {
-            Current.CancelActions(Time.time); IsAiming = false;
+            Current?.CancelActions(Time.time); IsAiming = false; punching = false;
             if (held) requireRelease = true;
+            return;
+        }
+        if (Current == null)
+        {
+            UpdateFists(mouse);
             return;
         }
         bool pressed = !requireRelease && mouse != null && mouse.leftButton.wasPressedThisFrame;
@@ -83,6 +114,44 @@ public sealed class PlayerWeaponController : MonoBehaviour
         IsAiming = fireHeld || Current.BurstRemaining > 0 || IsShooting;
         if (Current.Tick(Time.time, pressed, fireHeld, keyboard != null && keyboard.rKey.wasPressedThisFrame, ConsumesAmmunition))
             FirePellets();
+    }
+    void UpdateFists(Mouse mouse)
+    {
+        if (punching)
+        {
+            if (!punchHitApplied && Time.time >= punchStartedAt + FistHitTime)
+            {
+                punchHitApplied = true;
+                HitWithFist();
+            }
+            if (Time.time >= punchStartedAt + FistDuration) punching = false;
+        }
+        if (punching || Time.time < nextPunchAt || requireRelease ||
+            mouse == null || !mouse.leftButton.wasPressedThisFrame) return;
+        punching = true;
+        punchHitApplied = false;
+        punchStartedAt = Time.time;
+        nextPunchAt = Time.time + FistCooldown;
+    }
+    void HitWithFist()
+    {
+        Vector3 direction = Vector3.ProjectOnPlane(AimDirection, Vector3.up).normalized;
+        if (direction.sqrMagnitude < .01f) direction = transform.forward;
+        Vector3 origin = transform.position + Vector3.up * 1.1f;
+        RaycastHit nearest = default;
+        float nearestDistance = float.PositiveInfinity;
+        foreach (var hit in Physics.SphereCastAll(origin, .25f, direction, FistRange,
+            CombatPhysics.RaycastMask, QueryTriggerInteraction.Ignore))
+        {
+            if (hit.transform.IsChildOf(transform) || hit.distance >= nearestDistance) continue;
+            nearest = hit;
+            nearestDistance = hit.distance;
+        }
+        if (float.IsPositiveInfinity(nearestDistance)) return;
+        var enemy = nearest.collider.GetComponentInParent<RaidEnemyHealth>();
+        if (!enemy || enemy.Health <= 0) return;
+        enemy.Damage(FistDamage);
+        if (enemy.Health > 0) enemy.GetComponent<RaidEncounter>()?.OnHitByPlayer();
     }
     public bool SelectWeapon(WeaponKind kind)
     {
@@ -112,7 +181,7 @@ public sealed class PlayerWeaponController : MonoBehaviour
         current = equipped;
         current?.CancelActions(Time.time);
         requireRelease = Mouse.current != null && Mouse.current.leftButton.isPressed;
-        IsAiming = false; EquipVisual();
+        IsAiming = false; punching = false; EquipVisual();
     }
     void EquipVisual()
     {
@@ -196,6 +265,7 @@ public sealed class PlayerWeaponController : MonoBehaviour
     void LateUpdate()
     {
         for (int i = 0; i < tracers.Length; i++) if (tracers[i] && Time.time >= tracerUntil[i]) tracers[i].enabled = false;
+        AnimateUnarmedArms();
         if (visual && Current != null)
         {
             var definition = Current.Definition;
@@ -203,6 +273,82 @@ public sealed class PlayerWeaponController : MonoBehaviour
             visual.SetPositionAndRotation(grip.position + Quaternion.LookRotation(facing) * definition.gripOffset,
                 Quaternion.LookRotation(facing) * Quaternion.Euler(definition.modelEuler));
         }
+    }
+    void AnimateUnarmedArms()
+    {
+        if (Current != null || !leftUpperArm || !leftLowerArm || !leftHand ||
+            !rightUpperArm || !rightLowerArm || !rightHand) return;
+
+        Vector3 animatedUpper = transform.InverseTransformDirection(leftLowerArm.position - leftUpperArm.position);
+        Vector3 animatedLower = transform.InverseTransformDirection(leftHand.position - leftLowerArm.position);
+        bool moving = bodyAnimator && bodyAnimator.GetBool("Moving");
+        if (!moving && !punching)
+        {
+            idleLeftUpperDirection = animatedUpper;
+            idleLeftLowerDirection = animatedLower;
+            hasIdleArmPose = true;
+        }
+
+        Vector3 leftUpper = animatedUpper;
+        Vector3 leftLower = animatedLower;
+        Vector3 rightUpper = animatedUpper;
+        Vector3 rightLower = animatedLower;
+        if (moving && hasIdleArmPose)
+        {
+            // Match both arms' swing size while they move in opposite directions.
+            leftUpper = Vector3.Slerp(idleLeftUpperDirection, animatedUpper, .75f);
+            rightUpper = Vector3.Slerp(idleLeftUpperDirection,
+                2f * idleLeftUpperDirection - animatedUpper, .75f);
+            leftLower = Vector3.Slerp(idleLeftLowerDirection, animatedLower, .35f);
+            rightLower = Vector3.Slerp(idleLeftLowerDirection,
+                2f * idleLeftLowerDirection - animatedLower, .35f);
+        }
+        rightUpper.x = -rightUpper.x;
+        rightLower.x = -rightLower.x;
+
+        if (punching)
+            AnimateRightFistHit(ref rightUpper, ref rightLower);
+
+        PointBone(leftUpperArm, leftLowerArm, transform.TransformDirection(leftUpper));
+        PointBone(leftLowerArm, leftHand, transform.TransformDirection(leftLower));
+        PointBone(rightUpperArm, rightLowerArm, transform.TransformDirection(rightUpper));
+        PointBone(rightLowerArm, rightHand, transform.TransformDirection(rightLower));
+    }
+    void AnimateRightFistHit(ref Vector3 upper, ref Vector3 lower)
+    {
+        float elapsed = Time.time - punchStartedAt;
+        // Pull the fist near the chest, extend it, then bring it back to rest.
+        Vector3 windupUpper = new Vector3(.55f, -.45f, -.2f);
+        Vector3 windupLower = new Vector3(-.4f, .3f, .35f);
+        Vector3 hitUpper = new Vector3(.35f, -.25f, .95f);
+        Vector3 hitLower = new Vector3(-.2f, .1f, 1f);
+
+        if (elapsed < FistWindupTime)
+        {
+            float t = Mathf.SmoothStep(0f, 1f, elapsed / FistWindupTime);
+            upper = Vector3.Slerp(upper, windupUpper, t);
+            lower = Vector3.Slerp(lower, windupLower, t);
+        }
+        else if (elapsed < FistHitTime)
+        {
+            float t = Mathf.SmoothStep(0f, 1f,
+                (elapsed - FistWindupTime) / (FistHitTime - FistWindupTime));
+            upper = Vector3.Slerp(windupUpper, hitUpper, t);
+            lower = Vector3.Slerp(windupLower, hitLower, t);
+        }
+        else
+        {
+            float t = Mathf.SmoothStep(0f, 1f,
+                (elapsed - FistHitTime) / (FistDuration - FistHitTime));
+            upper = Vector3.Slerp(hitUpper, upper, t);
+            lower = Vector3.Slerp(hitLower, lower, t);
+        }
+    }
+    static void PointBone(Transform bone, Transform child, Vector3 direction)
+    {
+        Vector3 currentDirection = child.position - bone.position;
+        if (currentDirection.sqrMagnitude < .0001f || direction.sqrMagnitude < .0001f) return;
+        bone.rotation = Quaternion.FromToRotation(currentDirection, direction) * bone.rotation;
     }
     void OnEnable()
     {
@@ -212,7 +358,7 @@ public sealed class PlayerWeaponController : MonoBehaviour
     void OnDisable()
     {
         if (Current != null) Current.CancelActions(Time.time);
-        IsAiming = false;
+        IsAiming = false; punching = false;
         if (visual) visual.gameObject.SetActive(false);
         foreach (var line in tracers) if (line) line.enabled = false;
     }
@@ -230,5 +376,5 @@ public sealed class PlayerWeaponController : MonoBehaviour
         GUI.DrawTexture(new Rect(p.x, y - 6, 1, 13), Texture2D.whiteTexture); GUI.color = color;
     }
 
-    public string AmmunitionDisplay => Current == null ? "0 / 0" : Current.Loaded + " / " + Current.Reserve;
+    public string AmmunitionDisplay => Current == null ? "" : Current.Loaded + " / " + Current.Reserve;
 }

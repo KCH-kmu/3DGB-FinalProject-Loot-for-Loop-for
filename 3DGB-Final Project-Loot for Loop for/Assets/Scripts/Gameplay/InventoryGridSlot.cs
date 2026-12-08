@@ -26,7 +26,6 @@ public sealed class InventoryGridSlot : MonoBehaviour, IBeginDragHandler, IDragH
             var keyboard = Keyboard.current;
             if (keyboard != null && keyboard.ctrlKey.isPressed) view.Quick(Area, SlotIndex);
             else if (keyboard != null && keyboard.altKey.isPressed) view.QuickEquip(Area, SlotIndex);
-            else if (e.clickCount == 2) view.Inspect(Area, SlotIndex);
         }
     }
 }

@@ -222,7 +222,9 @@ public static class InventoryLoadoutValidation
                     break;
                 case 6:
                     inventory.Close();
-                    inventory.GetComponent<RaidHealth>().health = 50;
+                    var playerHealth = inventory.GetComponent<RaidHealth>();
+                    playerHealth.enabled = false; // Keep passive healing out of the hotkey item check.
+                    playerHealth.health = 50;
                     InputSystem.QueueStateEvent(Keyboard.current, new KeyboardState(Key.Digit1));
                     break;
                 case 7:
@@ -235,6 +237,7 @@ public static class InventoryLoadoutValidation
                 case 8:
                     InputSystem.QueueStateEvent(Keyboard.current, new KeyboardState());
                     Require(inventory.GetComponent<RaidHealth>().health == 100 && inventory.Pockets.At(9) == null, "0 hotkey uses tenth pocket");
+                    inventory.GetComponent<RaidHealth>().enabled = true;
                     inventory.GetComponent<RaidHealth>().Damage(1000);
                     Require(!inventory.IsOpen && inventory.Bag.Stacks.Count == 0 && inventory.Pockets.Stacks.Count == 0 && inventory.Secure.At(0).quantity == 2, "Death closes UI and retains secure contents");
                     inventory.GetComponent<RaidHealth>().ReturnToHideout();

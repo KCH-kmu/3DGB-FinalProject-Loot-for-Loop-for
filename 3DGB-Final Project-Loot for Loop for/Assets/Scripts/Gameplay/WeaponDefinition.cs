@@ -16,7 +16,7 @@ public sealed class WeaponDefinition : ScriptableObject
     [Min(0)] public float shellReloadStartSeconds = .3f;
     [Range(0, 30)] public float spreadHalfAngle = 1;
     [Min(1)] public int damage = 20;
-    [Min(1)] public float range = 60;
+    [Min(1)] public float range = 35;
     public GameObject modelPrefab;
     public Vector3 gripOffset;
     public Vector3 modelEuler;

@@ -11,6 +11,7 @@ public sealed class PlayerStatusView : MonoBehaviour
     GameObject card;
     Image weaponIcon, healthFill;
     Text ammunition, healthText;
+    GameObject fistIcon;
     GameObject enemyCard;
     Image enemyHealthFill;
     Text enemyName, enemyHealthText, enemyState, enemyDistance;
@@ -52,6 +53,14 @@ public sealed class PlayerStatusView : MonoBehaviour
         weaponIcon.preserveAspect = true;
         var ammoFrame = Box(panel, "AmmoFrame", 184, 10, 136, 54, new Color(.13f, .18f, .19f, .8f));
         ammunition = Label(ammoFrame, "Ammunition", 136, 54, 24);
+        var fist = Box(ammoFrame, "FistSymbol", 0, 0, 136, 54, Color.clear);
+        fistIcon = fist.gameObject;
+        for (int i = 0; i < 4; i++)
+            Box(fist, "Knuckle" + i, 47 + i * 11, 12, 10, 16, Color.white);
+        Box(fist, "Palm", 47, 24, 43, 20, Color.white);
+        Box(fist, "Thumb", 38, 26, 12, 13, Color.white);
+        Box(fist, "Wrist", 55, 43, 27, 8, Color.white);
+        fistIcon.SetActive(false);
         var bar = Box(panel, "HealthBar", 110, 74, 210, 24, new Color(.26f, .09f, .10f, .9f));
         healthFill = Box(bar, "Fill", 0, 0, 210, 24, new Color(.82f, .22f, .25f)).GetComponent<Image>();
         healthText = Label(bar, "HealthValue", 210, 24, 14);
@@ -93,12 +102,14 @@ public sealed class PlayerStatusView : MonoBehaviour
         if (!card) return;
         bool visible = (!inventory || !inventory.IsOpen) && (!dialogue || !dialogue.IsOpen);
         card.SetActive(visible);
-        UpdateEnemy(visible);
+        UpdateEnemy();
         if (!visible) return;
         var current = weapons.Current;
         weaponIcon.sprite = current != null ? current.Definition.icon : null;
         weaponIcon.enabled = weaponIcon.sprite;
-        ammunition.text = weapons.AmmunitionDisplay;
+        fistIcon.SetActive(current == null);
+        ammunition.gameObject.SetActive(current != null);
+        if (current != null) ammunition.text = weapons.AmmunitionDisplay;
         ammunition.color = current != null && current.IsReloading ? new Color(1, .8f, .4f) : Color.white;
         int health = vitals ? vitals.Health : 100;
         int maximum = vitals ? vitals.MaxHealth : 100;
@@ -106,7 +117,7 @@ public sealed class PlayerStatusView : MonoBehaviour
         healthText.text = health + " / " + maximum;
     }
 
-    void UpdateEnemy(bool playerHudVisible)
+    void UpdateEnemy()
     {
         if (Time.time >= nextEnemySearch)
         {
@@ -120,7 +131,7 @@ public sealed class PlayerStatusView : MonoBehaviour
                 var candidateHealth = candidate.GetComponent<RaidEnemyHealth>();
                 if (!candidateHealth || candidateHealth.Health <= 0) continue;
                 float candidateDistance = Vector3.Distance(transform.position, candidate.transform.position);
-                if (candidateDistance > candidate.detectionRange || candidateDistance >= nearestDistance) continue;
+                if (candidateDistance > candidate.MaxEngagementRange || candidateDistance >= nearestDistance) continue;
                 nearest = candidate;
                 nearestHealth = candidateHealth;
                 nearestDistance = candidateDistance;
@@ -135,8 +146,8 @@ public sealed class PlayerStatusView : MonoBehaviour
         }
 
         float distance = enemy ? Vector3.Distance(transform.position, enemy.transform.position) : 0f;
-        bool visible = playerHudVisible && enemy && enemy.isActiveAndEnabled && enemyHealth &&
-            enemyHealth.Health > 0 && distance <= enemy.detectionRange;
+        bool visible = enemy && enemy.isActiveAndEnabled && enemyHealth &&
+            enemyHealth.Health > 0 && distance <= enemy.MaxEngagementRange;
         enemyCard.SetActive(visible);
         if (!visible)
         {
@@ -155,7 +166,7 @@ public sealed class PlayerStatusView : MonoBehaviour
         enemyHealthText.text = enemyHealth.Health + " / " + RaidEnemyHealth.MaxHealth;
         enemyName.text = enemy.name.Replace('_', ' ').ToUpperInvariant();
         enemyState.text = enemy.CurrentState.ToString().ToUpperInvariant();
-        enemyState.color = enemy.CurrentState == RaidEncounter.State.Wait ? Color.gray :
+        enemyState.color = enemy.CurrentState == RaidEncounter.State.Wait ? Color.white :
             enemy.CurrentState == RaidEncounter.State.Suspicion ? Color.yellow :
             enemy.CurrentState == RaidEncounter.State.Warning ? new Color(1f, .65f, .25f) : Color.red;
         enemyDistance.text = Mathf.CeilToInt(distance) + " m";
