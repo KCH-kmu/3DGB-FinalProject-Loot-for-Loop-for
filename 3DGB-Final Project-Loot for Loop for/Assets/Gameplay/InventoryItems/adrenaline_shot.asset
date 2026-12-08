@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc98f4bebaf767a48840e96277ce203e, type: 3}
+  m_Name: adrenaline_shot
+  m_EditorClassIdentifier: Assembly-CSharp::LootItemDefinition
+  itemId: adrenaline_shot
+  category: Medicine
+  functionalityPending: 1
+  rarity: 1
+  uses: 13
+  availableInLoot: 0
+  minLootQuantity: 1
+  maxLootQuantity: 3
+  displayName: "\uC544\uB4DC\uB808\uB0A0\uB9B0 \uC8FC\uC0AC"
+  description: "\uC774\uBC88 \uBC84\uC804\uC5D0\uC11C\uB294 \uC0AC\uC6A9 \uBC0F \uD68D\uB4DD \uB300\uC0C1\uC5D0\uC11C \uC81C\uC678\uB41C \uC758\uB8CC\uD488\uC785\uB2C8\uB2E4."
+  symbol: IT
+  color: {r: 1, g: 1, b: 1, a: 1}
+  icon: {fileID: 21300000, guid: dd1e9b89943a4292a9e2a36d63310881, type: 3}
+  maxStack: 5
+  equipment: 0
+  weapon: {fileID: 0}
+  backpackSlots: 16
+  restoreHealth: 0
+  restoreHunger: 0
+  restoreHydration: 0

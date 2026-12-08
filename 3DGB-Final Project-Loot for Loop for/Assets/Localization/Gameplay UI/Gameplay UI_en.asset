@@ -403,11 +403,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 870912036
-    m_Localized: Medical supplies
+    m_Localized: Painkillers
     m_Metadata:
       m_Items: []
   - m_Id: 870912037
-    m_Localized: A field medical kit.
+    m_Localized: Restores health. Dedicated pain effects are not implemented.
     m_Metadata:
       m_Items: []
   - m_Id: 875106304
@@ -419,11 +419,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 875106306
-    m_Localized: Rations
+    m_Localized: Potato
     m_Metadata:
       m_Items: []
   - m_Id: 875106307
-    m_Localized: Packaged food for long raids.
+    m_Localized: Cooking ingredient; cannot be consumed directly.
     m_Metadata:
       m_Items: []
   - m_Id: 875106308
@@ -602,6 +602,740 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 2549678149645
     m_Localized: Could not load the hideout.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667923972788224
+    m_Localized: Acorn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924027314176
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924027314177
+    m_Localized: Adrenaline Shot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924027314178
+    m_Localized: Reserved medical item; not usable or obtainable in this version.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924027314179
+    m_Localized: Antler
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924027314180
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924027314181
+    m_Localized: Axe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924027314182
+    m_Localized: Crafting, delivery and sale item. No special use function.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508480
+    m_Localized: Battery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508481
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508482
+    m_Localized: Beans
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508483
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508484
+    m_Localized: Beet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508485
+    m_Localized: Cooking ingredient; cannot be consumed directly.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508486
+    m_Localized: Blue Crystal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508487
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508488
+    m_Localized: Blueberry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508489
+    m_Localized: Consume to restore hunger.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508490
+    m_Localized: Boiled Egg
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508491
+    m_Localized: Consume to restore hunger.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508492
+    m_Localized: Bolt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508493
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508494
+    m_Localized: Bow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508495
+    m_Localized: Crafting, delivery and sale item. No special use function.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508496
+    m_Localized: Car Battery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508497
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508498
+    m_Localized: Carrot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508499
+    m_Localized: Cooking ingredient; cannot be consumed directly.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508500
+    m_Localized: Catalytic Converter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508501
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508502
+    m_Localized: Chain
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508503
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924031508504
+    m_Localized: Chemical Reagent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702784
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702785
+    m_Localized: Cherry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702786
+    m_Localized: Consume to restore hunger.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702787
+    m_Localized: Chili
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702788
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702789
+    m_Localized: Coal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702790
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702791
+    m_Localized: Coconut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702792
+    m_Localized: Consume to restore hunger.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702793
+    m_Localized: Copper Plate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702794
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702795
+    m_Localized: Feather
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702796
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702797
+    m_Localized: Firstaid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702798
+    m_Localized: Consume to restore health.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702799
+    m_Localized: Fishing Rod
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702800
+    m_Localized: Crafting, delivery and sale item. No special use function.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702801
+    m_Localized: Floppy Disk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702802
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702803
+    m_Localized: Gauze
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702804
+    m_Localized: Consume to restore health.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702805
+    m_Localized: Gold Bar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702806
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702807
+    m_Localized: Gold Coin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702808
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702809
+    m_Localized: Grain Seed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702810
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702811
+    m_Localized: Green Ingot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702812
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702813
+    m_Localized: Hammer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702814
+    m_Localized: Crafting, delivery and sale item. No special use function.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702815
+    m_Localized: Herbs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702816
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702817
+    m_Localized: Hook
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702818
+    m_Localized: Crafting, delivery and sale item. No special use function.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702819
+    m_Localized: Horn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702820
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702821
+    m_Localized: Ifak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702822
+    m_Localized: Consume to restore health.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702823
+    m_Localized: Key
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702824
+    m_Localized: Crafting, delivery and sale item. No special use function.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702825
+    m_Localized: Knife
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702826
+    m_Localized: Crafting, delivery and sale item. No special use function.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702827
+    m_Localized: Leather
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702828
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702829
+    m_Localized: Lightbulb
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702830
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702831
+    m_Localized: Magnet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702832
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702833
+    m_Localized: Medicinal Bark
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702834
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702835
+    m_Localized: Medicinal Root
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702836
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702837
+    m_Localized: Medkit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702838
+    m_Localized: Consume to restore health.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702839
+    m_Localized: Memory Card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702840
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702841
+    m_Localized: Morphine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702842
+    m_Localized: Reserved medical item; not usable or obtainable in this version.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702843
+    m_Localized: Motor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924035702844
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897088
+    m_Localized: Nail
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897089
+    m_Localized: Crafting, delivery and sale item. No special use function.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897090
+    m_Localized: Necklace
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897091
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897092
+    m_Localized: Olive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897093
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897094
+    m_Localized: Optical Disk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897095
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897096
+    m_Localized: Orange
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897097
+    m_Localized: Consume to restore hunger.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897098
+    m_Localized: Pickaxe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897099
+    m_Localized: Crafting, delivery and sale item. No special use function.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897100
+    m_Localized: Pouch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897101
+    m_Localized: Crafting, delivery and sale item. No special use function.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897102
+    m_Localized: Processor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897103
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897104
+    m_Localized: Pumpkin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897105
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897106
+    m_Localized: Ram
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897107
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897108
+    m_Localized: Raspberry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897109
+    m_Localized: Consume to restore hunger.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897110
+    m_Localized: Red Crystal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897111
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897112
+    m_Localized: Rope
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897113
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897114
+    m_Localized: Shovel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897115
+    m_Localized: Crafting, delivery and sale item. No special use function.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897116
+    m_Localized: Sickle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897117
+    m_Localized: Crafting, delivery and sale item. No special use function.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897118
+    m_Localized: Silver Bar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897119
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897120
+    m_Localized: Solar Panel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897121
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897122
+    m_Localized: Splint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897123
+    m_Localized: Reserved medical item; not usable or obtainable in this version.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897124
+    m_Localized: Spring
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897125
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897126
+    m_Localized: Star Ornament
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897127
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897128
+    m_Localized: Stone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897129
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897130
+    m_Localized: Storage Drive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897131
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897132
+    m_Localized: Tourniquet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897133
+    m_Localized: Reserved medical item; not usable or obtainable in this version.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897134
+    m_Localized: Turnip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924039897135
+    m_Localized: Cooking ingredient; cannot be consumed directly.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924044091392
+    m_Localized: Usb Drive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924044091393
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924044091394
+    m_Localized: Waterskin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924044091395
+    m_Localized: Crafting, delivery and sale item. No special use function.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924044091396
+    m_Localized: Wheat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924044091397
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924044091398
+    m_Localized: Wood
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1667924044091399
+    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090004525056
+    m_Localized: Cookies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022528
+    m_Localized: Restores hunger or hydration. Provides no additional buff.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022529
+    m_Localized: Chocolate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022530
+    m_Localized: Restores hunger or hydration. Provides no additional buff.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022531
+    m_Localized: Candy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022532
+    m_Localized: Restores hunger or hydration. Provides no additional buff.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022533
+    m_Localized: Chips
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022534
+    m_Localized: Restores hunger or hydration. Provides no additional buff.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022535
+    m_Localized: Donut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022536
+    m_Localized: Restores hunger or hydration. Provides no additional buff.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022537
+    m_Localized: Canned cola
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022538
+    m_Localized: Restores hunger or hydration. Provides no additional buff.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022539
+    m_Localized: Canned soda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022540
+    m_Localized: Restores hunger or hydration. Provides no additional buff.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022541
+    m_Localized: Energy drink
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022542
+    m_Localized: Restores hunger or hydration. Provides no additional buff.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022543
+    m_Localized: Bottled soda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022544
+    m_Localized: Restores hunger or hydration. Provides no additional buff.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022545
+    m_Localized: Juice carton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022546
+    m_Localized: Restores hunger or hydration. Provides no additional buff.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022547
+    m_Localized: Milk carton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022548
+    m_Localized: Restores hunger or hydration. Provides no additional buff.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022549
+    m_Localized: Common
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022550
+    m_Localized: Uncommon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1680090080022551
+    m_Localized: Rare
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1723823269941248
+    m_Localized: Information
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1723823345438720
+    m_Localized: Discard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1723823345438721
+    m_Localized: Discarded {0} x{1}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1725098040561664
+    m_Localized: Use
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1725098074116096
+    m_Localized: Split
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1728105293615104
+    m_Localized: DESCRIPTION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1728105322975232
+    m_Localized: 'Ctrl + Click: Quick move  |  Alt + Click: Equip
+
+      Right click: Actions  |  Ctrl + Drag: Split'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1728105322975233
+    m_Localized: 'Capacity: {0} slots'
     m_Metadata:
       m_Items: []
   references:

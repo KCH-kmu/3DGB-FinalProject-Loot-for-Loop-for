@@ -1,0 +1,40 @@
+SwisserMedical - medical category only (16 icons)
+Source: https://github.com/SwisserDev/fivem-inventory-icons
+Files: https://raw.githubusercontent.com/SwisserDev/fivem-inventory-icons/main/png-256/<name>.png
+License: CC0-1.0; original license preserved in LICENSE.txt.
+Author disclosure: AI-generated icons, normalized by the publisher.
+Imported: 2026-12-03
+Format: 256x256 transparent PNG; Sprite (Single), Bilinear, Clamp,
+no mipmaps, no compression, max size 256. Original PNGs are unmodified.
+items-source.json is the publisher's complete catalog; only medical PNGs are included here.
+
+ONE ICON = ONE ITEM. Alternate icons do not create additional item candidates.
+Selected direct-use candidates (10):
+bandage -> existing bandage item (icon candidate, not a new item)
+painkillers -> existing medical item specialization (candidate only, not a new item)
+firstaid -> new first aid kit
+medkit -> new medkit
+ifaks -> new individual first aid kit
+gauze -> new gauze
+tourniquet -> new tourniquet
+splint -> new splint
+morphine -> new morphine
+adrenaline_shot -> new adrenaline shot
+
+Reserve icons (6), excluded from the selected candidate count:
+blood_bag, defibrillator, stethoscope, oxygen_mask, syringe, medical_report.
+
+Count reconciliation:
+Prior combined list: 69 candidates, including existing rations (potato icon)
+and medical (capsule icon); 67 were new item candidates.
+Selected medical list: 10 candidates, including existing bandage and medical;
+8 are new item candidates. Existing medical is counted once across lists.
+Combined selected catalog: 69 + 10 - 1 = 78 candidates.
+New item candidates only: 67 + 8 = 75.
+Existing inventory definitions: 19; potential total after adding all 75: 94.
+The 6 reserve icons are not included in these totals.
+
+This import adds icon assets only. Item definitions, names, effects, loot tables,
+and current icon assignments are not changed. Existing medical/other icons
+remain assigned until the candidate implementation is approved/requested.
+Update 2026-12-04: 75 new item definitions registered and icons connected. Existing definitions corrected to 20 including Resources/StarterBackpack. Full catalog now contains 95 items; 90 unique icons assigned. Existing medical ID retained and renamed Painkillers; existing bandage icon connected. 6 medical icons remain reserved. See Assets/Gameplay/InventoryItems/README.txt.

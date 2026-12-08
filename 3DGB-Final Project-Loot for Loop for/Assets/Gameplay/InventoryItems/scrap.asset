@@ -13,9 +13,22 @@ MonoBehaviour:
   m_Name: scrap
   m_EditorClassIdentifier: Assembly-CSharp::LootItemDefinition
   itemId: scrap
+  category: Material
+  functionalityPending: 0
+  rarity: 0
+  uses: 14
+  availableInLoot: 1
+  minLootQuantity: 1
+  maxLootQuantity: 3
   displayName: Scrap metal
   description: Metal recovered from discarded equipment.
   symbol: MT
   color: {r: 0.65, g: 0.71, b: 0.77, a: 1}
   icon: {fileID: 21300000, guid: 2337afa6daf510649a97d0ff4b7706a7, type: 3}
   maxStack: 10
+  equipment: 0
+  weapon: {fileID: 0}
+  backpackSlots: 16
+  restoreHealth: 0
+  restoreHunger: 0
+  restoreHydration: 0

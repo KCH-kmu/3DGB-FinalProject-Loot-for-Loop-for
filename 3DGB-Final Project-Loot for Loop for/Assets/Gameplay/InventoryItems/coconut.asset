@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc98f4bebaf767a48840e96277ce203e, type: 3}
+  m_Name: coconut
+  m_EditorClassIdentifier: Assembly-CSharp::LootItemDefinition
+  itemId: coconut
+  category: Food
+  functionalityPending: 0
+  rarity: 0
+  uses: 13
+  availableInLoot: 1
+  minLootQuantity: 1
+  maxLootQuantity: 3
+  displayName: "\uCF54\uCF54\uB11B"
+  description: "\uC12D\uCDE8\uD558\uBA74 \uD5C8\uAE30\uB97C \uD68C\uBCF5\uD569\uB2C8\uB2E4."
+  symbol: IT
+  color: {r: 1, g: 1, b: 1, a: 1}
+  icon: {fileID: 21300000, guid: f5d349130bcc6cf4787884bff2f95df7, type: 3}
+  maxStack: 5
+  equipment: 0
+  weapon: {fileID: 0}
+  backpackSlots: 16
+  restoreHealth: 0
+  restoreHunger: 15
+  restoreHydration: 10

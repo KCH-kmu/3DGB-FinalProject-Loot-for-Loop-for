@@ -22,6 +22,7 @@ public sealed class PlayerWeaponController : MonoBehaviour
     bool requireRelease;
 
     public WeaponState Current => current;
+    public bool ConsumesAmmunition => gameObject.scene.name != "Hideout_Bunker";
     public WeaponKind SelectedKind => Current == null ? WeaponKind.Revolver : Current.Definition.kind;
     public Vector3 AimDirection { get; private set; } = Vector3.forward;
     public Vector3 AimPoint { get; private set; }
@@ -80,7 +81,7 @@ public sealed class PlayerWeaponController : MonoBehaviour
         bool pressed = !requireRelease && mouse != null && mouse.leftButton.wasPressedThisFrame;
         bool fireHeld = held && !requireRelease;
         IsAiming = fireHeld || Current.BurstRemaining > 0 || IsShooting;
-        if (Current.Tick(Time.time, pressed, fireHeld, keyboard != null && keyboard.rKey.wasPressedThisFrame))
+        if (Current.Tick(Time.time, pressed, fireHeld, keyboard != null && keyboard.rKey.wasPressedThisFrame, ConsumesAmmunition))
             FirePellets();
     }
     public bool SelectWeapon(WeaponKind kind)

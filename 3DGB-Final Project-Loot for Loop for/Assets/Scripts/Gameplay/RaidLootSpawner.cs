@@ -32,7 +32,25 @@ public sealed class RaidLootSpawner : MonoBehaviour
         RaidSeed = Guid.NewGuid().GetHashCode();
         var selected = SelectSlots(valid.Count, ContainerFraction, RaidSeed);
         var enabledSlots = new HashSet<int>(selected);
-        for (int i = 0; i < valid.Count; i++) valid[i].gameObject.SetActive(enabledSlots.Contains(i));
+        var lootSettings = Resources.Load<ItemLootSettings>("ItemLootSettings");
+        var catalog = lootSettings ? ItemCatalog.Load() : null;
+        var pools = new Dictionary<LootContainerKind, ItemLootSettings.Pool>();
+        var lootRandom = new System.Random(RaidSeed ^ 0x51A7);
+        for (int i = 0; i < valid.Count; i++)
+        {
+            bool active = enabledSlots.Contains(i);
+            if (active && lootSettings)
+            {
+                var container = valid[i].GetComponent<LootContainer>();
+                var kind = container.LootKind;
+                if (kind != LootContainerKind.FixedSupply)
+                {
+                    if (!pools.TryGetValue(kind, out var pool)) pools.Add(kind, pool = lootSettings.CreatePool(catalog, kind));
+                    container.RollRaidContents(pool, lootRandom);
+                }
+            }
+            valid[i].gameObject.SetActive(active);
+        }
         ActiveCount = selected.Length;
         Debug.Log($"RAID_LOOT_SPAWN: {ActiveCount}/{valid.Count} containers; seed={RaidSeed}", this);
     }

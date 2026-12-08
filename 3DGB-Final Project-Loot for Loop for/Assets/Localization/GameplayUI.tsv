@@ -95,12 +95,10 @@ item.bandage.name	Bandages	붕대	Bandages
 item.bandage.description	Clean dressings for injuries.	상처에 사용하는 깨끗한 붕대입니다.	Des pansements propres pour les blessures.
 item.cloth.name	Cloth	천	Tissu
 item.cloth.description	Fabric salvaged for crafting.	제작에 쓰이는 회수한 천입니다.	Du tissu récupéré pour la fabrication.
-item.medical.name	Medical supplies	의료용품	Matériel médical
-item.medical.description	A field medical kit.	야전용 의료 키트입니다.	Une trousse médicale de terrain.
+item.medical.name	Painkillers	진통제	Antidouleurs
+item.medical.description	Restores health. Dedicated pain effects are not implemented.	체력을 회복합니다. 전용 진통 효과는 아직 구현되지 않았습니다.	Restaure la santé. Les effets antidouleur spécifiques ne sont pas encore implémentés.
 item.parts.name	Spare parts	예비 부품	Pièces détachées
 item.parts.description	Mechanical components for repairs.	수리에 사용하는 기계 부품입니다.	Des composants mécaniques pour les réparations.
-item.rations.name	Rations	식량	Rations
-item.rations.description	Packaged food for long raids.	장시간 레이드에 필요한 포장 식량입니다.	De la nourriture emballée pour les longs raids.
 item.scrap.name	Scrap metal	고철	Ferraille
 item.scrap.description	Metal recovered from discarded equipment.	버려진 장비에서 회수한 금속입니다.	Du métal récupéré sur du matériel abandonné.
 item.water.name	Drinking water	식수	Eau potable
@@ -145,3 +143,189 @@ extraction.exit	EXIT {0:00}	탈출구 {0:00}	SORTIE {0:00}
 extraction.countdown	EXTRACTING · {0:F1} s\nStay inside the green ring	탈출 중 · {0:F1}초\n초록색 원 안에 머무르세요	EXTRACTION · {0:F1} s\nRestez dans le cercle vert
 extraction.unavailable	Cannot return: the hideout is unavailable.	하이드아웃을 불러올 수 없어 복귀하지 못했습니다.	Retour impossible : le refuge est indisponible.
 extraction.failed	Could not load the hideout.	하이드아웃을 불러오지 못했습니다.	Impossible de charger le refuge.
+
+item.acorn.name	Acorn	도토리	Acorn
+item.acorn.description	Crafting, trade or quest item. Related systems are not implemented yet.	제작용 재료입니다. 제작 기능은 준비 중입니다.	Crafting, trade or quest item. Related systems are not implemented yet.
+item.adrenaline_shot.name	Adrenaline Shot	아드레날린 주사	Adrenaline Shot
+item.antler.name	Antler	사슴뿔	Antler
+item.antler.description	Crafting, trade or quest item. Related systems are not implemented yet.	판매 및 임무 납품용 전리품입니다. 거래와 임무 기능은 준비 중입니다.	Crafting, trade or quest item. Related systems are not implemented yet.
+item.axe.name	Axe	도끼	Axe
+item.battery.name	Battery	건전지	Battery
+item.battery.description	Crafting, trade or quest item. Related systems are not implemented yet.	제작용 재료입니다. 제작 기능은 준비 중입니다.	Crafting, trade or quest item. Related systems are not implemented yet.
+item.beans.name	Beans	콩	Beans
+item.beans.description	Crafting, trade or quest item. Related systems are not implemented yet.	제작용 재료입니다. 제작 기능은 준비 중입니다.	Crafting, trade or quest item. Related systems are not implemented yet.
+item.beet.name	Beet	비트	Beet
+item.blue_crystal.name	Blue Crystal	푸른 수정	Blue Crystal
+item.blue_crystal.description	Crafting, trade or quest item. Related systems are not implemented yet.	판매 및 임무 납품용 전리품입니다. 거래와 임무 기능은 준비 중입니다.	Crafting, trade or quest item. Related systems are not implemented yet.
+item.blueberry.name	Blueberry	블루베리	Blueberry
+item.blueberry.description	Consume to restore hunger.	섭취하면 허기를 회복합니다.	Consume to restore hunger.
+item.boiled_egg.name	Boiled Egg	삶은 달걀	Boiled Egg
+item.boiled_egg.description	Consume to restore hunger.	섭취하면 허기를 회복합니다.	Consume to restore hunger.
+item.bolt.name	Bolt	볼트	Bolt
+item.bolt.description	Crafting, trade or quest item. Related systems are not implemented yet.	제작용 재료입니다. 제작 기능은 준비 중입니다.	Crafting, trade or quest item. Related systems are not implemented yet.
+item.bow.name	Bow	활	Bow
+item.car_battery.name	Car Battery	차량용 배터리	Car Battery
+item.car_battery.description	Crafting, trade or quest item. Related systems are not implemented yet.	제작용 재료입니다. 제작 기능은 준비 중입니다.	Crafting, trade or quest item. Related systems are not implemented yet.
+item.carrot.name	Carrot	당근	Carrot
+item.catalytic_converter.name	Catalytic Converter	촉매 변환기	Catalytic Converter
+item.catalytic_converter.description	Crafting, trade or quest item. Related systems are not implemented yet.	판매 및 임무 납품용 전리품입니다. 거래와 임무 기능은 준비 중입니다.	Crafting, trade or quest item. Related systems are not implemented yet.
+item.chain.name	Chain	사슬	Chain
+item.chain.description	Crafting, trade or quest item. Related systems are not implemented yet.	제작용 재료입니다. 제작 기능은 준비 중입니다.	Crafting, trade or quest item. Related systems are not implemented yet.
+item.chemical_reagent.name	Chemical Reagent	화학 시약	Chemical Reagent
+item.chemical_reagent.description	Crafting, trade or quest item. Related systems are not implemented yet.	제작용 재료입니다. 제작 기능은 준비 중입니다.	Crafting, trade or quest item. Related systems are not implemented yet.
+item.cherry.name	Cherry	체리	Cherry
+item.cherry.description	Consume to restore hunger.	섭취하면 허기를 회복합니다.	Consume to restore hunger.
+item.chili.name	Chili	고추	Chili
+item.chili.description	Crafting, trade or quest item. Related systems are not implemented yet.	제작용 재료입니다. 제작 기능은 준비 중입니다.	Crafting, trade or quest item. Related systems are not implemented yet.
+item.coal.name	Coal	석탄	Coal
+item.coal.description	Crafting, trade or quest item. Related systems are not implemented yet.	제작용 재료입니다. 제작 기능은 준비 중입니다.	Crafting, trade or quest item. Related systems are not implemented yet.
+item.coconut.name	Coconut	코코넛	Coconut
+item.coconut.description	Consume to restore hunger.	섭취하면 허기를 회복합니다.	Consume to restore hunger.
+item.copper_plate.name	Copper Plate	구리판	Copper Plate
+item.copper_plate.description	Crafting, trade or quest item. Related systems are not implemented yet.	제작용 재료입니다. 제작 기능은 준비 중입니다.	Crafting, trade or quest item. Related systems are not implemented yet.
+item.feather.name	Feather	깃털	Feather
+item.feather.description	Crafting, trade or quest item. Related systems are not implemented yet.	판매 및 임무 납품용 전리품입니다. 거래와 임무 기능은 준비 중입니다.	Crafting, trade or quest item. Related systems are not implemented yet.
+item.firstaid.name	Firstaid	응급처치 키트	Firstaid
+item.firstaid.description	Consume to restore health.	사용하면 체력을 회복합니다.	Consume to restore health.
+item.fishing_rod.name	Fishing Rod	낚싯대	Fishing Rod
+item.floppy_disk.name	Floppy Disk	플로피 디스크	Floppy Disk
+item.floppy_disk.description	Crafting, trade or quest item. Related systems are not implemented yet.	판매 및 임무 납품용 전리품입니다. 거래와 임무 기능은 준비 중입니다.	Crafting, trade or quest item. Related systems are not implemented yet.
+item.gauze.name	Gauze	거즈	Gauze
+item.gauze.description	Consume to restore health.	사용하면 체력을 회복합니다.	Consume to restore health.
+item.gold_bar.name	Gold Bar	금괴	Gold Bar
+item.gold_bar.description	Crafting, trade or quest item. Related systems are not implemented yet.	판매 및 임무 납품용 전리품입니다. 거래와 임무 기능은 준비 중입니다.	Crafting, trade or quest item. Related systems are not implemented yet.
+item.gold_coin.name	Gold Coin	금화	Gold Coin
+item.gold_coin.description	Crafting, trade or quest item. Related systems are not implemented yet.	판매 및 임무 납품용 전리품입니다. 거래와 임무 기능은 준비 중입니다.	Crafting, trade or quest item. Related systems are not implemented yet.
+item.grain_seed.name	Grain Seed	곡물 씨앗	Grain Seed
+item.grain_seed.description	Crafting, trade or quest item. Related systems are not implemented yet.	제작용 재료입니다. 제작 기능은 준비 중입니다.	Crafting, trade or quest item. Related systems are not implemented yet.
+item.green_ingot.name	Green Ingot	녹색 금속 주괴	Green Ingot
+item.green_ingot.description	Crafting, trade or quest item. Related systems are not implemented yet.	판매 및 임무 납품용 전리품입니다. 거래와 임무 기능은 준비 중입니다.	Crafting, trade or quest item. Related systems are not implemented yet.
+item.hammer.name	Hammer	망치	Hammer
+item.herbs.name	Herbs	약초 묶음	Herbs
+item.herbs.description	Crafting, trade or quest item. Related systems are not implemented yet.	제작용 재료입니다. 제작 기능은 준비 중입니다.	Crafting, trade or quest item. Related systems are not implemented yet.
+item.hook.name	Hook	갈고리	Hook
+item.horn.name	Horn	짐승의 뿔	Horn
+item.horn.description	Crafting, trade or quest item. Related systems are not implemented yet.	판매 및 임무 납품용 전리품입니다. 거래와 임무 기능은 준비 중입니다.	Crafting, trade or quest item. Related systems are not implemented yet.
+item.ifak.name	Ifak	개인 구급낭	Ifak
+item.ifak.description	Consume to restore health.	사용하면 체력을 회복합니다.	Consume to restore health.
+item.key.name	Key	열쇠	Key
+item.knife.name	Knife	나이프	Knife
+item.leather.name	Leather	가죽	Leather
+item.leather.description	Crafting, trade or quest item. Related systems are not implemented yet.	제작용 재료입니다. 제작 기능은 준비 중입니다.	Crafting, trade or quest item. Related systems are not implemented yet.
+item.lightbulb.name	Lightbulb	전구	Lightbulb
+item.lightbulb.description	Crafting, trade or quest item. Related systems are not implemented yet.	제작용 재료입니다. 제작 기능은 준비 중입니다.	Crafting, trade or quest item. Related systems are not implemented yet.
+item.magnet.name	Magnet	자석	Magnet
+item.magnet.description	Crafting, trade or quest item. Related systems are not implemented yet.	제작용 재료입니다. 제작 기능은 준비 중입니다.	Crafting, trade or quest item. Related systems are not implemented yet.
+item.medicinal_bark.name	Medicinal Bark	약용 수피	Medicinal Bark
+item.medicinal_bark.description	Crafting, trade or quest item. Related systems are not implemented yet.	제작용 재료입니다. 제작 기능은 준비 중입니다.	Crafting, trade or quest item. Related systems are not implemented yet.
+item.medicinal_root.name	Medicinal Root	약용 뿌리	Medicinal Root
+item.medicinal_root.description	Crafting, trade or quest item. Related systems are not implemented yet.	제작용 재료입니다. 제작 기능은 준비 중입니다.	Crafting, trade or quest item. Related systems are not implemented yet.
+item.medkit.name	Medkit	메디킷	Medkit
+item.medkit.description	Consume to restore health.	사용하면 체력을 회복합니다.	Consume to restore health.
+item.memory_card.name	Memory Card	메모리 카드	Memory Card
+item.memory_card.description	Crafting, trade or quest item. Related systems are not implemented yet.	판매 및 임무 납품용 전리품입니다. 거래와 임무 기능은 준비 중입니다.	Crafting, trade or quest item. Related systems are not implemented yet.
+item.morphine.name	Morphine	모르핀	Morphine
+item.motor.name	Motor	소형 모터	Motor
+item.motor.description	Crafting, trade or quest item. Related systems are not implemented yet.	제작용 재료입니다. 제작 기능은 준비 중입니다.	Crafting, trade or quest item. Related systems are not implemented yet.
+item.nail.name	Nail	못	Nail
+item.necklace.name	Necklace	목걸이	Necklace
+item.necklace.description	Crafting, trade or quest item. Related systems are not implemented yet.	판매 및 임무 납품용 전리품입니다. 거래와 임무 기능은 준비 중입니다.	Crafting, trade or quest item. Related systems are not implemented yet.
+item.olive.name	Olive	올리브	Olive
+item.olive.description	Crafting, trade or quest item. Related systems are not implemented yet.	제작용 재료입니다. 제작 기능은 준비 중입니다.	Crafting, trade or quest item. Related systems are not implemented yet.
+item.optical_disk.name	Optical Disk	광디스크	Optical Disk
+item.optical_disk.description	Crafting, trade or quest item. Related systems are not implemented yet.	판매 및 임무 납품용 전리품입니다. 거래와 임무 기능은 준비 중입니다.	Crafting, trade or quest item. Related systems are not implemented yet.
+item.orange.name	Orange	오렌지	Orange
+item.orange.description	Consume to restore hunger.	섭취하면 허기를 회복합니다.	Consume to restore hunger.
+item.pickaxe.name	Pickaxe	곡괭이	Pickaxe
+item.pouch.name	Pouch	소형 파우치	Pouch
+item.processor.name	Processor	반도체 칩	Processor
+item.processor.description	Crafting, trade or quest item. Related systems are not implemented yet.	제작용 재료입니다. 제작 기능은 준비 중입니다.	Crafting, trade or quest item. Related systems are not implemented yet.
+item.pumpkin.name	Pumpkin	호박	Pumpkin
+item.pumpkin.description	Crafting, trade or quest item. Related systems are not implemented yet.	제작용 재료입니다. 제작 기능은 준비 중입니다.	Crafting, trade or quest item. Related systems are not implemented yet.
+item.ram.name	Ram	RAM	Ram
+item.ram.description	Crafting, trade or quest item. Related systems are not implemented yet.	제작용 재료입니다. 제작 기능은 준비 중입니다.	Crafting, trade or quest item. Related systems are not implemented yet.
+item.raspberry.name	Raspberry	라즈베리	Raspberry
+item.raspberry.description	Consume to restore hunger.	섭취하면 허기를 회복합니다.	Consume to restore hunger.
+item.red_crystal.name	Red Crystal	붉은 수정	Red Crystal
+item.red_crystal.description	Crafting, trade or quest item. Related systems are not implemented yet.	판매 및 임무 납품용 전리품입니다. 거래와 임무 기능은 준비 중입니다.	Crafting, trade or quest item. Related systems are not implemented yet.
+item.rope.name	Rope	밧줄	Rope
+item.rope.description	Crafting, trade or quest item. Related systems are not implemented yet.	제작용 재료입니다. 제작 기능은 준비 중입니다.	Crafting, trade or quest item. Related systems are not implemented yet.
+item.shovel.name	Shovel	삽	Shovel
+item.sickle.name	Sickle	낫	Sickle
+item.silver_bar.name	Silver Bar	은괴	Silver Bar
+item.silver_bar.description	Crafting, trade or quest item. Related systems are not implemented yet.	판매 및 임무 납품용 전리품입니다. 거래와 임무 기능은 준비 중입니다.	Crafting, trade or quest item. Related systems are not implemented yet.
+item.solar_panel.name	Solar Panel	소형 태양광 패널	Solar Panel
+item.solar_panel.description	Crafting, trade or quest item. Related systems are not implemented yet.	판매 및 임무 납품용 전리품입니다. 거래와 임무 기능은 준비 중입니다.	Crafting, trade or quest item. Related systems are not implemented yet.
+item.splint.name	Splint	부목	Splint
+item.spring.name	Spring	스프링	Spring
+item.spring.description	Crafting, trade or quest item. Related systems are not implemented yet.	제작용 재료입니다. 제작 기능은 준비 중입니다.	Crafting, trade or quest item. Related systems are not implemented yet.
+item.star_ornament.name	Star Ornament	별 모양 장식품	Star Ornament
+item.star_ornament.description	Crafting, trade or quest item. Related systems are not implemented yet.	판매 및 임무 납품용 전리품입니다. 거래와 임무 기능은 준비 중입니다.	Crafting, trade or quest item. Related systems are not implemented yet.
+item.stone.name	Stone	돌	Stone
+item.stone.description	Crafting, trade or quest item. Related systems are not implemented yet.	제작용 재료입니다. 제작 기능은 준비 중입니다.	Crafting, trade or quest item. Related systems are not implemented yet.
+item.storage_drive.name	Storage Drive	저장장치	Storage Drive
+item.storage_drive.description	Crafting, trade or quest item. Related systems are not implemented yet.	판매 및 임무 납품용 전리품입니다. 거래와 임무 기능은 준비 중입니다.	Crafting, trade or quest item. Related systems are not implemented yet.
+item.tourniquet.name	Tourniquet	지혈대	Tourniquet
+item.turnip.name	Turnip	순무	Turnip
+item.usb_drive.name	Usb Drive	USB 메모리	Usb Drive
+item.usb_drive.description	Crafting, trade or quest item. Related systems are not implemented yet.	제작용 재료입니다. 제작 기능은 준비 중입니다.	Crafting, trade or quest item. Related systems are not implemented yet.
+item.waterskin.name	Waterskin	가죽 물통	Waterskin
+item.wheat.name	Wheat	밀	Wheat
+item.wheat.description	Crafting, trade or quest item. Related systems are not implemented yet.	제작용 재료입니다. 제작 기능은 준비 중입니다.	Crafting, trade or quest item. Related systems are not implemented yet.
+item.wood.name	Wood	목재	Wood
+item.wood.description	Crafting, trade or quest item. Related systems are not implemented yet.	제작용 재료입니다. 제작 기능은 준비 중입니다.	Crafting, trade or quest item. Related systems are not implemented yet.
+item.cookies.name	Cookies	쿠키	Biscuits
+item.cookies.description	Restores hunger or hydration. Provides no additional buff.	섭취하면 허기 또는 수분을 회복합니다. 별도의 강화 효과는 없습니다.	Restaure la satiété ou l'hydratation. Aucun bonus supplémentaire.
+item.chocolate_bar.name	Chocolate	초콜릿	Chocolat
+item.chocolate_bar.description	Restores hunger or hydration. Provides no additional buff.	섭취하면 허기 또는 수분을 회복합니다. 별도의 강화 효과는 없습니다.	Restaure la satiété ou l'hydratation. Aucun bonus supplémentaire.
+item.candy.name	Candy	사탕	Bonbons
+item.candy.description	Restores hunger or hydration. Provides no additional buff.	섭취하면 허기 또는 수분을 회복합니다. 별도의 강화 효과는 없습니다.	Restaure la satiété ou l'hydratation. Aucun bonus supplémentaire.
+item.chips.name	Chips	봉지과자	Chips
+item.chips.description	Restores hunger or hydration. Provides no additional buff.	섭취하면 허기 또는 수분을 회복합니다. 별도의 강화 효과는 없습니다.	Restaure la satiété ou l'hydratation. Aucun bonus supplémentaire.
+item.donut.name	Donut	도넛	Beignet
+item.donut.description	Restores hunger or hydration. Provides no additional buff.	섭취하면 허기 또는 수분을 회복합니다. 별도의 강화 효과는 없습니다.	Restaure la satiété ou l'hydratation. Aucun bonus supplémentaire.
+item.cola_can.name	Canned cola	콜라 캔	Cola en canette
+item.cola_can.description	Restores hunger or hydration. Provides no additional buff.	섭취하면 허기 또는 수분을 회복합니다. 별도의 강화 효과는 없습니다.	Restaure la satiété ou l'hydratation. Aucun bonus supplémentaire.
+item.soda_can.name	Canned soda	탄산음료 캔	Soda en canette
+item.soda_can.description	Restores hunger or hydration. Provides no additional buff.	섭취하면 허기 또는 수분을 회복합니다. 별도의 강화 효과는 없습니다.	Restaure la satiété ou l'hydratation. Aucun bonus supplémentaire.
+item.energy_drink.name	Energy drink	에너지 음료	Boisson énergisante
+item.energy_drink.description	Restores hunger or hydration. Provides no additional buff.	섭취하면 허기 또는 수분을 회복합니다. 별도의 강화 효과는 없습니다.	Restaure la satiété ou l'hydratation. Aucun bonus supplémentaire.
+item.soda_bottle.name	Bottled soda	페트병 탄산음료	Soda en bouteille
+item.soda_bottle.description	Restores hunger or hydration. Provides no additional buff.	섭취하면 허기 또는 수분을 회복합니다. 별도의 강화 효과는 없습니다.	Restaure la satiété ou l'hydratation. Aucun bonus supplémentaire.
+item.juice_carton.name	Juice carton	팩 주스	Brique de jus
+item.juice_carton.description	Restores hunger or hydration. Provides no additional buff.	섭취하면 허기 또는 수분을 회복합니다. 별도의 강화 효과는 없습니다.	Restaure la satiété ou l'hydratation. Aucun bonus supplémentaire.
+item.milk_carton.name	Milk carton	팩 우유	Brique de lait
+item.milk_carton.description	Restores hunger or hydration. Provides no additional buff.	섭취하면 허기 또는 수분을 회복합니다. 별도의 강화 효과는 없습니다.	Restaure la satiété ou l'hydratation. Aucun bonus supplémentaire.
+item.rations.description	Cooking ingredient; cannot be consumed directly.	조리 재료입니다. 직접 섭취할 수 없습니다.	Ingrédient de cuisine, non consommable directement.
+item.rations.name	Potato	감자	Pomme de terre
+item.carrot.description	Cooking ingredient; cannot be consumed directly.	조리 재료입니다. 직접 섭취할 수 없습니다.	Ingrédient de cuisine, non consommable directement.
+item.beet.description	Cooking ingredient; cannot be consumed directly.	조리 재료입니다. 직접 섭취할 수 없습니다.	Ingrédient de cuisine, non consommable directement.
+item.turnip.description	Cooking ingredient; cannot be consumed directly.	조리 재료입니다. 직접 섭취할 수 없습니다.	Ingrédient de cuisine, non consommable directement.
+item.adrenaline_shot.description	Reserved medical item; not usable or obtainable in this version.	이번 버전에서는 사용 및 획득 대상에서 제외된 의료품입니다.	Objet médical réservé, non utilisable et exclu du butin dans cette version.
+item.axe.description	Crafting, delivery and sale item. No special use function.	제작·납품·판매용 물품입니다. 별도의 사용 기능은 없습니다.	Objet de fabrication, livraison et vente. Aucune fonction spéciale.
+item.bow.description	Crafting, delivery and sale item. No special use function.	제작·납품·판매용 물품입니다. 별도의 사용 기능은 없습니다.	Objet de fabrication, livraison et vente. Aucune fonction spéciale.
+item.fishing_rod.description	Crafting, delivery and sale item. No special use function.	제작·납품·판매용 물품입니다. 별도의 사용 기능은 없습니다.	Objet de fabrication, livraison et vente. Aucune fonction spéciale.
+item.hammer.description	Crafting, delivery and sale item. No special use function.	제작·납품·판매용 물품입니다. 별도의 사용 기능은 없습니다.	Objet de fabrication, livraison et vente. Aucune fonction spéciale.
+item.hook.description	Crafting, delivery and sale item. No special use function.	제작·납품·판매용 물품입니다. 별도의 사용 기능은 없습니다.	Objet de fabrication, livraison et vente. Aucune fonction spéciale.
+item.key.description	Crafting, delivery and sale item. No special use function.	제작·납품·판매용 물품입니다. 별도의 사용 기능은 없습니다.	Objet de fabrication, livraison et vente. Aucune fonction spéciale.
+item.knife.description	Crafting, delivery and sale item. No special use function.	제작·납품·판매용 물품입니다. 별도의 사용 기능은 없습니다.	Objet de fabrication, livraison et vente. Aucune fonction spéciale.
+item.morphine.description	Reserved medical item; not usable or obtainable in this version.	이번 버전에서는 사용 및 획득 대상에서 제외된 의료품입니다.	Objet médical réservé, non utilisable et exclu du butin dans cette version.
+item.nail.description	Crafting, delivery and sale item. No special use function.	제작·납품·판매용 물품입니다. 별도의 사용 기능은 없습니다.	Objet de fabrication, livraison et vente. Aucune fonction spéciale.
+item.pickaxe.description	Crafting, delivery and sale item. No special use function.	제작·납품·판매용 물품입니다. 별도의 사용 기능은 없습니다.	Objet de fabrication, livraison et vente. Aucune fonction spéciale.
+item.pouch.description	Crafting, delivery and sale item. No special use function.	제작·납품·판매용 물품입니다. 별도의 사용 기능은 없습니다.	Objet de fabrication, livraison et vente. Aucune fonction spéciale.
+item.shovel.description	Crafting, delivery and sale item. No special use function.	제작·납품·판매용 물품입니다. 별도의 사용 기능은 없습니다.	Objet de fabrication, livraison et vente. Aucune fonction spéciale.
+item.sickle.description	Crafting, delivery and sale item. No special use function.	제작·납품·판매용 물품입니다. 별도의 사용 기능은 없습니다.	Objet de fabrication, livraison et vente. Aucune fonction spéciale.
+item.splint.description	Reserved medical item; not usable or obtainable in this version.	이번 버전에서는 사용 및 획득 대상에서 제외된 의료품입니다.	Objet médical réservé, non utilisable et exclu du butin dans cette version.
+item.tourniquet.description	Reserved medical item; not usable or obtainable in this version.	이번 버전에서는 사용 및 획득 대상에서 제외된 의료품입니다.	Objet médical réservé, non utilisable et exclu du butin dans cette version.
+item.waterskin.description	Crafting, delivery and sale item. No special use function.	제작·납품·판매용 물품입니다. 별도의 사용 기능은 없습니다.	Objet de fabrication, livraison et vente. Aucune fonction spéciale.
+rarity.Common	Common	일반	Commun
+rarity.Uncommon	Uncommon	고급	Peu commun
+rarity.Rare	Rare	희귀	Rare
+inventory.info	Information	정보	Informations
+inventory.discard	Discard	버리기	Jeter
+status.discarded	Discarded {0} x{1}.	{0} {1}개를 버렸습니다.	{0} x{1} jeté(s).
+inventory.context_use	Use	사용	Utiliser
+inventory.context_split	Split	분할	Diviser
+inventory.description	DESCRIPTION	설명	DESCRIPTION
+inventory.shortcuts	Ctrl + Click: Quick move  |  Alt + Click: Equip\nRight click: Actions  |  Ctrl + Drag: Split	Ctrl + 클릭: 빠른 이동  |  Alt + 클릭: 장착\n우클릭: 행동 메뉴  |  Ctrl + 드래그: 분할	Ctrl + clic : Transférer | Alt + clic : Équiper\nClic droit : Actions | Ctrl + glisser : Diviser
+inventory.capacity	Capacity: {0} slots	수납 공간: {0}칸	Capacité : {0} cases

@@ -36,6 +36,14 @@ public sealed class LootInventory
 
     public LootStack At(int slot) => Valid(slot) ? stacks.Find(s => s.Slot == slot) : null;
 
+    // Persistence restores exact grid positions without merging physical weapon instances.
+    internal void RestoreStack(LootStack stack, int slot)
+    {
+        if (stack == null || !stack.item || stack.quantity < 1 || stack.quantity > stack.item.StackLimit || !Valid(slot) || At(slot) != null)
+            throw new ArgumentException("Invalid saved inventory stack.");
+        stack.Slot = slot; stacks.Add(stack);
+    }
+
     public int Count(LootItemDefinition item)
     {
         if (!item) return 0;
@@ -119,6 +127,82 @@ public sealed class LootInventory
     {
         for (int i = 0; i < Capacity; i++) if (At(i) == null) return i;
         return -1;
+    }
+
+    // Keep original stack references so rollback preserves physical weapons and slots.
+    Action CaptureRollback()
+    {
+        var original = stacks.ToArray();
+        var quantities = new int[original.Length];
+        var slots = new int[original.Length];
+        for (int i = 0; i < original.Length; i++)
+        { quantities[i] = original[i].quantity; slots[i] = original[i].Slot; }
+        return () => {
+            foreach (var stack in stacks) stack.Slot = -1;
+            stacks.Clear();
+            for (int i = 0; i < original.Length; i++)
+            { original[i].quantity = quantities[i]; original[i].Slot = slots[i]; stacks.Add(original[i]); }
+        };
+    }
+
+    // Stage trades without notifying observers until the owning save is committed.
+    internal bool TryTradeExchange(LootItemDefinition item, int quantity, int sellSlot, out Action rollback)
+    {
+        rollback = null;
+        if (!item || quantity <= 0) return false;
+        var sold = sellSlot >= 0 ? At(sellSlot) : null;
+        if (sellSlot >= 0 ? sold == null || sold.item != item || sold.quantity < quantity : AvailableSpace(item) < quantity)
+            return false;
+        var restore = CaptureRollback();
+        if (sellSlot >= 0) Reduce(sold, quantity);
+        else if (AddInternal(item, quantity) != quantity) { restore(); return false; }
+        rollback = restore;
+        return true;
+    }
+
+    internal bool TryQuestExchange(QuestDefinition quest, out Action rollback)
+    {
+        rollback = null;
+        if (!quest || !quest.IsValid) return false;
+        var restore = CaptureRollback();
+        foreach (var entry in quest.requiredItems)
+            if (Count(entry.item) < entry.quantity) return false;
+        foreach (var entry in quest.requiredItems)
+        {
+            int remaining = entry.quantity;
+            for (int slot = 0; slot < Capacity && remaining > 0; slot++)
+            {
+                var stack = At(slot);
+                if (stack == null || stack.item != entry.item) continue;
+                int removed = Math.Min(remaining, stack.quantity);
+                Reduce(stack, removed); remaining -= removed;
+            }
+        }
+        if (quest.rewardItems != null)
+            foreach (var entry in quest.rewardItems)
+                if (AvailableSpace(entry.item) < entry.quantity || AddInternal(entry.item, entry.quantity) != entry.quantity)
+                { restore(); return false; }
+        rollback = restore;
+        return true;
+    }
+
+    internal void NotifyExchange() => Changed?.Invoke();
+
+    public int AvailableSpace(LootItemDefinition item)
+    {
+        if (!item) return 0;
+        long space = (long)(Capacity - stacks.Count) * item.StackLimit;
+        foreach (var stack in stacks)
+            if (stack.item == item) space += Math.Max(0, item.StackLimit - stack.quantity);
+        return (int)Math.Min(int.MaxValue, space);
+    }
+
+    public bool TryAddExact(LootItemDefinition item, int quantity)
+    {
+        if (quantity <= 0 || AvailableSpace(item) < quantity) return false;
+        AddInternal(item, quantity);
+        Changed?.Invoke();
+        return true;
     }
 
     public int Add(LootItemDefinition item, int quantity)
