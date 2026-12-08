@@ -34,7 +34,7 @@ public static class RaidLootAuthoring
             Object.DestroyImmediate(partial);
             Physics.SyncTransforms();
         }
-        var existing = Object.FindObjectsByType<RaidEncounter>(FindObjectsSortMode.None).Where(c => c.isCrate).ToArray();
+        var existing = Object.FindObjectsByType<LootCrate>(FindObjectsSortMode.None).ToArray();
         if (existing.Length != 7) throw new InvalidOperationException("Expected the original 7 containers before distribution.");
         var root = new GameObject(RootName);
         var spawner = root.AddComponent<RaidLootSpawner>();
@@ -49,7 +49,7 @@ public static class RaidLootAuthoring
             Vector3 point = FindClearPoint(Desired[i], width, points.ToArray());
             var go = RaidExampleLayout.Loot(root.transform, models[kind], point.x, point.z, width, (i * 47) % 360, labels[kind], contents[kind]);
             go.name = $"LootPoint_{i + 8:00}_{models[kind]}";
-            points.Add(go.GetComponent<RaidEncounter>());
+            points.Add(go.GetComponent<LootCrate>());
             Physics.SyncTransforms();
         }
         foreach (var loot in points) ConfigureDynamicObstacle(loot);
@@ -67,7 +67,7 @@ public static class RaidLootAuthoring
         Debug.Log("RAID_LOOT_LAYOUT_SAVED: 25 candidate points; each raid enables exactly 20 at 80%.");
     }
 
-    static Vector3 FindClearPoint(Vector2 desired, float width, RaidEncounter[] existing)
+    static Vector3 FindClearPoint(Vector2 desired, float width, LootCrate[] existing)
     {
         var offsets = (from x in Enumerable.Range(-10,21) from z in Enumerable.Range(-10,21)
                        orderby x*x + z*z select new Vector2(x,z)).ToArray();
@@ -91,7 +91,7 @@ public static class RaidLootAuthoring
         throw new InvalidOperationException("No clear reachable location near " + desired);
     }
 
-    static void ConfigureDynamicObstacle(RaidEncounter loot)
+    static void ConfigureDynamicObstacle(LootCrate loot)
     {
         // Do not bake a permanent hole: a missing container must leave walkable ground.
         var modifier = loot.GetComponent<NavMeshModifier>();
@@ -134,7 +134,7 @@ public static class RaidLootAuthoring
         if (!NavMesh.SamplePosition(source, out var start, 2, NavMesh.AllAreas)) throw new Exception("Spawn off NavMesh.");
         foreach (var loot in spawner.Candidates)
         {
-            if (!loot || !loot.isCrate || !loot.GetComponent<NavMeshObstacle>().carving || !loot.GetComponent<NavMeshModifier>().ignoreFromBuild) throw new Exception("Invalid dynamic loot setup.");
+            if (!loot || !loot.GetComponent<NavMeshObstacle>().carving || !loot.GetComponent<NavMeshModifier>().ignoreFromBuild) throw new Exception("Invalid dynamic loot setup.");
             if (!loot.gameObject.activeInHierarchy) continue;
             bool reachable = false;
             for (int i = 0; i < 16 && !reachable; i++)

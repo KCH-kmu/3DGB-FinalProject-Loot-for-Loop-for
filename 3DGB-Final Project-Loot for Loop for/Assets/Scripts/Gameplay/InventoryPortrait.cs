@@ -14,9 +14,16 @@ public sealed class InventoryPortrait : MonoBehaviour
     WeaponState shownWeapon;
     bool pending;
     bool headOnly;
+    float stageX;
     const int PortraitLayer = 31;
 
-    public void Initialize(RawImage target, bool headOnly = false) { display = target; display.raycastTarget = false; this.headOnly = headOnly; }
+    public void Initialize(RawImage target, bool headOnly = false, float stageX = -1f)
+    {
+        display = target;
+        display.raycastTarget = false;
+        this.headOnly = headOnly;
+        this.stageX = stageX < 0 ? (headOnly ? 1000f : 0f) : stageX;
+    }
 
     public void Show(Transform player)
     {
@@ -52,7 +59,7 @@ public sealed class InventoryPortrait : MonoBehaviour
     void Build(Transform player)
     {
         stage = new GameObject("InventoryPortraitStage");
-        stage.transform.position = new Vector3(headOnly ? 1000 : 0, -10000, 0);
+        stage.transform.position = new Vector3(stageX, -10000, 0);
         var visualRoot = new GameObject("CharacterVisual").transform;
         visualRoot.SetParent(stage.transform, false);
         visualRoot.localScale = player.lossyScale;

@@ -11,8 +11,16 @@ public sealed class PlayerStatusView : MonoBehaviour
     GameObject card;
     Image weaponIcon, healthFill;
     Text ammunition, healthText;
+    GameObject enemyCard;
+    Image enemyHealthFill;
+    Text enemyName, enemyHealthText, enemyState, enemyDistance;
+    RaidEncounter enemy;
+    RaidEnemyHealth enemyHealth;
+    bool enemyPortraitShown;
+    float nextEnemySearch;
     Font font;
     InventoryPortrait portrait;
+    InventoryPortrait enemyPortrait;
 
     public void Initialize(PlayerWeaponController controller)
     {
@@ -47,6 +55,36 @@ public sealed class PlayerStatusView : MonoBehaviour
         var bar = Box(panel, "HealthBar", 110, 74, 210, 24, new Color(.26f, .09f, .10f, .9f));
         healthFill = Box(bar, "Fill", 0, 0, 210, 24, new Color(.82f, .22f, .25f)).GetComponent<Image>();
         healthText = Label(bar, "HealthValue", 210, 24, 14);
+
+        var enemyPanel = Box(root.transform, "EnemyStatusCard", 0, 0, 330, 108,
+            new Color(.055f, .073f, .09f, .82f));
+        enemyPanel.anchorMin = enemyPanel.anchorMax = enemyPanel.pivot = new Vector2(1, 0);
+        enemyPanel.anchoredPosition = new Vector2(-16, 16);
+        enemyCard = enemyPanel.gameObject;
+
+        var enemyFrame = Box(enemyPanel, "EnemyHeadFrame", 10, 10, 88, 88,
+            new Color(.13f, .18f, .19f, .8f));
+        var enemyHead = new GameObject("EnemyHead", typeof(RectTransform), typeof(RawImage));
+        enemyHead.transform.SetParent(enemyFrame, false);
+        Place(enemyHead.GetComponent<RectTransform>(), 0, 0, 88, 88);
+        enemyPortrait = gameObject.AddComponent<InventoryPortrait>();
+        enemyPortrait.Initialize(enemyHead.GetComponent<RawImage>(), true, 2000f);
+
+        enemyName = Label(enemyPanel, "EnemyName", 210, 25, 18);
+        Place(enemyName.rectTransform, 110, 10, 210, 25);
+        enemyName.alignment = TextAnchor.MiddleLeft;
+        enemyState = Label(enemyPanel, "EnemyState", 140, 26, 14);
+        Place(enemyState.rectTransform, 110, 38, 140, 26);
+        enemyState.alignment = TextAnchor.MiddleLeft;
+        enemyDistance = Label(enemyPanel, "EnemyDistance", 70, 26, 14);
+        Place(enemyDistance.rectTransform, 250, 38, 70, 26);
+        enemyDistance.alignment = TextAnchor.MiddleRight;
+
+        var enemyBar = Box(enemyPanel, "EnemyHealthBar", 110, 74, 210, 24,
+            new Color(.26f, .09f, .10f, .9f));
+        enemyHealthFill = Box(enemyBar, "Fill", 0, 0, 210, 24,
+            new Color(.82f, .22f, .25f)).GetComponent<Image>();
+        enemyHealthText = Label(enemyBar, "HealthValue", 210, 24, 14);
         Update();
     }
 
@@ -55,6 +93,7 @@ public sealed class PlayerStatusView : MonoBehaviour
         if (!card) return;
         bool visible = (!inventory || !inventory.IsOpen) && (!dialogue || !dialogue.IsOpen);
         card.SetActive(visible);
+        UpdateEnemy(visible);
         if (!visible) return;
         var current = weapons.Current;
         weaponIcon.sprite = current != null ? current.Definition.icon : null;
@@ -65,6 +104,61 @@ public sealed class PlayerStatusView : MonoBehaviour
         int maximum = vitals ? vitals.MaxHealth : 100;
         healthFill.rectTransform.sizeDelta = new Vector2(210 * Mathf.Clamp01((float)health / Mathf.Max(1, maximum)), 24);
         healthText.text = health + " / " + maximum;
+    }
+
+    void UpdateEnemy(bool playerHudVisible)
+    {
+        if (Time.time >= nextEnemySearch)
+        {
+            nextEnemySearch = Time.time + .25f;
+            RaidEncounter nearest = null;
+            RaidEnemyHealth nearestHealth = null;
+            float nearestDistance = float.PositiveInfinity;
+            foreach (var candidate in FindObjectsByType<RaidEncounter>())
+            {
+                if (!candidate.isActiveAndEnabled) continue;
+                var candidateHealth = candidate.GetComponent<RaidEnemyHealth>();
+                if (!candidateHealth || candidateHealth.Health <= 0) continue;
+                float candidateDistance = Vector3.Distance(transform.position, candidate.transform.position);
+                if (candidateDistance > candidate.detectionRange || candidateDistance >= nearestDistance) continue;
+                nearest = candidate;
+                nearestHealth = candidateHealth;
+                nearestDistance = candidateDistance;
+            }
+            if (nearest != enemy)
+            {
+                if (enemyPortraitShown) enemyPortrait.Release();
+                enemyPortraitShown = false;
+            }
+            enemy = nearest;
+            enemyHealth = nearestHealth;
+        }
+
+        float distance = enemy ? Vector3.Distance(transform.position, enemy.transform.position) : 0f;
+        bool visible = playerHudVisible && enemy && enemy.isActiveAndEnabled && enemyHealth &&
+            enemyHealth.Health > 0 && distance <= enemy.detectionRange;
+        enemyCard.SetActive(visible);
+        if (!visible)
+        {
+            if (enemyPortraitShown) enemyPortrait.Release();
+            enemyPortraitShown = false;
+            return;
+        }
+
+        if (!enemyPortraitShown)
+        {
+            enemyPortrait.Show(enemy.transform);
+            enemyPortraitShown = true;
+        }
+        enemyHealthFill.rectTransform.sizeDelta = new Vector2(
+            210f * enemyHealth.Health / RaidEnemyHealth.MaxHealth, 24);
+        enemyHealthText.text = enemyHealth.Health + " / " + RaidEnemyHealth.MaxHealth;
+        enemyName.text = enemy.name.Replace('_', ' ').ToUpperInvariant();
+        enemyState.text = enemy.CurrentState.ToString().ToUpperInvariant();
+        enemyState.color = enemy.CurrentState == RaidEncounter.State.Wait ? Color.gray :
+            enemy.CurrentState == RaidEncounter.State.Suspicion ? Color.yellow :
+            enemy.CurrentState == RaidEncounter.State.Warning ? new Color(1f, .65f, .25f) : Color.red;
+        enemyDistance.text = Mathf.CeilToInt(distance) + " m";
     }
 
     static RectTransform Box(Transform parent, string name, float x, float y, float w, float h, Color color)

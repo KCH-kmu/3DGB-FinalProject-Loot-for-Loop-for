@@ -2837,14 +2837,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 19492070}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cecc233836304a49a18131ad2282623, type: 3}
+  m_Script: {fileID: 11500000, guid: b5c226edcb6e433f83d4c6ba67a1d6aa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RaidEncounter
-  isCrate: 1
+  m_EditorClassIdentifier: Assembly-CSharp::LootCrate
   crateLabel: Abandoned parcels
   lootPreview: Cloth x2 / Spare parts x1
-  detectionRange: 10
-  attackRange: 1.8
 --- !u!208 &19492072
 NavMeshObstacle:
   m_ObjectHideFlags: 0
@@ -9527,14 +9524,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 70881126}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cecc233836304a49a18131ad2282623, type: 3}
+  m_Script: {fileID: 11500000, guid: b5c226edcb6e433f83d4c6ba67a1d6aa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RaidEncounter
-  isCrate: 1
+  m_EditorClassIdentifier: Assembly-CSharp::LootCrate
   crateLabel: Supply parcels
   lootPreview: Rations x2 / Cloth x3
-  detectionRange: 10
-  attackRange: 1.8
 --- !u!114 &70881129
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13470,14 +13464,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 95867212}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cecc233836304a49a18131ad2282623, type: 3}
+  m_Script: {fileID: 11500000, guid: b5c226edcb6e433f83d4c6ba67a1d6aa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RaidEncounter
-  isCrate: 1
+  m_EditorClassIdentifier: Assembly-CSharp::LootCrate
   crateLabel: Military supplies
   lootPreview: Ammo x20 / Bandages x1
-  detectionRange: 10
-  attackRange: 1.8
 --- !u!208 &95867214
 NavMeshObstacle:
   m_ObjectHideFlags: 0
@@ -14842,14 +14833,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 116208318}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cecc233836304a49a18131ad2282623, type: 3}
+  m_Script: {fileID: 11500000, guid: b5c226edcb6e433f83d4c6ba67a1d6aa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RaidEncounter
-  isCrate: 1
+  m_EditorClassIdentifier: Assembly-CSharp::LootCrate
   crateLabel: Military supplies
   lootPreview: Ammo x20 / Spare parts x2
-  detectionRange: 10
-  attackRange: 1.8
 --- !u!114 &116208323
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18426,14 +18414,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 150801106}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cecc233836304a49a18131ad2282623, type: 3}
+  m_Script: {fileID: 11500000, guid: b5c226edcb6e433f83d4c6ba67a1d6aa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RaidEncounter
-  isCrate: 1
+  m_EditorClassIdentifier: Assembly-CSharp::LootCrate
   crateLabel: Medical case
   lootPreview: Medical supplies x1
-  detectionRange: 10
-  attackRange: 1.8
 --- !u!208 &150801108
 NavMeshObstacle:
   m_ObjectHideFlags: 0
@@ -19037,14 +19022,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 152076047}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cecc233836304a49a18131ad2282623, type: 3}
+  m_Script: {fileID: 11500000, guid: b5c226edcb6e433f83d4c6ba67a1d6aa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RaidEncounter
-  isCrate: 1
+  m_EditorClassIdentifier: Assembly-CSharp::LootCrate
   crateLabel: Abandoned parcels
   lootPreview: Cloth x2 / Spare parts x1
-  detectionRange: 10
-  attackRange: 1.8
 --- !u!208 &152076049
 NavMeshObstacle:
   m_ObjectHideFlags: 0
@@ -40175,14 +40157,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 307357367}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cecc233836304a49a18131ad2282623, type: 3}
+  m_Script: {fileID: 11500000, guid: b5c226edcb6e433f83d4c6ba67a1d6aa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RaidEncounter
-  isCrate: 1
+  m_EditorClassIdentifier: Assembly-CSharp::LootCrate
   crateLabel: Medical case
   lootPreview: Medical supplies x1
-  detectionRange: 10
-  attackRange: 1.8
 --- !u!114 &307357372
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -49195,14 +49174,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 372964805}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cecc233836304a49a18131ad2282623, type: 3}
+  m_Script: {fileID: 11500000, guid: b5c226edcb6e433f83d4c6ba67a1d6aa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RaidEncounter
-  isCrate: 1
+  m_EditorClassIdentifier: Assembly-CSharp::LootCrate
   crateLabel: Military supplies
   lootPreview: Ammo x20 / Bandages x1
-  detectionRange: 10
-  attackRange: 1.8
 --- !u!208 &372964807
 NavMeshObstacle:
   m_ObjectHideFlags: 0
@@ -51035,14 +51011,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 382771846}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cecc233836304a49a18131ad2282623, type: 3}
+  m_Script: {fileID: 11500000, guid: b5c226edcb6e433f83d4c6ba67a1d6aa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RaidEncounter
-  isCrate: 1
+  m_EditorClassIdentifier: Assembly-CSharp::LootCrate
   crateLabel: Salvage bin
   lootPreview: Scrap metal x3 / Wire x2
-  detectionRange: 10
-  attackRange: 1.8
 --- !u!114 &382771849
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -58458,14 +58431,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 433919590}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cecc233836304a49a18131ad2282623, type: 3}
+  m_Script: {fileID: 11500000, guid: b5c226edcb6e433f83d4c6ba67a1d6aa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RaidEncounter
-  isCrate: 1
+  m_EditorClassIdentifier: Assembly-CSharp::LootCrate
   crateLabel: Abandoned parcels
   lootPreview: Cloth x2 / Spare parts x1
-  detectionRange: 10
-  attackRange: 1.8
 --- !u!114 &433919595
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -62049,14 +62019,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 460901481}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cecc233836304a49a18131ad2282623, type: 3}
+  m_Script: {fileID: 11500000, guid: b5c226edcb6e433f83d4c6ba67a1d6aa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RaidEncounter
-  isCrate: 1
+  m_EditorClassIdentifier: Assembly-CSharp::LootCrate
   crateLabel: Supply parcels
   lootPreview: Rations x2 / Cloth x3
-  detectionRange: 10
-  attackRange: 1.8
 --- !u!114 &460901486
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -62434,14 +62401,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 462859651}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cecc233836304a49a18131ad2282623, type: 3}
+  m_Script: {fileID: 11500000, guid: b5c226edcb6e433f83d4c6ba67a1d6aa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RaidEncounter
-  isCrate: 1
+  m_EditorClassIdentifier: Assembly-CSharp::LootCrate
   crateLabel: Medical case
   lootPreview: Medical supplies x1
-  detectionRange: 10
-  attackRange: 1.8
 --- !u!114 &462859656
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -68807,14 +68771,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 511395487}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cecc233836304a49a18131ad2282623, type: 3}
+  m_Script: {fileID: 11500000, guid: b5c226edcb6e433f83d4c6ba67a1d6aa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RaidEncounter
-  isCrate: 1
+  m_EditorClassIdentifier: Assembly-CSharp::LootCrate
   crateLabel: Salvage bin
   lootPreview: Scrap metal x3 / Wire x2
-  detectionRange: 10
-  attackRange: 1.8
 --- !u!114 &511395492
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -70088,14 +70049,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 516572161}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cecc233836304a49a18131ad2282623, type: 3}
+  m_Script: {fileID: 11500000, guid: b5c226edcb6e433f83d4c6ba67a1d6aa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RaidEncounter
-  isCrate: 1
+  m_EditorClassIdentifier: Assembly-CSharp::LootCrate
   crateLabel: Food supplies
   lootPreview: Rations x2 / Cloth x1
-  detectionRange: 10
-  attackRange: 1.8
 --- !u!208 &516572163
 NavMeshObstacle:
   m_ObjectHideFlags: 0
@@ -82758,14 +82716,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 618257896}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cecc233836304a49a18131ad2282623, type: 3}
+  m_Script: {fileID: 11500000, guid: b5c226edcb6e433f83d4c6ba67a1d6aa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RaidEncounter
-  isCrate: 1
+  m_EditorClassIdentifier: Assembly-CSharp::LootCrate
   crateLabel: Military supplies
   lootPreview: Ammo x20 / Bandages x1
-  detectionRange: 10
-  attackRange: 1.8
 --- !u!208 &618257898
 NavMeshObstacle:
   m_ObjectHideFlags: 0
@@ -83871,14 +83826,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 625266673}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cecc233836304a49a18131ad2282623, type: 3}
+  m_Script: {fileID: 11500000, guid: b5c226edcb6e433f83d4c6ba67a1d6aa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RaidEncounter
-  isCrate: 1
+  m_EditorClassIdentifier: Assembly-CSharp::LootCrate
   crateLabel: Medical case
   lootPreview: Medical supplies x1
-  detectionRange: 10
-  attackRange: 1.8
 --- !u!208 &625266675
 NavMeshObstacle:
   m_ObjectHideFlags: 0
@@ -84026,14 +83978,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 625340038}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cecc233836304a49a18131ad2282623, type: 3}
+  m_Script: {fileID: 11500000, guid: b5c226edcb6e433f83d4c6ba67a1d6aa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RaidEncounter
-  isCrate: 1
+  m_EditorClassIdentifier: Assembly-CSharp::LootCrate
   crateLabel: Supply crate
   lootPreview: Ammo x20 / Spare parts x2
-  detectionRange: 10
-  attackRange: 1.8
 --- !u!114 &625340043
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -104708,14 +104657,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 793593126}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cecc233836304a49a18131ad2282623, type: 3}
+  m_Script: {fileID: 11500000, guid: b5c226edcb6e433f83d4c6ba67a1d6aa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RaidEncounter
-  isCrate: 1
+  m_EditorClassIdentifier: Assembly-CSharp::LootCrate
   crateLabel: Salvage bin
   lootPreview: Scrap metal x3 / Wire x2
-  detectionRange: 10
-  attackRange: 1.8
 --- !u!208 &793593128
 NavMeshObstacle:
   m_ObjectHideFlags: 0
@@ -106989,14 +106935,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 809015551}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cecc233836304a49a18131ad2282623, type: 3}
+  m_Script: {fileID: 11500000, guid: b5c226edcb6e433f83d4c6ba67a1d6aa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RaidEncounter
-  isCrate: 1
+  m_EditorClassIdentifier: Assembly-CSharp::LootCrate
   crateLabel: Salvage bin
   lootPreview: Scrap metal x3 / Wire x2
-  detectionRange: 10
-  attackRange: 1.8
 --- !u!208 &809015553
 NavMeshObstacle:
   m_ObjectHideFlags: 0
@@ -112371,14 +112314,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 862299656}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cecc233836304a49a18131ad2282623, type: 3}
+  m_Script: {fileID: 11500000, guid: b5c226edcb6e433f83d4c6ba67a1d6aa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RaidEncounter
-  isCrate: 1
+  m_EditorClassIdentifier: Assembly-CSharp::LootCrate
   crateLabel: Abandoned parcels
   lootPreview: Cloth x2 / Spare parts x1
-  detectionRange: 10
-  attackRange: 1.8
 --- !u!114 &862299661
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -114909,14 +114849,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 889029633}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cecc233836304a49a18131ad2282623, type: 3}
+  m_Script: {fileID: 11500000, guid: b5c226edcb6e433f83d4c6ba67a1d6aa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RaidEncounter
-  isCrate: 1
+  m_EditorClassIdentifier: Assembly-CSharp::LootCrate
   crateLabel: Medical case
   lootPreview: Medical supplies x1
-  detectionRange: 10
-  attackRange: 1.8
 --- !u!114 &889029638
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -119921,14 +119858,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 928589814}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cecc233836304a49a18131ad2282623, type: 3}
+  m_Script: {fileID: 11500000, guid: b5c226edcb6e433f83d4c6ba67a1d6aa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RaidEncounter
-  isCrate: 1
+  m_EditorClassIdentifier: Assembly-CSharp::LootCrate
   crateLabel: Medical case
   lootPreview: Medical supplies x1
-  detectionRange: 10
-  attackRange: 1.8
 --- !u!208 &928589816
 NavMeshObstacle:
   m_ObjectHideFlags: 0
@@ -122684,14 +122618,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 946230373}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cecc233836304a49a18131ad2282623, type: 3}
+  m_Script: {fileID: 11500000, guid: b5c226edcb6e433f83d4c6ba67a1d6aa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RaidEncounter
-  isCrate: 1
+  m_EditorClassIdentifier: Assembly-CSharp::LootCrate
   crateLabel: Supply crate
   lootPreview: Ammo x20 / Spare parts x2
-  detectionRange: 10
-  attackRange: 1.8
 --- !u!208 &946230375
 NavMeshObstacle:
   m_ObjectHideFlags: 0
@@ -126719,14 +126650,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 970765307}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cecc233836304a49a18131ad2282623, type: 3}
+  m_Script: {fileID: 11500000, guid: b5c226edcb6e433f83d4c6ba67a1d6aa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RaidEncounter
-  isCrate: 1
+  m_EditorClassIdentifier: Assembly-CSharp::LootCrate
   crateLabel: Supply crate
   lootPreview: Ammo x20 / Medical supplies x1
-  detectionRange: 10
-  attackRange: 1.8
 --- !u!65 &970765311
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -129603,14 +129531,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 987552870}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cecc233836304a49a18131ad2282623, type: 3}
+  m_Script: {fileID: 11500000, guid: b5c226edcb6e433f83d4c6ba67a1d6aa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RaidEncounter
-  isCrate: 1
+  m_EditorClassIdentifier: Assembly-CSharp::LootCrate
   crateLabel: Salvage bin
   lootPreview: Scrap metal x3 / Wire x2
-  detectionRange: 10
-  attackRange: 1.8
 --- !u!114 &987552875
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -138860,14 +138785,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 1061437248}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cecc233836304a49a18131ad2282623, type: 3}
+  m_Script: {fileID: 11500000, guid: b5c226edcb6e433f83d4c6ba67a1d6aa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RaidEncounter
-  isCrate: 1
+  m_EditorClassIdentifier: Assembly-CSharp::LootCrate
   crateLabel: Salvage bin
   lootPreview: Scrap metal x3 / Wire x2
-  detectionRange: 10
-  attackRange: 1.8
 --- !u!114 &1061437253
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -142719,14 +142641,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 1090974610}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cecc233836304a49a18131ad2282623, type: 3}
+  m_Script: {fileID: 11500000, guid: b5c226edcb6e433f83d4c6ba67a1d6aa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RaidEncounter
-  isCrate: 1
+  m_EditorClassIdentifier: Assembly-CSharp::LootCrate
   crateLabel: Medical case
   lootPreview: Medical supplies x1
-  detectionRange: 10
-  attackRange: 1.8
 --- !u!114 &1090974613
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -159988,14 +159907,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 1207953347}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cecc233836304a49a18131ad2282623, type: 3}
+  m_Script: {fileID: 11500000, guid: b5c226edcb6e433f83d4c6ba67a1d6aa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RaidEncounter
-  isCrate: 1
+  m_EditorClassIdentifier: Assembly-CSharp::LootCrate
   crateLabel: Supply crate
   lootPreview: Ammo x20 / Spare parts x2
-  detectionRange: 10
-  attackRange: 1.8
 --- !u!208 &1207953349
 NavMeshObstacle:
   m_ObjectHideFlags: 0
@@ -169743,14 +169659,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 1286556427}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cecc233836304a49a18131ad2282623, type: 3}
+  m_Script: {fileID: 11500000, guid: b5c226edcb6e433f83d4c6ba67a1d6aa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RaidEncounter
-  isCrate: 1
+  m_EditorClassIdentifier: Assembly-CSharp::LootCrate
   crateLabel: Supply crate
   lootPreview: Ammo x20 / Spare parts x2
-  detectionRange: 10
-  attackRange: 1.8
 --- !u!208 &1286556429
 NavMeshObstacle:
   m_ObjectHideFlags: 0
@@ -176211,14 +176124,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 1338409661}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cecc233836304a49a18131ad2282623, type: 3}
+  m_Script: {fileID: 11500000, guid: b5c226edcb6e433f83d4c6ba67a1d6aa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RaidEncounter
-  isCrate: 1
+  m_EditorClassIdentifier: Assembly-CSharp::LootCrate
   crateLabel: Abandoned parcels
   lootPreview: Cloth x2 / Spare parts x1
-  detectionRange: 10
-  attackRange: 1.8
 --- !u!114 &1338409666
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -182046,14 +181956,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 1375638538}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cecc233836304a49a18131ad2282623, type: 3}
+  m_Script: {fileID: 11500000, guid: b5c226edcb6e433f83d4c6ba67a1d6aa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RaidEncounter
-  isCrate: 1
+  m_EditorClassIdentifier: Assembly-CSharp::LootCrate
   crateLabel: Abandoned parcels
   lootPreview: Cloth x2 / Spare parts x1
-  detectionRange: 10
-  attackRange: 1.8
 --- !u!114 &1375638541
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -183225,14 +183132,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 1386514657}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cecc233836304a49a18131ad2282623, type: 3}
+  m_Script: {fileID: 11500000, guid: b5c226edcb6e433f83d4c6ba67a1d6aa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RaidEncounter
-  isCrate: 1
+  m_EditorClassIdentifier: Assembly-CSharp::LootCrate
   crateLabel: Military supplies
   lootPreview: Ammo x20 / Bandages x1
-  detectionRange: 10
-  attackRange: 1.8
 --- !u!114 &1386514662
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -188926,14 +188830,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 1431002650}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cecc233836304a49a18131ad2282623, type: 3}
+  m_Script: {fileID: 11500000, guid: b5c226edcb6e433f83d4c6ba67a1d6aa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RaidEncounter
-  isCrate: 1
+  m_EditorClassIdentifier: Assembly-CSharp::LootCrate
   crateLabel: Abandoned parcels
   lootPreview: Cloth x2 / Spare parts x1
-  detectionRange: 10
-  attackRange: 1.8
 --- !u!114 &1431002655
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -194889,14 +194790,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 1480785695}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cecc233836304a49a18131ad2282623, type: 3}
+  m_Script: {fileID: 11500000, guid: b5c226edcb6e433f83d4c6ba67a1d6aa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RaidEncounter
-  isCrate: 1
+  m_EditorClassIdentifier: Assembly-CSharp::LootCrate
   crateLabel: Military supplies
   lootPreview: Ammo x20 / Spare parts x2
-  detectionRange: 10
-  attackRange: 1.8
 --- !u!114 &1480785698
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -195257,14 +195155,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 1484951997}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cecc233836304a49a18131ad2282623, type: 3}
+  m_Script: {fileID: 11500000, guid: b5c226edcb6e433f83d4c6ba67a1d6aa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RaidEncounter
-  isCrate: 1
+  m_EditorClassIdentifier: Assembly-CSharp::LootCrate
   crateLabel: Salvage bin
   lootPreview: Scrap metal x3 / Wire x2
-  detectionRange: 10
-  attackRange: 1.8
 --- !u!114 &1484952002
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -198455,14 +198350,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 1502773452}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cecc233836304a49a18131ad2282623, type: 3}
+  m_Script: {fileID: 11500000, guid: b5c226edcb6e433f83d4c6ba67a1d6aa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RaidEncounter
-  isCrate: 1
+  m_EditorClassIdentifier: Assembly-CSharp::LootCrate
   crateLabel: Military supplies
   lootPreview: Ammo x20 / Bandages x1
-  detectionRange: 10
-  attackRange: 1.8
 --- !u!114 &1502773457
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -199210,14 +199102,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 1507418734}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cecc233836304a49a18131ad2282623, type: 3}
+  m_Script: {fileID: 11500000, guid: b5c226edcb6e433f83d4c6ba67a1d6aa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RaidEncounter
-  isCrate: 1
+  m_EditorClassIdentifier: Assembly-CSharp::LootCrate
   crateLabel: Food supplies
   lootPreview: Rations x2 / Cloth x1
-  detectionRange: 10
-  attackRange: 1.8
 --- !u!114 &1507418739
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -207804,14 +207693,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 1569495060}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cecc233836304a49a18131ad2282623, type: 3}
+  m_Script: {fileID: 11500000, guid: b5c226edcb6e433f83d4c6ba67a1d6aa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RaidEncounter
-  isCrate: 1
+  m_EditorClassIdentifier: Assembly-CSharp::LootCrate
   crateLabel: Food supplies
   lootPreview: Rations x2 / Cloth x1
-  detectionRange: 10
-  attackRange: 1.8
 --- !u!208 &1569495062
 NavMeshObstacle:
   m_ObjectHideFlags: 0
@@ -210776,14 +210662,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 1587183169}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cecc233836304a49a18131ad2282623, type: 3}
+  m_Script: {fileID: 11500000, guid: b5c226edcb6e433f83d4c6ba67a1d6aa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RaidEncounter
-  isCrate: 1
+  m_EditorClassIdentifier: Assembly-CSharp::LootCrate
   crateLabel: Food supplies
   lootPreview: Rations x2 / Cloth x1
-  detectionRange: 10
-  attackRange: 1.8
 --- !u!208 &1587183171
 NavMeshObstacle:
   m_ObjectHideFlags: 0
@@ -212482,14 +212365,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 1599594378}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cecc233836304a49a18131ad2282623, type: 3}
+  m_Script: {fileID: 11500000, guid: b5c226edcb6e433f83d4c6ba67a1d6aa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RaidEncounter
-  isCrate: 1
+  m_EditorClassIdentifier: Assembly-CSharp::LootCrate
   crateLabel: Field medical case
   lootPreview: Bandages x2
-  detectionRange: 10
-  attackRange: 1.8
 --- !u!114 &1599594383
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -213973,14 +213853,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 1613834050}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cecc233836304a49a18131ad2282623, type: 3}
+  m_Script: {fileID: 11500000, guid: b5c226edcb6e433f83d4c6ba67a1d6aa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RaidEncounter
-  isCrate: 1
+  m_EditorClassIdentifier: Assembly-CSharp::LootCrate
   crateLabel: Food supplies
   lootPreview: Rations x2 / Cloth x1
-  detectionRange: 10
-  attackRange: 1.8
 --- !u!114 &1613834055
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -216843,11 +216720,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9cecc233836304a49a18131ad2282623, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RaidEncounter
-  isCrate: 0
-  crateLabel: Supply crate
-  lootPreview: Ammo x20 / Medical supplies x1
-  detectionRange: 10
-  attackRange: 1.8
+  detectionRange: 15
+  attackRange: 12
+  ammunition: 8
 --- !u!1 &1636819950
 GameObject:
   m_ObjectHideFlags: 0
@@ -223657,14 +223532,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 1690750723}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cecc233836304a49a18131ad2282623, type: 3}
+  m_Script: {fileID: 11500000, guid: b5c226edcb6e433f83d4c6ba67a1d6aa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RaidEncounter
-  isCrate: 1
+  m_EditorClassIdentifier: Assembly-CSharp::LootCrate
   crateLabel: Salvage bin
   lootPreview: Scrap metal x3 / Wire x2
-  detectionRange: 10
-  attackRange: 1.8
 --- !u!208 &1690750725
 NavMeshObstacle:
   m_ObjectHideFlags: 0
@@ -249537,14 +249409,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 1868328407}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cecc233836304a49a18131ad2282623, type: 3}
+  m_Script: {fileID: 11500000, guid: b5c226edcb6e433f83d4c6ba67a1d6aa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RaidEncounter
-  isCrate: 1
+  m_EditorClassIdentifier: Assembly-CSharp::LootCrate
   crateLabel: Abandoned parcels
   lootPreview: Cloth x2 / Spare parts x1
-  detectionRange: 10
-  attackRange: 1.8
 --- !u!208 &1868328409
 NavMeshObstacle:
   m_ObjectHideFlags: 0
@@ -253756,14 +253625,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 1892136229}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cecc233836304a49a18131ad2282623, type: 3}
+  m_Script: {fileID: 11500000, guid: b5c226edcb6e433f83d4c6ba67a1d6aa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RaidEncounter
-  isCrate: 1
+  m_EditorClassIdentifier: Assembly-CSharp::LootCrate
   crateLabel: Supply crate
   lootPreview: Ammo x20 / Medical supplies x1
-  detectionRange: 10
-  attackRange: 1.8
 --- !u!1001 &1894319077
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -255443,14 +255309,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 1908324959}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cecc233836304a49a18131ad2282623, type: 3}
+  m_Script: {fileID: 11500000, guid: b5c226edcb6e433f83d4c6ba67a1d6aa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RaidEncounter
-  isCrate: 1
+  m_EditorClassIdentifier: Assembly-CSharp::LootCrate
   crateLabel: Field medical case
   lootPreview: Bandages x2
-  detectionRange: 10
-  attackRange: 1.8
 --- !u!114 &1908324962
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -256928,14 +256791,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 1919393638}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cecc233836304a49a18131ad2282623, type: 3}
+  m_Script: {fileID: 11500000, guid: b5c226edcb6e433f83d4c6ba67a1d6aa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RaidEncounter
-  isCrate: 1
+  m_EditorClassIdentifier: Assembly-CSharp::LootCrate
   crateLabel: Supply crate
   lootPreview: Ammo x20 / Spare parts x2
-  detectionRange: 10
-  attackRange: 1.8
 --- !u!114 &1919393643
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -261364,14 +261224,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 1948415018}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cecc233836304a49a18131ad2282623, type: 3}
+  m_Script: {fileID: 11500000, guid: b5c226edcb6e433f83d4c6ba67a1d6aa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RaidEncounter
-  isCrate: 1
+  m_EditorClassIdentifier: Assembly-CSharp::LootCrate
   crateLabel: Medical case
   lootPreview: Medical supplies x1
-  detectionRange: 10
-  attackRange: 1.8
 --- !u!114 &1948415023
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -263679,14 +263536,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 1970883465}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cecc233836304a49a18131ad2282623, type: 3}
+  m_Script: {fileID: 11500000, guid: b5c226edcb6e433f83d4c6ba67a1d6aa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RaidEncounter
-  isCrate: 1
+  m_EditorClassIdentifier: Assembly-CSharp::LootCrate
   crateLabel: Food supplies
   lootPreview: Rations x2 / Cloth x1
-  detectionRange: 10
-  attackRange: 1.8
 --- !u!114 &1970883470
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -270945,14 +270799,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 2022876726}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cecc233836304a49a18131ad2282623, type: 3}
+  m_Script: {fileID: 11500000, guid: b5c226edcb6e433f83d4c6ba67a1d6aa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RaidEncounter
-  isCrate: 1
+  m_EditorClassIdentifier: Assembly-CSharp::LootCrate
   crateLabel: Military supplies
   lootPreview: Ammo x20 / Bandages x1
-  detectionRange: 10
-  attackRange: 1.8
 --- !u!114 &2022876731
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -280043,14 +279894,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 2084286759}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cecc233836304a49a18131ad2282623, type: 3}
+  m_Script: {fileID: 11500000, guid: b5c226edcb6e433f83d4c6ba67a1d6aa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RaidEncounter
-  isCrate: 1
+  m_EditorClassIdentifier: Assembly-CSharp::LootCrate
   crateLabel: Supply crate
   lootPreview: Ammo x20 / Spare parts x2
-  detectionRange: 10
-  attackRange: 1.8
 --- !u!114 &2084286764
 MonoBehaviour:
   m_ObjectHideFlags: 0

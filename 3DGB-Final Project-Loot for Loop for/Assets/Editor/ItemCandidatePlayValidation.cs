@@ -95,7 +95,7 @@ public static class ItemCandidatePlayValidation
                 }
                 var go = new GameObject("Candidate QA Container");
                 go.transform.position = inventory.transform.position + Vector3.right;
-                var encounter = go.AddComponent<RaidEncounter>(); encounter.isCrate = true; encounter.enabled = false;
+                go.AddComponent<LootCrate>();
                 crate = go.AddComponent<LootContainer>(); crate.Contents.TryResize(110);
                 foreach (var item in items) Require(crate.Contents.Add(item, 1) == 1, "Fixture item: " + item.itemId);
                 Require(inventory.Open(crate), "Open real inventory UI");
@@ -105,14 +105,14 @@ public static class ItemCandidatePlayValidation
             {
                 if (index == items.Length) { step++; index = 0; return; }
                 var item = items[index];
-                inventory.GetComponent<InventoryView>().Select(InventoryArea.Container, index);
+                inventory.GetComponent<InventoryView>().Inspect(InventoryArea.Container, index);
                 Canvas.ForceUpdateCanvases();
                 var panel = GameObject.Find("ItemDetails").transform;
                 var name = panel.Find("Name").GetComponent<Text>().text;
                 var description = panel.Find("Description").GetComponent<Text>().text;
                 Require(!string.IsNullOrWhiteSpace(name) && !name.StartsWith("["), "Localized name: " + item.itemId);
                 Require(!string.IsNullOrWhiteSpace(description) && !description.StartsWith("["), "Localized description: " + item.itemId);
-                var icon = panel.Find("Icon").GetComponent<Image>();
+                var icon = panel.Find("ItemPreview/Icon").GetComponent<Image>();
                 Require(icon.sprite == item.icon && icon.enabled == (item.icon != null), "Detail sprite binding: " + item.itemId);
                 Require(GameObject.Find("LootSlot_" + index), "Scrollable grid contains item: " + item.itemId);
                 index++; return;
@@ -144,7 +144,7 @@ public static class ItemCandidatePlayValidation
                 var preview = new[] { "medkit", "firstaid", "ifak", "gauze", "tourniquet", "splint", "morphine", "adrenaline_shot",
                     "orange", "coconut", "raspberry", "cherry", "herbs", "gold_bar", "processor", "fishing_rod" };
                 foreach (var id in preview) inventory.Bag.Add(ItemCatalog.Load().Find(id), 1);
-                inventory.GetComponent<InventoryView>().Select(InventoryArea.Bag, 0);
+                inventory.GetComponent<InventoryView>().Inspect(InventoryArea.Bag, 0);
                 result = "PASS 106 catalog items: stack limits, transfer conservation, repeated transfer rejection, Korean names/descriptions, UI sprite bindings and use eligibility.\n" +
                     "Consumables verified: " + consumed + "; non-consumables rejected: " + blocked + ".\n" +
                     "Every consumable: correct health/hunger/hydration gain, exactly one consumed, full-vitals rejection without loss.\n";
@@ -157,7 +157,7 @@ public static class ItemCandidatePlayValidation
             }
             if (step == 5)
             {
-                inventory.GetComponent<InventoryView>().Select(InventoryArea.Bag, 4);
+                inventory.GetComponent<InventoryView>().Inspect(InventoryArea.Bag, 4);
                 step++; next += 1; return;
             }
             if (step == 6)

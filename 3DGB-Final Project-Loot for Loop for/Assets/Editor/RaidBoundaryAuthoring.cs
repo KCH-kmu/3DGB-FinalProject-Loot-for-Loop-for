@@ -34,13 +34,15 @@ public static class RaidBoundaryAuthoring
         var spawn = Object.FindFirstObjectByType<PlayerSpawnPoint>();
         if (!NavMesh.SamplePosition(spawn.transform.position, out var start, 2, NavMesh.AllAreas))
             throw new System.InvalidOperationException("Spawn is no longer on the raid NavMesh.");
-        foreach (var encounter in Object.FindObjectsByType<RaidEncounter>(FindObjectsSortMode.None))
+        var targets = Object.FindObjectsByType<RaidEncounter>().Select(e => e.transform)
+            .Concat(Object.FindObjectsByType<LootCrate>().Select(c => c.transform));
+        foreach (var target in targets)
         {
-            if (!NavMesh.SamplePosition(encounter.transform.position, out var end, 3, NavMesh.AllAreas))
-                throw new System.InvalidOperationException("Encounter is unreachable: " + encounter.name);
+            if (!NavMesh.SamplePosition(target.position, out var end, 3, NavMesh.AllAreas))
+                throw new System.InvalidOperationException("Encounter is unreachable: " + target.name);
             var path = new NavMeshPath();
             if (!NavMesh.CalculatePath(start.position, end.position, NavMesh.AllAreas, path) || path.status != NavMeshPathStatus.PathComplete)
-                throw new System.InvalidOperationException("Raid route is disconnected: " + encounter.name);
+                throw new System.InvalidOperationException("Raid route is disconnected: " + target.name);
         }
 
         // Walk toward both former northern exits with the real scenery colliders.

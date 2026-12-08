@@ -16,7 +16,7 @@ public static class InventoryLifecycleValidation
         var view = owner.GetComponent<InventoryView>();
         var crateObject = new GameObject("Lifecycle QA Container");
         crateObject.transform.position = owner.transform.position + Vector3.forward;
-        var encounter = crateObject.AddComponent<RaidEncounter>(); encounter.isCrate = true; encounter.crateLabel = "Medical case";
+        var lootCrate = crateObject.AddComponent<LootCrate>(); lootCrate.crateLabel = "Medical case";
         var crate = crateObject.AddComponent<LootContainer>();
         var item = ItemCatalog.Load().Find("bandage");
         crate.Contents.Add(item, 5);

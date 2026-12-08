@@ -57,7 +57,7 @@ public static class RaidRouteValidation
                     route = Object.FindAnyObjectByType<RaidRouteDirector>();
                     player = Object.FindAnyObjectByType<TopDownPlayer>();
                     if (!route || !player || !player.GetComponent<InventoryView>()) return;
-                    foreach (var enemy in Object.FindObjectsByType<RaidEncounter>()) if (!enemy.isCrate) enemy.enabled = false;
+                    foreach (var enemy in Object.FindObjectsByType<RaidEncounter>()) enemy.enabled = false;
                     Require(route.Points.Count == 8 && route.ExitIndices.Length == 3, "Eight candidates / three exits.");
                     Require(Vector3.Distance(player.transform.position, route.SpawnPoint.transform.position) < .4f, "Actual portal arrival uses selected spawn.");
                     Require(!route.SpawnPoint.IsExtraction && route.Points.Count(p => p.IsExtraction) == 3, "Entry never acts as extraction.");

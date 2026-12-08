@@ -52,7 +52,7 @@ public static class ItemSceneTransitionValidation
             if (travel != null && !travel.isDone) return;
             var inv = UnityEngine.Object.FindAnyObjectByType<PlayerInventory>();
             if (!inv || !inv.Vitals) return;
-            foreach (var enemy in UnityEngine.Object.FindObjectsByType<RaidEncounter>()) if (!enemy.isCrate) enemy.enabled = false;
+            foreach (var enemy in UnityEngine.Object.FindObjectsByType<RaidEncounter>()) enemy.enabled = false;
             var catalog = ItemCatalog.Load();
             if (step == 0)
             {

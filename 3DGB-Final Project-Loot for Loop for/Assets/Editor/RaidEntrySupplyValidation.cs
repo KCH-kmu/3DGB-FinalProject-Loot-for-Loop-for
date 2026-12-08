@@ -73,7 +73,7 @@ public static class RaidEntrySupplyValidation
             if (loading != null && !loading.isDone) return;
             var inventory = Object.FindAnyObjectByType<PlayerInventory>();
             if (!inventory || !inventory.GetComponent<InventoryView>()) return;
-            foreach (var enemy in Object.FindObjectsByType<RaidEncounter>()) if (!enemy.isCrate) enemy.enabled = false;
+            foreach (var enemy in Object.FindObjectsByType<RaidEncounter>()) enemy.enabled = false;
             var director = Object.FindAnyObjectByType<RaidRouteDirector>();
             if (phase == 0)
             {

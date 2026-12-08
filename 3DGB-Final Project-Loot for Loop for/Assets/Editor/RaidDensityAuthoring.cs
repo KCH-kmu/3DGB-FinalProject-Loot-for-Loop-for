@@ -15,7 +15,7 @@ public static class RaidDensityAuthoring
     const string Output = "../.utmp/RaidDensityQA";
     static System.Random random;
     static RaidRoutePoint[] routes;
-    static List<RaidEncounter> loot;
+    static List<LootCrate> loot;
     static readonly List<Vector3> sites = new List<Vector3>();
     static readonly List<Vector3> treePositions = new List<Vector3>();
     static Vector3 source;
@@ -160,12 +160,12 @@ public static class RaidDensityAuthoring
         return placed;
     }
 
-    static void AddLoot(RaidEncounter template,Transform parent,Vector3 position)
+    static void AddLoot(LootCrate template,Transform parent,Vector3 position)
     {
         var go=Object.Instantiate(template.gameObject,parent);
         go.name=$"LootPoint_{loot.Count+1:00}_{template.crateLabel.Replace(' ','_')}";
         go.transform.SetPositionAndRotation(position-Vector3.up*.03f,Quaternion.Euler(0,Next(0,360),0));
-        loot.Add(go.GetComponent<RaidEncounter>());Physics.SyncTransforms();
+        loot.Add(go.GetComponent<LootCrate>());Physics.SyncTransforms();
     }
 
     static Vector3 FindNear(Vector3 wanted,float radius,float clearance,bool grass,bool reserveSites)

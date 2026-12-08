@@ -79,7 +79,7 @@ public static class InventoryValidation
         InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
         InputSystem.settings.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
         InputSystem.EnableDevice(Keyboard.current);
-        enemies = Object.FindObjectsByType<RaidEncounter>().Where(c => !c.isCrate && c.enabled).ToArray();
+        enemies = Object.FindObjectsByType<RaidEncounter>().Where(c => c.enabled).ToArray();
         foreach (var enemy in enemies) enemy.enabled = false;
         running = true; step = 0; next = 0; deadline = EditorApplication.timeSinceStartup + 55;
         Directory.CreateDirectory(Output);

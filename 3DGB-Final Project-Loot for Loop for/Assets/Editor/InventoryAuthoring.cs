@@ -29,7 +29,7 @@ public static class InventoryAuthoring
         Add(items, "Scrap metal", "scrap", "MT", 10, new Color(.65f, .71f, .77f), "Metal recovered from discarded equipment.");
         Add(items, "Wire", "wire", "WR", 10, new Color(.85f, .59f, .37f), "Electrical wire for crafting.");
 
-        var crates = Object.FindObjectsByType<RaidEncounter>(FindObjectsInactive.Include).Where(c => c.isCrate).ToArray();
+        var crates = Object.FindObjectsByType<LootCrate>(FindObjectsInactive.Include).ToArray();
         if (crates.Length == 0) throw new InvalidOperationException("Expected raid container candidates.");
         // Convert the previous display-only previews once, in the editor. Runtime uses typed data.
         int ammoIndex = 0;

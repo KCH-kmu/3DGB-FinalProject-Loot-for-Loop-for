@@ -41,7 +41,7 @@ public sealed class InventoryView : MonoBehaviour
     Vector2 lastPanelSize;
     int lastPocketCapacity = -1;
     InventoryPortrait portrait;
-    Button takeAll, sell;
+    Button takeAll, sell, use;
     readonly List<Slot> lootSlots = new List<Slot>();
     readonly Slot[] pocketSlots = new Slot[10];
     readonly Slot[] secureSlots = new Slot[5];
@@ -652,6 +652,9 @@ public sealed class InventoryView : MonoBehaviour
         detailDescription = Label(details, "Description", "", 16, 218, 348, 62, 15, TextAnchor.UpperLeft);
         Box(details, "Footer", 0, 294, 380, 48, new Color(.10f, .13f, .16f, 1));
         Label(details, "Shortcuts", "inventory.shortcuts", 16, 300, 348, 36, 12);
+        use = ActionButton(details, "UseSelected", "inventory.use", 14, 348, 352, 36,
+            () => owner.UseItem(selectedArea, selectedSlot));
+        use.gameObject.SetActive(false);
         sell = ActionButton(details, "SellSelected", "판매하기", 14, 348, 352, 36, () =>
         {
             if (IsDragging) return;
@@ -853,6 +856,10 @@ public sealed class InventoryView : MonoBehaviour
         detailIcon.sprite = stack.item.icon; detailIcon.enabled = stack.item.icon;
         detailSymbol.text = stack.item.icon ? "" : stack.item.symbol; detailSymbol.color = stack.item.color;
         bool showSell = owner.IsShopOpen && selectedArea == InventoryArea.Bag;
+        bool showUse = !showSell && (selectedArea == InventoryArea.Pockets || selectedArea == InventoryArea.Bag) &&
+            stack.item.IsConsumable;
+        use.gameObject.SetActive(showUse);
+        use.interactable = showUse && !IsDragging;
         sell.gameObject.SetActive(showSell);
         bool accepted = showSell && owner.ActiveShop.AcceptsItem(stack.item);
         sell.interactable = accepted && owner.MaxSellQuantity(selectedArea, selectedSlot) > 0 && !IsDragging;

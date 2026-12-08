@@ -7,14 +7,14 @@ using UnityEngine;
 public sealed class RaidLootSpawner : MonoBehaviour
 {
     [SerializeField] RaidLootSettings settings;
-    [SerializeField] RaidEncounter[] candidates = Array.Empty<RaidEncounter>();
+    [SerializeField] LootCrate[] candidates = Array.Empty<LootCrate>();
     bool initialized;
-    public IReadOnlyList<RaidEncounter> Candidates => candidates;
+    public IReadOnlyList<LootCrate> Candidates => candidates;
     public int ActiveCount { get; private set; }
     public int RaidSeed { get; private set; }
     public float ContainerFraction => settings ? settings.ContainerFraction : .8f;
 
-    public void Configure(RaidLootSettings configuration, RaidEncounter[] points)
+    public void Configure(RaidLootSettings configuration, LootCrate[] points)
     {
         if (initialized) throw new InvalidOperationException("A running raid cannot be reconfigured.");
         settings = configuration;
@@ -25,10 +25,10 @@ public sealed class RaidLootSpawner : MonoBehaviour
     {
         if (initialized) return;
         initialized = true;
-        var valid = new List<RaidEncounter>();
-        var unique = new HashSet<RaidEncounter>();
+        var valid = new List<LootCrate>();
+        var unique = new HashSet<LootCrate>();
         foreach (var point in candidates)
-            if (point && point.isCrate && unique.Add(point)) valid.Add(point);
+            if (point && unique.Add(point)) valid.Add(point);
         RaidSeed = Guid.NewGuid().GetHashCode();
         var selected = SelectSlots(valid.Count, ContainerFraction, RaidSeed);
         var enabledSlots = new HashSet<int>(selected);
