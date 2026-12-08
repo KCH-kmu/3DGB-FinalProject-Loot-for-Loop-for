@@ -2,19 +2,19 @@ using System;
 using UnityEngine;
 
 [DisallowMultipleComponent]
-[RequireComponent(typeof(RaidEncounter))]
+[RequireComponent(typeof(LootCrate))]
 public sealed class LootContainer : MonoBehaviour
 {
     [SerializeField] LootStack[] startingContents = Array.Empty<LootStack>();
     LootInventory contents;
-    RaidEncounter encounter;
+    LootCrate crate;
     public const float InteractionRange = 2.5f;
-    public string Label => (encounter ? encounter : encounter = GetComponent<RaidEncounter>()).crateLabel;
+    public string Label => (crate ? crate : crate = GetComponent<LootCrate>()).crateLabel;
     public string LocalizedLabel
     {
         get
         {
-            // Map existing authored crate labels without changing encounter/save identifiers.
+            // Map existing crate labels to localized names.
             string key = Label switch
             {
                 "시작 보급 상자" => "supply",
@@ -56,7 +56,7 @@ public sealed class LootContainer : MonoBehaviour
 
     public bool CanOpen(TopDownPlayer player)
     {
-        if (!player || !isActiveAndEnabled || !GetComponent<RaidEncounter>().isCrate) return false;
+        if (!player || !isActiveAndEnabled || !GetComponent<LootCrate>()) return false;
         var health = player.GetComponent<RaidHealth>();
         return (!health || health.health > 0) &&
             Vector3.Distance(transform.position, player.transform.position) < InteractionRange;

@@ -16,6 +16,7 @@ public sealed class TopDownPlayer : MonoBehaviour
     HideoutDialogue dialogue;
     PlayerWeaponController weapons;
     public bool InputEnabled { get; set; } = true;
+    public bool IsRunning { get; private set; }
     public Animator Animator { set => animator = value; }
 
     void Awake()
@@ -42,6 +43,7 @@ public sealed class TopDownPlayer : MonoBehaviour
             sprint = keyboard.leftShiftKey.isPressed || keyboard.rightShiftKey.isPressed;
         }
         Vector3 direction = new Vector3(input.x, 0, input.y).normalized;
+        IsRunning = canControl && sprint && direction.sqrMagnitude > .01f;
         Vector3 facing = canControl && weapons
             ? Vector3.ProjectOnPlane(weapons.AimDirection, Vector3.up) : Vector3.zero;
         if (facing.sqrMagnitude > 0)

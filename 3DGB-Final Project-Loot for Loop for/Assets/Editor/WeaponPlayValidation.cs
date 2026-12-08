@@ -146,7 +146,7 @@ public static class WeaponPlayValidation
                     player = Object.FindAnyObjectByType<TopDownPlayer>(); weapons = player ? player.GetComponent<PlayerWeaponController>() : null;
                     if (!weapons || weapons.Current == null) { step--; break; }
                     Require(weapons.Current == savedWeapon && weapons.Current.Loaded == savedLoaded, "Scene transition preserves selected weapon and ammunition");
-                    Require(Object.FindObjectsByType<RaidEncounter>().Where(e => !e.isCrate).All(e => e.GetComponent<RaidEnemyHealth>()), "Raid enemies have damage receivers");
+                    Require(Object.FindObjectsByType<RaidEncounter>().All(e => e.GetComponent<RaidEnemyHealth>()), "Raid enemies have damage receivers");
                     Require(!weapons.SelectWeapon((WeaponKind)9), "Unknown weapon families rejected");
                     before = weapons.Current.TotalShots; player.GetComponent<RaidHealth>().Damage(1000); Input(true); break;
                 case 29:

@@ -65,14 +65,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 2795005156356210586}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9cecc233836304a49a18131ad2282623, type: 3}
+  m_Script: {fileID: 11500000, guid: b5c226edcb6e433f83d4c6ba67a1d6aa, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::RaidEncounter
-  isCrate: 1
+  m_EditorClassIdentifier: Assembly-CSharp::LootCrate
   crateLabel: "\uC2DC\uC791 \uBCF4\uAE09 \uC0C1\uC790"
   lootPreview: "\uB9AC\uBCFC\uBC84 x1 / \uB9AC\uBCFC\uBC84 \uD0C4\uC57D x24"
-  detectionRange: 10
-  attackRange: 1.8
 --- !u!114 &3571624705070503470
 MonoBehaviour:
   m_ObjectHideFlags: 0

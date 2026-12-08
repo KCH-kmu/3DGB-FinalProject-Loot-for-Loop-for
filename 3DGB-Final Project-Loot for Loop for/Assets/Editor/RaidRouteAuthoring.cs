@@ -135,7 +135,7 @@ public static class RaidRouteAuthoring
             p = hits[0].point + Vector3.up * .05f;
             if (!NavMesh.SamplePosition(p, out var nav, .35f, NavMesh.AllAreas)) continue;
             if (Physics.CheckCapsule(p + Vector3.up * .5f, p + Vector3.up * 1.8f, .42f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)) continue;
-            if (Object.FindObjectsByType<RaidEncounter>().Any(e => !e.isCrate && Vector3.Distance(e.transform.position,p) < 9)) continue;
+            if (Object.FindObjectsByType<RaidEncounter>().Any(e => Vector3.Distance(e.transform.position,p) < 9)) continue;
             var path = new NavMeshPath();
             if (!NavMesh.CalculatePath(start.position, nav.position, NavMesh.AllAreas, path) || path.status != NavMeshPathStatus.PathComplete) continue;
             return p;

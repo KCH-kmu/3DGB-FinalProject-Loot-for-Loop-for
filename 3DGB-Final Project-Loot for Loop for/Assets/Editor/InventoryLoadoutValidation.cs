@@ -151,7 +151,7 @@ public static class InventoryLoadoutValidation
                     inventory.Bag.Add(Item("armor"), 1); inventory.Secure.Add(Item("parts"), 2);
                     inventory.Pockets.Add(Item("rations"), 2); inventory.Pockets.Add(Item("water"), 2);
                     var box = new GameObject("LoadoutPreviewCrate"); box.transform.position = inventory.transform.position + Vector3.right;
-                    var encounter = box.AddComponent<RaidEncounter>(); encounter.isCrate = true; encounter.crateLabel = "보급 상자";
+                    var crateData = box.AddComponent<LootCrate>(); crateData.crateLabel = "보급 상자";
                     crate = box.AddComponent<LootContainer>(); crate.Contents.TryResize(60);
                     crate.Contents.Add(Item("ammo_revolver"), 30); crate.Contents.Add(Item("medical"), 2);
                     crate.Contents.Move(1, crate.Contents, 59, 2);

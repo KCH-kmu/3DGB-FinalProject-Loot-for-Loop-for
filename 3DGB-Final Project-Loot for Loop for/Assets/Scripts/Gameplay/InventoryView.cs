@@ -249,7 +249,8 @@ public sealed class InventoryView : MonoBehaviour
         detailDescription = Label(details, "Description", "", 14, 76, 352, 100, 15);
         transfer = ActionButton(details, "TransferSelected", "inventory.transfer", 14, 182, 170, 32, () => Quick(selectedArea, selectedSlot));
         split = ActionButton(details, "SplitSelected", "inventory.split", 196, 182, 170, 32, () => Split(selectedArea, selectedSlot));
-        use = ActionButton(details, "UseSelected", "inventory.use", 14, 224, 170, 28, () => owner.UsePocket(selectedSlot));
+        use = ActionButton(details, "UseSelected", "inventory.use", 14, 224, 170, 28,
+            () => owner.UseItem(selectedArea, selectedSlot));
         equip = ActionButton(details, "EquipSelected", "inventory.equip", 196, 224, 170, 28, () => owner.Equip(selectedArea, selectedSlot));
     }
 
@@ -417,7 +418,8 @@ public sealed class InventoryView : MonoBehaviour
         detailSymbol.text = stack.item.icon ? "" : stack.item.symbol; detailSymbol.color = stack.item.color;
         transfer.interactable = !IsDragging;
         split.interactable = stack.quantity > 1 && inventory.Stacks.Count < inventory.Capacity && !IsDragging;
-        use.interactable = selectedArea == InventoryArea.Pockets && stack.item.IsConsumable && !IsDragging;
+        use.interactable = (selectedArea == InventoryArea.Pockets || selectedArea == InventoryArea.Bag) &&
+            stack.item.IsConsumable && !IsDragging;
         equip.interactable = stack.item.equipment != InventoryEquipment.None && !IsDragging;
     }
     public void Quick(InventoryArea area, int slot)

@@ -192,19 +192,23 @@ public sealed class PlayerInventory : MonoBehaviour
         view.SetStatus(removed ? "status.unequipped" : "status.cannot_unequip");
     }
 
-    public bool UsePocket(int slot)
+    public bool UsePocket(int slot) => UseItem(InventoryArea.Pockets, slot);
+
+    public bool UseItem(InventoryArea area, int slot)
     {
+        var source = area == InventoryArea.Pockets ? Pockets : area == InventoryArea.Bag ? Bag : null;
         var health = GetComponent<RaidHealth>();
-        if (!player || !player.InputEnabled || (health && health.health <= 0) || (dialogue && dialogue.IsBlocking) ||
+        if (source == null || (area == InventoryArea.Bag && !IsOpen) ||
+            !player || !player.InputEnabled || (health && health.health <= 0) || (dialogue && dialogue.IsBlocking) ||
             (!IsOpen && IsBlocking)) return false;
-        var stack = Pockets.At(slot);
+        var stack = source.At(slot);
         if (stack == null || !Vitals || !Vitals.TryConsume(stack.item))
         {
             if (view) view.SetStatus("status.cannot_use");
             return false;
         }
         var usedItem = stack.item;
-        Pockets.Remove(slot, 1);
+        source.Remove(slot, 1);
         if (view) view.SetStatus("status.used", usedItem);
         return true;
     }

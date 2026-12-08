@@ -74,7 +74,7 @@ public static class RaidExampleLayout
         var displaced = root.transform.Find("Displaced_Vegetation_Restore_To_Free_Forest");
         var forest = GameObject.Find("Free_Forest").transform;
         var vegetation = GameObject.Find("Raid_Vegetation");
-        foreach (var loot in root.GetComponentsInChildren<RaidEncounter>())
+        foreach (var loot in root.GetComponentsInChildren<LootCrate>())
         {
             var bounds = BoundsOf(loot.gameObject); bounds.Expand(1f);
             foreach (var renderer in Object.FindObjectsByType<MeshRenderer>(FindObjectsSortMode.None))
@@ -142,8 +142,8 @@ public static class RaidExampleLayout
     {
         var go = Place(parent, model, x, z, width, yaw);
         go.name = "Loot_" + model;
-        var encounter = go.AddComponent<RaidEncounter>(); encounter.isCrate = true;
-        encounter.crateLabel = label; encounter.lootPreview = preview;
+        var crate = go.AddComponent<LootCrate>();
+        crate.crateLabel = label; crate.lootPreview = preview;
         var marker = new GameObject("Loot_Outline"); marker.transform.SetParent(go.transform, true);
         var line = marker.AddComponent<LineRenderer>();
         line.sharedMaterial = AssetDatabase.LoadAssetAtPath<Material>("Assets/Gameplay/LootOutline.mat");
@@ -170,7 +170,7 @@ public static class RaidExampleLayout
         var spawn = Object.FindFirstObjectByType<PlayerSpawnPoint>();
         if (!NavMesh.SamplePosition(spawn.transform.position, out var start, 2, NavMesh.AllAreas)) throw new System.Exception("Spawn off NavMesh");
         var report = new StringBuilder();
-        foreach (var loot in GameObject.Find(RootName).GetComponentsInChildren<RaidEncounter>())
+        foreach (var loot in GameObject.Find(RootName).GetComponentsInChildren<LootCrate>())
         {
             bool reachable = false;
             for (int i = 0; i < 16 && !reachable; i++)
@@ -217,7 +217,7 @@ public static class RaidExampleLayout
 
     static double deadline, nextStep;
     static int interactionStep;
-    static RaidEncounter[] previewLoot;
+    static LootCrate[] previewLoot;
     static bool testing, initialized, oldRunInBackground;
     static InputSettings.BackgroundBehavior oldBackground;
     static InputSettings.EditorInputBehaviorInPlayMode oldEditorInput;
@@ -235,7 +235,7 @@ public static class RaidExampleLayout
         InputSystem.settings.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
         InputSystem.EnableDevice(Keyboard.current);
         var spawner = Object.FindFirstObjectByType<RaidLootSpawner>();
-        previewLoot = spawner ? spawner.Candidates.Where(c => c && c.gameObject.activeInHierarchy).ToArray() : GameObject.Find(RootName).GetComponentsInChildren<RaidEncounter>();
+        previewLoot = spawner ? spawner.Candidates.Where(c => c && c.gameObject.activeInHierarchy).ToArray() : GameObject.Find(RootName).GetComponentsInChildren<LootCrate>();
         interactionStep = 0; initialized = false; testing = true;
         deadline = EditorApplication.timeSinceStartup + 60; nextStep = 0;
         EditorApplication.update += InteractionTick;
@@ -250,7 +250,7 @@ public static class RaidExampleLayout
         var loot = previewLoot[interactionStep / 3];
         var player = Object.FindFirstObjectByType<TopDownPlayer>();
         if (!initialized) {
-            foreach (var enemy in Object.FindObjectsByType<RaidEncounter>()) if (!enemy.isCrate) enemy.enabled = false;
+            foreach (var enemy in Object.FindObjectsByType<RaidEncounter>()) enemy.enabled = false;
             initialized = true;
         }
         if (interactionStep % 3 == 0)

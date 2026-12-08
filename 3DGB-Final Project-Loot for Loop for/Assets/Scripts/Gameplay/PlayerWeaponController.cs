@@ -177,7 +177,13 @@ public sealed class PlayerWeaponController : MonoBehaviour
             {
                 end = hit.point;
                 var enemy = hit.collider.GetComponentInParent<RaidEnemyHealth>();
-                if (enemy && enemy.Health > 0) { enemy.Damage(definition.damage); LastDamageHits++; }
+                if (enemy && enemy.Health > 0)
+                {
+                    enemy.Damage(definition.damage);
+                    if (enemy.Health > 0)
+                        enemy.GetComponent<RaidEncounter>()?.OnHitByPlayer();
+                    LastDamageHits++;
+                }
             }
             // Very close cover also shortens the visible tracer.
             var start = Vector3.Distance(origin, end) < Vector3.Distance(origin, muzzle) ? origin : muzzle;
