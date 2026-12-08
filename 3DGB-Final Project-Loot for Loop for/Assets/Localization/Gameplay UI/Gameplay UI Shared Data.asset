@@ -1331,6 +1331,10 @@ MonoBehaviour:
     m_Key: inventory.capacity
     m_Metadata:
       m_Items: []
+  - m_Id: 1728105322975234
+    m_Key: dialogue.prompt
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

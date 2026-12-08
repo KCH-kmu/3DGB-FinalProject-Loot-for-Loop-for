@@ -28,9 +28,11 @@ public sealed class HideoutDialogueView : MonoBehaviour
             events.transform.SetParent(transform, false);
             events.GetComponent<InputSystemUIInputModule>().AssignDefaultActions();
         }
-        var hintRect = Panel(root.transform, "NpcInteractionHint", 560, 52, 24);
+        // Small "[E] 대화" tag that floats above the NPC the player can talk to.
+        var hintRect = Panel(root.transform, "NpcInteractionHint", 132, 38, 0);
+        hintRect.anchorMin = hintRect.anchorMax = Vector2.zero;
         hint = hintRect.gameObject; hintRect.GetComponent<Image>().raycastTarget = false;
-        prompt = Label(hintRect, "Prompt", 12, 4, 536, 44, 18); prompt.alignment = TextAnchor.MiddleCenter;
+        prompt = Label(hintRect, "Prompt", 6, 3, 120, 32, 18); prompt.alignment = TextAnchor.MiddleCenter;
         var card = Panel(root.transform, "NpcDialogueWindow", 860, 252, 24); window = card.gameObject;
         var strip = new GameObject("RoleAccent", typeof(RectTransform), typeof(Image)); strip.transform.SetParent(card, false);
         Place(strip.GetComponent<RectTransform>(), 0, 0, 860, 4); stripe = strip.GetComponent<Image>();
@@ -55,7 +57,9 @@ public sealed class HideoutDialogueView : MonoBehaviour
         title.text = GameplayLocalization.Text("dialogue.speaker", GameplayLocalization.Text("npc." + npc.npcId + ".name"), GameplayLocalization.Text("npc." + npc.npcId + ".role"));
         stripe.color = npc.accent; title.color = npc.accent;
         body.text = npc.dialogue != null && page < npc.dialogue.Length ? GameplayLocalization.Text("npc." + npc.npcId + ".line." + page) : GameplayLocalization.Text("dialogue.greeting");
-        int count = Mathf.Max(1, npc.dialogue == null ? 0 : npc.dialogue.Length);
+        int count = HideoutDialogue.PageCount(npc);
+        // Only one line is shown, so the page counter is hidden.
+        progress.gameObject.SetActive(count > 1);
         progress.text = GameplayLocalization.Text("dialogue.page", page + 1, count);
         next.text = GameplayLocalization.Text(page + 1 < count ? "dialogue.next" : "dialogue.finish");
         shopButton.SetActive(npc.hasShop);
@@ -70,7 +74,32 @@ public sealed class HideoutDialogueView : MonoBehaviour
     public void Hide() { window.SetActive(false); hint.SetActive(false); }
     public void SetPrompt(HideoutNpc npc)
     {
-        hint.SetActive(false);
+        var camera = Camera.main;
+        if (!npc || !camera) { hint.SetActive(false); return; }
+        Vector3 screen = camera.WorldToScreenPoint(PromptAnchor(npc));
+        if (screen.z <= 0) { hint.SetActive(false); return; }
+        prompt.text = GameplayLocalization.Text("dialogue.prompt");
+        hint.transform.position = new Vector3(screen.x, screen.y, 0);
+        hint.SetActive(true);
+    }
+
+    readonly System.Collections.Generic.Dictionary<HideoutNpc, Vector3> promptAnchors = new();
+    // World point just above the NPC's head (top-center of its animated model).
+    Vector3 PromptAnchor(HideoutNpc npc)
+    {
+        if (promptAnchors.TryGetValue(npc, out Vector3 anchor)) return anchor;
+        var animator = npc.GetComponentInChildren<Animator>();
+        Bounds? bounds = null;
+        foreach (var r in (animator ? animator.gameObject : npc.gameObject).GetComponentsInChildren<Renderer>())
+        {
+            if (!(r is MeshRenderer || r is SkinnedMeshRenderer)) continue;
+            if (bounds is Bounds b) { b.Encapsulate(r.bounds); bounds = b; } else bounds = r.bounds;
+        }
+        anchor = bounds is Bounds model
+            ? new Vector3(model.center.x, model.max.y + .7f, model.center.z)
+            : npc.transform.position + Vector3.up * 2.2f;
+        promptAnchors[npc] = anchor;
+        return anchor;
     }
 
     RectTransform Panel(Transform parent, string name, float width, float height, float bottom)

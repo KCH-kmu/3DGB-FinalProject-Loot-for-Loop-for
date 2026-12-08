@@ -77,11 +77,16 @@ public sealed class HideoutDialogue : MonoBehaviour
         return true;
     }
 
+    // Only the first line is shown; the trade/quest buttons sit right beside it.
+    public const int MaxShownLines = 1;
+    public static int PageCount(HideoutNpc npc)
+        => Mathf.Clamp(npc && npc.dialogue != null ? npc.dialogue.Length : 0, 1, MaxShownLines);
+
     public void Advance()
     {
         if (!IsOpen || IsQuestOpen) return;
         if (!player.InputEnabled || !CurrentNpc.CanTalk(player)) { Close(); return; }
-        if (++Page >= (CurrentNpc.dialogue == null ? 0 : CurrentNpc.dialogue.Length)) { Close(); return; }
+        if (++Page >= PageCount(CurrentNpc)) { Close(); return; }
         view.Show(CurrentNpc, Page);
     }
 
