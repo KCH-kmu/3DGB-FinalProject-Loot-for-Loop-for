@@ -78,6 +78,7 @@ public sealed class HideoutDialogue : MonoBehaviour
         cursorWasVisible = Cursor.visible; cursorWasLocked = Cursor.lockState;
         Cursor.lockState = CursorLockMode.None; Cursor.visible = true;
         view.Show(npc, Page);
+        GameAudio.Play(Sfx.DialogueOpen);
         return true;
     }
 
@@ -120,7 +121,9 @@ public sealed class HideoutDialogue : MonoBehaviour
         if (!CanSubmitQuest(quest) || !player.InputEnabled ||
             (health && health.health <= 0) || !CurrentNpc.CanTalk(player))
         { message = "퀘스트를 제출할 수 없습니다."; return false; }
-        return inventory.State.TryFinishQuest(quest, inventory.SaveInventoryNow, out message);
+        bool finished = inventory.State.TryFinishQuest(quest, inventory.SaveInventoryNow, out message);
+        GameAudio.Play(finished ? Sfx.QuestComplete : Sfx.UiError);
+        return finished;
     }
 
     public bool TryAcceptQuest(QuestDefinition quest, out string message)
@@ -138,7 +141,7 @@ public sealed class HideoutDialogue : MonoBehaviour
             progress.CancelAcceptance(quest.questId);
             message = "저장 실패: 퀘스트를 수락하지 못했습니다."; return false;
         }
-        message = "퀘스트를 수락했습니다."; return true;
+        message = "퀘스트를 수락했습니다."; GameAudio.Play(Sfx.QuestAccept); return true;
     }
 
     public void OpenQuests()

@@ -117,6 +117,9 @@ public sealed class RaidRouteDirector : MonoBehaviour
                 if (points[index].Contains(player.transform.position)) { current = points[index]; break; }
         if (current != CurrentExtraction) { CurrentExtraction = current; ExtractionProgress = 0; }
         if (!current) { ExtractionProgress = 0; return; }
+        // A beep as the countdown starts and on every following second.
+        if (ExtractionProgress == 0 || Mathf.Floor(ExtractionProgress) != Mathf.Floor(ExtractionProgress + Time.deltaTime))
+            GameAudio.Play(Sfx.ExtractionTick, 1, 0);
         ExtractionProgress += Time.deltaTime;
         if (ExtractionProgress >= extractionSeconds) StartCoroutine(Extract());
     }
@@ -130,6 +133,7 @@ public sealed class RaidRouteDirector : MonoBehaviour
             yield break;
         }
         IsExtracting = true;
+        GameAudio.Play(Sfx.ExtractionDone, 1, 0);
         if (inventory) inventory.Close();
         player.InputEnabled = false;
         var operation = SceneManager.LoadSceneAsync(hideoutScene, LoadSceneMode.Single);

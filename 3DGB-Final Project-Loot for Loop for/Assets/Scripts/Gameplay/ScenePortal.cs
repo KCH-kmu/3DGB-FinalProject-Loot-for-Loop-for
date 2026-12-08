@@ -23,6 +23,7 @@ public sealed class ScenePortal : MonoBehaviour
         }
         loading = true;
         player.InputEnabled = false;
+        GameAudio.Play(Sfx.Travel, 1, 0);
         var operation = SceneManager.LoadSceneAsync(destinationScene, LoadSceneMode.Single);
         if (operation == null) { loading = false; player.InputEnabled = true; yield break; }
         yield return operation;

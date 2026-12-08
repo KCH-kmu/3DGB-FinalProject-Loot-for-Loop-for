@@ -20,6 +20,7 @@ public sealed class PlayerWeaponController : MonoBehaviour
     readonly float[] tracerUntil = new float[48];
     int tracerIndex;
     bool requireRelease;
+    bool equipSoundReady;
 
     public WeaponState Current => current;
     public bool ConsumesAmmunition => gameObject.scene.name != "Hideout_Bunker";
@@ -60,6 +61,7 @@ public sealed class PlayerWeaponController : MonoBehaviour
         requireRelease = Mouse.current != null && Mouse.current.leftButton.isPressed;
         if (inventory) { loadout = inventory.State; loadout.EquipmentChanged += RefreshEquippedWeapon; }
         RefreshEquippedWeapon();
+        equipSoundReady = true;
         gameObject.AddComponent<ReloadProgressView>().Initialize(this);
         gameObject.AddComponent<PlayerStatusView>().Initialize(this);
     }
@@ -81,8 +83,29 @@ public sealed class PlayerWeaponController : MonoBehaviour
         bool pressed = !requireRelease && mouse != null && mouse.leftButton.wasPressedThisFrame;
         bool fireHeld = held && !requireRelease;
         IsAiming = fireHeld || Current.BurstRemaining > 0 || IsShooting;
-        if (Current.Tick(Time.time, pressed, fireHeld, keyboard != null && keyboard.rKey.wasPressedThisFrame, ConsumesAmmunition))
-            FirePellets();
+        bool wasReloading = Current.IsReloading; int loadedBefore = Current.Loaded;
+        bool fired = Current.Tick(Time.time, pressed, fireHeld, keyboard != null && keyboard.rKey.wasPressedThisFrame, ConsumesAmmunition);
+        if (fired) FirePellets();
+        PlayWeaponSounds(fired, pressed, wasReloading, loadedBefore);
+    }
+    void PlayWeaponSounds(bool fired, bool pressed, bool wasReloading, int loadedBefore)
+    {
+        var kind = Current.Definition.kind;
+        if (fired)
+            GameAudio.Play(kind switch
+            {
+                WeaponKind.Rifle => Sfx.ShotRifle,
+                WeaponKind.SubmachineGun => Sfx.ShotSmg,
+                WeaponKind.Shotgun => Sfx.ShotShotgun,
+                _ => Sfx.ShotRevolver,
+            }, 1, .06f);
+        else if (pressed && ConsumesAmmunition && Current.Loaded == 0 && !Current.IsReloading)
+            GameAudio.Play(Sfx.DryFire);
+        // Reload completion adds rounds; a shotgun loads them one shell at a time.
+        if (Current.Loaded > loadedBefore && !fired)
+            GameAudio.Play(kind == WeaponKind.Shotgun ? Sfx.ReloadShell : Sfx.ReloadEnd);
+        else if (!wasReloading && Current.IsReloading)
+            GameAudio.Play(Sfx.ReloadStart);
     }
     public bool SelectWeapon(WeaponKind kind)
     {
@@ -109,6 +132,8 @@ public sealed class PlayerWeaponController : MonoBehaviour
         var equipped = inventory ? inventory.State.Weapon?.GetWeaponState(inventory.Pockets) : null;
         if (current == equipped) return;
         current?.CancelActions(Time.time);
+        // The weapon already held when the scene starts is not a fresh equip.
+        if (equipped != null && equipSoundReady) GameAudio.Play(Sfx.Equip);
         current = equipped;
         current?.CancelActions(Time.time);
         requireRelease = Mouse.current != null && Mouse.current.leftButton.isPressed;
@@ -170,6 +195,7 @@ public sealed class PlayerWeaponController : MonoBehaviour
         Vector3 forward = (AimPoint - origin).normalized;
         Vector3 muzzle = grip.position + forward * definition.muzzleLocalPosition.z;
         LastPelletCount = definition.Pellets; LastDamageHits = 0;
+        RaidEnemyHealth struck = null;
         for (int i = 0; i < definition.Pellets; i++)
         {
             var direction = SpreadDirection(forward, definition.spreadHalfAngle, UnityEngine.Random.insideUnitCircle);
@@ -181,6 +207,7 @@ public sealed class PlayerWeaponController : MonoBehaviour
                 if (enemy && enemy.Health > 0)
                 {
                     enemy.Damage(definition.damage);
+                    struck = enemy;
                     if (enemy.Health > 0)
                         enemy.GetComponent<RaidEncounter>()?.OnHitByPlayer();
                     LastDamageHits++;
@@ -192,6 +219,8 @@ public sealed class PlayerWeaponController : MonoBehaviour
             line.SetPosition(0, start); line.SetPosition(1, end); line.enabled = true;
             tracerUntil[tracerIndex] = Time.time + .07f; tracerIndex = (tracerIndex + 1) % tracers.Length;
         }
+        // One impact per shot, even when several shotgun pellets land.
+        if (struck) GameAudio.PlayAt(Sfx.HitEnemy, struck.transform.position);
     }
     void LateUpdate()
     {

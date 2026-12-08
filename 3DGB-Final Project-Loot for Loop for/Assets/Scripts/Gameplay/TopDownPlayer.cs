@@ -10,6 +10,7 @@ public sealed class TopDownPlayer : MonoBehaviour
     [SerializeField] Animator animator;
     CharacterController controller;
     float verticalSpeed;
+    float stepDistance;
     [SerializeField, Min(0)] float groundSnapDistance = 0.35f;
     readonly RaycastHit[] groundHits = new RaycastHit[16];
     PlayerInventory inventory;
@@ -52,9 +53,11 @@ public sealed class TopDownPlayer : MonoBehaviour
         bool wasGrounded = controller.isGrounded;
         if (wasGrounded && verticalSpeed < 0) verticalSpeed = -2f;
         verticalSpeed = Mathf.Max(verticalSpeed + Physics.gravity.y * Time.deltaTime, -30f);
+        Vector3 before = transform.position;
         controller.Move((direction * (sprint ? sprintSpeed : moveSpeed)
             + Vector3.up * verticalSpeed) * Time.deltaTime);
         if (wasGrounded && verticalSpeed <= 0) SnapToGround();
+        Footsteps(before, sprint, wasGrounded);
         if (animator)
         {
             bool moving = direction.sqrMagnitude > .01f;
@@ -65,6 +68,17 @@ public sealed class TopDownPlayer : MonoBehaviour
             // Run_Shoot has its own cadence; only accelerate the original unarmed run clip.
             animator.speed = moving && sprint && !shooting ? sprintSpeed / moveSpeed : 1f;
         }
+    }
+    // One step sound per stride actually travelled, so walls and blocked input stay silent.
+    void Footsteps(Vector3 before, bool sprint, bool grounded)
+    {
+        Vector3 moved = transform.position - before; moved.y = 0;
+        if (!grounded || moved.sqrMagnitude < 1e-6f) return;
+        stepDistance += moved.magnitude;
+        float stride = sprint ? 2.1f : 1.6f;
+        if (stepDistance < stride) return;
+        stepDistance -= stride;
+        GameAudio.Play(Sfx.Footstep, sprint ? 1.2f : 1, .08f);
     }
     // Keep contact over small downward steps without pulling the player off a cliff.
     void SnapToGround()

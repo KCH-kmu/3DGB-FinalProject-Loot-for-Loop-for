@@ -159,6 +159,7 @@ public sealed class PlayerInventory : MonoBehaviour
         Cursor.visible = true;
         IsOpen = true;
         view.Show();
+        GameAudio.Play(container ? Sfx.ContainerOpen : Sfx.UiOpen);
         return true;
     }
 
@@ -234,6 +235,7 @@ public sealed class PlayerInventory : MonoBehaviour
         if (!CommitTrade(-total, restoreBag, restoreStock))
         { message = "저장 실패: 구매를 취소하고 아이템, 소지금과 재고를 복구했습니다."; return false; }
         message = $"{GameplayLocalization.ItemName(item)} {quantity}개 구매 완료 (-{total:N0} G)";
+        GameAudio.Play(Sfx.CoinBuy);
         return true;
     }
 
@@ -254,6 +256,7 @@ public sealed class PlayerInventory : MonoBehaviour
         if (!CommitTrade(total, restoreBag, null))
         { message = "저장 실패: 판매를 취소하고 아이템과 소지금을 복구했습니다."; return false; }
         message = $"{GameplayLocalization.ItemName(item)} {quantity}개 판매 완료 (+{total:N0} G)";
+        GameAudio.Play(Sfx.CoinSell);
         return true;
     }
 
@@ -288,6 +291,7 @@ public sealed class PlayerInventory : MonoBehaviour
         Cursor.lockState = previousCursorLock;
         Cursor.visible = previousCursorVisible;
         if (view) view.Hide();
+        GameAudio.Play(Sfx.UiClose);
     }
 
     public int Take(int index)
@@ -295,6 +299,7 @@ public sealed class PlayerInventory : MonoBehaviour
         if (!CanTransfer()) return 0;
         int moved = ContainerInventory.TransferTo(index, Bag);
         view.SetStatus(moved > 0 ? "status.taken" : "status.bag_full", moved);
+        GameAudio.Play(moved > 0 ? Sfx.ItemTake : Sfx.UiError);
         return moved;
     }
 
@@ -303,6 +308,7 @@ public sealed class PlayerInventory : MonoBehaviour
         if (!CanTransfer()) return 0;
         int moved = ContainerInventory.TransferAllTo(Bag);
         view.SetStatus(ContainerInventory.Stacks.Count == 0 ? "status.taken_all" : "status.taken_partial", moved);
+        GameAudio.Play(moved > 0 ? Sfx.ItemTake : Sfx.UiError);
         return moved;
     }
 
@@ -353,6 +359,7 @@ public sealed class PlayerInventory : MonoBehaviour
     {
         bool equipped = CanEdit(source) && State.EquipFrom(source, slot);
         view.SetStatus(equipped ? "status.equipped" : "status.cannot_equip");
+        GameAudio.Play(equipped ? Sfx.Equip : Sfx.UiError);
         return equipped;
     }
 
@@ -386,10 +393,12 @@ public sealed class PlayerInventory : MonoBehaviour
         if (stack == null || !Vitals || !Vitals.TryConsume(stack.item))
         {
             if (view) view.SetStatus("status.cannot_use");
+            GameAudio.Play(Sfx.UiError);
             return false;
         }
         var usedItem = stack.item;
         source.Remove(slot, 1);
+        GameAudio.Play(Sfx.ItemUse);
         if (view) view.SetStatus("status.used", usedItem);
         return true;
     }

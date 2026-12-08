@@ -43,6 +43,7 @@ public sealed class RaidEnemyHealth : MonoBehaviour
             return;
         }
 
+        GameAudio.PlayAt(Sfx.EnemyDeath, transform.position);
         var encounter = GetComponent<RaidEncounter>();
         if (encounter) encounter.enabled = false;
         var agent = GetComponent<NavMeshAgent>();

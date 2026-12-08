@@ -293,6 +293,7 @@ public class RaidEncounter : MonoBehaviour
 
     void EnterBattle(float now)
     {
+        if (state != State.Battle) GameAudio.PlayAt(Sfx.EnemyAlert, transform.position);
         state = State.Battle;
         battleEndsAt = now + BattleDuration;
         lastDetectedAt = now;
@@ -400,7 +401,7 @@ public class RaidEncounter : MonoBehaviour
                 if (playerDetected && distance <= FistRange)
                 {
                     var playerHealth = player.GetComponent<RaidHealth>();
-                    if (playerHealth) playerHealth.Damage(FistDamage);
+                    if (playerHealth) { GameAudio.Play(Sfx.PunchHit); playerHealth.Damage(FistDamage); }
                 }
             }
             if (now < punchEndsAt) return;
@@ -423,6 +424,7 @@ public class RaidEncounter : MonoBehaviour
 
         if (now < nextPunch) return;
         punching = true;
+        GameAudio.PlayAt(Sfx.PunchSwing, transform.position);
         punchHitApplied = false;
         punchHitAt = now + .35f;
         punchEndsAt = now + .9f;
@@ -475,6 +477,7 @@ public class RaidEncounter : MonoBehaviour
     void FireGun()
     {
         ammunition--;
+        GameAudio.PlayAt(Sfx.EnemyShot, transform.position);
         Vector3 origin = transform.position + Vector3.up * 1.1f;
         Vector3 aim = player.position + Vector3.up * 1.1f;
         Vector3 direction = (aim - origin).normalized;

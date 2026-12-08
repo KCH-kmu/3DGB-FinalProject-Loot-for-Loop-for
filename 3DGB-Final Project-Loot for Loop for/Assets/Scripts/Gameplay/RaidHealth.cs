@@ -14,8 +14,11 @@ public class RaidHealth : MonoBehaviour
     {
         if (health <= 0 || amount <= 0) return;
         health = Mathf.Max(0, health - amount); hurtUntil = Time.time + .25f;
+        if (health > 0) GameAudio.Play(Sfx.PlayerHurt, 1, .08f);
         if (health == 0)
         {
+            GameAudio.Play(Sfx.PlayerDeath, 1, 0);
+            GameAudio.StopMusic();
             GetComponent<TopDownPlayer>().InputEnabled = false;
             GetComponent<PlayerInventory>()?.HandleDeath();
             Cursor.lockState = CursorLockMode.None; Cursor.visible = true;
