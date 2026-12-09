@@ -244,12 +244,16 @@ public class RaidEncounter : MonoBehaviour
     // Try a ring of spots around the landmark, widening when buildings block the first ones.
     static bool TryFindGuardPosition(Vector3 center, float angle, List<Vector3> placed, out Vector3 position)
     {
-        float[] radii = { 5f, 7f, 9f, 3.5f };
+        float[] radii = { 5f, 7f, 9f, 12f, 15f, 3.5f };
         foreach (float radius in radii)
             for (int step = 0; step < 6; step++)
             {
                 float tryAngle = angle + (step % 2 == 0 ? 1 : -1) * ((step + 1) / 2) * 20f;
                 Vector3 desired = center + Quaternion.Euler(0f, tryAngle, 0f) * Vector3.forward * radius;
+                // The landmark centre floats at mid-building height; drop the spot onto the ground first.
+                if (Physics.Raycast(desired + Vector3.up * 20f, Vector3.down, out var ground, 40f,
+                    ~0, QueryTriggerInteraction.Ignore))
+                    desired.y = ground.point.y;
                 if (!NavMesh.SamplePosition(desired, out var nav, 1.5f, NavMesh.AllAreas)) continue;
                 if (Physics.CheckCapsule(nav.position + Vector3.up * .5f, nav.position + Vector3.up * 1.8f, .35f,
                     CombatPhysics.RaycastMask, QueryTriggerInteraction.Ignore)) continue;
