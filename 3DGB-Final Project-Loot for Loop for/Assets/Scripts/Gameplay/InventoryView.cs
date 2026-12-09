@@ -857,6 +857,8 @@ public sealed class InventoryView : MonoBehaviour
         if (item.restoreHunger > 0) stats.Add(GameplayLocalization.Text("inventory.hunger") + " +" + item.restoreHunger);
         if (item.restoreHydration > 0) stats.Add(GameplayLocalization.Text("inventory.hydration") + " +" + item.restoreHydration);
         if (item.equipment == InventoryEquipment.Backpack) stats.Add(GameplayLocalization.Text("inventory.capacity", item.backpackSlots));
+        if (item.equipment == InventoryEquipment.Armor && item.damageReduction > 0f)
+            stats.Add(GameplayLocalization.Text("inventory.armor_reduction", Mathf.RoundToInt(item.damageReduction * 100f)));
         if (weapon != null) stats.Add(GameplayLocalization.WeaponName(weapon.Definition));
         detailStats.text = string.Join("\n", stats);
         detailIcon.sprite = stack.item.icon; detailIcon.enabled = stack.item.icon;

@@ -1342,6 +1342,10 @@ MonoBehaviour:
     m_Localized: '[E] Talk'
     m_Metadata:
       m_Items: []
+  - m_Id: 1728105322975235
+    m_Localized: "Damage reduction: {0}%"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

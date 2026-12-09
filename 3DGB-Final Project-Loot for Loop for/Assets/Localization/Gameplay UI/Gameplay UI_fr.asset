@@ -1340,6 +1340,10 @@ MonoBehaviour:
     m_Localized: '[E] Parler'
     m_Metadata:
       m_Items: []
+  - m_Id: 1728105322975235
+    m_Localized: "Réduction des dégâts : {0} %"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

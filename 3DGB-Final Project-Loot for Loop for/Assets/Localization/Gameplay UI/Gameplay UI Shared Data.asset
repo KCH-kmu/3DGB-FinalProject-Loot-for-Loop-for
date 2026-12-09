@@ -1335,6 +1335,10 @@ MonoBehaviour:
     m_Key: dialogue.prompt
     m_Metadata:
       m_Items: []
+  - m_Id: 1728105322975235
+    m_Key: inventory.armor_reduction
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

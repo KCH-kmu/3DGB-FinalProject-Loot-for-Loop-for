@@ -329,3 +329,4 @@ inventory.context_split	Split	분할	Diviser
 inventory.description	DESCRIPTION	설명	DESCRIPTION
 inventory.shortcuts	Ctrl + Click: Quick move  |  Alt + Click: Equip\nRight click: Actions  |  Ctrl + Drag: Split	Ctrl + 클릭: 빠른 이동  |  Alt + 클릭: 장착\n우클릭: 행동 메뉴  |  Ctrl + 드래그: 분할	Ctrl + clic : Transférer | Alt + clic : Équiper\nClic droit : Actions | Ctrl + glisser : Diviser
 inventory.capacity	Capacity: {0} slots	수납 공간: {0}칸	Capacité : {0} cases
+inventory.armor_reduction	Damage reduction: {0}%	피해 감소: {0}%	Réduction des dégâts : {0} %

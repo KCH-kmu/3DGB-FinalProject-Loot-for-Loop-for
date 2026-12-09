@@ -31,6 +31,7 @@ MonoBehaviour:
   equipment: 1
   weapon: {fileID: 0}
   backpackSlots: 0
+  damageReduction: 0.3
   restoreHealth: 0
   restoreHunger: 0
   restoreHydration: 0

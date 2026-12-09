@@ -13,6 +13,10 @@ public class RaidHealth : MonoBehaviour
     public void Damage(int amount)
     {
         if (health <= 0 || amount <= 0) return;
+        // Worn armor removes part of each hit, but every hit still costs at least 1.
+        var armor = GetComponent<PlayerInventory>()?.State?.Armor;
+        if (armor && armor.damageReduction > 0f)
+            amount = Mathf.Max(1, Mathf.RoundToInt(amount * (1f - armor.damageReduction)));
         health = Mathf.Max(0, health - amount); hurtUntil = Time.time + .25f;
         if (health > 0) GameAudio.Play(Sfx.PlayerHurt, 1, .08f);
         if (health == 0)

@@ -120,7 +120,7 @@ public static class GameplayLocalizationValidation
                     var health = Object.FindAnyObjectByType<RaidHealth>();
                     if (!health) return;
                     foreach (var encounter in Object.FindObjectsByType<RaidEncounter>()) encounter.enabled = false;
-                    health.Damage(health.maxHealth);
+                    health.Damage(health.maxHealth * 10); // Lethal even through worn armor.
                     LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.GetLocale(Codes[language]); stage++; break;
                 case 8:
                     if (GameplayLocalization.Text("inventory.title") != Titles[language]) return;

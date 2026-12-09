@@ -32,6 +32,8 @@ public sealed class LootItemDefinition : ScriptableObject
     public InventoryEquipment equipment;
     public WeaponDefinition weapon;
     [Min(1)] public int backpackSlots = 16;
+    [Tooltip("Armor only: share of incoming damage removed, e.g. 0.3 = 30%.")]
+    [Range(0f, .9f)] public float damageReduction;
     [Min(0)] public int restoreHealth;
     [Min(0)] public float restoreHunger;
     [Min(0)] public float restoreHydration;
