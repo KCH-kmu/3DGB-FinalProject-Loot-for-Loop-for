@@ -15,6 +15,9 @@ public sealed class PlayerInventoryState
     // Hideout storage (보관소). Never carried into a raid, so it survives death.
     public const int StashCapacity = 30;
     public LootInventory Stash { get; } = new LootInventory(StashCapacity);
+    // Shop sell box (판매 탭): items wait here until sold. Saved, so nothing is lost if the game stops mid-trade.
+    public const int SellBoxCapacity = 30;
+    public LootInventory SellBox { get; } = new LootInventory(SellBoxCapacity);
     public LootItemDefinition Backpack { get; private set; }
     public LootItemDefinition Armor { get; private set; }
     public LootStack Weapon { get; private set; }

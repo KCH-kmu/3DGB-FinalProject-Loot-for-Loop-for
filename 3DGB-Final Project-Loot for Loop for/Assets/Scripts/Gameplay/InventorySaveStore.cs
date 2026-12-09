@@ -20,6 +20,7 @@ public sealed class InventorySaveStore
         public int pocketCapacity, secureCapacity;
         public StackData[] bag, pockets, secure;
         public StackData[] stash; // Missing in older saves: treated as an empty stash.
+        public StackData[] sellBox; // Items waiting in a shop's sell box; missing in older saves.
     }
     [Serializable] sealed class Envelope { public string payload, checksum; }
     public readonly string Path;
@@ -44,7 +45,7 @@ public sealed class InventorySaveStore
         return JsonUtility.ToJson(new SaveData {
             version = Version, money = state.Money, quests = state.Quests.Capture(), backpackId = state.Backpack ? state.Backpack.itemId : "", armorId = state.Armor ? state.Armor.itemId : "",
             weapon = CaptureStack(state.Weapon, state.Pockets), pocketCapacity = state.Pockets.Capacity, secureCapacity = state.Secure.Capacity,
-            bag = Area(state.Bag), pockets = Area(state.Pockets), secure = Area(state.Secure), stash = Area(state.Stash)
+            bag = Area(state.Bag), pockets = Area(state.Pockets), secure = Area(state.Secure), stash = Area(state.Stash), sellBox = Area(state.SellBox)
         });
     }
     public static PlayerInventoryState Decode(string payload, ItemCatalog catalog)
@@ -95,6 +96,7 @@ public sealed class InventorySaveStore
         }
         Area(data.bag, state.Bag); Area(data.pockets, state.Pockets); Area(data.secure, state.Secure);
         if (data.stash != null) Area(data.stash, state.Stash);
+        if (data.sellBox != null) Area(data.sellBox, state.SellBox);
         // JsonUtility may materialize an empty object for a serialized null class.
         if (data.weapon != null && !string.IsNullOrEmpty(data.weapon.itemId))
         {
