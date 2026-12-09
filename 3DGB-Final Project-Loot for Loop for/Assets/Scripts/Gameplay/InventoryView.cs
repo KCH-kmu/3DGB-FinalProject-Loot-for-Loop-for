@@ -34,7 +34,6 @@ public sealed class InventoryView : MonoBehaviour
         public Text stock, buttonText;
         public Button button;
     }
-    Text sellButtonText;
     // 구매/판매 탭 and the sell box controls shown in the container panel.
     GameObject shopTabs;
     Button buyTab, sellTab, sellBoxButton;
@@ -48,7 +47,7 @@ public sealed class InventoryView : MonoBehaviour
     Vector2 lastPanelSize;
     int lastPocketCapacity = -1;
     InventoryPortrait portrait;
-    Button takeAll, sell, use;
+    Button takeAll, use;
     readonly List<Slot> lootSlots = new List<Slot>();
     readonly Slot[] pocketSlots = new Slot[10];
     readonly Slot[] secureSlots = new Slot[5];
@@ -367,7 +366,7 @@ public sealed class InventoryView : MonoBehaviour
                     270, 22, 76, 36,
                     () =>
                     {
-                        OpenTradeQuantity(product, false);
+                        OpenTradeQuantity(product);
                     }
                 );
 
@@ -407,11 +406,10 @@ public sealed class InventoryView : MonoBehaviour
     GameObject tradeLayer;
     Text tradeTitle, tradeCount, tradeTotal, tradeBalance, tradeLimit;
     Button tradeConfirm;
+    // Purchase quantity dialog; selling goes through the sell tab's sell box.
     LootItemDefinition tradeItem;
-    LootStack tradeStack;
     HideoutNpc tradeNpc;
-    bool tradeSelling;
-    int tradeSlot, tradeQuantity;
+    int tradeQuantity;
     public bool IsTradeQuantityOpen => tradeLayer && tradeLayer.activeSelf;
 
     void BuildTradeQuantity()
@@ -435,12 +433,11 @@ public sealed class InventoryView : MonoBehaviour
         tradeLayer.SetActive(false);
     }
 
-    void OpenTradeQuantity(LootItemDefinition item, bool selling)
+    void OpenTradeQuantity(LootItemDefinition item)
     {
         if (!owner.IsShopOpen || IsDragging || !item) return;
         CloseContextMenu();
-        tradeItem = item; tradeSelling = selling; tradeNpc = owner.ActiveShop;
-        tradeSlot = selectedSlot; tradeStack = selling ? owner.Bag.At(tradeSlot) : null;
+        tradeItem = item; tradeNpc = owner.ActiveShop;
         tradeQuantity = 1;
         tradeLayer.SetActive(true); tradeLayer.transform.SetAsLastSibling();
         UpdateTradeQuantity();
@@ -449,9 +446,7 @@ public sealed class InventoryView : MonoBehaviour
     int TradeMaximum()
     {
         if (!owner.IsShopOpen || owner.ActiveShop != tradeNpc || !tradeItem) return 0;
-        if (!tradeSelling) return owner.MaxBuyQuantity(tradeItem);
-        if (tradeStack == null || owner.Bag.At(tradeSlot) != tradeStack || tradeStack.item != tradeItem) return 0;
-        return owner.MaxSellQuantity(InventoryArea.Bag, tradeSlot);
+        return owner.MaxBuyQuantity(tradeItem);
     }
 
     void SetTradeQuantity(int quantity)
@@ -463,29 +458,26 @@ public sealed class InventoryView : MonoBehaviour
     {
         int max = TradeMaximum();
         tradeQuantity = max == 0 ? 0 : Mathf.Clamp(tradeQuantity, 1, max);
-        int price = tradeItem ? (tradeSelling ? owner.SellPrice(tradeItem) : tradeItem.buyPrice) : 0;
+        int price = tradeItem ? tradeItem.buyPrice : 0;
         long total = (long)price * tradeQuantity;
-        tradeTitle.text = GameplayLocalization.ItemName(tradeItem) + (tradeSelling ? " 판매" : " 구매");
+        tradeTitle.text = GameplayLocalization.ItemName(tradeItem) + " 구매";
         tradeLimit.text = $"개당 {price:N0} G / 최대 {max:N0}개";
         tradeCount.text = tradeQuantity.ToString("N0");
         tradeTotal.text = $"총 거래 금액: {total:N0} G";
-        tradeBalance.text = $"거래 후 소지금: {owner.State.Money + (tradeSelling ? total : -total):N0} G";
+        tradeBalance.text = $"거래 후 소지금: {owner.State.Money - total:N0} G";
         tradeConfirm.interactable = tradeQuantity > 0 && tradeQuantity <= max;
     }
 
     public void CloseTradeQuantity()
     {
         if (tradeLayer) tradeLayer.SetActive(false);
-        tradeItem = null; tradeStack = null; tradeNpc = null;
+        tradeItem = null; tradeNpc = null;
     }
 
     void ConfirmTrade()
     {
         if (!IsTradeQuantityOpen || tradeQuantity <= 0 || tradeQuantity > TradeMaximum()) return;
-        string message;
-        bool success = tradeSelling
-            ? owner.TrySellItem(InventoryArea.Bag, tradeSlot, tradeQuantity, out message)
-            : owner.TryBuyItem(tradeItem, tradeQuantity, out message);
+        bool success = owner.TryBuyItem(tradeItem, tradeQuantity, out string message);
         shopStatus.text = message;
         shopStatus.color = success ? Accent : new Color(1, .35f, .35f);
         if (success) CloseTradeQuantity(); else UpdateTradeQuantity();
@@ -724,17 +716,6 @@ public sealed class InventoryView : MonoBehaviour
         use = ActionButton(details, "UseSelected", "inventory.use", 14, 348, 352, 36,
             () => owner.UseItem(selectedArea, selectedSlot));
         use.gameObject.SetActive(false);
-        sell = ActionButton(details, "SellSelected", "판매하기", 14, 348, 352, 36, () =>
-        {
-            if (IsDragging) return;
-            var stack = owner.Bag.At(selectedSlot);
-            if (selectedArea == InventoryArea.Bag && stack != null)
-                OpenTradeQuantity(stack.item, true);
-        }
-        );
-        sellButtonText = sell.GetComponentInChildren<Text>();
-        sell.GetComponent<Image>().color = new Color(.25f, .42f, .32f, 1f);
-        sell.gameObject.SetActive(false);
     }
 
     void BuildPocketHud()
@@ -907,7 +888,6 @@ public sealed class InventoryView : MonoBehaviour
         if (IsDragging) return;
         inspectedStack = null;
         selectedArea = area; selectedSlot = slot;
-        if (owner.IsShopOpen && !owner.SellTabOpen && area == InventoryArea.Bag) inspectedStack = owner.InventoryFor(area)?.At(slot);
         Refresh();
     }
     public void Inspect(InventoryArea area, int slot)
@@ -943,20 +923,10 @@ public sealed class InventoryView : MonoBehaviour
         detailStats.text = string.Join("\n", stats);
         detailIcon.sprite = stack.item.icon; detailIcon.enabled = stack.item.icon;
         detailSymbol.text = stack.item.icon ? "" : stack.item.symbol; detailSymbol.color = stack.item.color;
-        bool showSell = owner.IsShopOpen && !owner.SellTabOpen && selectedArea == InventoryArea.Bag;
-        bool showUse = !showSell && (selectedArea == InventoryArea.Pockets || selectedArea == InventoryArea.Bag) &&
+        bool showUse = (selectedArea == InventoryArea.Pockets || selectedArea == InventoryArea.Bag) &&
             stack.item.IsConsumable;
         use.gameObject.SetActive(showUse);
         use.interactable = showUse && !IsDragging;
-        sell.gameObject.SetActive(showSell);
-        bool accepted = showSell && owner.ActiveShop.AcceptsItem(stack.item);
-        sell.interactable = accepted && owner.MaxSellQuantity(selectedArea, selectedSlot) > 0 && !IsDragging;
-        if (sellButtonText != null)
-        {
-            sellButtonText.text = !accepted ? "이 상점에서는 매입하지 않는 품목입니다."
-                : owner.MaxSellQuantity(selectedArea, selectedSlot) == 0 ? "판매 불가: 소지금 한도"
-                : $"판매하기 (+{owner.SellPrice(stack.item):N0} G)";
-        }
     }
     public void QuickEquip(InventoryArea area, int slot)
     {

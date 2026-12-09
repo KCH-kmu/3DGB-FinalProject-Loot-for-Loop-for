@@ -104,10 +104,14 @@ public static class TradeIntegrationValidation
         Check(InventorySaveStore.Capture(new InventorySaveStore(Save).Load(ItemCatalog.Load()))==Snapshot(),"purchase persisted exactly");
         yield return null;
         var stack=inv.Bag.Stacks.First(s=>s.item==item);
-        inv.GetComponent<InventoryView>().Select(InventoryArea.Bag,stack.Slot);
-        Click("SellSelected"); Click("Plus"); money=inv.State.Money; count=inv.Bag.Count(item);
-        Click("Confirm");
-        Check(inv.State.Money==money+2*item.sellPrice && inv.Bag.Count(item)==count-2,"UI sell 2 updates money and quantity exactly");
+        Need(stack.quantity>=3,"Bought stack keeps at least 3 items");
+        money=inv.State.Money; count=inv.Bag.Count(item); int unitPrice=inv.SellPrice(item);
+        Click("SellTab");
+        Check(inv.SellTabOpen && inv.ContainerInventory==inv.SellBox,"sell tab shows the sell box");
+        Check(inv.MoveSlot(inv.Bag,stack.Slot,inv.SellBox,0,2)==2,"two items move into the sell box");
+        Click("SellBoxButton");
+        Check(inv.State.Money==money+2*unitPrice && inv.Bag.Count(item)==count-2 && inv.SellBox.Stacks.Count==0,"UI sell 2 updates money and quantity exactly");
+        Click("BuyTab");
         Check(InventorySaveStore.Capture(new InventorySaveStore(Save).Load(ItemCatalog.Load()))==Snapshot(),"sale persisted exactly");
         string before=Snapshot(), msg;
         Check(!inv.TryBuyItem(item,int.MaxValue,out msg) && Snapshot()==before,"oversized purchase rejected without mutation");
