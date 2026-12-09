@@ -223,6 +223,9 @@ public sealed class PlayerWeaponController : MonoBehaviour
                 if (enemy && enemy.Health > 0)
                 {
                     enemy.Damage(definition.damage);
+                    // Kill quests count the weapon kind that landed the killing shot.
+                    if (enemy.Health <= 0 && inventory && inventory.State != null)
+                        inventory.State.Quests.RecordKill(definition.kind);
                     struck = enemy;
                     if (enemy.Health > 0)
                         enemy.GetComponent<RaidEncounter>()?.OnHitByPlayer();

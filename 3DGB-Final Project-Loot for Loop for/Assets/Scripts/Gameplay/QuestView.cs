@@ -52,18 +52,22 @@ public sealed class QuestView : MonoBehaviour
         Hide();
     }
 
-    public void Show(HideoutNpc npc)
+    HideoutNpc shownNpc;
+
+    public void Show(HideoutNpc npc) => Show(npc, null);
+
+    void Show(HideoutNpc npc, QuestDefinition select)
     {
         if (!HasQuests(npc)) return;
+        shownNpc = npc;
         heading.text = GameplayLocalization.Text("npc." + npc.npcId + ".role") + " - 퀘스트";
         foreach (Transform child in list) { child.gameObject.SetActive(false); Destroy(child.gameObject); }
         rowLabels.Clear();
         statusMessage.text = "";
         QuestDefinition first = null;
         int row = 0;
-        foreach (var quest in npc.quests)
+        foreach (var quest in owner.VisibleQuests(npc))
         {
-            if (!quest || !quest.IsValid) continue;
             var selected = quest;
             if (!first) first = selected;
             var button = Button(list,"Quest_"+row,selected.questName,8,row*62+8,284,54,()=>Select(selected));
@@ -73,7 +77,7 @@ public sealed class QuestView : MonoBehaviour
         list.sizeDelta = new Vector2(300,Mathf.Max(476,row*62+16));
         list.anchoredPosition = Vector2.zero;
         window.SetActive(true);
-        Select(first);
+        Select(select && rowLabels.ContainsKey(select) ? select : first);
     }
 
     void Select(QuestDefinition quest)
@@ -91,9 +95,30 @@ public sealed class QuestView : MonoBehaviour
         if (!quest || !quest.IsValid) return;
         float scrollPosition = detailScroll.verticalNormalizedPosition;
         var text = new StringBuilder();
-        text.AppendLine(quest.questName).AppendLine().AppendLine(quest.description).AppendLine();
-        text.AppendLine("[제출 요구 아이템]");
-        foreach (var entry in quest.requiredItems)
+        text.AppendLine(quest.questName);
+        if (quest.repeatable)
+            text.AppendLine("<color=#E0C27A>반복 퀘스트</color>  ·  " + "지금까지 " + owner.RepeatCompletions + "회 완료");
+        text.AppendLine().AppendLine(quest.description).AppendLine();
+        if (quest.killObjective)
+        {
+            string weapon = QuestDefinition.WeaponName(quest.killWeapon);
+            text.AppendLine("[처치 목표]");
+            if (owner.GetQuestStatus(quest) == QuestStatus.Completed)
+                text.AppendLine(weapon + WithRo(weapon) + " 적 처치  <color=#8ED1A3>완료</color>");
+            else
+            {
+                int kills = owner.GetQuestStatus(quest) == QuestStatus.Active ? owner.QuestKills(quest) : 0;
+                string color = kills >= quest.killCount ? "#8ED1A3" : "#EF8888";
+                text.AppendLine(weapon + WithRo(weapon) + " 적 처치  <color=" + color + ">" + kills + " / " + quest.killCount + "</color>");
+                text.AppendLine("<size=16>수락한 뒤 처치한 수만 셉니다. 레이드에서 쓰러져도 처치 수는 남습니다.</size>");
+            }
+        }
+        if (quest.requiredItems != null && quest.requiredItems.Length > 0)
+        {
+            if (quest.killObjective) text.AppendLine();
+            text.AppendLine("[제출 요구 아이템]");
+        }
+        foreach (var entry in quest.requiredItems ?? System.Array.Empty<QuestItemAmount>())
         {
             if (owner.GetQuestStatus(quest) == QuestStatus.Completed)
             {
@@ -124,15 +149,34 @@ public sealed class QuestView : MonoBehaviour
 
     static string StatusName(QuestStatus status) => status == QuestStatus.Completed ? "완료" : status == QuestStatus.Active ? "진행 중" : "수락 가능";
 
+    // Korean particle: 리볼버로, 소총으로.
+    static string WithRo(string word)
+    {
+        char last = string.IsNullOrEmpty(word) ? 'a' : word[word.Length - 1];
+        if (last < 0xAC00 || last > 0xD7A3) return "로";
+        int batchim = (last - 0xAC00) % 28;
+        return batchim == 0 || batchim == 8 ? "로" : "으로";
+    }
+
+    string RowStatus(QuestDefinition quest)
+    {
+        var status = owner.GetQuestStatus(quest);
+        string name = status == QuestStatus.Active && owner.CanSubmitQuest(quest) ? "보상 받기 가능" : StatusName(status);
+        return quest.repeatable ? "반복 · " + name : name;
+    }
+
     void RefreshStatus()
     {
         foreach (var pair in rowLabels)
-            pair.Value.text = pair.Key.questName + "\n" + StatusName(owner.GetQuestStatus(pair.Key));
+            pair.Value.text = pair.Key.questName + "\n" + RowStatus(pair.Key);
         var status = owner.GetQuestStatus(selectedQuest);
         acceptButton.interactable = selectedQuest && (status == QuestStatus.NotAccepted ||
             (status == QuestStatus.Active && owner.CanSubmitQuest(selectedQuest)));
+        bool kill = selectedQuest && selectedQuest.killObjective;
         acceptLabel.text = status == QuestStatus.NotAccepted ? "퀘스트 수락" :
-            status == QuestStatus.Completed ? "완료된 퀘스트" : owner.CanSubmitQuest(selectedQuest) ? "아이템 제출" : "요구 아이템 부족";
+            status == QuestStatus.Completed ? "완료된 퀘스트" :
+            owner.CanSubmitQuest(selectedQuest) ? (kill ? "보상 받기" : "아이템 제출") :
+            kill && owner.QuestKills(selectedQuest) < selectedQuest.killCount ? "처치 수 부족" : "요구 아이템 부족";
         acceptLabel.color = status == QuestStatus.Active ? (owner.CanSubmitQuest(selectedQuest) ? new Color(.56f,.82f,.64f) : new Color(.94f,.53f,.53f)) : new Color(.94f,.93f,.86f);
     }
 
@@ -146,10 +190,20 @@ public sealed class QuestView : MonoBehaviour
     void AcceptSelected()
     {
         string message;
-        if (owner.GetQuestStatus(selectedQuest) == QuestStatus.Active)
-            owner.TrySubmitQuest(selectedQuest, out message);
+        var quest = selectedQuest;
+        if (owner.GetQuestStatus(quest) == QuestStatus.Active)
+        {
+            // A finished repeatable quest is replaced by the next one (another weapon).
+            if (owner.TrySubmitQuest(quest, out message) && quest.repeatable && shownNpc)
+            {
+                var next = owner.VisibleQuests(shownNpc).Find(q => q.repeatable);
+                Show(shownNpc, next);
+                statusMessage.text = message;
+                return;
+            }
+        }
         else
-            owner.TryAcceptQuest(selectedQuest, out message);
+            owner.TryAcceptQuest(quest, out message);
         RefreshDetails(false);
         RefreshStatus();
         statusMessage.text = message;

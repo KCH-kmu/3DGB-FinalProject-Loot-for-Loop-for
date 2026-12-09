@@ -110,10 +110,25 @@ public sealed class HideoutDialogue : MonoBehaviour
         => inventory && quest ? inventory.State.Quests.GetStatus(quest.questId) : QuestStatus.NotAccepted;
 
     public int QuestItemCount(LootItemDefinition item) => inventory && item ? inventory.Bag.Count(item) : 0;
+    public int QuestKills(QuestDefinition quest) => inventory && quest ? inventory.State.Quests.GetKills(quest.questId) : 0;
+    public int RepeatCompletions => inventory ? inventory.State.Quests.RepeatCompletions : 0;
+
+    // Regular quests plus the one repeatable quest currently offered.
+    public System.Collections.Generic.List<QuestDefinition> VisibleQuests(HideoutNpc npc)
+    {
+        var list = new System.Collections.Generic.List<QuestDefinition>();
+        if (!npc || npc.quests == null) return list;
+        var offered = inventory ? inventory.State.Quests.GetOfferedRepeatable(npc.quests) : null;
+        foreach (var quest in npc.quests)
+            if (quest && quest.IsValid && (!quest.repeatable || quest == offered)) list.Add(quest);
+        return list;
+    }
+
+    bool IsVisible(QuestDefinition quest) => CurrentNpc && VisibleQuests(CurrentNpc).Contains(quest);
 
     public bool CanSubmitQuest(QuestDefinition quest)
         => IsQuestOpen && CurrentNpc && inventory && quest && CurrentNpc.quests != null &&
-           System.Array.IndexOf(CurrentNpc.quests, quest) >= 0 && inventory.State.Quests.CanSubmit(quest, inventory.Bag);
+           IsVisible(quest) && inventory.State.Quests.CanSubmit(quest, inventory.Bag);
 
     public bool TrySubmitQuest(QuestDefinition quest, out string message)
     {
@@ -131,7 +146,7 @@ public sealed class HideoutDialogue : MonoBehaviour
         var health = GetComponent<RaidHealth>();
         if (!IsQuestOpen || !CurrentNpc || !inventory || !player.InputEnabled ||
             (health && health.health <= 0) || !CurrentNpc.CanTalk(player) || !quest || !quest.IsValid ||
-            CurrentNpc.quests == null || System.Array.IndexOf(CurrentNpc.quests, quest) < 0)
+            !IsVisible(quest))
         { message = "퀘스트를 수락할 수 없습니다."; return false; }
         var progress = inventory.State.Quests;
         if (!progress.TryAccept(quest))

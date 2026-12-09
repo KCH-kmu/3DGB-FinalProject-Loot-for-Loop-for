@@ -165,9 +165,9 @@ public sealed class LootInventory
         rollback = null;
         if (!quest || !quest.IsValid) return false;
         var restore = CaptureRollback();
-        foreach (var entry in quest.requiredItems)
+        foreach (var entry in quest.requiredItems ?? System.Array.Empty<QuestItemAmount>())
             if (Count(entry.item) < entry.quantity) return false;
-        foreach (var entry in quest.requiredItems)
+        foreach (var entry in quest.requiredItems ?? System.Array.Empty<QuestItemAmount>())
         {
             int remaining = entry.quantity;
             for (int slot = 0; slot < Capacity && remaining > 0; slot++)

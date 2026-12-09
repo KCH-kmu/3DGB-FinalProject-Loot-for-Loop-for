@@ -39,7 +39,7 @@ public sealed class PlayerInventoryState
         if (!Bag.TryQuestExchange(quest, out Action rollback))
         { message = "보상 아이템을 넣을 가방 공간이 부족합니다."; return false; }
         int oldMoney = Money;
-        if (!Quests.TryComplete(quest))
+        if (!Quests.TryComplete(quest, out Action undoCompletion))
         { rollback(); message = "퀘스트 완료 처리에 실패했습니다."; return false; }
         Money += quest.rewardMoney;
         bool saved;
@@ -47,12 +47,12 @@ public sealed class PlayerInventoryState
         catch (Exception ex) { Debug.LogException(ex); saved = false; }
         if (!saved)
         {
-            rollback(); Money = oldMoney; Quests.UndoCompletion(quest.questId);
+            rollback(); Money = oldMoney; undoCompletion();
             message = "저장 실패: 아이템과 소지금을 복구했습니다."; return false;
         }
         Bag.NotifyExchange();
         if (Money != oldMoney) MoneyChanged?.Invoke(Money);
-        message = "퀘스트를 완료했습니다. 보상이 지급되었습니다.";
+        message = quest.repeatable ? "보상을 받았습니다. 다른 무기의 새 의뢰가 들어왔습니다." : "퀘스트를 완료했습니다. 보상이 지급되었습니다.";
         return true;
     }
 

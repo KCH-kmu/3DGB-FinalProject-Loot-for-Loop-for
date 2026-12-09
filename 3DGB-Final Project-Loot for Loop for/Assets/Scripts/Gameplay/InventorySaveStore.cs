@@ -15,6 +15,9 @@ public sealed class InventorySaveStore
         public int version;
         public int money;
         public QuestProgressEntry[] quests;
+        // Repeatable quest rotation; missing in older saves.
+        public string repeatOffer, repeatLast;
+        public int repeatCompletions;
         public string backpackId, armorId;
         public StackData weapon;
         public int pocketCapacity, secureCapacity;
@@ -43,7 +46,7 @@ public sealed class InventorySaveStore
     {
         StackData[] Area(LootInventory inventory) => inventory.Stacks.OrderBy(s => s.Slot).Select(s => CaptureStack(s, state.Pockets)).ToArray();
         return JsonUtility.ToJson(new SaveData {
-            version = Version, money = state.Money, quests = state.Quests.Capture(), backpackId = state.Backpack ? state.Backpack.itemId : "", armorId = state.Armor ? state.Armor.itemId : "",
+            version = Version, money = state.Money, quests = state.Quests.Capture(), repeatOffer = state.Quests.OfferedRepeatable, repeatLast = state.Quests.LastRepeatable, repeatCompletions = state.Quests.RepeatCompletions, backpackId = state.Backpack ? state.Backpack.itemId : "", armorId = state.Armor ? state.Armor.itemId : "",
             weapon = CaptureStack(state.Weapon, state.Pockets), pocketCapacity = state.Pockets.Capacity, secureCapacity = state.Secure.Capacity,
             bag = Area(state.Bag), pockets = Area(state.Pockets), secure = Area(state.Secure), stash = Area(state.Stash), sellBox = Area(state.SellBox)
         });
@@ -73,7 +76,7 @@ public sealed class InventorySaveStore
         {
             if (data.money < 0) throw new InvalidDataException("Invalid saved money.");
             state.RestoreMoney(data.money);
-            state.Quests.Restore(data.quests);
+            state.Quests.Restore(data.quests, data.repeatOffer, data.repeatLast, data.repeatCompletions);
         }
         LootStack Stack(StackData saved)
         {
