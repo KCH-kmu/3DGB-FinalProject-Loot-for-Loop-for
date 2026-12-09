@@ -58,7 +58,7 @@ public sealed class InventoryView : MonoBehaviour
     public bool IsDragging => dragStack != null;
     RectTransform contextMenu;
     GameObject contextLayer;
-    Button contextUse, contextSplit;
+    Button contextUse, contextSplit, contextEquip;
     LootInventory contextInventory;
     LootStack contextStack;
     InventoryArea contextArea;
@@ -448,10 +448,12 @@ public sealed class InventoryView : MonoBehaviour
         weaponIcon.preserveAspect = true; weaponIcon.raycastTarget = false;
         weaponName = Label(weapon, "WeaponName", "", 2, 42, 60, 20, 11, TextAnchor.MiddleCenter);
         var armor = ActionButton(personal, "ArmorEquipment", "", 224, 38, 64, 64, () => owner.Unequip(InventoryEquipment.Armor));
+        armor.gameObject.AddComponent<InventoryEquipmentSlot>().Initialize(this, InventoryEquipment.Armor);
         armorIcon = Box(armor.transform, "Icon", 8, 4, 48, 40, Color.white).GetComponent<Image>(); armorIcon.preserveAspect = true; armorIcon.raycastTarget = false;
         armorSymbol = Label(armor.transform, "Symbol", "", 4, 4, 56, 36, 20, TextAnchor.MiddleCenter);
         armorName = Label(armor.transform, "Name", "", 2, 40, 60, 22, 11, TextAnchor.MiddleCenter);
         var bag = ActionButton(personal, "BackpackEquipment", "", 308, 38, 64, 64, () => owner.Unequip(InventoryEquipment.Backpack));
+        bag.gameObject.AddComponent<InventoryEquipmentSlot>().Initialize(this, InventoryEquipment.Backpack);
         backpackIcon = Box(bag.transform, "Icon", 8, 4, 48, 40, Color.white).GetComponent<Image>(); backpackIcon.preserveAspect = true; backpackIcon.raycastTarget = false;
         backpackSymbol = Label(bag.transform, "Symbol", "", 4, 4, 56, 36, 20, TextAnchor.MiddleCenter);
         backpackName = Label(bag.transform, "Name", "", 2, 40, 60, 22, 11, TextAnchor.MiddleCenter);
@@ -471,9 +473,9 @@ public sealed class InventoryView : MonoBehaviour
         var dismiss = contextLayer.AddComponent<EventTrigger>();
         var entry = new EventTrigger.Entry { eventID = EventTriggerType.PointerClick };
         entry.callback.AddListener(_ => CloseContextMenu()); dismiss.triggers.Add(entry);
-        contextMenu = Box(layer, "ItemContextMenu", 0, 0, 180, 122, new Color(.055f, .073f, .09f, .98f));
-        string[] keys = { "inventory.info", "inventory.context_use", "inventory.context_split" };
-        string[] names = { "ContextInfo", "ContextUse", "ContextSplit" };
+        string[] keys = { "inventory.info", "inventory.context_use", "inventory.context_split", "inventory.equip" };
+        string[] names = { "ContextInfo", "ContextUse", "ContextSplit", "ContextEquip" };
+        contextMenu = Box(layer, "ItemContextMenu", 0, 0, 180, 8 + keys.Length * 38, new Color(.055f, .073f, .09f, .98f));
         for (int i = 0; i < keys.Length; i++)
         {
             int action = i;
@@ -483,6 +485,7 @@ public sealed class InventoryView : MonoBehaviour
             label.rectTransform.offsetMin += new Vector2(10, 0);
             if (i == 1) contextUse = button;
             if (i == 2) contextSplit = button;
+            if (i == 3) contextEquip = button;
         }
         contextLayer.SetActive(false);
     }
@@ -501,6 +504,7 @@ public sealed class InventoryView : MonoBehaviour
         contextSlot = slot; contextQuantity = stack.quantity;
         contextUse.interactable = stack.item.IsConsumable;
         contextSplit.interactable = stack.quantity > 1 && source.Stacks.Count < source.Capacity;
+        contextEquip.interactable = stack.item.equipment != InventoryEquipment.None && stack.quantity == 1;
         contextLayer.SetActive(true); contextLayer.transform.SetAsLastSibling();
         RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, screenPosition, null, out var point);
         var bounds = canvasRect.rect;
@@ -529,6 +533,7 @@ public sealed class InventoryView : MonoBehaviour
             case 0: Inspect(area, slot); break;
             case 1: owner.UseSlot(area, slot); break;
             case 2: Split(area, slot); break;
+            case 3: owner.Equip(area, slot); break;
         }
     }
 
