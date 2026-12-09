@@ -45,7 +45,7 @@ public sealed class RaidEnemyHealth : MonoBehaviour
 
         GameAudio.PlayAt(Sfx.EnemyDeath, transform.position);
         var encounter = GetComponent<RaidEncounter>();
-        if (encounter) encounter.enabled = false;
+        if (encounter) { encounter.CreateBodyLoot(); encounter.enabled = false; }
         var agent = GetComponent<NavMeshAgent>();
         if (agent && agent.isOnNavMesh) { agent.isStopped = true; agent.ResetPath(); }
         foreach (var collider in GetComponentsInChildren<Collider>()) collider.enabled = false;
@@ -91,7 +91,6 @@ public sealed class RaidEnemyHealth : MonoBehaviour
             visual.localRotation = restingRotation * Quaternion.Euler(85f, 0f, 0f);
             visual.localPosition = restingPosition + Vector3.down * .15f;
         }
-        yield return new WaitForSeconds(1.5f);
-        Destroy(gameObject);
+        // The body stays in the world so it can be looted.
     }
 }

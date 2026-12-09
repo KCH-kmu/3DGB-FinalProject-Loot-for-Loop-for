@@ -38,6 +38,7 @@ public sealed class LootContainer : MonoBehaviour
                 "Field medical case" => "field_medical",
                 "Salvage bin" => "salvage",
                 "Food supplies" => "food",
+                RaidEncounter.BodyLabel => "body",
                 _ => "loot"
             };
             return GameplayLocalization.Text("container." + key);
@@ -65,6 +66,13 @@ public sealed class LootContainer : MonoBehaviour
         if (Application.isPlaying) throw new InvalidOperationException("Configure loot in Edit mode.");
         startingContents = entries;
         contents = null;
+    }
+
+    // Containers made during play (e.g. a fallen guard) set their contents once, before first opening.
+    public void SetRuntimeContents(LootStack[] entries)
+    {
+        if (contents != null || HasBeenOpened) throw new InvalidOperationException("Cannot refill an initialized container.");
+        startingContents = entries ?? Array.Empty<LootStack>();
     }
 
     public void RollRaidContents(ItemLootSettings.Pool pool, System.Random random)

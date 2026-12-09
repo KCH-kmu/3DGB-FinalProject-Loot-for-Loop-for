@@ -9,11 +9,9 @@ public class RaidEncounter : MonoBehaviour
     const float BattleDuration = 60f;
     const float SearchDelay = 5f;
     const float RunSoundInterval = 1f;
-    const float ShotInterval = 1.2f;
     const float RetreatDistance = 5f;
     const float FistRange = 1.65f;
     const int SuspicionStacksForWarning = 3;
-    const int ShotDamage = 10;
     const int FistDamage = 10;
     // Building landmarks this close to the player's entry stay empty.
     const float LandmarkSafeDistance = 30f;
@@ -25,8 +23,17 @@ public class RaidEncounter : MonoBehaviour
     public float audibleRange = 10f;
     public float battleNoticeSeconds = 2f;
     public float attackRange = 10f;
-    public int ammunition = 8;
     public float patrolRadius = 6f;
+    // Each guard carries one full magazine plus 0.75-1.5 spare magazines.
+    const float MinSpareMagazines = .75f;
+    const float MaxSpareMagazines = 1.5f;
+    // Guards deal half the weapon's damage per bullet and miss more than the player.
+    const float EnemyDamageScale = .5f;
+    const float EnemyAimError = 6f;
+    int EnemyPelletDamage => Mathf.Max(1, Mathf.RoundToInt(gun.damage * EnemyDamageScale));
+    const int MinBodyLootItems = 1;
+    const int MaxBodyLootItems = 2;
+    public const string BodyLabel = "Fallen guard";
 
     public enum State
     {
@@ -69,12 +76,16 @@ public class RaidEncounter : MonoBehaviour
     float sightProgress;
     float nextPatrol;
     float nextHeal;
-    float nextShot;
     float nextRetreatPath;
     float nextPunch;
     float punchHitAt;
     float punchEndsAt;
     float tracerUntil;
+    // The same weapon rules as the player's gun: fire mode, burst, reload and shell loading.
+    WeaponState gunState;
+    LootInventory ammoPouch;
+    float nextTriggerAt;
+    int autoBurstLeft;
     bool healing;
     bool playerDetected;
     bool punching;
@@ -125,14 +136,22 @@ public class RaidEncounter : MonoBehaviour
 
     void SetupGun()
     {
+        // Each guard rolls one of the four firearms.
         var catalog = Resources.Load<WeaponCatalog>("WeaponCatalog");
-        if (catalog && catalog.weapons != null && catalog.weapons.Length > (int)WeaponKind.Rifle)
-            gun = catalog.weapons[(int)WeaponKind.Rifle];
+        if (catalog && catalog.weapons != null && catalog.weapons.Length > 0)
+            gun = catalog.weapons[Random.Range(0, catalog.weapons.Length)];
+        if (gun && gun.ammunition)
+        {
+            ammoPouch = new LootInventory(2);
+            int spare = Mathf.RoundToInt(gun.Capacity * Random.Range(MinSpareMagazines, MaxSpareMagazines));
+            if (spare > 0) ammoPouch.Add(gun.ammunition, spare);
+            gunState = new WeaponState(gun, ammoPouch);
+        }
         if (gun && gun.modelPrefab)
         {
             gunVisual = Instantiate(gun.modelPrefab, animator ? animator.transform : transform).transform;
             foreach (var collider in gunVisual.GetComponentsInChildren<Collider>()) collider.enabled = false;
-            gunVisual.gameObject.SetActive(ammunition > 0);
+            gunVisual.gameObject.SetActive(HasAmmunition);
         }
 
         if (catalog && catalog.tracerMaterial) CreateShotTracer(catalog.tracerMaterial);
@@ -475,13 +494,16 @@ public class RaidEncounter : MonoBehaviour
 
     void UpdateCombat(float now, float distance)
     {
-        if (ammunition <= 0)
+        if (!HasAmmunition)
         {
             UpdateMeleeCombat(now, distance);
             return;
         }
 
         bool canShoot = playerDetected && distance <= attackRange;
+
+        // The weapon keeps ticking while chasing so a reload finishes on the move.
+        if (TickWeapon(now, canShoot)) FireAtPlayer();
 
         if (canShoot)
         {
@@ -492,12 +514,6 @@ public class RaidEncounter : MonoBehaviour
                 RetreatFromPlayer(now, distance);
             else
                 StopAgent();
-
-            if (now >= nextShot)
-            {
-                FireAtPlayer();
-                nextShot = now + ShotInterval;
-            }
             return;
         }
 
@@ -600,32 +616,131 @@ public class RaidEncounter : MonoBehaviour
         agent.velocity = Vector3.zero;
     }
 
+    bool HasAmmunition => gunState != null && (gunState.Loaded > 0 || gunState.Reserve > 0);
+
+    // Pulls the trigger the way the weapon is meant to be used and returns true when a shot leaves the barrel.
+    // Fire rate, burst, damage, spread, range and reload all come from the weapon itself; only the
+    // pause between trigger pulls is the guard's own.
+    bool TickWeapon(float now, bool wantsToShoot)
+    {
+        if (gunState == null) return false;
+        bool ready = wantsToShoot && !gunState.IsReloading && gunState.Loaded > 0 && now >= nextTriggerAt;
+        bool pressed = false, held = false;
+        if (ready)
+        {
+            if (gun.kind == WeaponKind.SubmachineGun)
+            {
+                // Full auto in short bursts.
+                if (autoBurstLeft <= 0) autoBurstLeft = Random.Range(4, 8);
+                held = true;
+            }
+            else
+            {
+                pressed = true;
+                nextTriggerAt = now + gun.kind switch
+                {
+                    WeaponKind.Rifle => Random.Range(.6f, 1f),   // after the weapon's own burst cooldown
+                    WeaponKind.Shotgun => Random.Range(1f, 1.5f),
+                    _ => Random.Range(.6f, 1f),
+                };
+            }
+        }
+
+        bool wasReloading = gunState.IsReloading;
+        int loadedBefore = gunState.Loaded;
+        bool fired = gunState.Tick(now, pressed, held, gunState.Loaded == 0);
+        if (fired && gun.kind == WeaponKind.SubmachineGun && --autoBurstLeft <= 0)
+            nextTriggerAt = now + Random.Range(.6f, 1f);
+
+        if (gunState.Loaded > loadedBefore && !fired)
+            GameAudio.PlayAt(gun.kind == WeaponKind.Shotgun ? Sfx.ReloadShell : Sfx.ReloadEnd, transform.position);
+        else if (!wasReloading && gunState.IsReloading)
+            GameAudio.PlayAt(Sfx.ReloadStart, transform.position);
+        return fired;
+    }
+
+    // Called once when this guard dies: the body becomes a lootable container.
+    public void CreateBodyLoot()
+    {
+        if (gunVisual) gunVisual.gameObject.SetActive(false);
+        if (GetComponent<LootContainer>()) return;
+        var items = ItemCatalog.Load();
+        var entries = new List<LootStack>();
+        if (gun && items)
+        {
+            foreach (var item in items.items)
+                if (item && item.weapon == gun) { entries.Add(new LootStack(item, 1)); break; }
+            int rounds = gunState != null ? gunState.Loaded + gunState.Reserve : 0;
+            if (gun.ammunition && rounds > 0) entries.Add(new LootStack(gun.ammunition, rounds));
+        }
+        var settings = Resources.Load<ItemLootSettings>("ItemLootSettings");
+        if (settings && items)
+        {
+            var pool = settings.CreatePool(items);
+            var random = new System.Random(System.Guid.NewGuid().GetHashCode());
+            int extra = Random.Range(MinBodyLootItems, MaxBodyLootItems + 1);
+            for (int i = 0; i < extra; i++)
+            {
+                // Different kinds of item: reroll a few times on a repeat.
+                LootStack rolled = null;
+                for (int attempt = 0; attempt < 6; attempt++)
+                {
+                    rolled = pool.Roll(1, random)[0];
+                    if (!entries.Exists(e => e.item == rolled.item)) break;
+                }
+                if (rolled != null && !entries.Exists(e => e.item == rolled.item)) entries.Add(rolled);
+            }
+        }
+        if (entries.Count == 0) return;
+        var crate = GetComponent<LootCrate>();
+        if (!crate) crate = gameObject.AddComponent<LootCrate>();
+        crate.crateLabel = BodyLabel;
+        crate.lootPreview = "";
+        var container = gameObject.AddComponent<LootContainer>();
+        container.SetRuntimeContents(entries.ToArray());
+        if (playerController) playerController.GetComponent<PlayerInventory>()?.RegisterContainer(container);
+    }
+
     void FireAtPlayer()
     {
-        ammunition--;
-        GameAudio.PlayAt(Sfx.EnemyShot, transform.position);
+        GameAudio.PlayAt(gun.kind switch
+        {
+            WeaponKind.Rifle => Sfx.ShotRifle,
+            WeaponKind.SubmachineGun => Sfx.ShotSmg,
+            WeaponKind.Shotgun => Sfx.ShotShotgun,
+            _ => Sfx.ShotRevolver,
+        }, transform.position);
         Vector3 origin = transform.position + Vector3.up * 1.1f;
         Vector3 aim = player.position + Vector3.up * 1.1f;
-        Vector3 direction = (aim - origin).normalized;
-        float nearestDistance = float.PositiveInfinity;
-        RaycastHit nearestHit = default;
+        // Guards aim worse than the player: the whole shot drifts before the weapon's own spread.
+        Vector3 direction = PlayerWeaponController.SpreadDirection((aim - origin).normalized, EnemyAimError, Random.insideUnitCircle);
+        int pellets = gun.Pellets;
+        float spread = gun.spreadHalfAngle;
+        float range = gun.range;
+        int damage = 0;
+        Vector3 end = aim;
 
-        // The first object in the bullet's path takes the hit; cover blocks shots.
-        foreach (var hit in Physics.RaycastAll(origin, direction, attackRange,
-            CombatPhysics.RaycastMask, QueryTriggerInteraction.Ignore))
+        // Each pellet stops at the first thing in its path; cover blocks shots.
+        for (int i = 0; i < pellets; i++)
         {
-            if (hit.transform.IsChildOf(transform) || hit.distance >= nearestDistance) continue;
-            nearestDistance = hit.distance;
-            nearestHit = hit;
-        }
-
-        Vector3 end = nearestDistance < float.PositiveInfinity ? nearestHit.point : aim;
-        if (nearestDistance < float.PositiveInfinity)
-        {
+            Vector3 pelletDirection = PlayerWeaponController.SpreadDirection(direction, spread, Random.insideUnitCircle);
+            float nearestDistance = float.PositiveInfinity;
+            RaycastHit nearestHit = default;
+            foreach (var hit in Physics.RaycastAll(origin, pelletDirection, range,
+                CombatPhysics.RaycastMask, QueryTriggerInteraction.Ignore))
+            {
+                if (hit.transform.IsChildOf(transform) || hit.distance >= nearestDistance) continue;
+                nearestDistance = hit.distance;
+                nearestHit = hit;
+            }
+            bool struck = nearestDistance < float.PositiveInfinity;
+            if (i == 0) end = struck ? nearestHit.point : origin + pelletDirection * range;
+            if (!struck) continue;
             var playerHealth = nearestHit.collider.GetComponentInParent<RaidHealth>();
-            if (playerHealth && playerHealth.transform == player)
-                playerHealth.Damage(ShotDamage);
+            if (playerHealth && playerHealth.transform == player) damage += EnemyPelletDamage;
         }
+        // Several pellets landing together count as one hit.
+        if (damage > 0) player.GetComponent<RaidHealth>()?.Damage(damage);
 
         if (shotTracer)
         {
@@ -637,7 +752,7 @@ public class RaidEncounter : MonoBehaviour
             tracerUntil = Time.time + .08f;
         }
 
-        if (ammunition == 0 && gunVisual)
+        if (!HasAmmunition && gunVisual)
             gunVisual.gameObject.SetActive(false);
     }
 

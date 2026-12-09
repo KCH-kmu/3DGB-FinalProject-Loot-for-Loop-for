@@ -1348,6 +1348,10 @@ MonoBehaviour:
     m_Localized: "Équiper"
     m_Metadata:
       m_Items: []
+  - m_Id: 1728105322975237
+    m_Localized: Garde abattu
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

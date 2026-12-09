@@ -132,6 +132,14 @@ public sealed class PlayerInventory : MonoBehaviour
                 if (keyboard[pocketKeys[i]].wasPressedThisFrame) { UsePocket(i); break; }
     }
 
+    // Containers created after Start (fallen guards) join the interaction list here.
+    public void RegisterContainer(LootContainer container)
+    {
+        if (!container || (containers != null && System.Array.IndexOf(containers, container) >= 0)) return;
+        var list = new List<LootContainer>(containers ?? System.Array.Empty<LootContainer>()) { container };
+        containers = list.ToArray();
+    }
+
     public LootContainer NearestContainer()
     {
         LootContainer nearest = null;

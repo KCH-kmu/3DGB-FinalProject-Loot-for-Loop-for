@@ -331,3 +331,4 @@ inventory.shortcuts	Ctrl + Click: Quick move  |  Alt + Click: Equip\nRight click
 inventory.capacity	Capacity: {0} slots	수납 공간: {0}칸	Capacité : {0} cases
 inventory.armor_reduction	Damage reduction: {0}%	피해 감소: {0}%	Réduction des dégâts : {0} %
 inventory.context_equip	Equip	착용	Équiper
+container.body	Fallen guard	쓰러진 경비병	Garde abattu
