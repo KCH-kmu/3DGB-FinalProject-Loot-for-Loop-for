@@ -4,6 +4,9 @@ using System;
 public sealed class WeaponState
 {
     public WeaponDefinition Definition { get; }
+    public bool PlayerOwned { get; }
+    public int Capacity => PlayerOwned ? NpcLevelRewards.MagazineCapacity(Definition) : Definition.Capacity;
+    float ReloadMultiplier => PlayerOwned ? NpcLevelRewards.ReloadMultiplier : 1f;
     public int Loaded { get; private set; }
     // The pocket inventory is the only reserve: no separate or cached ammo counter.
     LootInventory pockets;
@@ -19,11 +22,13 @@ public sealed class WeaponState
     public int TotalPellets => TotalShots * Definition.Pellets;
     float nextShot;
 
-    public WeaponState(WeaponDefinition definition, LootInventory pockets, int loaded = -1)
+    // playerOwned: the 무기점 level rewards (reload speed, bigger magazine) apply. Enemy guns are not player-owned.
+    public WeaponState(WeaponDefinition definition, LootInventory pockets, int loaded = -1, bool playerOwned = false)
     {
         Definition = definition ? definition : throw new ArgumentNullException(nameof(definition));
         this.pockets = pockets ?? throw new ArgumentNullException(nameof(pockets));
-        Loaded = loaded < 0 ? definition.Capacity : Math.Min(loaded, definition.Capacity);
+        PlayerOwned = playerOwned;
+        Loaded = loaded < 0 ? Capacity : Math.Min(loaded, Capacity);
     }
 
     public void BindPockets(LootInventory source)
@@ -35,10 +40,10 @@ public sealed class WeaponState
 
     public bool StartReload(float now)
     {
-        if (IsReloading || BurstRemaining > 0 || Loaded == Definition.Capacity || Reserve == 0) return false;
+        if (IsReloading || BurstRemaining > 0 || Loaded >= Capacity || Reserve == 0) return false;
         IsReloading = true;
         ReloadStartedAt = now;
-        ReloadDue = now + Math.Max(.05f, Definition.reloadSeconds) +
+        ReloadDue = now + Math.Max(.05f, Definition.reloadSeconds * ReloadMultiplier) +
             (Definition.kind == WeaponKind.Shotgun ? Math.Max(0, Definition.shellReloadStartSeconds) : 0);
         return true;
     }
@@ -53,14 +58,14 @@ public sealed class WeaponState
         if (!consumeAmmunition) { IsReloading = false; reload = false; }
         if (IsReloading && now >= ReloadDue)
         {
-            int amount = Definition.kind == WeaponKind.Shotgun ? 1 : Definition.Capacity - Loaded;
+            int amount = Definition.kind == WeaponKind.Shotgun ? 1 : Capacity - Loaded;
             // Deduct at completion (one shell at a time for shotguns). Cancellation never spends ammo.
             Loaded += pockets.RemoveItem(Definition.ammunition, amount);
-            IsReloading = Definition.kind == WeaponKind.Shotgun && Loaded < Definition.Capacity && Reserve > 0;
+            IsReloading = Definition.kind == WeaponKind.Shotgun && Loaded < Capacity && Reserve > 0;
             if (IsReloading)
             {
                 ReloadStartedAt = now;
-                ReloadDue = now + Math.Max(.05f, Definition.reloadSeconds);
+                ReloadDue = now + Math.Max(.05f, Definition.reloadSeconds * ReloadMultiplier);
             }
         }
         if (IsReloading && Definition.kind == WeaponKind.Shotgun && pressed && Loaded > 0)

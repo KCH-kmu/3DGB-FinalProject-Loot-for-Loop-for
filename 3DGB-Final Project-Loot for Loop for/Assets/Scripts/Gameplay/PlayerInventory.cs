@@ -97,6 +97,9 @@ public sealed class PlayerInventory : MonoBehaviour
         if (!Vitals) Vitals = gameObject.AddComponent<PlayerVitals>();
         ApplyUpgrade(InventoryUpgrade.Pockets, HideoutProgression.UpgradeLevel(InventoryUpgrade.Pockets));
         ApplyUpgrade(InventoryUpgrade.Secure, HideoutProgression.UpgradeLevel(InventoryUpgrade.Secure));
+        ApplyUpgrade(InventoryUpgrade.Storage, HideoutProgression.UpgradeLevel(InventoryUpgrade.Storage));
+        ApplyUpgrade(InventoryUpgrade.Store, HideoutProgression.UpgradeLevel(InventoryUpgrade.Store));
+        ApplyUpgrade(InventoryUpgrade.Tailor, HideoutProgression.UpgradeLevel(InventoryUpgrade.Tailor));
         containers = FindObjectsByType<LootContainer>();
         view = gameObject.AddComponent<InventoryView>();
         view.Initialize(this);
@@ -110,6 +113,7 @@ public sealed class PlayerInventory : MonoBehaviour
     void Update()
     {
         if (!view) return;
+        UpdateItemUse();
         if (dialogue && dialogue.IsBlocking) { view.SetPrompt(null, false); return; }
         var keyboard = Keyboard.current;
         var health = GetComponent<RaidHealth>();
@@ -272,9 +276,9 @@ public sealed class PlayerInventory : MonoBehaviour
 
     public int MaxBuyQuantity(LootItemDefinition item)
     {
-        if (!IsShopOpen || !item || item.buyPrice <= 0 || ActiveShop.shopItems == null ||
+        if (!IsShopOpen || !item || NpcLevelRewards.BuyPrice(item) <= 0 || ActiveShop.shopItems == null ||
             System.Array.IndexOf(ActiveShop.shopItems, item) < 0) return 0;
-        return Mathf.Min(State.Money / item.buyPrice, Bag.AvailableSpace(item), ShopStockState.Available(ActiveShop, item));
+        return Mathf.Min(State.Money / NpcLevelRewards.BuyPrice(item), Bag.AvailableSpace(item), ShopStockState.Available(ActiveShop, item));
     }
 
     public int MaxSellQuantity(InventoryArea area, int slot)
@@ -298,7 +302,7 @@ public sealed class PlayerInventory : MonoBehaviour
         { message = "상품 재고가 부족합니다."; return false; }
         if (quantity <= 0 || quantity > MaxBuyQuantity(item))
         { message = "구매 불가: 상품, 소지금 또는 가방 공간을 확인하세요."; return false; }
-        int total = item.buyPrice * quantity;
+        int total = NpcLevelRewards.BuyPrice(item) * quantity;
         var npc = ActiveShop;
         if (!ShopStockState.TryTake(npc, item, quantity, out var restoreStock))
         { message = "상품 재고가 부족합니다."; return false; }
@@ -506,20 +510,63 @@ public sealed class PlayerInventory : MonoBehaviour
         return CanEdit(source) && Consume(source, slot);
     }
 
+    // Timed use of food, drink and medicine (ItemUseTiming): the item stays in its slot while the timer runs,
+    // and is used up only when the timer ends. Weapons cannot fire or reload meanwhile.
+    sealed class PendingUse { public LootInventory source; public int slot; public LootItemDefinition item; public float start, end; }
+    PendingUse pendingUse;
+    public bool IsUsingItem => pendingUse != null;
+    public LootItemDefinition UsingItem => pendingUse?.item;
+    public float ItemUseProgress => pendingUse == null ? 0 : Mathf.InverseLerp(pendingUse.start, pendingUse.end, Time.time);
+    public void CancelItemUse() => pendingUse = null;
+
+    // Play checks: end the running timer now. True when the item was used.
+    public bool FinishItemUseNow()
+    {
+        if (pendingUse == null) return false;
+        var item = pendingUse.item; var source = pendingUse.source; int before = source.Count(item);
+        pendingUse.end = Time.time; UpdateItemUse();
+        return source.Count(item) < before;
+    }
+
+    // Starts using the item. Using the same item again stops it; another item replaces it.
     bool Consume(LootInventory source, int slot)
     {
         var stack = source.At(slot);
-        if (stack == null || !Vitals || !Vitals.TryConsume(stack.item))
+        if (pendingUse != null)
+        {
+            bool same = stack != null && stack.item == pendingUse.item && source == pendingUse.source;
+            pendingUse = null;
+            if (same) return false;
+        }
+        var weapon = Weapons ? Weapons.Current : null;
+        if (stack == null || !Vitals || !Vitals.CanConsume(stack.item) || (weapon != null && weapon.IsReloading))
         {
             if (view) view.SetStatus("status.cannot_use");
             GameAudio.Play(Sfx.UiError);
             return false;
         }
-        var usedItem = stack.item;
-        source.Remove(slot, 1);
-        GameAudio.Play(Sfx.ItemUse);
-        if (view) view.SetStatus("status.used", usedItem);
+        float now = Time.time;
+        pendingUse = new PendingUse { source = source, slot = slot, item = stack.item, start = now, end = now + ItemUseTiming.Seconds(stack.item) };
         return true;
+    }
+
+    void UpdateItemUse()
+    {
+        if (pendingUse == null) return;
+        var health = GetComponent<RaidHealth>();
+        if ((health && health.health <= 0) || !player || !player.InputEnabled || (dialogue && dialogue.IsBlocking))
+        { pendingUse = null; return; }
+        if (Time.time < pendingUse.end) return;
+        var use = pendingUse; pendingUse = null;
+        // The stack may have been moved within its area while the timer ran.
+        int slot = use.source.At(use.slot)?.item == use.item ? use.slot : -1;
+        if (slot < 0)
+            foreach (var stack in use.source.Stacks)
+                if (stack.item == use.item) { slot = stack.Slot; break; }
+        if (slot < 0 || !Vitals || !Vitals.TryConsume(use.item)) { GameAudio.Play(Sfx.UiError); return; }
+        use.source.Remove(slot, 1);
+        GameAudio.Play(Sfx.ItemUse);
+        if (view) view.SetStatus("status.used", use.item);
     }
 
     public void HandleDeath()
@@ -527,7 +574,8 @@ public sealed class PlayerInventory : MonoBehaviour
         if (handledDeath) return;
         handledDeath = true;
         Close();
-        State.LoseUnsecuredItems();
+        // 보관소 at max level keeps the equipped gear.
+        State.LoseUnsecuredItems(HideoutProgression.UpgradeLevel(InventoryUpgrade.Storage) >= HideoutNpc.MaxLevel);
         SaveNow();
     }
 

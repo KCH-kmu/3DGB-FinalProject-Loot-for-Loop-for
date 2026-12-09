@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::QuestDefinition
   questId: quest_mission_kill_revolver
   questName: "리볼버 소탕 의뢰"
-  description: "숲에 들어오는 적이 줄지 않는군. 리볼버로 적 3명을 처치하고 오게. 끝나면 다른 무기로 할 일을 또 맡기겠네."
+  description: "숲에 들어오는 적이 줄지 않는군. 리볼버로 적을 처치하고 오게. 끝나면 다른 무기로 할 일을 또 맡기겠네."
   requiredItems: []
   rewardMoney: 250
   rewardItems:
@@ -22,5 +22,5 @@ MonoBehaviour:
     quantity: 12
   killObjective: 1
   killWeapon: 0
-  killCount: 3
+  killCount: 6
   repeatable: 1

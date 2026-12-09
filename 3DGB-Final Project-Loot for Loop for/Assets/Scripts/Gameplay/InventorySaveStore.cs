@@ -86,7 +86,7 @@ public sealed class InventorySaveStore
             var stack = new LootStack(item, saved.quantity);
             if (item.equipment == InventoryEquipment.Weapon)
             {
-                if (!item.weapon || saved.quantity != 1 || saved.loaded < 0 || saved.loaded > item.weapon.Capacity) throw new InvalidDataException("Invalid magazine.");
+                if (!item.weapon || saved.quantity != 1 || saved.loaded < 0 || saved.loaded > item.weapon.Capacity + NpcLevelRewards.MagazineBonus(item.weapon)) throw new InvalidDataException("Invalid magazine.");
                 stack.GetWeaponState(state.Pockets, saved.loaded);
             }
             else if (saved.loaded != 0) throw new InvalidDataException("Non-weapon has a magazine.");
@@ -97,9 +97,23 @@ public sealed class InventorySaveStore
             if (saved == null || saved.Length > target.Capacity) throw new InvalidDataException("Missing/oversized inventory area.");
             foreach (var entry in saved) target.RestoreStack(Stack(entry), entry.slot);
         }
+        // A backpack enlarged by the 의류점 max-level reward keeps its extra slots.
+        if (backpack && data.bag != null)
+        {
+            int bagNeeded = 0;
+            foreach (var entry in data.bag) if (entry != null) bagNeeded = Math.Max(bagNeeded, entry.slot + 1);
+            if (bagNeeded > state.Bag.Capacity && bagNeeded <= backpack.backpackSlots + NpcLevelRewards.BagBonus) state.Bag.TryResize(bagNeeded);
+        }
         Area(data.bag, state.Bag); Area(data.pockets, state.Pockets); Area(data.secure, state.Secure);
         if (data.stash != null) Area(data.stash, state.Stash);
-        if (data.sellBox != null) Area(data.sellBox, state.SellBox);
+        if (data.sellBox != null)
+        {
+            // A sell box enlarged by the 잡화점 max-level reward keeps its extra slots.
+            int needed = 0;
+            foreach (var entry in data.sellBox) if (entry != null) needed = Math.Max(needed, entry.slot + 1);
+            if (needed > state.SellBox.Capacity && needed <= PlayerInventoryState.SellBoxCapacity + NpcLevelRewards.SellBoxBonus) state.SellBox.TryResize(needed);
+            Area(data.sellBox, state.SellBox);
+        }
         // JsonUtility may materialize an empty object for a serialized null class.
         if (data.weapon != null && !string.IsNullOrEmpty(data.weapon.itemId))
         {

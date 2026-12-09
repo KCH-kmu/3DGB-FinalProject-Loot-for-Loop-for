@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c3e99fb6ee4e4d3f9ba139bd6d1a75e8, type: 3}
   m_Name: InventoryProgressionSettings
   m_EditorClassIdentifier: Assembly-CSharp::InventoryProgressionSettings
-  secureUnlockLevels: []
+  secureUnlockLevels: 030000000600000009000000

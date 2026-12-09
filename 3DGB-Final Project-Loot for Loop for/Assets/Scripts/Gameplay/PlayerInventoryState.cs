@@ -3,7 +3,10 @@ using System.Collections.Generic;
 using UnityEngine;
 
 public enum InventoryArea { Bag, Container, Pockets, Secure }
-public enum InventoryUpgrade { None, Pockets, Secure }
+// The kind of level reward an NPC gives (see NpcLevelRewards). Storage (보관소) levels grant both pocket (hotkey)
+// and secure slots and keep equipment on death at max level; Store (잡화점), Mission (임무소), Weapon (무기점) and
+// Guide (안내소) change trades, jobs, weapons and raid awareness.
+public enum InventoryUpgrade { None, Pockets, Secure, Storage, Store, Mission, Weapon, Guide, Tailor, Workshop, Medical }
 
 // Owned by the play session, independent of scene objects and UI.
 public sealed class PlayerInventoryState
@@ -30,18 +33,20 @@ public sealed class PlayerInventoryState
     internal void RestoreMoney(int amount) => Money = amount;
     internal void NotifyMoneyChanged() => MoneyChanged?.Invoke(Money);
 
-    internal bool TryFinishQuest(QuestDefinition quest, Func<bool> save, out string message)
+    // rewardMoney: the money actually paid (level rewards can raise it); defaults to the quest's own reward.
+    internal bool TryFinishQuest(QuestDefinition quest, Func<bool> save, out string message, int rewardMoney = -1)
     {
         if (!Quests.CanSubmit(quest, Bag) || save == null)
         { message = "제출 조건을 충족하지 못했습니다."; return false; }
-        if (quest.rewardMoney > int.MaxValue - Money)
+        if (rewardMoney < 0) rewardMoney = quest.rewardMoney;
+        if (rewardMoney > int.MaxValue - Money)
         { message = "소지금 한도를 초과합니다."; return false; }
         if (!Bag.TryQuestExchange(quest, out Action rollback))
         { message = "보상 아이템을 넣을 가방 공간이 부족합니다."; return false; }
         int oldMoney = Money;
         if (!Quests.TryComplete(quest, out Action undoCompletion))
         { rollback(); message = "퀘스트 완료 처리에 실패했습니다."; return false; }
-        Money += quest.rewardMoney;
+        Money += rewardMoney;
         bool saved;
         try { saved = save(); }
         catch (Exception ex) { Debug.LogException(ex); saved = false; }
@@ -88,18 +93,33 @@ public sealed class PlayerInventoryState
     public PlayerInventoryState(LootItemDefinition starterBackpack, LootItemDefinition starterWeapon = null)
     {
         Backpack = starterBackpack && starterBackpack.equipment == InventoryEquipment.Backpack ? starterBackpack : null;
-        Bag = new LootInventory(Backpack ? Mathf.Max(1, Backpack.backpackSlots) : 0);
+        Bag = new LootInventory(NpcLevelRewards.BagCapacity(Backpack));
         if (starterWeapon && starterWeapon.equipment == InventoryEquipment.Weapon && starterWeapon.weapon)
         {
             Weapon = new LootStack(starterWeapon, 1);
-            Weapon.GetWeaponState(Pockets, starterWeapon.weapon.Capacity);
+            Weapon.GetWeaponState(Pockets, -1); // a full magazine (bigger at 무기점 max level)
         }
     }
 
     public void ApplyNpcLevel(InventoryUpgrade upgrade, int level, IReadOnlyList<int> secureUnlockLevels = null)
     {
         // Level 1 grants the base size. Earned slots never disappear on a later scene load.
-        if (upgrade == InventoryUpgrade.Pockets)
+        if (upgrade == InventoryUpgrade.Tailor)
+        {
+            // 의류점 max level: the equipped backpack holds 4 more items.
+            if (Backpack) Bag.TryResize(Math.Max(Bag.Capacity, NpcLevelRewards.BagCapacity(Backpack, level)));
+        }
+        else if (upgrade == InventoryUpgrade.Store)
+        {
+            // 잡화점 max level: a bigger sell box.
+            if (level >= HideoutNpc.MaxLevel) SellBox.TryResize(Math.Max(SellBox.Capacity, SellBoxCapacity + NpcLevelRewards.SellBoxBonus));
+        }
+        else if (upgrade == InventoryUpgrade.Storage)
+        {
+            ApplyNpcLevel(InventoryUpgrade.Pockets, level);
+            ApplyNpcLevel(InventoryUpgrade.Secure, level, secureUnlockLevels);
+        }
+        else if (upgrade == InventoryUpgrade.Pockets)
             Pockets.TryResize(Math.Max(Pockets.Capacity, Math.Clamp(BasePockets + Math.Clamp(level, 1, 8) - 1, BasePockets, MaxPockets)));
         else if (upgrade == InventoryUpgrade.Secure)
         {
@@ -127,7 +147,7 @@ public sealed class PlayerInventoryState
             return true;
         }
         var old = item.equipment == InventoryEquipment.Backpack ? Backpack : Armor;
-        int capacity = item.equipment == InventoryEquipment.Backpack ? Mathf.Max(1, item.backpackSlots) : Bag.Capacity;
+        int capacity = item.equipment == InventoryEquipment.Backpack ? NpcLevelRewards.BagCapacity(item) : Bag.Capacity;
         int countAfterExchange = Bag.Stacks.Count - (source == Bag && !old ? 1 : 0);
         if (countAfterExchange > capacity) return false;
         if (item.equipment == InventoryEquipment.Backpack) Backpack = item; else Armor = item;
@@ -164,14 +184,18 @@ public sealed class PlayerInventoryState
         return true;
     }
 
-    public void LoseUnsecuredItems()
+    // keepEquipment (보관소 max level): the equipped weapon, armor and backpack survive; the backpack still loses its contents.
+    public void LoseUnsecuredItems(bool keepEquipment = false)
     {
         Weapon?.GetWeaponState(Pockets)?.CancelActions(Time.time);
-        Weapon = null;
-        Armor = null;
-        Backpack = null;
+        if (!keepEquipment)
+        {
+            Weapon = null;
+            Armor = null;
+            Backpack = null;
+        }
         Bag.Clear();
-        Bag.TryResize(0);
+        if (!Backpack) Bag.TryResize(0);
         Pockets.Clear();
         // Only secure contents and earned pocket/secure capacity survive death.
         EquipmentChanged?.Invoke();

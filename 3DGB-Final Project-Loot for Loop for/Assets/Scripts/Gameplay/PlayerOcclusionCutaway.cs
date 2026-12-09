@@ -33,7 +33,8 @@ public sealed class PlayerOcclusionCutaway : MonoBehaviour {
  foreach(var hit in hits){string n=hit.collider.name;if(!(n.Contains("Meadow")||n.Contains("Ground")||n.Contains("Floor")))continue;if(hit.distance<nearest){nearest=hit.distance;AimPoint=hit.point;aimValid=true;}}
  if(!aimValid){var plane=new Plane(Vector3.up,target.position);if(plane.Raycast(ray,out float d)){AimPoint=ray.GetPoint(d);aimValid=true;}}
  }}
- Shader.SetGlobalVector("_CutawayAim",ScreenTarget(AimPoint,aimValid));Shader.SetGlobalVector("_CutawaySettings",new Vector4(playerRadius,aimRadius,feather,view.aspect));
+ Shader.SetGlobalVector("_CutawayAim",ScreenTarget(AimPoint,aimValid));float vision=NpcLevelRewards.VisionRadiusMultiplier;// 안내소 levels widen both see-through circles.
+ Shader.SetGlobalVector("_CutawaySettings",new Vector4(playerRadius*vision,aimRadius*vision,feather,view.aspect));
  }
  void OnDisable(){Shader.SetGlobalVector("_CutawayPlayer",Vector4.zero);Shader.SetGlobalVector("_CutawayAim",Vector4.zero);
  foreach(var item in originals)if(item.Key){item.Key.sharedMaterials=item.Value;var block=new MaterialPropertyBlock();item.Key.GetPropertyBlock(block);block.SetFloat("_CutawayMinY",-10000);item.Key.SetPropertyBlock(block);}

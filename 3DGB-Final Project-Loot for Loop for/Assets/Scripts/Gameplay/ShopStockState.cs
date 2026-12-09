@@ -28,7 +28,7 @@ public static class ShopStockState
         string key = npc.npcId;
         if (string.IsNullOrWhiteSpace(key)) key = npc.gameObject.scene.name + "/" + npc.gameObject.name;
         double now = Time.realtimeSinceStartupAsDouble;
-        double period = Math.Max(1, npc.restockSeconds);
+        double period = Math.Max(1, npc.inventoryUpgrade == InventoryUpgrade.Store ? NpcLevelRewards.StoreRestockSeconds(npc.restockSeconds) : npc.restockSeconds);
         if (!shops.TryGetValue(key, out var shop))
         {
             shop = new Shop { nextRestock = now + period };

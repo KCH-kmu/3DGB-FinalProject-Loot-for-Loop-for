@@ -26,6 +26,10 @@ public sealed class RaidRouteDirector : MonoBehaviour
     PlayerInventory inventory;
     GUIStyle label;
     GUIStyle messageStyle, exitStyle, mapStyle;
+    RaidEnemyHealth[] mapEnemies = System.Array.Empty<RaidEnemyHealth>();
+    float nextEnemyScan;
+    // Red enemy dots drawn on the route map last frame (안내소 max-level reward).
+    public int MapEnemyDots { get; private set; }
     string travelError;
 
     public void Configure(RaidRoutePoint[] routePoints)
@@ -200,8 +204,28 @@ public sealed class RaidRouteDirector : MonoBehaviour
             GUI.DrawTexture(new Rect(pixel.x - 4, pixel.y - 4, 8, 8), Texture2D.whiteTexture);
             GUI.Label(new Rect(pixel.x + 5, pixel.y - 9, 24, 20), (i + 1).ToString(), label);
         }
+        // 안내소 max level: living enemies as red dots.
+        MapEnemyDots = 0;
+        if (NpcLevelRewards.ShowsEnemiesOnMap)
+        {
+            if (Time.unscaledTime >= nextEnemyScan)
+            {
+                nextEnemyScan = Time.unscaledTime + .5f;
+                mapEnemies = FindObjectsByType<RaidEnemyHealth>(FindObjectsInactive.Exclude);
+            }
+            GUI.color = new Color(1, .2f, .2f);
+            foreach (var enemy in mapEnemies)
+            {
+                if (!enemy || enemy.Health <= 0) continue;
+                Vector3 e = enemy.transform.position;
+                float ex = Mathf.Lerp(rect.x, rect.xMax, Mathf.InverseLerp(minX, maxX, e.x));
+                float ez = Mathf.Lerp(rect.yMax, rect.y, Mathf.InverseLerp(minZ, maxZ, e.z));
+                GUI.DrawTexture(new Rect(ex - 3, ez - 3, 6, 6), Texture2D.whiteTexture);
+                MapEnemyDots++;
+            }
+        }
         Vector3 playerPosition = player.transform.position;
-        float px = Mathf.Lerp(rect.x, rect.xMax, Mathf.InverseLerp(minX, maxX, playerPosition.x));
+        float px =Mathf.Lerp(rect.x, rect.xMax, Mathf.InverseLerp(minX, maxX, playerPosition.x));
         float py = Mathf.Lerp(rect.yMax, rect.y, Mathf.InverseLerp(minZ, maxZ, playerPosition.z));
         GUI.color = Color.cyan;
         GUI.DrawTexture(new Rect(px - 3, py - 3, 6, 6), Texture2D.whiteTexture);

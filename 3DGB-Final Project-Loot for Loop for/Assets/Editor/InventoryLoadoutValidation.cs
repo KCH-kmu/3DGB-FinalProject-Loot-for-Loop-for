@@ -75,6 +75,35 @@ public static class InventoryLoadoutValidation
         Require(state.Bag.Stacks.Count == 0 && state.Pockets.Stacks.Count == 0 && state.Secure.At(0).quantity == 1, "Death preserves only secure carried items");
         Require(!state.Backpack && !state.Armor && state.Weapon == null && state.Bag.Capacity == 0, "Death removes equipment and bag capacity");
 
+        // Use time grows with the restored amount (health + hunger + hydration).
+        Require(Mathf.Approximately(ItemUseTiming.BaseSeconds(Item("medkit")), 5.6f) && Mathf.Approximately(ItemUseTiming.BaseSeconds(Item("water")), 2.4f) &&
+            Mathf.Approximately(ItemUseTiming.BaseSeconds(Item("gauze")), .8f) && ItemUseTiming.BaseSeconds(Item("cloth")) == 0, "Item use seconds");
+        Require(NpcLevelRewards.Milestones(2) == 0 && NpcLevelRewards.Milestones(3) == 1 && NpcLevelRewards.Milestones(8) == 2 &&
+            NpcLevelRewards.Milestones(10) == 3, "Level 3/6/9 milestones");
+        state = new PlayerInventoryState(starter);
+        state.ApplyNpcLevel(InventoryUpgrade.Store, 9);
+        Require(state.SellBox.Capacity == PlayerInventoryState.SellBoxCapacity, "Store below max keeps the sell box");
+        state.ApplyNpcLevel(InventoryUpgrade.Store, HideoutNpc.MaxLevel);
+        Require(state.SellBox.Capacity == PlayerInventoryState.SellBoxCapacity + NpcLevelRewards.SellBoxBonus, "Store max enlarges the sell box");
+
+        // 보관소 (Storage): one hotkey per level up to 10 (level 8), one secure slot at levels 3/6/9.
+        var storageMilestones = new[] { 3, 6, 9 };
+        state = new PlayerInventoryState(starter);
+        state.ApplyNpcLevel(InventoryUpgrade.Storage, 2, storageMilestones);
+        Require(state.Pockets.Capacity == 4 && state.Secure.Capacity == 2, "Storage level 2");
+        state.ApplyNpcLevel(InventoryUpgrade.Storage, 3, storageMilestones);
+        Require(state.Pockets.Capacity == 5 && state.Secure.Capacity == 3, "Storage level 3");
+        state.ApplyNpcLevel(InventoryUpgrade.Storage, 8, storageMilestones);
+        Require(state.Pockets.Capacity == 10 && state.Secure.Capacity == 4, "Storage level 8");
+        state.ApplyNpcLevel(InventoryUpgrade.Storage, HideoutNpc.MaxLevel, storageMilestones);
+        Require(state.Pockets.Capacity == 10 && state.Secure.Capacity == 5, "Storage max level caps");
+        state.Pockets.Add(Item("armor"), 1);
+        Require(state.EquipFrom(state.Pockets, state.Pockets.Stacks.First(s => s.item == Item("armor")).Slot), "Equip armor for death check");
+        state.Bag.Add(Item("medical"), 2);
+        state.LoseUnsecuredItems(true);
+        Require(state.Backpack == starter && state.Armor == Item("armor") && state.Bag.Capacity == 16 && state.Bag.Stacks.Count == 0,
+            "Storage max level keeps equipment but not bag contents");
+
         state = new PlayerInventoryState(starter);
         state.Pockets.Add(Item("backpack_large"), 1);
         Require(state.EquipFrom(state.Pockets, 0) && state.Bag.Capacity == 28 && state.Pockets.At(0).item == starter, "Equip and return previous backpack");
@@ -143,8 +172,8 @@ public static class InventoryLoadoutValidation
                     WeaponItemValidation.EquipForCheck(inventory, WeaponKind.Rifle);
                     inventory.Bag.Clear();
                     inventory.Pockets.Add(Item("medical"), 2);
-                    Require(inventory.UsePocket(0) && health.health == 85 && inventory.Pockets.At(0).quantity == 1, "Pocket consumes exactly one and heals");
-                    Require(inventory.UsePocket(0) && health.health == 100, "Healing clamps to max");
+                    Require(inventory.UsePocket(0) && inventory.FinishItemUseNow() && health.health == 85 && inventory.Pockets.At(0).quantity == 1, "Pocket consumes exactly one and heals");
+                    Require(inventory.UsePocket(0) && inventory.FinishItemUseNow() && health.health == 100, "Healing clamps to max");
                     inventory.Pockets.Add(Item("medical"), 2);
                     Require(!inventory.UsePocket(0) && inventory.Pockets.At(0).quantity == 2, "Full health does not waste a consumable");
                     inventory.Bag.Add(Item("cloth"), 4); inventory.Bag.Add(Item("backpack_large"), 1);

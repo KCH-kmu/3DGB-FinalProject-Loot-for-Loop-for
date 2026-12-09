@@ -15,7 +15,7 @@ public sealed class LootStack
     public WeaponState GetWeaponState(LootInventory pockets, int initialLoaded = 0)
     {
         if (!item || item.equipment != InventoryEquipment.Weapon || !item.weapon) return null;
-        if (weaponState == null) weaponState = new WeaponState(item.weapon, pockets, initialLoaded);
+        if (weaponState == null) weaponState = new WeaponState(item.weapon, pockets, initialLoaded, true);
         else weaponState.BindPockets(pockets);
         return weaponState;
     }

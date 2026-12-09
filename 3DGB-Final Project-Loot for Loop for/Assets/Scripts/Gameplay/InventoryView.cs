@@ -354,7 +354,7 @@ public sealed class InventoryView : MonoBehaviour
                 Label(
                     itemRow,
                     "ItemPrice",
-                    $"{product.buyPrice:N0} G",
+                    $"{NpcLevelRewards.BuyPrice(product):N0} G",
                     84, 34, 170, 22, 15
                 ).color = new Color(1f, .85f, .35f);
 
@@ -458,7 +458,7 @@ public sealed class InventoryView : MonoBehaviour
     {
         int max = TradeMaximum();
         tradeQuantity = max == 0 ? 0 : Mathf.Clamp(tradeQuantity, 1, max);
-        int price = tradeItem ? tradeItem.buyPrice : 0;
+        int price = NpcLevelRewards.BuyPrice(tradeItem);
         long total = (long)price * tradeQuantity;
         tradeTitle.text = GameplayLocalization.ItemName(tradeItem) + " 구매";
         tradeLimit.text = $"개당 {price:N0} G / 최대 {max:N0}개";
@@ -908,7 +908,7 @@ public sealed class InventoryView : MonoBehaviour
         detailName.color = stack.item.RarityColor;
         detailDescription.text = GameplayLocalization.ItemDescription(stack.item);
         var weapon = stack.GetWeaponState(owner.Pockets);
-        detailQuantity.text = weapon != null ? GameplayLocalization.Text("inventory.loaded", weapon.Loaded, weapon.Definition.Capacity) :
+        detailQuantity.text = weapon != null ? GameplayLocalization.Text("inventory.loaded", weapon.Loaded, weapon.Capacity) :
             GameplayLocalization.Text("inventory.quantity", stack.quantity, stack.item.StackLimit);
         detailQuantity.text = GameplayLocalization.Text("rarity." + stack.item.rarity) + "\n" + detailQuantity.text;
         var item = stack.item;
@@ -916,7 +916,7 @@ public sealed class InventoryView : MonoBehaviour
         if (item.restoreHealth > 0) stats.Add(GameplayLocalization.Text("inventory.health") + " +" + item.restoreHealth);
         if (item.restoreHunger > 0) stats.Add(GameplayLocalization.Text("inventory.hunger") + " +" + item.restoreHunger);
         if (item.restoreHydration > 0) stats.Add(GameplayLocalization.Text("inventory.hydration") + " +" + item.restoreHydration);
-        if (item.equipment == InventoryEquipment.Backpack) stats.Add(GameplayLocalization.Text("inventory.capacity", item.backpackSlots));
+        if (item.equipment == InventoryEquipment.Backpack) stats.Add(GameplayLocalization.Text("inventory.capacity", NpcLevelRewards.BagCapacity(item)));
         if (item.equipment == InventoryEquipment.Armor && item.damageReduction > 0f)
             stats.Add(GameplayLocalization.Text("inventory.armor_reduction", Mathf.RoundToInt(item.damageReduction * 100f)));
         if (weapon != null) stats.Add(GameplayLocalization.WeaponName(weapon.Definition));

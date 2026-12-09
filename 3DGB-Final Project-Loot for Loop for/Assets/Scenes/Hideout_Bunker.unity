@@ -4941,6 +4941,14 @@ MonoBehaviour:
   shopItems: []
   quests:
   - {fileID: 11400000, guid: f7c24a6394ff45168ef6b29e0dba5517, type: 2}
+  - {fileID: 11400000, guid: f79416d04b87453fb6795aaed5cf3be8, type: 2}
+  - {fileID: 11400000, guid: 2bc03f45c7804df0b866e7114ae53800, type: 2}
+  - {fileID: 11400000, guid: 1792755997ef4e288ce291b6443eef2a, type: 2}
+  - {fileID: 11400000, guid: 7eb0b53a1c8a465d8cb34f967ea93642, type: 2}
+  - {fileID: 11400000, guid: 38faecf2d7b94821bfc15c89da392755, type: 2}
+  - {fileID: 11400000, guid: 3fabb396e12345fea3a9766fc6186052, type: 2}
+  - {fileID: 11400000, guid: f8756dc174f943ceaa17effd7a211c0b, type: 2}
+  - {fileID: 11400000, guid: c83214c14ce04e9aa1a051dcb06032cf, type: 2}
   - {fileID: 11400000, guid: 81793af331004d1296b3c092791b01d2, type: 2}
   - {fileID: 11400000, guid: de7d502626394e84afa979b3641d4847, type: 2}
   - {fileID: 11400000, guid: 75b08ff5c9054f549f46ccff90d7ef9d, type: 2}
@@ -4957,7 +4965,7 @@ MonoBehaviour:
   - "\uB098\uB294 \uC784\uBB34\uC18C\uB97C \uB9E1\uACE0 \uC788\uB124. \uC0C8\uB85C\uC6B4 \uC758\uB8B0\uC640 \uC9C0\uC5ED \uC548\uB0B4\uB294 \uCC28\uCC28 \uC900\uBE44\uD560 \uC608\uC815\uC774\uB2C8 \uC885\uC885 \uB4E4\uB7EC \uC8FC\uAC8C."
   interactionPoint: {fileID: 404415668}
   accent: {r: 0.96, g: 0.75, b: 0.42, a: 1}
-  inventoryUpgrade: 0
+  inventoryUpgrade: 5
   startingLevel: 1
 --- !u!1001 &509484339
 PrefabInstance:
@@ -6497,6 +6505,14 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 928ebed1fad6459db6a255741942ed90, type: 2}
   quests:
   - {fileID: 11400000, guid: 13617dae7ac442c483302895822a2bb9, type: 2}
+  - {fileID: 11400000, guid: 0a7a69c358134e1e861fbcca2cc23e58, type: 2}
+  - {fileID: 11400000, guid: d279d8cf14544ce4a6bc82070f19e91a, type: 2}
+  - {fileID: 11400000, guid: 83ffa463cdb445a4be1be2ef8e384ac6, type: 2}
+  - {fileID: 11400000, guid: 27d18ff6bf31436fbfcf83de97aacc71, type: 2}
+  - {fileID: 11400000, guid: c086c8efcb1246c88d546f854d9081c1, type: 2}
+  - {fileID: 11400000, guid: 443b0be7dc2b44de9ce9c5083fe6f710, type: 2}
+  - {fileID: 11400000, guid: cc8f9b1df4fe49d6a36a6215f4875cff, type: 2}
+  - {fileID: 11400000, guid: 5e6751114f464e30bd557b9db289db64, type: 2}
   defaultMaxStock: 60
   restockSeconds: 300
   stockOverrides:
@@ -6528,7 +6544,7 @@ MonoBehaviour:
   - "\uB098\uB294 \uBB34\uAE30\uC810\uC744 \uB9E1\uACE0 \uC788\uB2E4. \uBB34\uAE30\uC640 \uD0C4\uC57D \uAC70\uB798\uB294 \uC900\uBE44 \uC911\uC774\uC57C. \uC624\uB298\uC740 \uC5BC\uAD74\uBD80\uD130 \uC775\uD600 \uB450\uC790\uACE0."
   interactionPoint: {fileID: 1525570895}
   accent: {r: 0.96, g: 0.75, b: 0.42, a: 1}
-  inventoryUpgrade: 0
+  inventoryUpgrade: 6
   startingLevel: 1
 --- !u!1 &679474843
 GameObject:
@@ -9484,6 +9500,14 @@ MonoBehaviour:
   - {fileID: 11400000, guid: bfec9af9806548fcb005c16ac994c536, type: 2}
   quests:
   - {fileID: 11400000, guid: ffa855308c9f4cfb83439c77eb4a24e4, type: 2}
+  - {fileID: 11400000, guid: b44433e9bc0c45f9b9df715028f5ef45, type: 2}
+  - {fileID: 11400000, guid: 938c0dd319a44e92bb593dbca13d310a, type: 2}
+  - {fileID: 11400000, guid: 079fd2d30e21426599a6e52063213bc2, type: 2}
+  - {fileID: 11400000, guid: 0259f7b39b17459695bb43e48d5c716f, type: 2}
+  - {fileID: 11400000, guid: 580b04b0788a4316a05ae53c1f719c25, type: 2}
+  - {fileID: 11400000, guid: ce531a8023704babb7b59e93edc81e65, type: 2}
+  - {fileID: 11400000, guid: d18417084bff461eae1d09fd80679aeb, type: 2}
+  - {fileID: 11400000, guid: 69fc4df8a6d041a8b51e2f204168ea3d, type: 2}
   defaultMaxStock: 10
   restockSeconds: 300
   stockOverrides:
@@ -9508,7 +9532,7 @@ MonoBehaviour:
   - "\uB098\uB294 \uC7A1\uD654\uC810\uC744 \uB9E1\uACE0 \uC788\uC5B4\uC694. \uC9C0\uAE08\uC740 \uC778\uC0AC\uB9CC \uB098\uB20C \uC218 \uC788\uC9C0\uB9CC, \uC55E\uC73C\uB85C \uBB3C\uAC74\uC744 \uC0AC\uACE0\uD30C\uB294 \uC77C\uC744 \uB3C4\uC6B8 \uAC70\uC608\uC694."
   interactionPoint: {fileID: 2053046521}
   accent: {r: 0.64, g: 0.86, b: 0.71, a: 1}
-  inventoryUpgrade: 0
+  inventoryUpgrade: 4
   startingLevel: 1
 --- !u!1 &944483353
 GameObject:
@@ -13626,6 +13650,14 @@ MonoBehaviour:
   shopItems: []
   quests:
   - {fileID: 11400000, guid: e163b562b06b4555bd8c8f3d4f2559ed, type: 2}
+  - {fileID: 11400000, guid: 64fef619ed2f4964a3d512ef55978247, type: 2}
+  - {fileID: 11400000, guid: 4f886ac44e004cce92ab0150c2f74ab2, type: 2}
+  - {fileID: 11400000, guid: 75533a8d0be6450aa77a15daa8d698c8, type: 2}
+  - {fileID: 11400000, guid: b09dd8c77df245ba97b346102b48d15d, type: 2}
+  - {fileID: 11400000, guid: e39d53fb75264225a9d4841c0eecb338, type: 2}
+  - {fileID: 11400000, guid: 65ed5fc45d284ac2b507ee9f8c08838d, type: 2}
+  - {fileID: 11400000, guid: 83c619a51f6f4057964820f535f147de, type: 2}
+  - {fileID: 11400000, guid: 065884c8d58143fca0a8b973ff31546c, type: 2}
   defaultMaxStock: 10
   restockSeconds: 300
   stockOverrides: []
@@ -13638,7 +13670,7 @@ MonoBehaviour:
   - "\uC5EC\uAE30\uB294 \uBCF4\uAD00\uC18C\uC608\uC694. \uCC3D\uACE0\uC5D0 \uBB3C\uAC74\uC744 \uB9E1\uAE30\uB294 \uAE30\uB2A5\uC740 \uC900\uBE44 \uC911\uC774\uC5D0\uC694. \uC9C0\uAE08 \uC18C\uC9C0\uD488\uC740 Tab\uD0A4\uB85C \uD655\uC778\uD560 \uC218 \uC788\uC5B4\uC694."
   interactionPoint: {fileID: 1159883407}
   accent: {r: 0.64, g: 0.86, b: 0.71, a: 1}
-  inventoryUpgrade: 0
+  inventoryUpgrade: 3
   startingLevel: 1
 --- !u!1 &1415525887
 GameObject:
@@ -14881,6 +14913,14 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 0004d55cacb445bf918960b9b56f1179, type: 2}
   quests:
   - {fileID: 11400000, guid: d0fb97fbfdb1483aa46723fda7f9760e, type: 2}
+  - {fileID: 11400000, guid: 9ec824ac5d2b49649d48ff9a34a04c56, type: 2}
+  - {fileID: 11400000, guid: 525123ef4bfc494792ea95cc5a3a1730, type: 2}
+  - {fileID: 11400000, guid: 9e9da45a4158482ab73af7c6bcd5f480, type: 2}
+  - {fileID: 11400000, guid: 61833448aa5e4d8888cdc87b995f1499, type: 2}
+  - {fileID: 11400000, guid: aa5123055bde4f46bb88f6dbd6090d57, type: 2}
+  - {fileID: 11400000, guid: 69f26a31d7004bdcaa6ef5351443e573, type: 2}
+  - {fileID: 11400000, guid: 84abab50bc9b4d5597c908eec53ab885, type: 2}
+  - {fileID: 11400000, guid: c48887c7655c49fbb2024c83b77c19ac, type: 2}
   defaultMaxStock: 10
   restockSeconds: 300
   stockOverrides:
@@ -14913,7 +14953,7 @@ MonoBehaviour:
   - "\uB098\uB294 \uC758\uB958\uC810 \uB2F4\uB2F9\uC774\uC5D0\uC694. \uAC00\uBC29\uACFC \uC758\uB958\uB97C \uACE0\uB974\uB294 \uC77C\uC740 \uB098\uC911\uC5D0 \uB3C4\uC640\uB4DC\uB9B4\uAC8C\uC694. \uC9C0\uAE08\uC740 \uAC00\uAC8C\uB97C \uC900\uBE44\uD558\uACE0 \uC788\uC5B4\uC694."
   interactionPoint: {fileID: 151205807}
   accent: {r: 0.64, g: 0.86, b: 0.71, a: 1}
-  inventoryUpgrade: 0
+  inventoryUpgrade: 8
   startingLevel: 1
 --- !u!1 &1525570894
 GameObject:
@@ -17726,6 +17766,14 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 1db0a9254d6120140b5c2a5589a438fb, type: 2}
   quests:
   - {fileID: 11400000, guid: c9557cb674cc4d9db4f42929c658cf53, type: 2}
+  - {fileID: 11400000, guid: 48a79351655c40fd96909a801f962613, type: 2}
+  - {fileID: 11400000, guid: daa6b74cc5544221817c3fba1b44b725, type: 2}
+  - {fileID: 11400000, guid: d9352ef0920a4b0682eabec2760bf92a, type: 2}
+  - {fileID: 11400000, guid: 66c5e6fd03084358ad61aeab123ee0bf, type: 2}
+  - {fileID: 11400000, guid: 911f8c272f114ea59e231e1428b98223, type: 2}
+  - {fileID: 11400000, guid: d22f44b1f3a54deb92a724b6706b758e, type: 2}
+  - {fileID: 11400000, guid: f49b193cef1f4053a45da6f80325cfe1, type: 2}
+  - {fileID: 11400000, guid: 4adafc1ef7bd45b0bef2262f2e6fea28, type: 2}
   defaultMaxStock: 10
   restockSeconds: 300
   stockOverrides:
@@ -17747,7 +17795,7 @@ MonoBehaviour:
   - "\uC774\uACF3\uC740 \uC791\uC5C5\uC7A5\uC774\uB124. \uC81C\uC791\uACFC \uC218\uB9AC \uC11C\uBE44\uC2A4\uB294 \uC900\uBE44 \uC911\uC774\uC57C. \uC791\uC5C5\uB300\uAC00 \uC900\uBE44\uB418\uBA74 \uB2E4\uC2DC \uC774\uC57C\uAE30\uD558\uC138."
   interactionPoint: {fileID: 257033256}
   accent: {r: 0.96, g: 0.75, b: 0.42, a: 1}
-  inventoryUpgrade: 0
+  inventoryUpgrade: 9
   startingLevel: 1
 --- !u!1 &1755538475
 GameObject:
@@ -18493,6 +18541,14 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 465c77c622a84d92ad08913c2d33ff44, type: 2}
   quests:
   - {fileID: 11400000, guid: d02050068337e5a4bbf761a771e22cd9, type: 2}
+  - {fileID: 11400000, guid: 7dada6e08a744f4896cf20f9a05d87d6, type: 2}
+  - {fileID: 11400000, guid: 059625a4624c4757908207eb8edfb234, type: 2}
+  - {fileID: 11400000, guid: 0042437419264fb49454c4516b9d17af, type: 2}
+  - {fileID: 11400000, guid: a918a41a746a4aeabd32f7cf30ec07e1, type: 2}
+  - {fileID: 11400000, guid: 0977148fcb62434b95c0433d3012eae4, type: 2}
+  - {fileID: 11400000, guid: f7c1d46563e54fb0bc3fce791ec5971c, type: 2}
+  - {fileID: 11400000, guid: ed77651f73c947d8ac49588ec59f3572, type: 2}
+  - {fileID: 11400000, guid: a112c246f3264da281d868a067de7718, type: 2}
   defaultMaxStock: 10
   restockSeconds: 300
   stockOverrides:
@@ -18516,7 +18572,7 @@ MonoBehaviour:
   - "\uC5EC\uAE30\uB294 \uC758\uBB34\uC2E4\uC774\uC5D0\uC694. \uCE58\uB8CC\uC640 \uC758\uC57D\uD488 \uC11C\uBE44\uC2A4\uB294 \uC900\uBE44 \uC911\uC774\uB2C8, \uC624\uB298\uC740 \uD3B8\uD558\uAC8C \uC774\uC57C\uAE30\uB97C \uB098\uB220\uC694."
   interactionPoint: {fileID: 387035654}
   accent: {r: 0.64, g: 0.86, b: 0.71, a: 1}
-  inventoryUpgrade: 0
+  inventoryUpgrade: 10
   startingLevel: 1
 --- !u!1 &1871187278
 GameObject:
@@ -18711,6 +18767,14 @@ MonoBehaviour:
   shopItems: []
   quests:
   - {fileID: 11400000, guid: 93c38674cba74e0792bd618109138d53, type: 2}
+  - {fileID: 11400000, guid: 16ef2c8c30d24dc583ecedac04f10b3a, type: 2}
+  - {fileID: 11400000, guid: c1c71781bf964199a25ed7f897cab00e, type: 2}
+  - {fileID: 11400000, guid: dcdd7ef1638c41db834c7797f6236e43, type: 2}
+  - {fileID: 11400000, guid: 87d2794fe5e14671afc2c7fe47859a14, type: 2}
+  - {fileID: 11400000, guid: bb63c027831c4f3d8db3f52713c5e97a, type: 2}
+  - {fileID: 11400000, guid: d1238cb351d444f796b4eea708b363d6, type: 2}
+  - {fileID: 11400000, guid: d21dfab308154ead872b311333a8f321, type: 2}
+  - {fileID: 11400000, guid: b9d5873506764b0f9687375ae0d1f57a, type: 2}
   defaultMaxStock: 10
   restockSeconds: 300
   stockOverrides: []
@@ -18723,7 +18787,7 @@ MonoBehaviour:
   - "\uC67C\uCABD \uBC29\uC5D0\uB294 \uC0DD\uD65C\uACFC \uBCF4\uAE09 \uB2F4\uB2F9, \uC624\uB978\uCABD \uBC29\uC5D0\uB294 \uC804\uD22C\uC640 \uD0D0\uD5D8 \uB2F4\uB2F9\uC774 \uC788\uC5B4\uC694. \uC55E\uCABD \uBC29\uC758 \uD30C\uB780 \uD3EC\uD138\uB85C \uAC00\uBA74 \uB808\uC774\uB4DC\uC5D0 \uC9C4\uC785\uD574\uC694."
   interactionPoint: {fileID: 1237554927}
   accent: {r: 0.96, g: 0.75, b: 0.42, a: 1}
-  inventoryUpgrade: 0
+  inventoryUpgrade: 7
   startingLevel: 1
 --- !u!1001 &1892356511
 PrefabInstance:
