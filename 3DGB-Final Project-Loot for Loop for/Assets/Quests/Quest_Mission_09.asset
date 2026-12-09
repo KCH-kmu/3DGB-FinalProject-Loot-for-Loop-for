@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6c811877af9c214db5ca451f9e52981, type: 3}
+  m_Name: Quest_Mission_09
+  m_EditorClassIdentifier: Assembly-CSharp::QuestDefinition
+  questId: quest_mission_09
+  questName: "마지막 기록"
+  description: "숲의 비밀이 거의 다 풀렸네. 소총으로 적 10명을 처치하고, 저장장치 2개, 푸른 수정 1개, 붉은 수정 1개를 가져와 주게."
+  requiredItems:
+  - item: {fileID: 11400000, guid: 33e47d6778b8425e9b3b786923bbda9f, type: 2}
+    quantity: 2
+  - item: {fileID: 11400000, guid: c25d5aa12b534aa9aa09a882a61ba041, type: 2}
+    quantity: 1
+  - item: {fileID: 11400000, guid: df25c4824ebe471a9f65ebafd2c5f707, type: 2}
+    quantity: 1
+  rewardMoney: 6000
+  rewardItems: []
+  killObjective: 1
+  killWeapon: 1
+  killCount: 10
+  repeatable: 0

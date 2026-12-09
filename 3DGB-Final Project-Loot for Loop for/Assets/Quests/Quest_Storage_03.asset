@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6c811877af9c214db5ca451f9e52981, type: 3}
+  m_Name: Quest_Storage_03
+  m_EditorClassIdentifier: Assembly-CSharp::QuestDefinition
+  questId: quest_storage_03
+  questName: "자물쇠 교체"
+  description: "창고 문이 자꾸 열려요. 열쇠 2개, 사슬 2개, 볼트 3개를 구해 주세요."
+  requiredItems:
+  - item: {fileID: 11400000, guid: e940c77504534e4482c41de80a948a6d, type: 2}
+    quantity: 2
+  - item: {fileID: 11400000, guid: 54f726762e21458580adfa639dd374e0, type: 2}
+    quantity: 2
+  - item: {fileID: 11400000, guid: 47d38b02fedb4fed988922068aaabee4, type: 2}
+    quantity: 3
+  rewardMoney: 320
+  rewardItems: []
+  killObjective: 0
+  killWeapon: 0
+  killCount: 1
+  repeatable: 0

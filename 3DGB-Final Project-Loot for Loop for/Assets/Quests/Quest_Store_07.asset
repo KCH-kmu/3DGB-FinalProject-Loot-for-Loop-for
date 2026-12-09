@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6c811877af9c214db5ca451f9e52981, type: 3}
+  m_Name: Quest_Store_07
+  m_EditorClassIdentifier: Assembly-CSharp::QuestDefinition
+  questId: quest_store_07
+  questName: "중고 전자기기"
+  description: "중고 저장 매체를 찾는 손님이 있어요. 광디스크 3개, USB 메모리 1개, 메모리 카드 1개를 모아 주세요."
+  requiredItems:
+  - item: {fileID: 11400000, guid: e3aefaf5bd3849fe8384baa20bc6a9c0, type: 2}
+    quantity: 3
+  - item: {fileID: 11400000, guid: 9f2bdfb26f184fd5ac4d3e36ff6bb728, type: 2}
+    quantity: 1
+  - item: {fileID: 11400000, guid: c65774d4bd6d426e827a362cf413b5f5, type: 2}
+    quantity: 1
+  rewardMoney: 950
+  rewardItems: []
+  killObjective: 0
+  killWeapon: 0
+  killCount: 1
+  repeatable: 0

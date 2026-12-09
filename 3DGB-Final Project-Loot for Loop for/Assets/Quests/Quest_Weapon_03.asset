@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6c811877af9c214db5ca451f9e52981, type: 3}
+  m_Name: Quest_Weapon_03
+  m_EditorClassIdentifier: Assembly-CSharp::QuestDefinition
+  questId: quest_weapon_03
+  questName: "총기 정비"
+  description: "총이 자꾸 걸려. 스프링 5개, 볼트 5개, 고철 4개, 구리판 2개를 가져와."
+  requiredItems:
+  - item: {fileID: 11400000, guid: a507dab7b55640c18e07df84a87f756a, type: 2}
+    quantity: 5
+  - item: {fileID: 11400000, guid: 47d38b02fedb4fed988922068aaabee4, type: 2}
+    quantity: 5
+  - item: {fileID: 11400000, guid: 3aa8ad6880b2ac140b6e6c93acdde257, type: 2}
+    quantity: 4
+  - item: {fileID: 11400000, guid: b75385d79f604cf89e0455c6669c0122, type: 2}
+    quantity: 2
+  rewardMoney: 520
+  rewardItems: []
+  killObjective: 0
+  killWeapon: 0
+  killCount: 1
+  repeatable: 0

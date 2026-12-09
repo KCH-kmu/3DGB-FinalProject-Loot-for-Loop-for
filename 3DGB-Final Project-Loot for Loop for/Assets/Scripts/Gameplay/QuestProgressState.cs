@@ -55,13 +55,21 @@ public sealed class QuestProgressState
         return pick;
     }
 
-    public bool TryAccept(QuestDefinition quest)
+    // Kill goal fixed when the quest was accepted (level rewards can lower it below the quest's own count).
+    public int GetKillGoal(QuestDefinition quest)
+    {
+        var p = quest ? Find(quest.questId) : null;
+        return p != null && p.killGoal > 0 ? p.killGoal : quest ? quest.killCount : 0;
+    }
+
+    // killGoal: the kill count required for this acceptance; 0 uses the quest's own count.
+    public bool TryAccept(QuestDefinition quest, int killGoal = 0)
     {
         if (!quest || !quest.IsValid || GetStatus(quest.questId) != QuestStatus.NotAccepted) return false;
         states.Add(quest.questId, new Progress
         {
             status = QuestStatus.Active, tracksKills = quest.killObjective, killWeapon = quest.killWeapon,
-            killGoal = quest.killObjective ? quest.killCount : 0
+            killGoal = quest.killObjective ? (killGoal > 0 ? killGoal : quest.killCount) : 0
         });
         if (quest.repeatable) OfferedRepeatable = quest.questId;
         Changed?.Invoke();
@@ -86,7 +94,7 @@ public sealed class QuestProgressState
     public bool CanSubmit(QuestDefinition quest, LootInventory bag)
     {
         if (!quest || !quest.IsValid || bag == null || GetStatus(quest.questId) != QuestStatus.Active) return false;
-        if (quest.killObjective && GetKills(quest.questId) < quest.killCount) return false;
+        if (quest.killObjective && GetKills(quest.questId) < GetKillGoal(quest)) return false;
         if (quest.requiredItems != null)
             foreach (var entry in quest.requiredItems)
                 if (bag.Count(entry.item) < entry.quantity) return false;

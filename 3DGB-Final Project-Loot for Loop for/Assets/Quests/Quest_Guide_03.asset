@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6c811877af9c214db5ca451f9e52981, type: 3}
+  m_Name: Quest_Guide_03
+  m_EditorClassIdentifier: Assembly-CSharp::QuestDefinition
+  questId: quest_guide_03
+  questName: "숲길 표식 세우기"
+  description: "길을 잃는 주민이 없도록 숲길에 표식을 세우려 해요. 돌 5개, 목재 3개, 밧줄 1개를 가져와 주세요."
+  requiredItems:
+  - item: {fileID: 11400000, guid: d093982338fb4f7f9bf18f187a07d994, type: 2}
+    quantity: 5
+  - item: {fileID: 11400000, guid: 33715bf8912b41fe835621f52848ec57, type: 2}
+    quantity: 3
+  - item: {fileID: 11400000, guid: f235e0ea75c84e6d8e405296f13f7d09, type: 2}
+    quantity: 1
+  rewardMoney: 180
+  rewardItems: []
+  killObjective: 0
+  killWeapon: 0
+  killCount: 1
+  repeatable: 0

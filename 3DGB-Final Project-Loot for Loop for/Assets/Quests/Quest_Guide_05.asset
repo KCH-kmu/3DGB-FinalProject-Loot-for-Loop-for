@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6c811877af9c214db5ca451f9e52981, type: 3}
+  m_Name: Quest_Guide_05
+  m_EditorClassIdentifier: Assembly-CSharp::QuestDefinition
+  questId: quest_guide_05
+  questName: "신입 생존 키트"
+  description: "처음 숲에 나가는 주민에게 줄 꾸러미를 만들어요. 붕대 2개, 봉지과자 2개, 식수 2개, 나이프 1개가 필요해요."
+  requiredItems:
+  - item: {fileID: 11400000, guid: c50636ba7100d0d4e93f679efe8f996e, type: 2}
+    quantity: 2
+  - item: {fileID: 11400000, guid: 8c443e59c3bce8f4bbd706df36de321c, type: 2}
+    quantity: 2
+  - item: {fileID: 11400000, guid: 8ca98a4f12aa486c84dd5d238b6650c2, type: 2}
+    quantity: 2
+  - item: {fileID: 11400000, guid: 689c64de12bd47e78cfbd1e37235d23a, type: 2}
+    quantity: 1
+  rewardMoney: 420
+  rewardItems:
+  - item: {fileID: 11400000, guid: c50636ba7100d0d4e93f679efe8f996e, type: 2}
+    quantity: 2
+  killObjective: 0
+  killWeapon: 0
+  killCount: 1
+  repeatable: 0

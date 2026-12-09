@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6c811877af9c214db5ca451f9e52981, type: 3}
+  m_Name: Quest_Tailor_06
+  m_EditorClassIdentifier: Assembly-CSharp::QuestDefinition
+  questId: quest_tailor_06
+  questName: "사냥꾼 모자"
+  description: "멋진 사냥꾼 모자를 주문받았어요. 사슴뿔 1개, 깃털 3개, 가죽 2개를 가져다주세요."
+  requiredItems:
+  - item: {fileID: 11400000, guid: 90f1fe68f9c24a87b19da745e273c034, type: 2}
+    quantity: 1
+  - item: {fileID: 11400000, guid: 74450471b16b4e27976d3c5ce5e957ae, type: 2}
+    quantity: 3
+  - item: {fileID: 11400000, guid: 0004d55cacb445bf918960b9b56f1179, type: 2}
+    quantity: 2
+  rewardMoney: 700
+  rewardItems: []
+  killObjective: 0
+  killWeapon: 0
+  killCount: 1
+  repeatable: 0

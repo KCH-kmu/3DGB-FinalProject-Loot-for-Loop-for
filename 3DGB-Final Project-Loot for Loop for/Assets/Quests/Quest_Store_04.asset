@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6c811877af9c214db5ca451f9e52981, type: 3}
+  m_Name: Quest_Store_04
+  m_EditorClassIdentifier: Assembly-CSharp::QuestDefinition
+  questId: quest_store_04
+  questName: "간식 꾸러미"
+  description: "아이들에게 인기 많은 간식이 다 팔렸어요. 초콜릿 3개, 쿠키 3개, 도넛 3개를 가져와 주세요."
+  requiredItems:
+  - item: {fileID: 11400000, guid: b9e90dd4d02082e489fca21f4dd50152, type: 2}
+    quantity: 3
+  - item: {fileID: 11400000, guid: 241e575e61dd323459df605c6a01dbb2, type: 2}
+    quantity: 3
+  - item: {fileID: 11400000, guid: b0bbe53384d527f4ebf3ec3f53f7ca03, type: 2}
+    quantity: 3
+  rewardMoney: 420
+  rewardItems: []
+  killObjective: 0
+  killWeapon: 0
+  killCount: 1
+  repeatable: 0

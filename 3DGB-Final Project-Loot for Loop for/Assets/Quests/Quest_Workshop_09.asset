@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6c811877af9c214db5ca451f9e52981, type: 3}
+  m_Name: Quest_Workshop_09
+  m_EditorClassIdentifier: Assembly-CSharp::QuestDefinition
+  questId: quest_workshop_09
+  questName: "작업장 대개조"
+  description: "작업장을 통째로 새로 꾸밀 때가 됐네. 녹색 금속 주괴 1개, 소형 태양광 패널 2개, 소형 모터 2개를 구해 오게."
+  requiredItems:
+  - item: {fileID: 11400000, guid: 57040785c7f646c7810336755efeace1, type: 2}
+    quantity: 1
+  - item: {fileID: 11400000, guid: d593f8ccf0184b1ca40844a578799451, type: 2}
+    quantity: 2
+  - item: {fileID: 11400000, guid: be16e377095d4f1f8ddca21cd1385f5f, type: 2}
+    quantity: 2
+  rewardMoney: 4500
+  rewardItems: []
+  killObjective: 0
+  killWeapon: 0
+  killCount: 1
+  repeatable: 0

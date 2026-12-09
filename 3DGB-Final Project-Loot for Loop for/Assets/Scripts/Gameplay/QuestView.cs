@@ -60,24 +60,32 @@ public sealed class QuestView : MonoBehaviour
     {
         if (!HasQuests(npc)) return;
         shownNpc = npc;
-        heading.text = GameplayLocalization.Text("npc." + npc.npcId + ".role") + " - 퀘스트";
+        heading.text = GameplayLocalization.Text("npc." + npc.npcId + ".role") + " - 퀘스트  <size=20><color=#E0C27A>Lv." + owner.NpcQuestLevel(npc) + "</color></size>";
         foreach (Transform child in list) { child.gameObject.SetActive(false); Destroy(child.gameObject); }
         rowLabels.Clear();
         statusMessage.text = "";
         QuestDefinition first = null;
         int row = 0;
+        var rows = new System.Collections.Generic.Dictionary<QuestDefinition, int>();
         foreach (var quest in owner.VisibleQuests(npc))
         {
             var selected = quest;
-            if (!first) first = selected;
+            // Open on the quest in progress rather than an old finished one.
+            if (!first || (owner.GetQuestStatus(first) == QuestStatus.Completed && owner.GetQuestStatus(selected) != QuestStatus.Completed))
+                first = selected;
             var button = Button(list,"Quest_"+row,selected.questName,8,row*62+8,284,54,()=>Select(selected));
             rowLabels[selected] = button.GetComponentInChildren<Text>();
+            rows[selected] = row;
             row++;
         }
-        list.sizeDelta = new Vector2(300,Mathf.Max(476,row*62+16));
-        list.anchoredPosition = Vector2.zero;
+        float height = Mathf.Max(476,row*62+16);
+        list.sizeDelta = new Vector2(300,height);
+        var target = select && rowLabels.ContainsKey(select) ? select : first;
+        // Scroll so the selected row is in view (long quest chains run past the list).
+        float rowBottom = target && rows.TryGetValue(target, out int index) ? index*62+70 : 0;
+        list.anchoredPosition = new Vector2(0, Mathf.Clamp(rowBottom - 476, 0, height - 476));
         window.SetActive(true);
-        Select(select && rowLabels.ContainsKey(select) ? select : first);
+        Select(target);
     }
 
     void Select(QuestDefinition quest)
@@ -108,8 +116,8 @@ public sealed class QuestView : MonoBehaviour
             else
             {
                 int kills = owner.GetQuestStatus(quest) == QuestStatus.Active ? owner.QuestKills(quest) : 0;
-                string color = kills >= quest.killCount ? "#8ED1A3" : "#EF8888";
-                text.AppendLine(weapon + WithRo(weapon) + " 적 처치  <color=" + color + ">" + kills + " / " + quest.killCount + "</color>");
+                string color = kills >= owner.QuestKillGoal(quest) ? "#8ED1A3" : "#EF8888";
+                text.AppendLine(weapon + WithRo(weapon) + " 적 처치  <color=" + color + ">" + kills + " / " + owner.QuestKillGoal(quest) + "</color>");
                 text.AppendLine("<size=16>수락한 뒤 처치한 수만 셉니다. 레이드에서 쓰러져도 처치 수는 남습니다.</size>");
             }
         }
@@ -130,7 +138,7 @@ public sealed class QuestView : MonoBehaviour
             text.AppendLine(GameplayLocalization.ItemName(entry.item) + "  <color=" + color + ">" + count + " / " + entry.quantity + "</color>");
         }
         text.AppendLine().AppendLine("[완료 보상]");
-        text.AppendLine(quest.rewardMoney.ToString("N0") + " G");
+        text.AppendLine(owner.QuestRewardMoney(quest).ToString("N0") + " G");
         if (quest.rewardItems != null)
             foreach (var entry in quest.rewardItems)
                 text.AppendLine(GameplayLocalization.ItemName(entry.item) + "  x" + entry.quantity);
@@ -176,7 +184,7 @@ public sealed class QuestView : MonoBehaviour
         acceptLabel.text = status == QuestStatus.NotAccepted ? "퀘스트 수락" :
             status == QuestStatus.Completed ? "완료된 퀘스트" :
             owner.CanSubmitQuest(selectedQuest) ? (kill ? "보상 받기" : "아이템 제출") :
-            kill && owner.QuestKills(selectedQuest) < selectedQuest.killCount ? "처치 수 부족" : "요구 아이템 부족";
+            kill && owner.QuestKills(selectedQuest) < owner.QuestKillGoal(selectedQuest) ? "처치 수 부족" : "요구 아이템 부족";
         acceptLabel.color = status == QuestStatus.Active ? (owner.CanSubmitQuest(selectedQuest) ? new Color(.56f,.82f,.64f) : new Color(.94f,.53f,.53f)) : new Color(.94f,.93f,.86f);
     }
 
@@ -193,11 +201,13 @@ public sealed class QuestView : MonoBehaviour
         var quest = selectedQuest;
         if (owner.GetQuestStatus(quest) == QuestStatus.Active)
         {
-            // A finished repeatable quest is replaced by the next one (another weapon).
-            if (owner.TrySubmitQuest(quest, out message) && quest.repeatable && shownNpc)
+            // A finished repeatable quest is replaced by the next one (another weapon);
+            // a finished regular quest unlocks the next one in the NPC's chain.
+            if (owner.TrySubmitQuest(quest, out message) && shownNpc)
             {
-                var next = owner.VisibleQuests(shownNpc).Find(q => q.repeatable);
-                Show(shownNpc, next);
+                var next = quest.repeatable ? owner.VisibleQuests(shownNpc).Find(q => q.repeatable)
+                    : owner.VisibleQuests(shownNpc).Find(q => !q.repeatable && owner.GetQuestStatus(q) != QuestStatus.Completed);
+                Show(shownNpc, next ? next : quest);
                 statusMessage.text = message;
                 return;
             }

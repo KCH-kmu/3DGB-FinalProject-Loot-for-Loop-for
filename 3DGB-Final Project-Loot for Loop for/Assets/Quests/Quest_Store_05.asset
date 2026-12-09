@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6c811877af9c214db5ca451f9e52981, type: 3}
+  m_Name: Quest_Store_05
+  m_EditorClassIdentifier: Assembly-CSharp::QuestDefinition
+  questId: quest_store_05
+  questName: "에너지 음료 행사"
+  description: "탐사 전에 마실 음료 행사를 하려 해요. 에너지 음료 4개, 콜라 캔 4개, 코코넛 2개를 구해 주세요."
+  requiredItems:
+  - item: {fileID: 11400000, guid: 2ce3fba5b3f4a2b46aa69a2c3e6a0559, type: 2}
+    quantity: 4
+  - item: {fileID: 11400000, guid: ccbbef6995150714280702f94e326cc2, type: 2}
+    quantity: 4
+  - item: {fileID: 11400000, guid: 800a39b1ff9c46cf85848e5bb998c967, type: 2}
+    quantity: 2
+  rewardMoney: 600
+  rewardItems: []
+  killObjective: 0
+  killWeapon: 0
+  killCount: 1
+  repeatable: 0

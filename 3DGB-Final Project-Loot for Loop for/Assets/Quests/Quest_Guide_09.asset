@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6c811877af9c214db5ca451f9e52981, type: 3}
+  m_Name: Quest_Guide_09
+  m_EditorClassIdentifier: Assembly-CSharp::QuestDefinition
+  questId: quest_guide_09
+  questName: "안내소 새 단장"
+  description: "안내소를 밝고 멋지게 꾸미고 싶어요. 전구 3개, 소형 태양광 패널 1개, 구리판 2개, 별 모양 장식품 1개를 가져와 주세요."
+  requiredItems:
+  - item: {fileID: 11400000, guid: db70a9e796174c8bbf6d3cee9b76f484, type: 2}
+    quantity: 3
+  - item: {fileID: 11400000, guid: d593f8ccf0184b1ca40844a578799451, type: 2}
+    quantity: 1
+  - item: {fileID: 11400000, guid: b75385d79f604cf89e0455c6669c0122, type: 2}
+    quantity: 2
+  - item: {fileID: 11400000, guid: d546da78e6fd4892a0cb47558fe2f397, type: 2}
+    quantity: 1
+  rewardMoney: 2200
+  rewardItems:
+  - item: {fileID: 11400000, guid: e34cfcd1c75c4204881a66bd823d2ef6, type: 2}
+    quantity: 1
+  killObjective: 0
+  killWeapon: 0
+  killCount: 1
+  repeatable: 0

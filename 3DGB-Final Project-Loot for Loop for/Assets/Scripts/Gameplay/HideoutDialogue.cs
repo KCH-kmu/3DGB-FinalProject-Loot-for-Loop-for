@@ -113,15 +113,53 @@ public sealed class HideoutDialogue : MonoBehaviour
     public int QuestKills(QuestDefinition quest) => inventory && quest ? inventory.State.Quests.GetKills(quest.questId) : 0;
     public int RepeatCompletions => inventory ? inventory.State.Quests.RepeatCompletions : 0;
 
-    // Regular quests plus the one repeatable quest currently offered.
+    // Kill goal shown and required: an accepted quest keeps the goal it was accepted with; a new repeatable
+    // job gets the 임무소 level reduction.
+    public int QuestKillGoal(QuestDefinition quest)
+    {
+        if (!quest) return 0;
+        if (GetQuestStatus(quest) == QuestStatus.Active && inventory) return inventory.State.Quests.GetKillGoal(quest);
+        return quest.repeatable ? NpcLevelRewards.RepeatKillGoal(quest) : quest.killCount;
+    }
+
+    // Repeatable job money grows with the 임무소 level.
+    public int QuestRewardMoney(QuestDefinition quest)
+        => !quest ? 0 : quest.repeatable ? NpcLevelRewards.RepeatRewardMoney(quest) : quest.rewardMoney;
+
+    // Regular quests form a chain in the order of npc.quests: the finished ones plus the next one are shown.
+    // The one repeatable quest currently offered is shown as well.
     public System.Collections.Generic.List<QuestDefinition> VisibleQuests(HideoutNpc npc)
     {
         var list = new System.Collections.Generic.List<QuestDefinition>();
         if (!npc || npc.quests == null) return list;
         var offered = inventory ? inventory.State.Quests.GetOfferedRepeatable(npc.quests) : null;
+        bool nextShown = false;
         foreach (var quest in npc.quests)
-            if (quest && quest.IsValid && (!quest.repeatable || quest == offered)) list.Add(quest);
+        {
+            if (!quest || !quest.IsValid) continue;
+            if (quest.repeatable) { if (quest == offered) list.Add(quest); continue; }
+            if (nextShown) continue;
+            list.Add(quest);
+            if (GetQuestStatus(quest) != QuestStatus.Completed) nextShown = true;
+        }
         return list;
+    }
+
+    // An NPC starts at level 1 and gains a level for each regular quest finished for them, up to MaxLevel
+    // (nine regular quests take an NPC from 1 to 10).
+    public int NpcQuestLevel(HideoutNpc npc)
+    {
+        int level = 1;
+        if (npc && npc.quests != null)
+            foreach (var quest in npc.quests)
+                if (quest && quest.IsValid && !quest.repeatable && GetQuestStatus(quest) == QuestStatus.Completed) level++;
+        return Mathf.Min(level, HideoutNpc.MaxLevel);
+    }
+
+    // Keeps the saved NPC level in step with the quest progress (older saves included).
+    void SyncNpcLevel(HideoutNpc npc)
+    {
+        if (npc && inventory && !string.IsNullOrWhiteSpace(npc.npcId)) npc.SetLevel(NpcQuestLevel(npc));
     }
 
     bool IsVisible(QuestDefinition quest) => CurrentNpc && VisibleQuests(CurrentNpc).Contains(quest);
@@ -136,8 +174,16 @@ public sealed class HideoutDialogue : MonoBehaviour
         if (!CanSubmitQuest(quest) || !player.InputEnabled ||
             (health && health.health <= 0) || !CurrentNpc.CanTalk(player))
         { message = "퀘스트를 제출할 수 없습니다."; return false; }
-        bool finished = inventory.State.TryFinishQuest(quest, inventory.SaveInventoryNow, out message);
+        int oldLevel = NpcQuestLevel(CurrentNpc);
+        bool finished = inventory.State.TryFinishQuest(quest, inventory.SaveInventoryNow, out message, QuestRewardMoney(quest));
         GameAudio.Play(finished ? Sfx.QuestComplete : Sfx.UiError);
+        if (finished && !quest.repeatable)
+        {
+            SyncNpcLevel(CurrentNpc);
+            int level = NpcQuestLevel(CurrentNpc);
+            if (level > oldLevel)
+                message = "퀘스트 완료! " + GameplayLocalization.Text("npc." + CurrentNpc.npcId + ".name") + " Lv." + level + " 달성, 보상이 지급되었습니다.";
+        }
         return finished;
     }
 
@@ -149,7 +195,7 @@ public sealed class HideoutDialogue : MonoBehaviour
             !IsVisible(quest))
         { message = "퀘스트를 수락할 수 없습니다."; return false; }
         var progress = inventory.State.Quests;
-        if (!progress.TryAccept(quest))
+        if (!progress.TryAccept(quest, QuestKillGoal(quest)))
         { message = "이미 수락하거나 완료한 퀘스트입니다."; return false; }
         if (!inventory.SaveInventoryNow())
         {
@@ -163,6 +209,7 @@ public sealed class HideoutDialogue : MonoBehaviour
     {
         if (!IsOpen || IsQuestOpen || !questView || !QuestView.HasQuests(CurrentNpc) || !player.InputEnabled || !CurrentNpc.CanTalk(player)) return;
         view.Hide();
+        SyncNpcLevel(CurrentNpc);
         questView.Show(CurrentNpc);
     }
 

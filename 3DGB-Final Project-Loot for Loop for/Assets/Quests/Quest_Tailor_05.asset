@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6c811877af9c214db5ca451f9e52981, type: 3}
+  m_Name: Quest_Tailor_05
+  m_EditorClassIdentifier: Assembly-CSharp::QuestDefinition
+  questId: quest_tailor_05
+  questName: "튼튼한 가방끈"
+  description: "끊어지지 않는 가방끈을 만들고 싶어요. 밧줄 3개, 가죽 3개, 볼트 4개, 소형 파우치 1개를 가져다주세요."
+  requiredItems:
+  - item: {fileID: 11400000, guid: f235e0ea75c84e6d8e405296f13f7d09, type: 2}
+    quantity: 3
+  - item: {fileID: 11400000, guid: 0004d55cacb445bf918960b9b56f1179, type: 2}
+    quantity: 3
+  - item: {fileID: 11400000, guid: 47d38b02fedb4fed988922068aaabee4, type: 2}
+    quantity: 4
+  - item: {fileID: 11400000, guid: 857b1fbf378b4bdca2b75e2bd13228d0, type: 2}
+    quantity: 1
+  rewardMoney: 550
+  rewardItems: []
+  killObjective: 0
+  killWeapon: 0
+  killCount: 1
+  repeatable: 0

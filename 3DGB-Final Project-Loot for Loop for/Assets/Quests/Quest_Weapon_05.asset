@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6c811877af9c214db5ca451f9e52981, type: 3}
+  m_Name: Quest_Weapon_05
+  m_EditorClassIdentifier: Assembly-CSharp::QuestDefinition
+  questId: quest_weapon_05
+  questName: "사냥 장비"
+  description: "총 말고 조용한 무기도 필요해. 활 2개, 깃털 4개, 갈고리 2개를 가져와."
+  requiredItems:
+  - item: {fileID: 11400000, guid: 0c99f3ee5618478c8110f02bee0d7c61, type: 2}
+    quantity: 2
+  - item: {fileID: 11400000, guid: 74450471b16b4e27976d3c5ce5e957ae, type: 2}
+    quantity: 4
+  - item: {fileID: 11400000, guid: 630c57a45dd041b2830896229afcea75, type: 2}
+    quantity: 2
+  rewardMoney: 850
+  rewardItems: []
+  killObjective: 0
+  killWeapon: 0
+  killCount: 1
+  repeatable: 0

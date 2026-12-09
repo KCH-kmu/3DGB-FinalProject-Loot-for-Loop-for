@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6c811877af9c214db5ca451f9e52981, type: 3}
+  m_Name: Quest_Medical_09
+  m_EditorClassIdentifier: Assembly-CSharp::QuestDefinition
+  questId: quest_medical_09
+  questName: "의무실 확장"
+  description: "의무실을 넓혀 더 많은 주민을 돌보려 해요. 개인 구급낭 2개, 메디킷 1개, 소형 모터 1개, 소형 태양광 패널 1개를 가져오세요."
+  requiredItems:
+  - item: {fileID: 11400000, guid: e34cfcd1c75c4204881a66bd823d2ef6, type: 2}
+    quantity: 2
+  - item: {fileID: 11400000, guid: 8703a2da62aa446db85807acade23685, type: 2}
+    quantity: 1
+  - item: {fileID: 11400000, guid: be16e377095d4f1f8ddca21cd1385f5f, type: 2}
+    quantity: 1
+  - item: {fileID: 11400000, guid: d593f8ccf0184b1ca40844a578799451, type: 2}
+    quantity: 1
+  rewardMoney: 3800
+  rewardItems:
+  - item: {fileID: 11400000, guid: 7b622d940d324997a0325666542d8a2a, type: 2}
+    quantity: 2
+  killObjective: 0
+  killWeapon: 0
+  killCount: 1
+  repeatable: 0

@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6c811877af9c214db5ca451f9e52981, type: 3}
+  m_Name: Quest_Tailor_08
+  m_EditorClassIdentifier: Assembly-CSharp::QuestDefinition
+  questId: quest_tailor_08
+  questName: "뿔 장신구"
+  description: "뿔로 만든 장신구가 인기예요. 짐승의 뿔 2개, 사슴뿔 1개, 구리판 2개를 가져다주세요."
+  requiredItems:
+  - item: {fileID: 11400000, guid: 6f3ebf00a33d416db20ecd2aecc16d6c, type: 2}
+    quantity: 2
+  - item: {fileID: 11400000, guid: 90f1fe68f9c24a87b19da745e273c034, type: 2}
+    quantity: 1
+  - item: {fileID: 11400000, guid: b75385d79f604cf89e0455c6669c0122, type: 2}
+    quantity: 2
+  rewardMoney: 1000
+  rewardItems: []
+  killObjective: 0
+  killWeapon: 0
+  killCount: 1
+  repeatable: 0

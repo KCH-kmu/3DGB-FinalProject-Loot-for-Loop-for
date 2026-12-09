@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6c811877af9c214db5ca451f9e52981, type: 3}
+  m_Name: Quest_Medical_07
+  m_EditorClassIdentifier: Assembly-CSharp::QuestDefinition
+  questId: quest_medical_07
+  questName: "응급 상자 정비"
+  description: "응급 상자를 다시 채워야 해요. 응급처치 키트 2개와 붕대 4개를 가져오세요."
+  requiredItems:
+  - item: {fileID: 11400000, guid: 45094a30f66c4fc79d77cce296eb0e18, type: 2}
+    quantity: 2
+  - item: {fileID: 11400000, guid: c50636ba7100d0d4e93f679efe8f996e, type: 2}
+    quantity: 4
+  rewardMoney: 950
+  rewardItems: []
+  killObjective: 0
+  killWeapon: 0
+  killCount: 1
+  repeatable: 0

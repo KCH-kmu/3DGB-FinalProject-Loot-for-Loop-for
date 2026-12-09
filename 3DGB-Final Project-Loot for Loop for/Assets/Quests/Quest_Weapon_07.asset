@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6c811877af9c214db5ca451f9e52981, type: 3}
+  m_Name: Quest_Weapon_07
+  m_EditorClassIdentifier: Assembly-CSharp::QuestDefinition
+  questId: quest_weapon_07
+  questName: "대량 탄약 계약"
+  description: "큰 손님이 탄약을 잔뜩 주문했어. 리볼버 탄약, 소총 탄약, 산탄총 탄약을 50발씩 구해 와."
+  requiredItems:
+  - item: {fileID: 11400000, guid: 9ac6070f6aad09240ba73540e081c336, type: 2}
+    quantity: 50
+  - item: {fileID: 11400000, guid: 928ebed1fad6459db6a255741942ed90, type: 2}
+    quantity: 50
+  - item: {fileID: 11400000, guid: ba59e0c37151403f8a2fa4ed4c0850af, type: 2}
+    quantity: 50
+  rewardMoney: 1200
+  rewardItems: []
+  killObjective: 0
+  killWeapon: 0
+  killCount: 1
+  repeatable: 0

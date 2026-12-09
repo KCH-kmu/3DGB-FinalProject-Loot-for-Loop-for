@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6c811877af9c214db5ca451f9e52981, type: 3}
+  m_Name: Quest_Guide_04
+  m_EditorClassIdentifier: Assembly-CSharp::QuestDefinition
+  questId: quest_guide_04
+  questName: "비상 식수 확보"
+  description: "탐사 중 목이 마른 주민이 많아요. 식수 3개, 가죽 물통 1개, 팩 주스 2개를 구해 주세요."
+  requiredItems:
+  - item: {fileID: 11400000, guid: 8ca98a4f12aa486c84dd5d238b6650c2, type: 2}
+    quantity: 3
+  - item: {fileID: 11400000, guid: bfec9af9806548fcb005c16ac994c536, type: 2}
+    quantity: 1
+  - item: {fileID: 11400000, guid: 2b76183d69ccc67498ba0a19eea11959, type: 2}
+    quantity: 2
+  rewardMoney: 300
+  rewardItems: []
+  killObjective: 0
+  killWeapon: 0
+  killCount: 1
+  repeatable: 0

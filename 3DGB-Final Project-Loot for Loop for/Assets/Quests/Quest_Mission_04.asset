@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6c811877af9c214db5ca451f9e52981, type: 3}
+  m_Name: Quest_Mission_04
+  m_EditorClassIdentifier: Assembly-CSharp::QuestDefinition
+  questId: quest_mission_04
+  questName: "위험 지대 소탕"
+  description: "멀리서 노리는 적들 때문에 탐사가 어렵네. 소총으로 적 8명을 처치해 주게."
+  requiredItems: []
+  rewardMoney: 800
+  rewardItems: []
+  killObjective: 1
+  killWeapon: 1
+  killCount: 8
+  repeatable: 0

@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6c811877af9c214db5ca451f9e52981, type: 3}
+  m_Name: Quest_Guide_06
+  m_EditorClassIdentifier: Assembly-CSharp::QuestDefinition
+  questId: quest_guide_06
+  questName: "낚시 교실"
+  description: "강가에서 먹을거리를 구하는 법을 가르치려 해요. 낚싯대 1개, 갈고리 2개, 밧줄 2개를 모아 주세요."
+  requiredItems:
+  - item: {fileID: 11400000, guid: bcca3e7409d84803b81d537e51904148, type: 2}
+    quantity: 1
+  - item: {fileID: 11400000, guid: 630c57a45dd041b2830896229afcea75, type: 2}
+    quantity: 2
+  - item: {fileID: 11400000, guid: f235e0ea75c84e6d8e405296f13f7d09, type: 2}
+    quantity: 2
+  rewardMoney: 380
+  rewardItems: []
+  killObjective: 0
+  killWeapon: 0
+  killCount: 1
+  repeatable: 0

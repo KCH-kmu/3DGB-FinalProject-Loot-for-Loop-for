@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6c811877af9c214db5ca451f9e52981, type: 3}
+  m_Name: Quest_Workshop_04
+  m_EditorClassIdentifier: Assembly-CSharp::QuestDefinition
+  questId: quest_workshop_04
+  questName: "배선 작업"
+  description: "작업장 전기가 자꾸 끊기네. 전선 6개, 구리판 3개, 전구 2개를 구해 오게."
+  requiredItems:
+  - item: {fileID: 11400000, guid: 52f3f723eb4f7ab4fa207c8224ea980c, type: 2}
+    quantity: 6
+  - item: {fileID: 11400000, guid: b75385d79f604cf89e0455c6669c0122, type: 2}
+    quantity: 3
+  - item: {fileID: 11400000, guid: db70a9e796174c8bbf6d3cee9b76f484, type: 2}
+    quantity: 2
+  rewardMoney: 600
+  rewardItems: []
+  killObjective: 0
+  killWeapon: 0
+  killCount: 1
+  repeatable: 0

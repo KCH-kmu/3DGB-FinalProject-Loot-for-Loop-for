@@ -63,7 +63,9 @@ public sealed class HideoutNpc : MonoBehaviour
     {
         if (!AcceptsItem(item)) return 0;
         if (IsSpecialty(item)) return item.sellPrice;
-        return Mathf.Max(1, Mathf.RoundToInt(item.sellPrice * generalBuybackRate));
+        // 잡화점 levels raise its rate for other shops' goods toward full price.
+        float rate = inventoryUpgrade == InventoryUpgrade.Store ? NpcLevelRewards.StoreBuybackRate(generalBuybackRate) : generalBuybackRate;
+        return Mathf.Max(1, Mathf.RoundToInt(item.sellPrice * rate));
     }
 
     [TextArea(2, 5)] public string[] dialogue;
@@ -71,6 +73,7 @@ public sealed class HideoutNpc : MonoBehaviour
     public Color accent = Color.white;
     public InventoryUpgrade inventoryUpgrade;
     [Min(1)] public int startingLevel = 1;
+    public const int MaxLevel = 10;
     public int Level => HideoutProgression.Level(npcId);
     Text nameplate;
     int localeRevision = -1;

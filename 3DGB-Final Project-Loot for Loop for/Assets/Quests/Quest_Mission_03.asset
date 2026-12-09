@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6c811877af9c214db5ca451f9e52981, type: 3}
+  m_Name: Quest_Mission_03
+  m_EditorClassIdentifier: Assembly-CSharp::QuestDefinition
+  questId: quest_mission_03
+  questName: "옛 자료 복원"
+  description: "기록을 옮겨 담을 저장 매체가 모자라네. 광디스크 2개와 플로피 디스크 2개를 구해 주게."
+  requiredItems:
+  - item: {fileID: 11400000, guid: e3aefaf5bd3849fe8384baa20bc6a9c0, type: 2}
+    quantity: 2
+  - item: {fileID: 11400000, guid: f3efed97dc014a58b7c699c7c4aa0751, type: 2}
+    quantity: 2
+  rewardMoney: 500
+  rewardItems: []
+  killObjective: 0
+  killWeapon: 0
+  killCount: 1
+  repeatable: 0
