@@ -231,6 +231,38 @@ public sealed class LootInventory
         return quantity - remaining;
     }
 
+    public int FreeSlot => FirstFree();
+
+    // Fill only stacks of the same item that already exist here.
+    public int TopUpExisting(LootItemDefinition item, int quantity)
+    {
+        if (!item || quantity <= 0 || item.StackLimit <= 1) return 0;
+        int remaining = quantity;
+        for (int slot = 0; slot < Capacity && remaining > 0; slot++)
+        {
+            var stack = At(slot);
+            if (stack == null || stack.item != item) continue;
+            int moved = Math.Min(remaining, Math.Max(0, item.StackLimit - stack.quantity));
+            stack.quantity += moved; remaining -= moved;
+        }
+        if (remaining != quantity) Changed?.Invoke();
+        return quantity - remaining;
+    }
+
+    // Start new stacks in empty slots only, never merging into existing ones.
+    public int AddToEmpty(LootItemDefinition item, int quantity)
+    {
+        if (!item || quantity <= 0) return 0;
+        int remaining = quantity;
+        while (remaining > 0 && stacks.Count < Capacity)
+        {
+            int moved = Math.Min(remaining, item.StackLimit);
+            stacks.Add(new LootStack(item, moved) { Slot = FirstFree() }); remaining -= moved;
+        }
+        if (remaining != quantity) Changed?.Invoke();
+        return quantity - remaining;
+    }
+
     // Retain the compact list-index API for existing callers.
     public int TransferTo(int index, LootInventory destination)
         => index >= 0 && index < stacks.Count ? TransferSlotTo(stacks[index].Slot, destination) : 0;

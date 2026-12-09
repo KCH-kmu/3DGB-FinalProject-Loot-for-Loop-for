@@ -31,8 +31,10 @@ public static class InventoryLifecycleValidation
             }
             view.Inspect(InventoryArea.Container, 0); view.Quick(InventoryArea.Container, 0);
             Require(!GameObject.Find("ItemDetails") && crate.Contents.Stacks.Count == 0, "Moving inspected stack closes details");
-            var stack = owner.Bag.Stacks.First(s => s.item == item);
-            view.Inspect(InventoryArea.Bag, stack.Slot); view.Quick(InventoryArea.Bag, stack.Slot);
+            // Looting may place the item in pockets (usable items) or the bag.
+            var lootedArea = owner.Pockets.Count(item) > 0 ? InventoryArea.Pockets : InventoryArea.Bag;
+            var stack = owner.InventoryFor(lootedArea).Stacks.First(s => s.item == item);
+            view.Inspect(lootedArea, stack.Slot); view.Quick(lootedArea, stack.Slot);
             Require(!GameObject.Find("ItemDetails"), "Return transfer clears details");
             view.Inspect(InventoryArea.Container, 0);
             crateObject.transform.position += Vector3.forward * 20;

@@ -47,7 +47,10 @@ public static class InventoryValidation
         finally { Object.DestroyImmediate(a); Object.DestroyImmediate(b); }
     }
 
-    static int step, expected, moved;
+    static int step, expected, moved, carriedBefore;
+    // Looting may fill pockets or secure storage as well as the bag.
+    static int Carried() => inventory.Pockets.Stacks.Sum(s => s.quantity) + inventory.Bag.Stacks.Sum(s => s.quantity) +
+        inventory.Secure.Stacks.Sum(s => s.quantity);
     static double next, deadline;
     static PlayerInventory inventory;
     static TopDownPlayer player;
@@ -103,6 +106,7 @@ public static class InventoryValidation
                     Require(containers.Length == ExpectedContainers(), "Configured loot spawn quota is maintained.");
                     crate = containers.First(c => c.Contents.Stacks.Count >= 2);
                     expected = crate.Contents.Stacks.Sum(s => s.quantity);
+                    carriedBefore = Carried();
                     bool placed = false;
                     for (int i = 0; i < 16 && !placed; i++)
                     {
@@ -127,9 +131,9 @@ public static class InventoryValidation
                     Require(hits.Any(h => h.gameObject == button.gameObject), "Slot is reachable by UI raycast.");
                     moved = crate.Contents.Stacks[0].quantity;
                     ExecuteEvents.Execute(button.gameObject, pointer, ExecuteEvents.pointerClickHandler);
-                    Require(inventory.Bag.Stacks.Count == 0, "Single click selects without moving items.");
+                    Require(Carried() == carriedBefore, "Single click selects without moving items.");
                     inventory.GetComponent<InventoryView>().Quick(InventoryArea.Container, 0);
-                    Require(inventory.Bag.Stacks.Sum(s => s.quantity) == moved, "Selected item action transfers stack into bag.");
+                    Require(Carried() - carriedBefore == moved, "Selected item action transfers the stack to the player.");
                     Require(crate.Contents.Stacks.Sum(s => s.quantity) + moved == expected, "Click removes same quantity from container.");
                     GridInventoryValidation.OpenContainer(inventory, crate);
                     GridInventoryValidation.QueueControlDrag(inventory);
@@ -143,7 +147,7 @@ public static class InventoryValidation
                     Require(crate.Contents.Stacks.Sum(s => s.quantity) == expected - moved, "Reopen preserves remaining contents.");
                     var all = GameObject.Find("TakeAll").GetComponent<Button>();
                     ExecuteEvents.Execute(all.gameObject, new PointerEventData(EventSystem.current), ExecuteEvents.pointerClickHandler);
-                    Require(crate.Contents.Stacks.Count == 0 && inventory.Bag.Stacks.Sum(s => s.quantity) == expected, "Take all moves exactly the remaining contents.");
+                    Require(crate.Contents.Stacks.Count == 0 && Carried() - carriedBefore == expected, "Take all moves exactly the remaining contents.");
                     Require(inventory.TakeAll() == 0, "Repeated take-all cannot duplicate items.");
                     ScreenCapture.CaptureScreenshot(Path.GetFullPath(Output + "/03-container-empty.png"));
                     break;

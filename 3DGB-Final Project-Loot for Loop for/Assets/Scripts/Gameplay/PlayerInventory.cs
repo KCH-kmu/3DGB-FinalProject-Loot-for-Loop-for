@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -298,7 +299,8 @@ public sealed class PlayerInventory : MonoBehaviour
     public int Take(int index)
     {
         if (!CanTransfer()) return 0;
-        int moved = ContainerInventory.TransferTo(index, Bag);
+        var stacks = ContainerInventory.Stacks;
+        int moved = index >= 0 && index < stacks.Count ? LootSlot(ContainerInventory, stacks[index].Slot) : 0;
         view.SetStatus(moved > 0 ? "status.taken" : "status.bag_full", moved);
         GameAudio.Play(moved > 0 ? Sfx.ItemTake : Sfx.UiError);
         return moved;
@@ -307,7 +309,10 @@ public sealed class PlayerInventory : MonoBehaviour
     public int TakeAll()
     {
         if (!CanTransfer()) return 0;
-        int moved = ContainerInventory.TransferAllTo(Bag);
+        int moved = 0;
+        var container = ContainerInventory;
+        for (int i = container.Stacks.Count - 1; i >= 0; i--)
+            if (i < container.Stacks.Count) moved += LootSlot(container, container.Stacks[i].Slot);
         view.SetStatus(ContainerInventory.Stacks.Count == 0 ? "status.taken_all" : "status.taken_partial", moved);
         GameAudio.Play(moved > 0 ? Sfx.ItemTake : Sfx.UiError);
         return moved;
@@ -348,9 +353,48 @@ public sealed class PlayerInventory : MonoBehaviour
     public int QuickTransfer(InventoryArea area, int slot)
     {
         var source = InventoryFor(area);
-        var destination = area == InventoryArea.Container ? Bag :
-            ContainerInventory ?? (area == InventoryArea.Bag ? Pockets : Bag);
+        if (area == InventoryArea.Container) return CanEdit(source) ? LootSlot(source, slot) : 0;
+        var destination = ContainerInventory ?? (area == InventoryArea.Bag ? Pockets : Bag);
         return CanEdit(source) && CanEdit(destination) ? source.TransferSlotTo(slot, destination) : 0;
+    }
+
+    // Looting order from a container:
+    // 1. top up matching stacks already carried (pockets, bag, secure);
+    // 2. the rest goes to empty slots where that item already is;
+    // 4. a new item goes to pockets if usable, otherwise to the bag;
+    // 3/5. when that area is full: pockets or bag (whichever is left), then secure.
+    int LootSlot(LootInventory source, int slot)
+    {
+        var stack = source?.At(slot);
+        if (stack == null) return 0;
+        var item = stack.item;
+        var carried = new[] { Pockets, Bag, Secure };
+
+        LootInventory home = null;
+        foreach (var area in carried)
+            if (area.Count(item) > 0) { home = area; break; }
+        var order = new List<LootInventory>();
+        foreach (var area in new[] { home, item.IsConsumable ? Pockets : Bag, item.IsConsumable ? Bag : Pockets, Secure })
+            if (area != null && !order.Contains(area)) order.Add(area);
+
+        // A weapon is a physical instance with its own magazine: move it, never copy it.
+        if (item.equipment == InventoryEquipment.Weapon)
+        {
+            foreach (var area in order)
+                if (area.FreeSlot >= 0) return source.Move(slot, area, area.FreeSlot, 1);
+            return 0;
+        }
+
+        int remaining = stack.quantity;
+        foreach (var area in carried) remaining -= area.TopUpExisting(item, remaining);
+        foreach (var area in order)
+        {
+            if (remaining == 0) break;
+            remaining -= area.AddToEmpty(item, remaining);
+        }
+        int moved = stack.quantity - remaining;
+        if (moved > 0) source.Remove(slot, moved);
+        return moved;
     }
 
     public bool Equip(InventoryArea area, int slot)
