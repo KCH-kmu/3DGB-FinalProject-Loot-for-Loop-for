@@ -15,6 +15,11 @@ public class RaidEncounter : MonoBehaviour
     const int SuspicionStacksForWarning = 3;
     const int ShotDamage = 10;
     const int FistDamage = 10;
+    // Building landmarks this close to the player's entry stay empty.
+    const float LandmarkSafeDistance = 30f;
+    const int MinLandmarkGuards = 3;
+    const int MaxLandmarkGuards = 4;
+    static readonly string[] LandmarkGroups = { "Raid_ExampleLandmarks", "Raid_AddedContent/Landmarks" };
 
     public float detectionRange = 12f;
     public float audibleRange = 10f;
@@ -178,6 +183,85 @@ public class RaidEncounter : MonoBehaviour
             guardNumber++;
             if (guardNumber > 5) break;
         }
+
+        SpawnLandmarkGuards(playerSpawn, ref guardNumber);
+    }
+
+    // Each building landmark away from the entry gets a squad of 3-4 guards around it.
+    void SpawnLandmarkGuards(Vector3 playerSpawn, ref int guardNumber)
+    {
+        var placed = new List<Vector3>();
+        foreach (var landmark in FindBuildingLandmarks())
+        {
+            Vector3 center = LandmarkCenter(landmark);
+            Vector3 flatOffset = center - playerSpawn;
+            flatOffset.y = 0f;
+            if (flatOffset.magnitude < LandmarkSafeDistance) continue;
+
+            int count = Random.Range(MinLandmarkGuards, MaxLandmarkGuards + 1);
+            float startAngle = Random.Range(0f, 360f);
+            for (int i = 0; i < count; i++)
+            {
+                if (!TryFindGuardPosition(center, startAngle + i * 360f / count, placed, out var position))
+                {
+                    Debug.LogWarning($"No free spot for a guard at {landmark.name}.", landmark);
+                    continue;
+                }
+                placed.Add(position);
+                var facing = Quaternion.LookRotation(Vector3.ProjectOnPlane(position - center, Vector3.up).normalized);
+                var guard = Instantiate(gameObject, position, facing, transform.parent);
+                guard.name = "Enemy_Guard_" + guardNumber;
+                guardNumber++;
+            }
+        }
+    }
+
+    static List<Transform> FindBuildingLandmarks()
+    {
+        var landmarks = new List<Transform>();
+        foreach (var path in LandmarkGroups)
+        {
+            var group = GameObject.Find(path);
+            if (!group) continue;
+            // Landmark roots are numbered, e.g. "04_West_RangerCamp".
+            foreach (Transform child in group.transform)
+                if (child.gameObject.activeInHierarchy && child.name.Length > 3 &&
+                    char.IsDigit(child.name[0]) && char.IsDigit(child.name[1]) && child.name[2] == '_')
+                    landmarks.Add(child);
+        }
+        return landmarks;
+    }
+
+    static Vector3 LandmarkCenter(Transform landmark)
+    {
+        var renderers = landmark.GetComponentsInChildren<Renderer>();
+        if (renderers.Length == 0) return landmark.position;
+        var bounds = renderers[0].bounds;
+        foreach (var renderer in renderers) bounds.Encapsulate(renderer.bounds);
+        return bounds.center;
+    }
+
+    // Try a ring of spots around the landmark, widening when buildings block the first ones.
+    static bool TryFindGuardPosition(Vector3 center, float angle, List<Vector3> placed, out Vector3 position)
+    {
+        float[] radii = { 5f, 7f, 9f, 3.5f };
+        foreach (float radius in radii)
+            for (int step = 0; step < 6; step++)
+            {
+                float tryAngle = angle + (step % 2 == 0 ? 1 : -1) * ((step + 1) / 2) * 20f;
+                Vector3 desired = center + Quaternion.Euler(0f, tryAngle, 0f) * Vector3.forward * radius;
+                if (!NavMesh.SamplePosition(desired, out var nav, 1.5f, NavMesh.AllAreas)) continue;
+                if (Physics.CheckCapsule(nav.position + Vector3.up * .5f, nav.position + Vector3.up * 1.8f, .35f,
+                    CombatPhysics.RaycastMask, QueryTriggerInteraction.Ignore)) continue;
+                bool crowded = false;
+                foreach (var other in placed)
+                    if (Vector3.Distance(other, nav.position) < 1.5f) { crowded = true; break; }
+                if (crowded) continue;
+                position = nav.position;
+                return true;
+            }
+        position = default;
+        return false;
     }
 
     void Update()
