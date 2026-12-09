@@ -87,6 +87,8 @@ MonoBehaviour:
     quantity: 1
   - item: {fileID: 11400000, guid: 9ac6070f6aad09240ba73540e081c336, type: 2}
     quantity: 24
+  - item: {fileID: 11400000, guid: 9f2da106c0ff4fe8889ed140c14a52d6, type: 2}
+    quantity: 1
 --- !u!1 &6028104386335390288
 GameObject:
   m_ObjectHideFlags: 0

@@ -30,11 +30,11 @@ public static class RaidEntrySupplyValidation
     {
         EditorSceneManager.OpenScene("Assets/Scenes/Game.unity");
         var director = Object.FindAnyObjectByType<RaidRouteDirector>();
-        var go = RaidExampleLayout.Loot(null, "Crate", 0, 0, .9f, 0, "시작 보급 상자", "리볼버 x1 / 리볼버 탄약 x24");
+        var go = RaidExampleLayout.Loot(null, "Crate", 0, 0, .9f, 0, "시작 보급 상자", "리볼버 x1 / 리볼버 탄약 x24 / 소형 가방 x1");
         go.name = "RaidEntrySupply";
         go.transform.position = Vector3.zero;
         var container = go.AddComponent<LootContainer>();
-        container.Configure(new[] { new LootStack(Item("weapon_revolver"), 1), new LootStack(Item("ammo_revolver"), 24) });
+        container.Configure(new[] { new LootStack(Item("weapon_revolver"), 1), new LootStack(Item("ammo_revolver"), 24), new LootStack(Item("backpack_small"), 1) });
         var prefab = PrefabUtility.SaveAsPrefabAsset(go, "Assets/Gameplay/RaidEntrySupply.prefab");
         Object.DestroyImmediate(go);
         var serialized = new SerializedObject(director);
@@ -85,7 +85,7 @@ public static class RaidEntrySupplyValidation
                 Require(director.EntrySupply.CanOpen(inventory.GetComponent<TopDownPlayer>()), "Supply reachable from actual arrival");
                 Require(inventory.NearestContainer() == director.EntrySupply && inventory.Open(director.EntrySupply), "Entry supply discovered and opens normally");
                 var contents = director.EntrySupply.Contents;
-                Require(contents.Count(Item("weapon_revolver")) == 1 && contents.Count(Item("ammo_revolver")) == 24 && contents.Stacks.Count == 2, "One pistol and 24 matching rounds");
+                Require(contents.Count(Item("weapon_revolver")) == 1 && contents.Count(Item("ammo_revolver")) == 24 && contents.Count(Item("backpack_small")) == 1 && contents.Stacks.Count == 3, "One pistol, 24 matching rounds and a small backpack");
                 inventory.Close();
                 inventory.State.Unequip(InventoryEquipment.Weapon);
                 Require(inventory.State.EquipFrom(contents, contents.Stacks.First(s => s.item == Item("weapon_revolver")).Slot), "Equip pistol directly from crate");
