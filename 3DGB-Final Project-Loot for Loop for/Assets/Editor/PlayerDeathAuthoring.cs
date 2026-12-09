@@ -74,3 +74,34 @@ public static class EntrySupplyProbe
         Debug.Log("ENTRY_SUPPLY: " + string.Join(", ", route.EntrySupply.Contents.Stacks.Select(s => s.item.itemId + " x" + s.quantity)));
     }
 }
+
+public static class SceneTravelProbe
+{
+    static void Teleport(Vector3 position)
+    {
+        var player = Object.FindAnyObjectByType<TopDownPlayer>();
+        if (!EditorApplication.isPlaying || !player) throw new InvalidOperationException("Enter play mode first");
+        Application.runInBackground = true;
+        var controller = player.GetComponent<CharacterController>();
+        controller.enabled = false; player.transform.position = position; controller.enabled = true;
+        Physics.SyncTransforms();
+    }
+
+    // Hideout: puts the player inside the portal trigger.
+    [MenuItem("Tools/Gameplay/Player Shooting/Play Probe - Walk Into Portal")]
+    public static void Portal()
+    {
+        var portal = Object.FindAnyObjectByType<ScenePortal>();
+        if (!portal) throw new InvalidOperationException("No portal in this scene");
+        Teleport(portal.GetComponent<BoxCollider>().bounds.center);
+    }
+
+    // Raid: puts the player on the first open exit; extraction takes its countdown, then fades out.
+    [MenuItem("Tools/Gameplay/Player Shooting/Play Probe - Stand On Exit")]
+    public static void Exit()
+    {
+        var route = Object.FindAnyObjectByType<RaidRouteDirector>();
+        if (!route) throw new InvalidOperationException("No raid route in this scene");
+        Teleport(route.Points[route.ExitIndices[0]].transform.position + Vector3.up * .2f);
+    }
+}

@@ -140,14 +140,13 @@ public sealed class RaidRouteDirector : MonoBehaviour
         GameAudio.Play(Sfx.ExtractionDone, 1, 0);
         if (inventory) inventory.Close();
         player.InputEnabled = false;
-        var operation = SceneManager.LoadSceneAsync(hideoutScene, LoadSceneMode.Single);
-        if (operation == null)
+        // Same fade as death and portals: dark screen with a message, then the hideout fades in.
+        if (!SceneTransition.Load(hideoutScene, "loading.returning"))
         {
             travelError = "extraction.failed";
             IsExtracting = false; player.InputEnabled = true; ExtractionProgress = 0;
-            yield break;
         }
-        yield return operation;
+        yield break;
     }
 
     void OnGUI()
