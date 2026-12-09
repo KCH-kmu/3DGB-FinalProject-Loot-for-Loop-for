@@ -9,7 +9,7 @@ public sealed class PlayerStatusView : MonoBehaviour
     HideoutDialogue dialogue;
     PlayerVitals vitals;
     GameObject card;
-    Image weaponIcon, healthFill;
+    Image weaponIcon, healthFill, staminaFill;
     Text ammunition, healthText;
     GameObject enemyCard;
     Image enemyHealthFill;
@@ -38,7 +38,7 @@ public sealed class PlayerStatusView : MonoBehaviour
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         scaler.referenceResolution = new Vector2(1565, 870);
         scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
-        var panel = Box(root.transform, "StatusCard", 0, 0, 330, 108, new Color(.055f, .073f, .09f, .82f));
+        var panel = Box(root.transform, "StatusCard", 0, 0, 330, 120, new Color(.055f, .073f, .09f, .82f));
         panel.anchorMin = panel.anchorMax = panel.pivot = Vector2.zero;
         panel.anchoredPosition = new Vector2(16, 16); card = panel.gameObject;
         var frame = Box(panel, "HeadFrame", 10, 10, 88, 88, new Color(.13f, .18f, .19f, .8f));
@@ -55,6 +55,8 @@ public sealed class PlayerStatusView : MonoBehaviour
         var bar = Box(panel, "HealthBar", 110, 74, 210, 24, new Color(.26f, .09f, .10f, .9f));
         healthFill = Box(bar, "Fill", 0, 0, 210, 24, new Color(.82f, .22f, .25f)).GetComponent<Image>();
         healthText = Label(bar, "HealthValue", 210, 24, 14);
+        var staminaBar = Box(panel, "StaminaBar", 110, 104, 210, 8, new Color(.12f, .2f, .12f, .9f));
+        staminaFill = Box(staminaBar, "Fill", 0, 0, 210, 8, new Color(.45f, .85f, .35f)).GetComponent<Image>();
 
         var enemyPanel = Box(root.transform, "EnemyStatusCard", 0, 0, 330, 108,
             new Color(.055f, .073f, .09f, .82f));
@@ -104,6 +106,13 @@ public sealed class PlayerStatusView : MonoBehaviour
         int maximum = vitals ? vitals.MaxHealth : 100;
         healthFill.rectTransform.sizeDelta = new Vector2(210 * Mathf.Clamp01((float)health / Mathf.Max(1, maximum)), 24);
         healthText.text = health + " / " + maximum;
+        if (vitals)
+        {
+            float stamina = vitals.Stamina / Mathf.Max(1, vitals.MaxStamina);
+            staminaFill.rectTransform.sizeDelta = new Vector2(210 * Mathf.Clamp01(stamina), 8);
+            // Grey while out of breath.
+            staminaFill.color = vitals.CanRun ? new Color(.45f, .85f, .35f) : new Color(.55f, .55f, .5f);
+        }
     }
 
     void UpdateEnemy()

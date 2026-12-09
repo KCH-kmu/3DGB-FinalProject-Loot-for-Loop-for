@@ -43,7 +43,7 @@ public sealed class PlayerWeaponController : MonoBehaviour
         {
             var health = GetComponent<RaidHealth>();
             return isActiveAndEnabled && player && player.InputEnabled && (!health || health.health > 0) &&
-                (!inventory || !inventory.IsBlocking) && (!dialogue || !dialogue.IsBlocking);
+                (!inventory || (!inventory.IsBlocking && !inventory.IsUsingItem)) && (!dialogue || !dialogue.IsBlocking);
         }
     }
 
@@ -101,7 +101,7 @@ public sealed class PlayerWeaponController : MonoBehaviour
         IsAiming = fireHeld || Current.BurstRemaining > 0 || IsShooting;
         bool wasReloading = Current.IsReloading; int loadedBefore = Current.Loaded;
         bool fired = Current.Tick(Time.time, pressed, fireHeld, keyboard != null && keyboard.rKey.wasPressedThisFrame, ConsumesAmmunition);
-        if (fired) FirePellets();
+        if (fired) { FirePellets(); if (ConsumesAmmunition && TryGetComponent(out RaidHealth health)) health.MarkCombat(); }
         PlayWeaponSounds(fired, pressed, wasReloading, loadedBefore);
     }
     void PlayWeaponSounds(bool fired, bool pressed, bool wasReloading, int loadedBefore)
