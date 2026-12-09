@@ -1344,6 +1344,10 @@ MonoBehaviour:
     m_Localized: "피해 감소: {0}%"
     m_Metadata:
       m_Items: []
+  - m_Id: 1728105322975236
+    m_Localized: "착용"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

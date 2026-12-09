@@ -58,7 +58,8 @@ public sealed class InventoryView : MonoBehaviour
     public bool IsDragging => dragStack != null;
     RectTransform contextMenu;
     GameObject contextLayer;
-    Button contextUse, contextSplit, contextEquip;
+    Button contextUse, contextSplit;
+    Text contextUseLabel;
     LootInventory contextInventory;
     LootStack contextStack;
     InventoryArea contextArea;
@@ -473,8 +474,8 @@ public sealed class InventoryView : MonoBehaviour
         var dismiss = contextLayer.AddComponent<EventTrigger>();
         var entry = new EventTrigger.Entry { eventID = EventTriggerType.PointerClick };
         entry.callback.AddListener(_ => CloseContextMenu()); dismiss.triggers.Add(entry);
-        string[] keys = { "inventory.info", "inventory.context_use", "inventory.context_split", "inventory.equip" };
-        string[] names = { "ContextInfo", "ContextUse", "ContextSplit", "ContextEquip" };
+        string[] keys = { "inventory.info", "inventory.context_use", "inventory.context_split" };
+        string[] names = { "ContextInfo", "ContextUse", "ContextSplit" };
         contextMenu = Box(layer, "ItemContextMenu", 0, 0, 180, 8 + keys.Length * 38, new Color(.055f, .073f, .09f, .98f));
         for (int i = 0; i < keys.Length; i++)
         {
@@ -483,9 +484,8 @@ public sealed class InventoryView : MonoBehaviour
             var label = button.GetComponentInChildren<Text>();
             label.alignment = TextAnchor.MiddleLeft;
             label.rectTransform.offsetMin += new Vector2(10, 0);
-            if (i == 1) contextUse = button;
+            if (i == 1) { contextUse = button; contextUseLabel = label; }
             if (i == 2) contextSplit = button;
-            if (i == 3) contextEquip = button;
         }
         contextLayer.SetActive(false);
     }
@@ -502,9 +502,13 @@ public sealed class InventoryView : MonoBehaviour
         detailsPanel.SetActive(false);
         contextInventory = source; contextStack = stack; contextArea = area;
         contextSlot = slot; contextQuantity = stack.quantity;
-        contextUse.interactable = stack.item.IsConsumable;
+        // Wearable items show "Equip" in the use slot instead of "Use".
+        bool wearable = stack.item.equipment != InventoryEquipment.None;
+        string useKey = wearable ? "inventory.context_equip" : "inventory.context_use";
+        localizedLabels[contextUseLabel] = useKey;
+        contextUseLabel.text = GameplayLocalization.Text(useKey);
+        contextUse.interactable = wearable ? stack.quantity == 1 : stack.item.IsConsumable;
         contextSplit.interactable = stack.quantity > 1 && source.Stacks.Count < source.Capacity;
-        contextEquip.interactable = stack.item.equipment != InventoryEquipment.None && stack.quantity == 1;
         contextLayer.SetActive(true); contextLayer.transform.SetAsLastSibling();
         RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, screenPosition, null, out var point);
         var bounds = canvasRect.rect;
@@ -531,9 +535,11 @@ public sealed class InventoryView : MonoBehaviour
         switch (action)
         {
             case 0: Inspect(area, slot); break;
-            case 1: owner.UseSlot(area, slot); break;
+            case 1:
+                if (stack.item.equipment != InventoryEquipment.None) owner.Equip(area, slot);
+                else owner.UseSlot(area, slot);
+                break;
             case 2: Split(area, slot); break;
-            case 3: owner.Equip(area, slot); break;
         }
     }
 

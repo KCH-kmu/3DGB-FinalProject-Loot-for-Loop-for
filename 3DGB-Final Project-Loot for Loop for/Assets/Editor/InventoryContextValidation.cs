@@ -81,7 +81,9 @@ public static class InventoryContextValidation
         owner.Bag.Remove(0, 2);
         owner.Bag.Add(catalog.Find("weapon_rifle"), 1);
         Open(new Vector2(200, 300));
-        Require(!GameObject.Find("ContextUse").GetComponent<Button>().interactable && !GameObject.Find("ContextSplit").GetComponent<Button>().interactable, "Invalid actions disabled");
+        var wearAction = GameObject.Find("ContextUse");
+        Require(wearAction.GetComponent<Button>().interactable && wearAction.GetComponentInChildren<Text>().text == GameplayLocalization.Text("inventory.context_equip") &&
+            !GameObject.Find("ContextSplit").GetComponent<Button>().interactable, "Wearable items offer Equip; invalid split disabled");
         var staleButton = GameObject.Find("ContextInfo").GetComponent<Button>();
         owner.Bag.Remove(0, 1); owner.Bag.Add(catalog.Find("armor"), 1);
         staleButton.onClick.Invoke(); Require(owner.Bag.At(0).item.itemId == "armor" && !GameObject.Find("ItemDetails"), "Stale menu cannot inspect replacement");

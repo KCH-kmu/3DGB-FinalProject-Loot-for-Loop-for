@@ -1346,6 +1346,10 @@ MonoBehaviour:
     m_Localized: "Damage reduction: {0}%"
     m_Metadata:
       m_Items: []
+  - m_Id: 1728105322975236
+    m_Localized: Equip
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

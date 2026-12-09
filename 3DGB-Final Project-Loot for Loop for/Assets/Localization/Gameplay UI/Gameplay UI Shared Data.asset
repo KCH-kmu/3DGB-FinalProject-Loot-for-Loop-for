@@ -1339,6 +1339,10 @@ MonoBehaviour:
     m_Key: inventory.armor_reduction
     m_Metadata:
       m_Items: []
+  - m_Id: 1728105322975236
+    m_Key: inventory.context_equip
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
