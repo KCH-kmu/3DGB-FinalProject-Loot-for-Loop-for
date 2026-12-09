@@ -361,7 +361,7 @@ public sealed class PlayerInventory : MonoBehaviour
     // Looting order from a container:
     // 1. top up matching stacks already carried (pockets, bag, secure);
     // 2. the rest goes to empty slots where that item already is;
-    // 4. a new item goes to pockets if usable, otherwise to the bag;
+    // 4. a new item goes to pockets if usable or ammunition (reloads draw from pockets), otherwise to the bag;
     // 3/5. when that area is full: pockets or bag (whichever is left), then secure.
     int LootSlot(LootInventory source, int slot)
     {
@@ -373,8 +373,9 @@ public sealed class PlayerInventory : MonoBehaviour
         LootInventory home = null;
         foreach (var area in carried)
             if (area.Count(item) > 0) { home = area; break; }
+        bool pocketItem = item.IsConsumable || item.category == "Ammunition";
         var order = new List<LootInventory>();
-        foreach (var area in new[] { home, item.IsConsumable ? Pockets : Bag, item.IsConsumable ? Bag : Pockets, Secure })
+        foreach (var area in new[] { home, pocketItem ? Pockets : Bag, pocketItem ? Bag : Pockets, Secure })
             if (area != null && !order.Contains(area)) order.Add(area);
 
         // A weapon is a physical instance with its own magazine: move it, never copy it.
