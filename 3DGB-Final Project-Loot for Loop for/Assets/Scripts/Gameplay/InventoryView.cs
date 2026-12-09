@@ -35,6 +35,13 @@ public sealed class InventoryView : MonoBehaviour
         public Button button;
     }
     Text sellButtonText;
+    // 구매/판매 탭 and the sell box controls shown in the container panel.
+    GameObject shopTabs;
+    Button buyTab, sellTab, sellBoxButton;
+    Text sellBoxTotal, sellBoxStatus;
+    RectTransform containerViewport;
+    static readonly Color TabSelected = new Color(.25f, .42f, .32f, 1f);
+    static readonly Color TabIdle = new Color(.13f, .17f, .21f, .78f);
     RectTransform ghost, canvasRect, storageContent, bagGrid, secureSection, pocketHud;
     RectTransform personalPanel, pocketViewport, pocketContent, bagViewport, containerContent;
     RectTransform shopContent;
@@ -149,12 +156,14 @@ public sealed class InventoryView : MonoBehaviour
         Box(container, "Accent", 0, 0, 400, 3, Accent);
         containerTitle = Label(container, "ContainerName", "", 18, 10, 210, 34, 16);
         containerCount = Label(container, "ContainerCount", "", 314, 10, 68, 34, 13, TextAnchor.MiddleRight);
-        var containerViewport = MakeScrollViewport(container, "ContainerViewport", 364, out containerContent);
+        containerViewport = MakeScrollViewport(container, "ContainerViewport", 364, out containerContent);
         containerViewport.anchorMin = Vector2.zero; containerViewport.anchorMax = Vector2.one;
         containerViewport.offsetMin = new Vector2(18, 72); containerViewport.offsetMax = new Vector2(-18, -60);
         takeAll = ActionButton(container, "TakeAll", "inventory.take_all", 0, 0, 364, 36, () => owner.TakeAll());
         Bottom(takeAll.GetComponent<RectTransform>(), 0, 18);
+        BuildSellBox(container);
         BuildShop(overlay);
+        BuildShopTabs(overlay);
         BuildDetails(overlay);
 
         // Above the modal in draw/raycast order, with a dedicated bottom band.
@@ -170,6 +179,55 @@ public sealed class InventoryView : MonoBehaviour
         ghostQuantity = Label(ghost, "Quantity", "", 4, 40, 56, 22, 14, TextAnchor.MiddleRight);
         ghost.gameObject.SetActive(false); modal.SetActive(false);
         RefreshHud();
+    }
+
+    // Buy/sell tabs sit above the shop panel, left of the close button.
+    void BuildShopTabs(RectTransform overlay)
+    {
+        var tabs = Box(overlay, "ShopTabs", 0, 0, 0, 0, Color.clear);
+        Stretch(tabs); tabs.GetComponent<Image>().raycastTarget = false;
+        shopTabs = tabs.gameObject;
+        buyTab = ActionButton(tabs, "BuyTab", "구매", 0, 0, 120, 36, () => owner.SetSellTab(false));
+        AnchorRight(buyTab.GetComponent<RectTransform>(), 324, 92);
+        sellTab = ActionButton(tabs, "SellTab", "판매", 0, 0, 120, 36, () => owner.SetSellTab(true));
+        AnchorRight(sellTab.GetComponent<RectTransform>(), 196, 92);
+        shopTabs.SetActive(false);
+    }
+
+    void BuildSellBox(RectTransform container)
+    {
+        sellBoxTotal = Label(container, "SellBoxTotal", "", 0, 0, 364, 24, 15, TextAnchor.MiddleCenter);
+        Bottom(sellBoxTotal.rectTransform, 0, 84);
+        sellBoxTotal.color = new Color(1f, .85f, .35f);
+        sellBoxStatus = Label(container, "SellBoxStatus", "", 0, 0, 364, 22, 13, TextAnchor.MiddleCenter);
+        Bottom(sellBoxStatus.rectTransform, 0, 60);
+        sellBoxButton = ActionButton(container, "SellBoxButton", "판매하기", 0, 0, 364, 36, () =>
+        {
+            if (IsDragging) return;
+            bool success = owner.TrySellBox(out string message);
+            SetSellBoxStatus(message, success);
+        });
+        sellBoxButton.GetComponent<Image>().color = TabSelected;
+        Bottom(sellBoxButton.GetComponent<RectTransform>(), 0, 18);
+        SetSellBoxStatus("판매할 아이템을 이곳으로 옮기세요.", true);
+        sellBoxTotal.gameObject.SetActive(false);
+        sellBoxStatus.gameObject.SetActive(false);
+        sellBoxButton.gameObject.SetActive(false);
+    }
+
+    void SetSellBoxStatus(string message, bool success)
+    {
+        sellBoxStatus.text = message;
+        sellBoxStatus.color = success ? Accent : new Color(1, .35f, .35f);
+    }
+
+    // Switching tabs keeps the window open and drops any half-finished action.
+    public void ShowShopTab()
+    {
+        CloseTradeQuantity(); CloseDetails(); CloseContextMenu(); CancelDrag();
+        containerContent.anchoredPosition = Vector2.zero;
+        SetSellBoxStatus("판매할 아이템을 이곳으로 옮기세요.", true);
+        Refresh(); RefreshShop();
     }
 
     void BuildShop(RectTransform overlay)
@@ -232,9 +290,9 @@ public sealed class InventoryView : MonoBehaviour
 
         HideoutNpc npc = owner.ActiveShop;
 
-        shopPanel.SetActive(npc != null);
+        shopPanel.SetActive(npc != null && !owner.SellTabOpen);
 
-        if (!npc)
+        if (!npc || owner.SellTabOpen)
             return;
 
         shopTitle.text = GameplayLocalization.Text("npc." + npc.npcId + ".role");
@@ -768,6 +826,7 @@ public sealed class InventoryView : MonoBehaviour
         pocketContent.anchoredPosition = Vector2.zero;
         containerContent.anchoredPosition = Vector2.zero;
         SetStatus("");
+        SetSellBoxStatus("판매할 아이템을 이곳으로 옮기세요.", true);
         Refresh(); portrait.Show(owner.transform);
         RefreshShop();
     }
@@ -796,9 +855,24 @@ public sealed class InventoryView : MonoBehaviour
         int count = contents == null ? 0 : contents.Stacks.Count;
         RebuildContainer(contents == null ? 0 : contents.Capacity);
         if (owner.Pockets.Capacity != lastPocketCapacity) LayoutStorage();
-        containerTitle.text = container ? container.LocalizedLabel : owner.IsStashOpen ? "보관함" : "";
+        bool selling = owner.IsShopOpen && owner.SellTabOpen;
+        containerTitle.text = container ? container.LocalizedLabel : owner.IsStashOpen ? "보관함" : selling ? "판매함" : "";
         containerCount.text = container ? GameplayLocalization.Text("inventory.stacks", count)
-            : owner.IsStashOpen ? $"{count} / {contents.Capacity}" : "";
+            : owner.IsStashOpen || selling ? $"{count} / {contents.Capacity}" : "";
+        shopTabs.SetActive(owner.IsShopOpen);
+        buyTab.GetComponent<Image>().color = selling ? TabIdle : TabSelected;
+        sellTab.GetComponent<Image>().color = selling ? TabSelected : TabIdle;
+        takeAll.gameObject.SetActive(!selling);
+        sellBoxTotal.gameObject.SetActive(selling);
+        sellBoxStatus.gameObject.SetActive(selling);
+        sellBoxButton.gameObject.SetActive(selling);
+        containerViewport.offsetMin = new Vector2(18, selling ? 116 : 72);
+        if (selling)
+        {
+            long value = owner.SellBoxValue(out int rejected);
+            sellBoxTotal.text = rejected > 0 ? $"판매 금액: {value:N0} G  (매입 불가 {rejected:N0}개 제외)" : $"판매 금액: {value:N0} G";
+            sellBoxButton.interactable = value > 0 && !IsDragging;
+        }
         bagCount.text = GameplayLocalization.Text(owner.State.Backpack ? "inventory.bag_count" : "inventory.no_bag", owner.Bag.Stacks.Count, owner.Bag.Capacity);
         pocketCount.text = GameplayLocalization.Text("inventory.pockets", owner.Pockets.Capacity);
         secureCount.text = GameplayLocalization.Text("inventory.secure", owner.Secure.Capacity);
@@ -833,7 +907,7 @@ public sealed class InventoryView : MonoBehaviour
         if (IsDragging) return;
         inspectedStack = null;
         selectedArea = area; selectedSlot = slot;
-        if (owner.IsShopOpen && area == InventoryArea.Bag) inspectedStack = owner.InventoryFor(area)?.At(slot);
+        if (owner.IsShopOpen && !owner.SellTabOpen && area == InventoryArea.Bag) inspectedStack = owner.InventoryFor(area)?.At(slot);
         Refresh();
     }
     public void Inspect(InventoryArea area, int slot)
@@ -869,7 +943,7 @@ public sealed class InventoryView : MonoBehaviour
         detailStats.text = string.Join("\n", stats);
         detailIcon.sprite = stack.item.icon; detailIcon.enabled = stack.item.icon;
         detailSymbol.text = stack.item.icon ? "" : stack.item.symbol; detailSymbol.color = stack.item.color;
-        bool showSell = owner.IsShopOpen && selectedArea == InventoryArea.Bag;
+        bool showSell = owner.IsShopOpen && !owner.SellTabOpen && selectedArea == InventoryArea.Bag;
         bool showUse = !showSell && (selectedArea == InventoryArea.Pockets || selectedArea == InventoryArea.Bag) &&
             stack.item.IsConsumable;
         use.gameObject.SetActive(showUse);

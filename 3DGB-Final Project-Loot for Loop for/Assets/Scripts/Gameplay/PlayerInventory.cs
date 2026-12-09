@@ -46,7 +46,11 @@ public sealed class PlayerInventory : MonoBehaviour
     public HideoutNpc ActiveStash { get; private set; }
     public bool IsStashOpen => ActiveStash != null && IsOpen;
     public LootInventory Stash => State.Stash;
-    public LootInventory ContainerInventory => OpenContainer ? OpenContainer.Contents : ActiveStash ? Stash : null;
+    // 판매 탭: the shop's sell box fills the container panel while the sell tab is selected.
+    public bool SellTabOpen { get; private set; }
+    public LootInventory SellBox => State.SellBox;
+    public LootInventory ContainerInventory => OpenContainer ? OpenContainer.Contents : ActiveStash ? Stash :
+        IsShopOpen && SellTabOpen ? SellBox : null;
     bool StashOutOfReach => ActiveStash && !ActiveStash.CanTalk(player);
     public bool IsOpen { get; private set; }
     public bool IsBlocking => IsOpen || closedFrame == Time.frameCount;
@@ -186,6 +190,7 @@ public sealed class PlayerInventory : MonoBehaviour
             return false;
 
         ActiveShop = npc;
+        SellTabOpen = false;
 
         if (!Open(null))
         {
@@ -193,7 +198,64 @@ public sealed class PlayerInventory : MonoBehaviour
             return false;
         }
 
+        SellBox.Changed += Refresh;
         return true;
+    }
+
+    public void SetSellTab(bool open)
+    {
+        if (!IsShopOpen || SellTabOpen == open || view.IsDragging) return;
+        SellTabOpen = open;
+        view.ShowShopTab();
+    }
+
+    // What the sell box is worth at this shop; items the shop won't buy are counted in rejected.
+    public long SellBoxValue(out int rejected)
+    {
+        long total = 0; rejected = 0;
+        foreach (var stack in SellBox.Stacks)
+        {
+            int price = SellPrice(stack.item);
+            if (price > 0) total += (long)price * stack.quantity; else rejected += stack.quantity;
+        }
+        return total;
+    }
+
+    // Sells every accepted item in the sell box as one trade; refused items stay in the box.
+    public bool TrySellBox(out string message)
+    {
+        if (!IsShopOpen || !SellTabOpen) { message = "판매할 수 없습니다."; return false; }
+        long total = SellBoxValue(out _);
+        var sold = new List<LootStack>();
+        foreach (var stack in SellBox.Stacks) if (SellPrice(stack.item) > 0) sold.Add(stack);
+        if (sold.Count == 0)
+        { message = SellBox.Stacks.Count == 0 ? "판매할 아이템을 판매함에 넣으세요." : "이 상점에서는 매입하지 않는 품목입니다."; return false; }
+        if (total > int.MaxValue - State.Money) { message = "판매 불가: 소지금 한도를 초과합니다."; return false; }
+        System.Action restore = null;
+        int count = 0;
+        foreach (var stack in sold)
+        {
+            int quantity = stack.quantity;
+            if (!SellBox.TryTradeExchange(stack.item, quantity, stack.Slot, out var rollback))
+            { restore?.Invoke(); message = "판매할 아이템이 변경되었습니다."; return false; }
+            restore ??= rollback; // The first snapshot holds the box as it was before any sale.
+            count += quantity;
+        }
+        if (!CommitTrade((int)total, SellBox, restore, null))
+        { message = "저장 실패: 판매를 취소하고 아이템과 소지금을 복구했습니다."; return false; }
+        message = $"아이템 {count:N0}개 판매 완료 (+{total:N0} G)";
+        GameAudio.Play(Sfx.CoinSell);
+        return true;
+    }
+
+    // Unsold items go back to the player when the shop closes; anything that doesn't fit goes to the stash.
+    void ReturnSellBox()
+    {
+        for (int slot = SellBox.Capacity - 1; slot >= 0; slot--)
+            if (SellBox.At(slot) != null) LootSlot(SellBox, slot);
+        for (int slot = SellBox.Capacity - 1; slot >= 0; slot--)
+            if (SellBox.At(slot) != null) SellBox.TransferSlotTo(slot, Stash);
+        SaveInventoryNow();
     }
 
     // 보관소: opens the inventory with the stash in the container panel.
@@ -242,7 +304,7 @@ public sealed class PlayerInventory : MonoBehaviour
         { message = "상품 재고가 부족합니다."; return false; }
         if (!Bag.TryTradeExchange(item, quantity, -1, out var restoreBag))
         { restoreStock(); message = "가방 공간이 부족합니다."; return false; }
-        if (!CommitTrade(-total, restoreBag, restoreStock))
+        if (!CommitTrade(-total, Bag, restoreBag, restoreStock))
         { message = "저장 실패: 구매를 취소하고 아이템, 소지금과 재고를 복구했습니다."; return false; }
         message = $"{GameplayLocalization.ItemName(item)} {quantity}개 구매 완료 (-{total:N0} G)";
         GameAudio.Play(Sfx.CoinBuy);
@@ -263,14 +325,14 @@ public sealed class PlayerInventory : MonoBehaviour
         int total = SellPrice(item) * quantity;
         if (!Bag.TryTradeExchange(item, quantity, slot, out var restoreBag))
         { message = "판매할 아이템이 변경되었습니다."; return false; }
-        if (!CommitTrade(total, restoreBag, null))
+        if (!CommitTrade(total, Bag, restoreBag, null))
         { message = "저장 실패: 판매를 취소하고 아이템과 소지금을 복구했습니다."; return false; }
         message = $"{GameplayLocalization.ItemName(item)} {quantity}개 판매 완료 (+{total:N0} G)";
         GameAudio.Play(Sfx.CoinSell);
         return true;
     }
 
-    bool CommitTrade(int moneyDelta, System.Action restoreBag, System.Action restoreStock)
+    bool CommitTrade(int moneyDelta, LootInventory changed, System.Action restoreItems, System.Action restoreStock)
     {
         int oldMoney = State.Money;
         State.RestoreMoney(oldMoney + moneyDelta);
@@ -279,10 +341,10 @@ public sealed class PlayerInventory : MonoBehaviour
         catch (System.Exception ex) { Debug.LogException(ex); saved = false; }
         if (!saved)
         {
-            restoreBag(); restoreStock?.Invoke(); State.RestoreMoney(oldMoney);
+            restoreItems(); restoreStock?.Invoke(); State.RestoreMoney(oldMoney);
             Refresh(); return false;
         }
-        Bag.NotifyExchange();
+        changed.NotifyExchange();
         State.NotifyMoneyChanged();
         Refresh(); return true;
     }
@@ -292,11 +354,14 @@ public sealed class PlayerInventory : MonoBehaviour
         if (!IsOpen) return;
         if (OpenContainer) OpenContainer.Contents.Changed -= Refresh;
         OpenContainer = null;
+        bool hadShop = ActiveShop;
         ActiveShop = null;
+        SellTabOpen = false;
         if (ActiveStash) Stash.Changed -= Refresh;
         ActiveStash = null;
         viewingContainer = false;
         IsOpen = false;
+        if (hadShop) { SellBox.Changed -= Refresh; ReturnSellBox(); }
         closedFrame = Time.frameCount;
         Cursor.lockState = previousCursorLock;
         Cursor.visible = previousCursorVisible;
