@@ -11,24 +11,33 @@ public class RaidEncounter : MonoBehaviour
     const float RunSoundInterval = 1f;
     const float ShotInterval = 1.2f;
     const float RetreatDistance = 5f;
-    const float FistRange = 1.8f;
+    const float FistRange = 1.65f;
+    const int SuspicionStacksForWarning = 3;
     const int ShotDamage = 10;
     const int FistDamage = 10;
 
-    public float detectionRange = 15f;
-    public float attackRange = 12f;
-    public int ammunition = 8;
-
-    public float audibleRange = 12f;
-    public float patrolRadius = 6f;
+    public float detectionRange = 12f;
+    public float audibleRange = 10f;
     public float battleNoticeSeconds = 2f;
+    public float attackRange = 10f;
+    public int ammunition = 8;
+    public float patrolRadius = 6f;
 
-    public enum State { Wait, Suspicion, Warning, Battle }
+    public enum State
+    {
+        Wait,
+        Suspicion,
+        Warning,
+        Battle
+    }
+
     State state = State.Wait;
     public State CurrentState => state;
+    public float MaxEngagementRange => Mathf.Max(detectionRange,
+        Mathf.Max(attackRange, Mathf.Max(audibleRange, FistRange)));
 
-    // Each running sound adds one stack that lasts ten seconds.
-    readonly List<float> questionEndsAt = new List<float>();
+    // Suspicion stacks expire independently after SuspicionDuration.
+    readonly List<float> suspicionExpiresAt = new List<float>();
 
     TopDownPlayer playerController;
     PlayerWeaponController weapon;
@@ -51,46 +60,66 @@ public class RaidEncounter : MonoBehaviour
     float lastDetectedAt;
     float lastHeardAt = float.NegativeInfinity;
     float nextRunSound;
-    float lastHandledShot = -1f;
+    float lastProcessedPlayerShotAt = -1f;
     float sightProgress;
     float nextPatrol;
     float nextHeal;
     float nextShot;
     float nextRetreatPath;
-    float nextPunch, punchHitAt, punchEndsAt;
+    float nextPunch;
+    float punchHitAt;
+    float punchEndsAt;
     float tracerUntil;
     bool healing;
     bool playerDetected;
-    bool punching, punchHitApplied;
+    bool punching;
+    bool punchHitApplied;
 
     void Start()
     {
         SpawnOtherGuards();
-        playerController = FindAnyObjectByType<TopDownPlayer>();
-        if (playerController)
-        {
-            player = playerController.transform;
-            weapon = playerController.GetComponent<PlayerWeaponController>();
-        }
+        FindPlayer();
 
         agent = GetComponent<NavMeshAgent>();
         animator = GetComponentInChildren<Animator>();
         health = GetComponent<RaidEnemyHealth>();
         if (!health) health = gameObject.AddComponent<RaidEnemyHealth>();
 
+        EnsureHitbox();
+        gunGrip = FindGunGrip();
+        SetupGun();
+        spawnPosition = transform.position;
+    }
+
+    void FindPlayer()
+    {
+        playerController = FindAnyObjectByType<TopDownPlayer>();
+        if (!playerController) return;
+
+        player = playerController.transform;
+        weapon = playerController.GetComponent<PlayerWeaponController>();
+    }
+
+    void EnsureHitbox()
+    {
         // The imported enemy model has no collider, so bullets need a hitbox.
-        if (!GetComponentInChildren<Collider>())
-        {
-            var hitbox = gameObject.AddComponent<CapsuleCollider>();
-            hitbox.center = Vector3.up;
-            hitbox.height = 2f;
-            hitbox.radius = .35f;
-        }
+        if (GetComponentInChildren<Collider>()) return;
 
+        var hitbox = gameObject.AddComponent<CapsuleCollider>();
+        hitbox.center = Vector3.up;
+        hitbox.height = 2f;
+        hitbox.radius = .35f;
+    }
+
+    Transform FindGunGrip()
+    {
         foreach (var bone in GetComponentsInChildren<Transform>())
-            if (bone.name == "Index1.R") { gunGrip = bone; break; }
-        if (!gunGrip) gunGrip = transform;
+            if (bone.name == "Index1.R") return bone;
+        return transform;
+    }
 
+    void SetupGun()
+    {
         var catalog = Resources.Load<WeaponCatalog>("WeaponCatalog");
         if (catalog && catalog.weapons != null && catalog.weapons.Length > (int)WeaponKind.Rifle)
             gun = catalog.weapons[(int)WeaponKind.Rifle];
@@ -100,22 +129,23 @@ public class RaidEncounter : MonoBehaviour
             foreach (var collider in gunVisual.GetComponentsInChildren<Collider>()) collider.enabled = false;
             gunVisual.gameObject.SetActive(ammunition > 0);
         }
-        if (catalog && catalog.tracerMaterial)
-        {
-            var tracer = new GameObject("EnemyShotTracer");
-            tracer.transform.SetParent(transform, false);
-            shotTracer = tracer.AddComponent<LineRenderer>();
-            shotTracer.useWorldSpace = true;
-            shotTracer.positionCount = 2;
-            shotTracer.startWidth = .018f;
-            shotTracer.endWidth = .005f;
-            shotTracer.sharedMaterial = catalog.tracerMaterial;
-            shotTracer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-            shotTracer.receiveShadows = false;
-            shotTracer.enabled = false;
-        }
 
-        spawnPosition = transform.position;
+        if (catalog && catalog.tracerMaterial) CreateShotTracer(catalog.tracerMaterial);
+    }
+
+    void CreateShotTracer(Material material)
+    {
+        var tracer = new GameObject("EnemyShotTracer");
+        tracer.transform.SetParent(transform, false);
+        shotTracer = tracer.AddComponent<LineRenderer>();
+        shotTracer.useWorldSpace = true;
+        shotTracer.positionCount = 2;
+        shotTracer.startWidth = .018f;
+        shotTracer.endWidth = .005f;
+        shotTracer.sharedMaterial = material;
+        shotTracer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        shotTracer.receiveShadows = false;
+        shotTracer.enabled = false;
     }
 
     void SpawnOtherGuards()
@@ -157,14 +187,14 @@ public class RaidEncounter : MonoBehaviour
         float now = Time.time;
         float distance = Vector3.Distance(transform.position, player.position);
 
-        HearRunning(now, distance);
-        HearGunshot(now, distance);
-        CheckTimers(now);
+        CheckRunningNoise(now, distance);
+        CheckGunshotNoise(now, distance);
+        UpdateAlertTimers(now);
 
         if (state == State.Battle)
             UpdateBattleState(now, distance);
         else
-            LookForPlayer(now, distance);
+            UpdateSight(now, distance);
 
         if (state == State.Wait)
             HealWhenLow(now);
@@ -172,7 +202,7 @@ public class RaidEncounter : MonoBehaviour
         if (!agent || !agent.isOnNavMesh) return;
 
         if (state == State.Battle)
-            UpdateBattle(now, distance);
+            UpdateCombat(now, distance);
         else
             Patrol(now);
 
@@ -180,7 +210,7 @@ public class RaidEncounter : MonoBehaviour
             animator.SetBool("Moving", !agent.isStopped && agent.velocity.sqrMagnitude > .05f);
     }
 
-    void HearRunning(float now, float distance)
+    void CheckRunningNoise(float now, float distance)
     {
         if (!playerController.IsRunning || distance > audibleRange || now < nextRunSound)
             return;
@@ -190,7 +220,7 @@ public class RaidEncounter : MonoBehaviour
 
         if (state == State.Battle)
         {
-            RememberSound(now);
+            RememberPlayerNoise(now);
             return;
         }
 
@@ -200,33 +230,33 @@ public class RaidEncounter : MonoBehaviour
             return;
         }
 
-        RemoveExpiredQuestions(now);
-        questionEndsAt.Add(now + SuspicionDuration);
+        RemoveExpiredSuspicion(now);
+        suspicionExpiresAt.Add(now + SuspicionDuration);
 
-        if (questionEndsAt.Count >= 3)
+        if (suspicionExpiresAt.Count >= SuspicionStacksForWarning)
             EnterWarning(now);
         else
             state = State.Suspicion;
     }
 
-    void HearGunshot(float now, float distance)
+    void CheckGunshotNoise(float now, float distance)
     {
         // WeaponState already records the time of each shot.
         if (!weapon || weapon.Current == null) return;
 
         float shotTime = weapon.Current.LastShotTime;
-        if (shotTime <= lastHandledShot || now - shotTime > .25f) return;
+        if (shotTime <= lastProcessedPlayerShotAt || now - shotTime > .25f) return;
 
-        lastHandledShot = shotTime;
+        lastProcessedPlayerShotAt = shotTime;
         if (distance > audibleRange) return;
 
         if (state == State.Battle)
-            RememberSound(now);
+            RememberPlayerNoise(now);
         else
             EnterWarning(now);
     }
 
-    void RememberSound(float now)
+    void RememberPlayerNoise(float now)
     {
         lastHeardPosition = player.position;
         lastHeardAt = now;
@@ -238,51 +268,50 @@ public class RaidEncounter : MonoBehaviour
         punching = false;
         state = State.Warning;
         warningEndsAt = now + WarningDuration;
-        questionEndsAt.Clear();
+        suspicionExpiresAt.Clear();
         sightProgress = 0f;
     }
 
-    void CheckTimers(float now)
+    void UpdateAlertTimers(float now)
     {
         if (state == State.Suspicion)
         {
-            RemoveExpiredQuestions(now);
-            if (questionEndsAt.Count == 0) state = State.Wait;
+            RemoveExpiredSuspicion(now);
+            if (suspicionExpiresAt.Count == 0) state = State.Wait;
         }
         else if (state == State.Warning && now >= warningEndsAt)
         {
             state = State.Suspicion;
-            questionEndsAt.Add(now + SuspicionDuration);
+            suspicionExpiresAt.Add(now + SuspicionDuration);
         }
     }
 
-    void RemoveExpiredQuestions(float now)
+    void RemoveExpiredSuspicion(float now)
     {
-        for (int i = questionEndsAt.Count - 1; i >= 0; i--)
-            if (now >= questionEndsAt[i]) questionEndsAt.RemoveAt(i);
+        for (int i = suspicionExpiresAt.Count - 1; i >= 0; i--)
+            if (now >= suspicionExpiresAt[i]) suspicionExpiresAt.RemoveAt(i);
     }
 
-    void LookForPlayer(float now, float distance)
+    void UpdateSight(float now, float distance)
     {
-        if (distance <= detectionRange && Visible())
+        if (distance > detectionRange || !HasLineOfSightToPlayer())
         {
-            if (state == State.Wait)
-            {
-                state = State.Suspicion;
-                questionEndsAt.Add(now + SuspicionDuration);
-            }
-
-            float speed = state == State.Warning ? 1.5f : 1f;
-            sightProgress += Time.deltaTime * speed;
-
-            if (sightProgress >= battleNoticeSeconds)
-            {
-                if (state == State.Suspicion) EnterWarning(now);
-                else if (state == State.Warning) EnterBattle(now);
-            }
-        }
-        else
             sightProgress = 0f;
+            return;
+        }
+
+        if (state == State.Wait)
+        {
+            state = State.Suspicion;
+            suspicionExpiresAt.Add(now + SuspicionDuration);
+        }
+
+        float speed = state == State.Warning ? 1.5f : 1f;
+        sightProgress += Time.deltaTime * speed;
+
+        if (sightProgress < battleNoticeSeconds) return;
+        if (state == State.Suspicion) EnterWarning(now);
+        else if (state == State.Warning) EnterBattle(now);
     }
 
     public void OnHitByPlayer()
@@ -300,12 +329,12 @@ public class RaidEncounter : MonoBehaviour
         lastKnownPosition = player.position;
         playerDetected = true;
         sightProgress = 0f;
-        questionEndsAt.Clear();
+        suspicionExpiresAt.Clear();
     }
 
     void UpdateBattleState(float now, float distance)
     {
-        playerDetected = distance <= detectionRange && Visible();
+        playerDetected = distance <= detectionRange && HasLineOfSightToPlayer();
         if (playerDetected)
         {
             lastKnownPosition = player.position;
@@ -319,7 +348,7 @@ public class RaidEncounter : MonoBehaviour
         }
     }
 
-    bool Visible()
+    bool HasLineOfSightToPlayer()
     {
         Vector3 start = transform.position + Vector3.up;
         Vector3 end = player.position + Vector3.up;
@@ -356,11 +385,11 @@ public class RaidEncounter : MonoBehaviour
             agent.SetDestination(hit.position);
     }
 
-    void UpdateBattle(float now, float distance)
+    void UpdateCombat(float now, float distance)
     {
         if (ammunition <= 0)
         {
-            UpdateFists(now, distance);
+            UpdateMeleeCombat(now, distance);
             return;
         }
 
@@ -369,10 +398,7 @@ public class RaidEncounter : MonoBehaviour
         if (canShoot)
         {
             agent.updateRotation = false;
-            Vector3 direction = player.position - transform.position;
-            direction.y = 0f;
-            if (direction.sqrMagnitude > .01f)
-                transform.rotation = Quaternion.LookRotation(direction);
+            TurnTowardPlayer();
 
             if (distance < RetreatDistance)
                 RetreatFromPlayer(now, distance);
@@ -381,48 +407,60 @@ public class RaidEncounter : MonoBehaviour
 
             if (now >= nextShot)
             {
-                FireGun();
+                FireAtPlayer();
                 nextShot = now + ShotInterval;
             }
             return;
         }
 
-        ChaseLastKnown(now);
+        ChaseLastKnownPosition(now);
     }
 
-    void UpdateFists(float now, float distance)
+    void UpdateMeleeCombat(float now, float distance)
     {
         if (punching)
         {
             StopAgent();
-            if (!punchHitApplied && now >= punchHitAt)
-            {
-                punchHitApplied = true;
-                if (playerDetected && distance <= FistRange)
-                {
-                    var playerHealth = player.GetComponent<RaidHealth>();
-                    if (playerHealth) { GameAudio.Play(Sfx.PunchHit); playerHealth.Damage(FistDamage); }
-                }
-            }
+            ApplyPunchHit(now, distance);
             if (now < punchEndsAt) return;
+
             punching = false;
             if (animator) animator.CrossFadeInFixedTime("Idle", .08f);
         }
 
         if (!playerDetected || distance > FistRange)
         {
-            ChaseLastKnown(now);
+            ChaseLastKnownPosition(now);
             return;
         }
 
         agent.updateRotation = false;
         StopAgent();
+        TurnTowardPlayer();
+
+        if (now >= nextPunch) BeginPunch(now);
+    }
+
+    void TurnTowardPlayer()
+    {
         Vector3 direction = player.position - transform.position;
         direction.y = 0f;
         if (direction.sqrMagnitude > .01f)
             transform.rotation = Quaternion.LookRotation(direction);
+    }
 
-        if (now < nextPunch) return;
+    void ApplyPunchHit(float now, float distance)
+    {
+        if (punchHitApplied || now < punchHitAt) return;
+        punchHitApplied = true;
+        if (!playerDetected || distance > FistRange) return;
+
+        var playerHealth = player.GetComponent<RaidHealth>();
+        if (playerHealth) { GameAudio.Play(Sfx.PunchHit); playerHealth.Damage(FistDamage); }
+    }
+
+    void BeginPunch(float now)
+    {
         punching = true;
         GameAudio.PlayAt(Sfx.PunchSwing, transform.position);
         punchHitApplied = false;
@@ -432,7 +470,7 @@ public class RaidEncounter : MonoBehaviour
         if (animator) animator.CrossFadeInFixedTime("Attack", .08f);
     }
 
-    void ChaseLastKnown(float now)
+    void ChaseLastKnownPosition(float now)
     {
         agent.updateRotation = true;
         agent.isStopped = false;
@@ -474,7 +512,7 @@ public class RaidEncounter : MonoBehaviour
         agent.velocity = Vector3.zero;
     }
 
-    void FireGun()
+    void FireAtPlayer()
     {
         ammunition--;
         GameAudio.PlayAt(Sfx.EnemyShot, transform.position);
@@ -557,7 +595,7 @@ public class RaidEncounter : MonoBehaviour
             shadowStyle.normal.textColor = Color.black;
         }
 
-        string mark = state == State.Suspicion ? new string('?', questionEndsAt.Count) :
+        string mark = state == State.Suspicion ? new string('?', suspicionExpiresAt.Count) :
             state == State.Warning ? "!" : "!!";
         symbolStyle.normal.textColor = state == State.Suspicion ? Color.yellow : Color.red;
 

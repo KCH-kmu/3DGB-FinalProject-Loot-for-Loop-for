@@ -22,7 +22,7 @@ MonoBehaviour:
   shellReloadStartSeconds: 0.35
   spreadHalfAngle: 1.5
   damage: 20
-  range: 80
+  range: 50
   ammunition: {fileID: 11400000, guid: 928ebed1fad6459db6a255741942ed90, type: 2}
   modelPrefab: {fileID: 6776044891800769057, guid: cc0371c6062d38243931d8eefa73f4da, type: 3}
   gripOffset: {x: 0, y: 0, z: 0}

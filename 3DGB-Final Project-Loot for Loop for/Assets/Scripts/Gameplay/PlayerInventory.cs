@@ -87,6 +87,7 @@ public sealed class PlayerInventory : MonoBehaviour
     {
         player = GetComponent<TopDownPlayer>();
         dialogue = GetComponent<HideoutDialogue>();
+        if (!GetComponent<RaidHealth>()) gameObject.AddComponent<RaidHealth>();
         Vitals = GetComponent<PlayerVitals>();
         if (!Vitals) Vitals = gameObject.AddComponent<PlayerVitals>();
         ApplyUpgrade(InventoryUpgrade.Pockets, HideoutProgression.UpgradeLevel(InventoryUpgrade.Pockets));

@@ -212598,10 +212598,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9cecc233836304a49a18131ad2282623, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RaidEncounter
-  detectionRange: 15
-  attackRange: 12
+  detectionRange: 12
+  attackRange: 10
   ammunition: 8
-  audibleRange: 12
+  audibleRange: 10
   patrolRadius: 6
   battleNoticeSeconds: 2
 --- !u!1 &1636819950

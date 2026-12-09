@@ -960,7 +960,7 @@ public sealed class InventoryView : MonoBehaviour
         input.Initialize(this, area, slot); cell.input = input;
         cell.button.onClick.AddListener(() => {
             var keyboard = Keyboard.current;
-            if (keyboard == null || (!keyboard.ctrlKey.isPressed && !keyboard.altKey.isPressed)) Select(input.Area, input.SlotIndex);
+            if (keyboard == null || (!keyboard.ctrlKey.isPressed && !keyboard.altKey.isPressed)) Inspect(input.Area, input.SlotIndex);
         });
         if (area == InventoryArea.Pockets) cell.key.text = Hotkey(slot);
         return cell;

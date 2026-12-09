@@ -6,7 +6,7 @@ inventory.backpack	Backpack	가방	Sac
 inventory.take_all	Take all	모두 가져오기	Tout prendre
 inventory.transfer	Quick transfer	빠른 이동	Transférer
 inventory.split	Split stack	절반 나누기	Diviser
-inventory.use	Use pocket item	주머니 아이템 사용	Utiliser
+inventory.use	Use item	아이템 사용	Utiliser
 inventory.equip	Equip	장비 착용	Équiper
 inventory.health	Health	체력	Santé
 inventory.hunger	Hunger	허기	Faim
