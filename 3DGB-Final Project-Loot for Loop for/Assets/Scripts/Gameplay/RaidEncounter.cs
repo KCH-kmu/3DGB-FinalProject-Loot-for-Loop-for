@@ -777,6 +777,7 @@ public class RaidEncounter : MonoBehaviour
 
     void OnGUI()
     {
+        if (SceneTransition.IsRunning) return; // nothing draws over the fade
         if (!player || state == State.Wait) return;
 
         var camera = Camera.main;

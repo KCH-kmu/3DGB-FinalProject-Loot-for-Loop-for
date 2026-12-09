@@ -30,6 +30,7 @@ public sealed class ScenePortal : MonoBehaviour
     }
     void OnGUI()
     {
+        if (SceneTransition.IsRunning) return; // nothing draws over the fade
         if (!loading) return;
         var player = FindAnyObjectByType<PlayerInventory>();
         if (player && player.IsOpen) return;

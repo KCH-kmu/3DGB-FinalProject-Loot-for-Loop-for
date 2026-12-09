@@ -21,6 +21,7 @@ public sealed class TopDownPlayer : MonoBehaviour
     // True while an item use or a reload keeps the player at walking speed.
     public bool IsBusy { get; private set; }
     PlayerVitals vitals;
+    RaidHealth health;
     // ?섎쪟??levels raise both speeds; fullness (PlayerVitals) scales running speed.
     public float WalkSpeed => moveSpeed * NpcLevelRewards.WalkSpeedMultiplier * (vitals ? vitals.WalkSpeedMultiplier : 1f);
     public float RunSpeed => sprintSpeed * NpcLevelRewards.SprintSpeedMultiplier * (vitals ? vitals.RunSpeedMultiplier : 1f);
@@ -71,7 +72,16 @@ public sealed class TopDownPlayer : MonoBehaviour
             + Vector3.up * verticalSpeed) * Time.deltaTime);
         if (wasGrounded && verticalSpeed <= 0) SnapToGround();
         Footsteps(before, sprint, wasGrounded);
-        if (animator)
+        if (!health) health = GetComponent<RaidHealth>();
+        bool dead = health && health.health <= 0;
+        if (animator && dead)
+        {
+            // Death state (PlayerLocomotion "Dead"): blocks every other any-state transition.
+            animator.SetBool("Dead", true);
+            animator.SetBool("Moving", false); animator.SetBool("Shooting", false); animator.SetBool("Sprinting", false);
+            animator.speed = 1f;
+        }
+        else if (animator)
         {
             bool moving = direction.sqrMagnitude > .01f;
             bool shooting = canControl && weapons && weapons.IsShooting;

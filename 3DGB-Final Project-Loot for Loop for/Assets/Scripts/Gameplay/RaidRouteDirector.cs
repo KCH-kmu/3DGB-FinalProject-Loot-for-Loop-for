@@ -152,6 +152,7 @@ public sealed class RaidRouteDirector : MonoBehaviour
 
     void OnGUI()
     {
+        if (SceneTransition.IsRunning) return; // nothing draws over the fade
         if (!player || !SpawnPoint || (inventory && inventory.IsOpen)) return;
         if (label == null)
         {

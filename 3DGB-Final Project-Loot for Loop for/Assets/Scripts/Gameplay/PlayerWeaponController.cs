@@ -314,6 +314,7 @@ public sealed class PlayerWeaponController : MonoBehaviour
     }
     void OnGUI()
     {
+        if (SceneTransition.IsRunning) return; // nothing draws over the fade
         if (!CanControl || Current == null) return;
         if (Mouse.current == null) return;
         var p = Mouse.current.position.ReadValue(); float y = Screen.height - p.y;

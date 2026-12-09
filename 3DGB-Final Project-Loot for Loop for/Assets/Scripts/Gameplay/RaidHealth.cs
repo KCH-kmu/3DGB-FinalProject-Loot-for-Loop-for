@@ -1,5 +1,5 @@
+using System.Collections;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class RaidHealth : MonoBehaviour
 {
@@ -7,7 +7,7 @@ public class RaidHealth : MonoBehaviour
     [Min(1)] public int maxHealth = 100;
     float hurtUntil;
     bool returning;
-    GUIStyle messageStyle, buttonStyle;
+    GUIStyle messageStyle;
 
     // ?섎Т??rewards: extra max health, and slow regeneration out of combat at max level.
     int baseMaxHealth = -1;
@@ -55,7 +55,18 @@ public class RaidHealth : MonoBehaviour
             GetComponent<TopDownPlayer>().InputEnabled = false;
             GetComponent<PlayerInventory>()?.HandleDeath();
             Cursor.lockState = CursorLockMode.None; Cursor.visible = true;
+            diedAt = Time.time;
+            StartCoroutine(ReturnAfterDeathAnimation());
         }
+    }
+
+    // The death animation plays first; then the screen fades out to the hideout.
+    [SerializeField, Min(0)] float deathAnimationSeconds = 2.5f;
+    float diedAt;
+    IEnumerator ReturnAfterDeathAnimation()
+    {
+        yield return new WaitForSeconds(deathAnimationSeconds);
+        ReturnToHideout();
     }
 
     public void ReturnToHideout()
@@ -63,20 +74,24 @@ public class RaidHealth : MonoBehaviour
         if (health > 0 || returning || !Application.CanStreamedLevelBeLoaded("Hideout_Bunker")) return;
         returning = true;
         PlayerVitals.ResetNeeds();
-        SceneManager.LoadSceneAsync("Hideout_Bunker");
+        if (!SceneTransition.Load("Hideout_Bunker", "loading.returning")) returning = false;
     }
 
     void OnGUI()
     {
+        if (SceneTransition.IsRunning) return; // nothing draws over the fade
         var inventory = GetComponent<PlayerInventory>();
         if (!inventory || !inventory.IsOpen)
         {
-            if (health <= 0)
+            if (health <= 0 && !returning)
             {
-                if (messageStyle == null) messageStyle = GameplayLocalization.MessageStyle(GUI.skin.box);
-                if (buttonStyle == null) buttonStyle = GameplayLocalization.MessageStyle(GUI.skin.button);
-                GUI.Box(new Rect(16, 80, 420, 60), GameplayLocalization.Text("death.defeated"), messageStyle);
-                if (GUI.Button(new Rect(16, 148, 420, 44), GameplayLocalization.Text(returning ? "loading.returning" : "death.return"), buttonStyle)) ReturnToHideout();
+                // A centred notice fades in while the death animation plays.
+                if (messageStyle == null) { messageStyle = GameplayLocalization.MessageStyle(GUI.skin.box); messageStyle.fontSize = 22; }
+                var old = GUI.color;
+                GUI.color = new Color(1, 1, 1, Mathf.Clamp01((Time.time - diedAt) / .6f));
+                float width = Mathf.Min(620, Screen.width - 32);
+                GUI.Box(new Rect((Screen.width - width) / 2f, Screen.height * .32f, width, 64), GameplayLocalization.Text("death.defeated"), messageStyle);
+                GUI.color = old;
             }
         }
         if (Time.time < hurtUntil)
