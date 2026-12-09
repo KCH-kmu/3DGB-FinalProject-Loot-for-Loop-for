@@ -8,13 +8,6 @@ using UnityEngine.InputSystem;
 [DisallowMultipleComponent]
 public sealed class PlayerWeaponController : MonoBehaviour
 {
-    const float FistRange = 1.65f;
-    const int FistDamage = 10;
-    const float FistDuration = .7f;
-    const float FistWindupTime = .12f;
-    const float FistHitTime = .28f;
-    const float FistCooldown = 1f;
-
     WeaponState current;
     TopDownPlayer player;
     PlayerInventory inventory;
@@ -33,17 +26,13 @@ public sealed class PlayerWeaponController : MonoBehaviour
     int tracerIndex;
     bool requireRelease;
     bool equipSoundReady;
-    bool punching, punchHitApplied;
-    float punchStartedAt, nextPunchAt;
 
     public WeaponState Current => current;
-    public float AttackRange => Current != null ? Current.Definition.range : FistRange;
     public bool ConsumesAmmunition => gameObject.scene.name != "Hideout_Bunker";
     public WeaponKind SelectedKind => Current == null ? WeaponKind.Revolver : Current.Definition.kind;
     public Vector3 AimDirection { get; private set; } = Vector3.forward;
     public Vector3 AimPoint { get; private set; }
     public bool IsAiming { get; private set; }
-    public bool IsPunching => punching;
     public bool IsShooting => CanControl && Current != null && !Current.IsReloading &&
         (Current.BurstRemaining > 0 || Time.time - Current.LastShotTime < .16f);
     public int LastPelletCount { get; private set; }
@@ -102,15 +91,11 @@ public sealed class PlayerWeaponController : MonoBehaviour
         if (!held) requireRelease = false;
         if (!CanControl || overUi)
         {
-            Current?.CancelActions(Time.time); IsAiming = false; punching = false;
+            Current?.CancelActions(Time.time); IsAiming = false;
             if (held) requireRelease = true;
             return;
         }
-        if (Current == null)
-        {
-            UpdateFists(mouse);
-            return;
-        }
+        if (Current == null) return;
         bool pressed = !requireRelease && mouse != null && mouse.leftButton.wasPressedThisFrame;
         bool fireHeld = held && !requireRelease;
         IsAiming = fireHeld || Current.BurstRemaining > 0 || IsShooting;
@@ -137,44 +122,6 @@ public sealed class PlayerWeaponController : MonoBehaviour
             GameAudio.Play(kind == WeaponKind.Shotgun ? Sfx.ReloadShell : Sfx.ReloadEnd);
         else if (!wasReloading && Current.IsReloading)
             GameAudio.Play(Sfx.ReloadStart);
-    }
-    void UpdateFists(Mouse mouse)
-    {
-        if (punching)
-        {
-            if (!punchHitApplied && Time.time >= punchStartedAt + FistHitTime)
-            {
-                punchHitApplied = true;
-                HitWithFist();
-            }
-            if (Time.time >= punchStartedAt + FistDuration) punching = false;
-        }
-        if (punching || Time.time < nextPunchAt || requireRelease ||
-            mouse == null || !mouse.leftButton.wasPressedThisFrame) return;
-        punching = true;
-        punchHitApplied = false;
-        punchStartedAt = Time.time;
-        nextPunchAt = Time.time + FistCooldown;
-    }
-    void HitWithFist()
-    {
-        Vector3 direction = Vector3.ProjectOnPlane(AimDirection, Vector3.up).normalized;
-        if (direction.sqrMagnitude < .01f) direction = transform.forward;
-        Vector3 origin = transform.position + Vector3.up * 1.1f;
-        RaycastHit nearest = default;
-        float nearestDistance = float.PositiveInfinity;
-        foreach (var hit in Physics.SphereCastAll(origin, .25f, direction, FistRange,
-            CombatPhysics.RaycastMask, QueryTriggerInteraction.Ignore))
-        {
-            if (hit.transform.IsChildOf(transform) || hit.distance >= nearestDistance) continue;
-            nearest = hit;
-            nearestDistance = hit.distance;
-        }
-        if (float.IsPositiveInfinity(nearestDistance)) return;
-        var enemy = nearest.collider.GetComponentInParent<RaidEnemyHealth>();
-        if (!enemy || enemy.Health <= 0) return;
-        enemy.Damage(FistDamage);
-        if (enemy.Health > 0) enemy.GetComponent<RaidEncounter>()?.OnHitByPlayer();
     }
     public bool SelectWeapon(WeaponKind kind)
     {
@@ -206,7 +153,7 @@ public sealed class PlayerWeaponController : MonoBehaviour
         current = equipped;
         current?.CancelActions(Time.time);
         requireRelease = Mouse.current != null && Mouse.current.leftButton.isPressed;
-        IsAiming = false; punching = false; EquipVisual();
+        IsAiming = false; EquipVisual();
     }
     void EquipVisual()
     {
@@ -311,7 +258,7 @@ public sealed class PlayerWeaponController : MonoBehaviour
         Vector3 animatedUpper = transform.InverseTransformDirection(leftLowerArm.position - leftUpperArm.position);
         Vector3 animatedLower = transform.InverseTransformDirection(leftHand.position - leftLowerArm.position);
         bool moving = bodyAnimator && bodyAnimator.GetBool("Moving");
-        if (!moving && !punching)
+        if (!moving)
         {
             idleLeftUpperDirection = animatedUpper;
             idleLeftLowerDirection = animatedLower;
@@ -335,43 +282,10 @@ public sealed class PlayerWeaponController : MonoBehaviour
         rightUpper.x = -rightUpper.x;
         rightLower.x = -rightLower.x;
 
-        if (punching)
-            AnimateRightFistHit(ref rightUpper, ref rightLower);
-
         PointBone(leftUpperArm, leftLowerArm, transform.TransformDirection(leftUpper));
         PointBone(leftLowerArm, leftHand, transform.TransformDirection(leftLower));
         PointBone(rightUpperArm, rightLowerArm, transform.TransformDirection(rightUpper));
         PointBone(rightLowerArm, rightHand, transform.TransformDirection(rightLower));
-    }
-    void AnimateRightFistHit(ref Vector3 upper, ref Vector3 lower)
-    {
-        float elapsed = Time.time - punchStartedAt;
-        // Pull the fist near the chest, extend it, then bring it back to rest.
-        Vector3 windupUpper = new Vector3(.55f, -.45f, -.2f);
-        Vector3 windupLower = new Vector3(-.4f, .3f, .35f);
-        Vector3 hitUpper = new Vector3(.35f, -.25f, .95f);
-        Vector3 hitLower = new Vector3(-.2f, .1f, 1f);
-
-        if (elapsed < FistWindupTime)
-        {
-            float t = Mathf.SmoothStep(0f, 1f, elapsed / FistWindupTime);
-            upper = Vector3.Slerp(upper, windupUpper, t);
-            lower = Vector3.Slerp(lower, windupLower, t);
-        }
-        else if (elapsed < FistHitTime)
-        {
-            float t = Mathf.SmoothStep(0f, 1f,
-                (elapsed - FistWindupTime) / (FistHitTime - FistWindupTime));
-            upper = Vector3.Slerp(windupUpper, hitUpper, t);
-            lower = Vector3.Slerp(windupLower, hitLower, t);
-        }
-        else
-        {
-            float t = Mathf.SmoothStep(0f, 1f,
-                (elapsed - FistHitTime) / (FistDuration - FistHitTime));
-            upper = Vector3.Slerp(hitUpper, upper, t);
-            lower = Vector3.Slerp(hitLower, lower, t);
-        }
     }
     static void PointBone(Transform bone, Transform child, Vector3 direction)
     {
@@ -387,7 +301,7 @@ public sealed class PlayerWeaponController : MonoBehaviour
     void OnDisable()
     {
         if (Current != null) Current.CancelActions(Time.time);
-        IsAiming = false; punching = false;
+        IsAiming = false;
         if (visual) visual.gameObject.SetActive(false);
         foreach (var line in tracers) if (line) line.enabled = false;
     }
@@ -405,5 +319,5 @@ public sealed class PlayerWeaponController : MonoBehaviour
         GUI.DrawTexture(new Rect(p.x, y - 6, 1, 13), Texture2D.whiteTexture); GUI.color = color;
     }
 
-    public string AmmunitionDisplay => Current == null ? "" : Current.Loaded + " / " + Current.Reserve;
+    public string AmmunitionDisplay => Current == null ? "0 / 0" : Current.Loaded + " / " + Current.Reserve;
 }

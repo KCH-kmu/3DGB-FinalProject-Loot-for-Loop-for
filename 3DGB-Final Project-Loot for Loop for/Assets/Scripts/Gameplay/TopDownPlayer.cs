@@ -35,8 +35,7 @@ public sealed class TopDownPlayer : MonoBehaviour
         Vector2 input = Vector2.zero;
         bool sprint = false;
         bool canControl = InputEnabled && !inventory.IsBlocking && (!dialogue || !dialogue.IsBlocking);
-        bool punching = canControl && weapons && weapons.IsPunching;
-        if (canControl && !punching && keyboard != null)
+        if (canControl && keyboard != null)
         {
             input.x = (keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed ? 1 : 0)
                     - (keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed ? 1 : 0);

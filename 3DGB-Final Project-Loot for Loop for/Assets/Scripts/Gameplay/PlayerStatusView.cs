@@ -11,7 +11,6 @@ public sealed class PlayerStatusView : MonoBehaviour
     GameObject card;
     Image weaponIcon, healthFill;
     Text ammunition, healthText;
-    GameObject fistIcon;
     GameObject enemyCard;
     Image enemyHealthFill;
     Text enemyName, enemyHealthText, enemyState, enemyDistance;
@@ -53,14 +52,6 @@ public sealed class PlayerStatusView : MonoBehaviour
         weaponIcon.preserveAspect = true;
         var ammoFrame = Box(panel, "AmmoFrame", 184, 10, 136, 54, new Color(.13f, .18f, .19f, .8f));
         ammunition = Label(ammoFrame, "Ammunition", 136, 54, 24);
-        var fist = Box(ammoFrame, "FistSymbol", 0, 0, 136, 54, Color.clear);
-        fistIcon = fist.gameObject;
-        for (int i = 0; i < 4; i++)
-            Box(fist, "Knuckle" + i, 47 + i * 11, 12, 10, 16, Color.white);
-        Box(fist, "Palm", 47, 24, 43, 20, Color.white);
-        Box(fist, "Thumb", 38, 26, 12, 13, Color.white);
-        Box(fist, "Wrist", 55, 43, 27, 8, Color.white);
-        fistIcon.SetActive(false);
         var bar = Box(panel, "HealthBar", 110, 74, 210, 24, new Color(.26f, .09f, .10f, .9f));
         healthFill = Box(bar, "Fill", 0, 0, 210, 24, new Color(.82f, .22f, .25f)).GetComponent<Image>();
         healthText = Label(bar, "HealthValue", 210, 24, 14);
@@ -107,9 +98,7 @@ public sealed class PlayerStatusView : MonoBehaviour
         var current = weapons.Current;
         weaponIcon.sprite = current != null ? current.Definition.icon : null;
         weaponIcon.enabled = weaponIcon.sprite;
-        fistIcon.SetActive(current == null);
-        ammunition.gameObject.SetActive(current != null);
-        if (current != null) ammunition.text = weapons.AmmunitionDisplay;
+        ammunition.text = weapons.AmmunitionDisplay;
         ammunition.color = current != null && current.IsReloading ? new Color(1, .8f, .4f) : Color.white;
         int health = vitals ? vitals.Health : 100;
         int maximum = vitals ? vitals.MaxHealth : 100;
