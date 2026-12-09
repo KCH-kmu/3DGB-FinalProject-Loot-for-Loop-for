@@ -6,6 +6,7 @@ using UnityEngine.UI;
 public sealed class ReloadProgressView : MonoBehaviour
 {
     PlayerWeaponController weapons;
+    PlayerInventory inventory;
     RectTransform ring;
     Image progress;
     Sprite ringSprite;
@@ -55,11 +56,15 @@ public sealed class ReloadProgressView : MonoBehaviour
     {
         if (!ring) return;
         var state = weapons ? weapons.Current : null;
-        bool visible = weapons && weapons.CanControl && state != null && state.IsReloading && Mouse.current != null;
+        if (!inventory) inventory = GetComponent<PlayerInventory>();
+        // The same ring shows a food/drink/medicine use timer (green) and the reload timer (amber).
+        bool usingItem = inventory && inventory.IsUsingItem && Mouse.current != null;
+        bool visible = usingItem || (weapons && weapons.CanControl && state != null && state.IsReloading && Mouse.current != null);
         ring.gameObject.SetActive(visible);
         if (!visible) return;
         ring.anchoredPosition = Mouse.current.position.ReadValue();
-        progress.fillAmount = state.ReloadProgress(Time.time);
+        progress.color = usingItem ? new Color(.45f, .9f, .55f, 1) : new Color(1, .82f, .3f, 1);
+        progress.fillAmount = usingItem ? inventory.ItemUseProgress : state.ReloadProgress(Time.time);
     }
     void OnDisable() { if (ring) ring.gameObject.SetActive(false); }
     void OnDestroy()

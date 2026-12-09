@@ -128,7 +128,7 @@ public static class ItemCandidatePlayValidation
                 {
                     inventory.Pockets.Clear(); inventory.Pockets.Add(item, 1);
                     health.health = 10; hunger.SetValue(null, 0f); hydration.SetValue(null, 0f);
-                    bool used = inventory.UsePocket(0);
+                    bool used = inventory.UsePocket(0) && inventory.FinishItemUseNow();
                     Require(used == item.IsConsumable, "Use eligibility: " + item.itemId);
                     Require(inventory.Pockets.Count(item) == (used ? 0 : 1), "Consumption quantity: " + item.itemId);
                     if (!used) { blocked++; continue; }
