@@ -9,6 +9,35 @@ public class RaidHealth : MonoBehaviour
     bool returning;
     GUIStyle messageStyle, buttonStyle;
 
+    // ?섎Т??rewards: extra max health, and slow regeneration out of combat at max level.
+    int baseMaxHealth = -1;
+    float lastCombatTime = float.NegativeInfinity, nextRegenAt;
+    public float LastCombatTime => lastCombatTime;
+    // Taking damage or firing counts as combat.
+    public void MarkCombat() => lastCombatTime = Time.time;
+    public bool InCombat => Time.time - lastCombatTime < NpcLevelRewards.OutOfCombatSeconds;
+
+    void Start() { ApplyMaxHealth(); HideoutProgression.Changed += OnNpcLevel; }
+    void OnDestroy() => HideoutProgression.Changed -= OnNpcLevel;
+    void OnNpcLevel(InventoryUpgrade upgrade, int level) { if (upgrade == InventoryUpgrade.Medical) ApplyMaxHealth(); }
+
+    public void ApplyMaxHealth()
+    {
+        if (baseMaxHealth < 0) baseMaxHealth = maxHealth;
+        bool full = health >= maxHealth;
+        maxHealth = baseMaxHealth + NpcLevelRewards.MaxHealthBonus;
+        health = full && health > 0 ? maxHealth : Mathf.Min(health, maxHealth);
+    }
+
+    void Update()
+    {
+        if (health <= 0 || health >= maxHealth || !NpcLevelRewards.RegeneratesOutOfCombat || InCombat)
+        { nextRegenAt = Time.time + NpcLevelRewards.RegenIntervalSeconds; return; }
+        if (Time.time < nextRegenAt) return;
+        nextRegenAt = Time.time + NpcLevelRewards.RegenIntervalSeconds;
+        Heal(1);
+    }
+
     public void Heal(int amount) { if (health > 0 && amount > 0) health = Mathf.Min(maxHealth, health + amount); }
     public void Damage(int amount)
     {
@@ -17,7 +46,7 @@ public class RaidHealth : MonoBehaviour
         var armor = GetComponent<PlayerInventory>()?.State?.Armor;
         if (armor && armor.damageReduction > 0f)
             amount = Mathf.Max(1, Mathf.RoundToInt(amount * (1f - armor.damageReduction)));
-        health = Mathf.Max(0, health - amount); hurtUntil = Time.time + .25f;
+        health = Mathf.Max(0, health - amount); hurtUntil = Time.time + .25f; MarkCombat();
         if (health > 0) GameAudio.Play(Sfx.PlayerHurt, 1, .08f);
         if (health == 0)
         {
