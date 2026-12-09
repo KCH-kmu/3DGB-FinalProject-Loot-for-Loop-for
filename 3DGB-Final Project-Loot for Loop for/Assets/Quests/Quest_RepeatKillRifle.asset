@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6c811877af9c214db5ca451f9e52981, type: 3}
+  m_Name: Quest_RepeatKillRifle
+  m_EditorClassIdentifier: Assembly-CSharp::QuestDefinition
+  questId: quest_mission_kill_rifle
+  questName: "소총 저격 의뢰"
+  description: "멀리서 다가오는 적부터 정리해야 하네. 소총으로 적 5명을 처치하고 오게. 끝나면 다른 무기로 할 일을 또 맡기겠네."
+  requiredItems: []
+  rewardMoney: 400
+  rewardItems:
+  - item: {fileID: 11400000, guid: 928ebed1fad6459db6a255741942ed90, type: 2}
+    quantity: 15
+  killObjective: 1
+  killWeapon: 1
+  killCount: 5
+  repeatable: 1

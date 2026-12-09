@@ -4941,6 +4941,10 @@ MonoBehaviour:
   shopItems: []
   quests:
   - {fileID: 11400000, guid: f7c24a6394ff45168ef6b29e0dba5517, type: 2}
+  - {fileID: 11400000, guid: 81793af331004d1296b3c092791b01d2, type: 2}
+  - {fileID: 11400000, guid: de7d502626394e84afa979b3641d4847, type: 2}
+  - {fileID: 11400000, guid: 75b08ff5c9054f549f46ccff90d7ef9d, type: 2}
+  - {fileID: 11400000, guid: dd35afe21ca2420b84669bca53aae75b, type: 2}
   defaultMaxStock: 10
   restockSeconds: 300
   stockOverrides: []

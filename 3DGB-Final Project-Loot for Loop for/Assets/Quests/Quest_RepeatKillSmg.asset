@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6c811877af9c214db5ca451f9e52981, type: 3}
+  m_Name: Quest_RepeatKillSmg
+  m_EditorClassIdentifier: Assembly-CSharp::QuestDefinition
+  questId: quest_mission_kill_smg
+  questName: "기관단총 제압 의뢰"
+  description: "몰려드는 적은 빠르게 제압해야 하지. 기관단총으로 적 5명을 처치하고 오게. 끝나면 다른 무기로 할 일을 또 맡기겠네."
+  requiredItems: []
+  rewardMoney: 300
+  rewardItems:
+  - item: {fileID: 11400000, guid: 916b68e4fa6c42cea96bd2a078f50817, type: 2}
+    quantity: 30
+  killObjective: 1
+  killWeapon: 2
+  killCount: 5
+  repeatable: 1
