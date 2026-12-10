@@ -48,9 +48,9 @@ public sealed class TitleScreen : MonoBehaviour
         volume.SetValueWithoutNotify(PlayerPrefs.GetFloat("Title.MasterVolume", 1f));
         AudioListener.volume = volume.value;
         volume.onValueChanged.AddListener(value => { AudioListener.volume = value; PlayerPrefs.SetFloat("Title.MasterVolume", value); });
-        fullscreen.SetIsOnWithoutNotify(Screen.fullScreen);
-        fullscreen.onValueChanged.AddListener(value => { Screen.fullScreen = value; PlayerPrefs.SetInt("Title.Fullscreen", value ? 1 : 0); });
-        if (PlayerPrefs.HasKey("Title.Fullscreen")) Screen.fullScreen = PlayerPrefs.GetInt("Title.Fullscreen") != 0;
+        // WindowMode applies the saved choice at startup (borderless by default).
+        fullscreen.SetIsOnWithoutNotify(WindowMode.Borderless);
+        fullscreen.onValueChanged.AddListener(WindowMode.Set);
         settingsPanel.SetActive(false);
         StartCoroutine(InitializeLocalization());
     }
