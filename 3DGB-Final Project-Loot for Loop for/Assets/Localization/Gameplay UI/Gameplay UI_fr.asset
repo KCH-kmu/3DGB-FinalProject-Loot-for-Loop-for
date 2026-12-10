@@ -239,7 +239,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 854134838
-    m_Localized: "Je tiens l'\xE9picerie. Pour l'instant, nous pouvons discuter. Plus tard, je vous aiderai \xE0 acheter et \xE0 vendre des objets."
+    m_Localized: "Je tiens l'\u00E9picerie. Je vends des articles du quotidien et je rach\u00E8te tout ce que vous rapportez de la for\u00EAt."
     m_Metadata:
       m_Items: []
   - m_Id: 854134839
@@ -255,7 +255,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 854134842
-    m_Localized: "Voici l'infirmerie. Les soins et les fournitures m\xE9dicales ne sont pas encore disponibles, mais discutons un peu."
+    m_Localized: "Voici l'infirmerie. J'ach\u00E8te et je vends des fournitures m\u00E9dicales, alors prenez de quoi vous soigner avant de partir."
     m_Metadata:
       m_Items: []
   - m_Id: 870912000
@@ -271,7 +271,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 870912003
-    m_Localized: "Je m'occupe de l'habillement. Je vous aiderai bient\xF4t \xE0 choisir sacs et v\xEAtements. Pour l'instant, je pr\xE9pare la boutique."
+    m_Localized: "Je tiens la boutique d'habillement. Je vends de plus grands sacs et des armures solides, n'h\u00E9sitez pas \u00E0 jeter un \u0153il."
     m_Metadata:
       m_Items: []
   - m_Id: 870912004
@@ -287,7 +287,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 870912007
-    m_Localized: "Voici l'entrep\xF4t. Le stockage n'est pas encore disponible. Appuyez sur Tab pour consulter votre inventaire."
+    m_Localized: "Voici l'entrep\u00F4t. Ce que vous laissez dans la r\u00E9serve reste en s\u00E9curit\u00E9, m\u00EAme si vous tombez en raid. Appuyez sur Tab pour consulter votre inventaire."
     m_Metadata:
       m_Items: []
   - m_Id: 870912008
@@ -303,7 +303,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 870912011
-    m_Localized: "Je tiens l'armurerie. Le commerce d'armes et de munitions n'est pas encore pr\xEAt. Faisons connaissance en attendant."
+    m_Localized: "Je tiens l'armurerie. Je vends des armes et des munitions, alors passe avant d'\u00EAtre \u00E0 sec."
     m_Metadata:
       m_Items: []
   - m_Id: 870912012
@@ -319,7 +319,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 870912015
-    m_Localized: "Voici l'atelier. La fabrication et les r\xE9parations ne sont pas encore disponibles. Reviens quand l'\xE9tabli sera pr\xEAt."
+    m_Localized: "Voici l'atelier. Je vends des outils et des mat\u00E9riaux, et je rach\u00E8te au prix fort les pi\u00E8ces et mat\u00E9riaux de la for\u00EAt."
     m_Metadata:
       m_Items: []
   - m_Id: 870912016
@@ -335,7 +335,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 870912019
-    m_Localized: "Je dirige le bureau des missions. De nouvelles missions et des guides arriveront bient\xF4t. Passe me voir de temps en temps."
+    m_Localized: "Je dirige le bureau des missions. Je confie les demandes des habitants et des missions r\u00E9p\u00E9tables, alors passe quand tu as le temps."
     m_Metadata:
       m_Items: []
   - m_Id: 870912020
@@ -407,7 +407,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 870912037
-    m_Localized: "Restaure la sant\xE9. Les effets antidouleur sp\xE9cifiques ne sont pas encore impl\xE9ment\xE9s."
+    m_Localized: "Restaure la sant\xE9."
     m_Metadata:
       m_Items: []
   - m_Id: 875106304
@@ -609,7 +609,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924027314176
-    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Localized: "Un ingr\u00E9dient de cuisine. L'\u00E9picerie le rach\u00E8te au prix fort. Les habitants le demandent aussi dans leurs missions."
     m_Metadata:
       m_Items: []
   - m_Id: 1667924027314177
@@ -625,7 +625,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924027314180
-    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Localized: "Un objet de collection trouv\u00E9 en for\u00EAt. L'\u00E9picerie le rach\u00E8te au prix fort. Les habitants le demandent aussi dans leurs missions."
     m_Metadata:
       m_Items: []
   - m_Id: 1667924027314181
@@ -641,7 +641,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508481
-    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Localized: "Une pi\u00E8ce \u00E9lectronique. L'atelier la rach\u00E8te au prix fort. Les habitants la demandent aussi dans leurs missions."
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508482
@@ -649,7 +649,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508483
-    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Localized: "Un ingr\u00E9dient de cuisine. L'\u00E9picerie le rach\u00E8te au prix fort. Les habitants le demandent aussi dans leurs missions."
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508484
@@ -665,7 +665,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508487
-    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Localized: "Un objet de valeur. L'\u00E9picerie le rach\u00E8te au prix fort. Les habitants le demandent aussi dans leurs missions."
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508488
@@ -689,7 +689,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508493
-    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Localized: "Un mat\u00E9riau d'atelier. L'atelier le rach\u00E8te au prix fort. Les habitants le demandent aussi dans leurs missions."
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508494
@@ -705,7 +705,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508497
-    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Localized: "Une pi\u00E8ce \u00E9lectronique. L'atelier la rach\u00E8te au prix fort. Les habitants la demandent aussi dans leurs missions."
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508498
@@ -721,7 +721,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508501
-    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Localized: "Un butin bon \u00E0 \u00E9changer. L'\u00E9picerie le rach\u00E8te au prix fort."
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508502
@@ -729,7 +729,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508503
-    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Localized: "Un mat\u00E9riau d'atelier. L'atelier le rach\u00E8te au prix fort. Les habitants le demandent aussi dans leurs missions."
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508504
@@ -737,7 +737,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702784
-    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Localized: "Un ingr\u00E9dient m\u00E9dical. L'infirmerie le rach\u00E8te au prix fort. Les habitants le demandent aussi dans leurs missions."
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702785
@@ -753,7 +753,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702788
-    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Localized: "Un ingr\u00E9dient de cuisine. L'\u00E9picerie le rach\u00E8te au prix fort. Les habitants le demandent aussi dans leurs missions."
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702789
@@ -761,7 +761,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702790
-    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Localized: "Un mat\u00E9riau d'atelier. L'atelier le rach\u00E8te au prix fort. Les habitants le demandent aussi dans leurs missions."
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702791
@@ -777,7 +777,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702794
-    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Localized: "Un mat\u00E9riau d'atelier. L'atelier le rach\u00E8te au prix fort. Les habitants le demandent aussi dans leurs missions."
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702795
@@ -785,7 +785,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702796
-    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Localized: "Un objet de collection trouv\u00E9 en for\u00EAt. L'\u00E9picerie le rach\u00E8te au prix fort. Les habitants le demandent aussi dans leurs missions."
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702797
@@ -809,7 +809,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702802
-    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Localized: "Un butin bon \u00E0 \u00E9changer. L'\u00E9picerie le rach\u00E8te au prix fort. Les habitants le demandent aussi dans leurs missions."
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702803
@@ -825,7 +825,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702806
-    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Localized: "Un objet de valeur. L'\u00E9picerie le rach\u00E8te au prix fort."
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702807
@@ -833,7 +833,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702808
-    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Localized: "Un objet de valeur. L'\u00E9picerie le rach\u00E8te au prix fort."
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702809
@@ -841,7 +841,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702810
-    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Localized: "Un ingr\u00E9dient de cuisine. L'\u00E9picerie le rach\u00E8te au prix fort."
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702811
@@ -849,7 +849,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702812
-    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Localized: "Un objet de valeur. L'\u00E9picerie le rach\u00E8te au prix fort. Les habitants le demandent aussi dans leurs missions."
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702813
@@ -865,7 +865,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702816
-    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Localized: "Un ingr\u00E9dient m\u00E9dical. L'infirmerie le rach\u00E8te au prix fort. Les habitants le demandent aussi dans leurs missions."
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702817
@@ -881,7 +881,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702820
-    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Localized: "Un objet de collection trouv\u00E9 en for\u00EAt. L'\u00E9picerie le rach\u00E8te au prix fort. Les habitants le demandent aussi dans leurs missions."
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702821
@@ -913,7 +913,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702828
-    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Localized: "Un mat\u00E9riau d'atelier. L'atelier le rach\u00E8te au prix fort. Les habitants le demandent aussi dans leurs missions."
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702829
@@ -921,7 +921,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702830
-    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Localized: "Une pi\u00E8ce \u00E9lectronique. L'atelier la rach\u00E8te au prix fort. Les habitants la demandent aussi dans leurs missions."
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702831
@@ -929,7 +929,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702832
-    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Localized: "Une pi\u00E8ce \u00E9lectronique. L'atelier la rach\u00E8te au prix fort. Les habitants la demandent aussi dans leurs missions."
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702833
@@ -937,7 +937,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702834
-    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Localized: "Un ingr\u00E9dient m\u00E9dical. L'infirmerie le rach\u00E8te au prix fort. Les habitants le demandent aussi dans leurs missions."
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702835
@@ -945,7 +945,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702836
-    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Localized: "Un ingr\u00E9dient m\u00E9dical. L'infirmerie le rach\u00E8te au prix fort. Les habitants le demandent aussi dans leurs missions."
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702837
@@ -961,7 +961,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702840
-    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Localized: "Un butin bon \u00E0 \u00E9changer. L'\u00E9picerie le rach\u00E8te au prix fort. Les habitants le demandent aussi dans leurs missions."
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702841
@@ -977,7 +977,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702844
-    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Localized: "Une pi\u00E8ce \u00E9lectronique. L'atelier la rach\u00E8te au prix fort. Les habitants la demandent aussi dans leurs missions."
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897088
@@ -993,7 +993,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897091
-    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Localized: "Un objet de valeur. L'\u00E9picerie le rach\u00E8te au prix fort."
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897092
@@ -1001,7 +1001,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897093
-    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Localized: "Un ingr\u00E9dient de cuisine. L'\u00E9picerie le rach\u00E8te au prix fort."
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897094
@@ -1009,7 +1009,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897095
-    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Localized: "Un butin bon \u00E0 \u00E9changer. L'\u00E9picerie le rach\u00E8te au prix fort. Les habitants le demandent aussi dans leurs missions."
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897096
@@ -1041,7 +1041,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897103
-    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Localized: "Une pi\u00E8ce \u00E9lectronique. L'atelier la rach\u00E8te au prix fort. Les habitants la demandent aussi dans leurs missions."
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897104
@@ -1049,7 +1049,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897105
-    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Localized: "Un ingr\u00E9dient de cuisine. L'\u00E9picerie le rach\u00E8te au prix fort."
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897106
@@ -1057,7 +1057,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897107
-    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Localized: "Une pi\u00E8ce \u00E9lectronique. L'atelier la rach\u00E8te au prix fort. Les habitants la demandent aussi dans leurs missions."
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897108
@@ -1073,7 +1073,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897111
-    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Localized: "Un objet de valeur. L'\u00E9picerie le rach\u00E8te au prix fort. Les habitants le demandent aussi dans leurs missions."
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897112
@@ -1081,7 +1081,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897113
-    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Localized: "Un mat\u00E9riau d'atelier. L'atelier le rach\u00E8te au prix fort. Les habitants le demandent aussi dans leurs missions."
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897114
@@ -1105,7 +1105,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897119
-    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Localized: "Un objet de valeur. L'\u00E9picerie le rach\u00E8te au prix fort. Les habitants le demandent aussi dans leurs missions."
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897120
@@ -1113,7 +1113,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897121
-    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Localized: "Un butin bon \u00E0 \u00E9changer. L'\u00E9picerie le rach\u00E8te au prix fort. Les habitants le demandent aussi dans leurs missions."
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897122
@@ -1129,7 +1129,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897125
-    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Localized: "Un mat\u00E9riau d'atelier. L'atelier le rach\u00E8te au prix fort. Les habitants le demandent aussi dans leurs missions."
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897126
@@ -1137,7 +1137,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897127
-    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Localized: "Un objet de valeur. L'\u00E9picerie le rach\u00E8te au prix fort. Les habitants le demandent aussi dans leurs missions."
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897128
@@ -1145,7 +1145,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897129
-    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Localized: "Un mat\u00E9riau d'atelier. L'atelier le rach\u00E8te au prix fort. Les habitants le demandent aussi dans leurs missions."
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897130
@@ -1153,7 +1153,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897131
-    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Localized: "Un butin bon \u00E0 \u00E9changer. L'\u00E9picerie le rach\u00E8te au prix fort. Les habitants le demandent aussi dans leurs missions."
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897132
@@ -1177,7 +1177,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924044091393
-    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Localized: "Une pi\u00E8ce \u00E9lectronique. L'atelier la rach\u00E8te au prix fort. Les habitants la demandent aussi dans leurs missions."
     m_Metadata:
       m_Items: []
   - m_Id: 1667924044091394
@@ -1193,7 +1193,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924044091397
-    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Localized: "Un ingr\u00E9dient de cuisine. L'\u00E9picerie le rach\u00E8te au prix fort."
     m_Metadata:
       m_Items: []
   - m_Id: 1667924044091398
@@ -1201,7 +1201,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924044091399
-    m_Localized: Crafting, trade or quest item. Related systems are not implemented yet.
+    m_Localized: "Un mat\u00E9riau d'atelier. L'atelier le rach\u00E8te au prix fort. Les habitants le demandent aussi dans leurs missions."
     m_Metadata:
       m_Items: []
   - m_Id: 1680090004525056
