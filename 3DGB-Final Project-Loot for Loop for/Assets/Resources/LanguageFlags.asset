@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5cb1504157f540a7b092f835200e4774, type: 3}
+  m_Name: LanguageFlags
+  m_EditorClassIdentifier: Assembly-CSharp::LanguageFlags
+  flags:
+  - {fileID: 8447770778290104318, guid: b7e48409d19ac5d4c9cc9cd29e0b26be, type: 3}
+  - {fileID: 5156184001483285848, guid: 2d210772a2ef3f046a293aefcd0b0079, type: 3}
+  - {fileID: 3967988320862882516, guid: 643c4247294debd49b2f1bfad90d786b, type: 3}

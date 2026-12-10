@@ -777,7 +777,7 @@ public class RaidEncounter : MonoBehaviour
 
     void OnGUI()
     {
-        if (SceneTransition.IsRunning) return; // nothing draws over the fade
+        if (SceneTransition.IsRunning || PauseMenu.IsOpen) return; // nothing draws over the fade or the ESC menu
         if (!player || state == State.Wait) return;
 
         var camera = Camera.main;

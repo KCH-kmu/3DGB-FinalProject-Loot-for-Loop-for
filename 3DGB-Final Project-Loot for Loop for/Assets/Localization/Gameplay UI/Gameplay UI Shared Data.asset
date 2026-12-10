@@ -1347,6 +1347,54 @@ MonoBehaviour:
     m_Key: container.body
     m_Metadata:
       m_Items: []
+  - m_Id: 3879775234494464
+    m_Key: pause.heading
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3879775268048896
+    m_Key: pause.settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3879775268048897
+    m_Key: pause.to_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3879775268048898
+    m_Key: pause.leave_raid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3879775268048899
+    m_Key: pause.leave_raid_confirm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3879775268048900
+    m_Key: pause.yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3879775268048901
+    m_Key: pause.no
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3879775268048902
+    m_Key: pause.master_volume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3879775268048903
+    m_Key: pause.fullscreen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3879775268048904
+    m_Key: pause.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3879775268048905
+    m_Key: pause.language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3879775268048906
+    m_Key: loading.title
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

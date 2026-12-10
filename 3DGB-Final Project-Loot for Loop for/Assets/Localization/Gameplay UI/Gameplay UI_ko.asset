@@ -1341,15 +1341,63 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1728105322975235
-    m_Localized: "피해 감소: {0}%"
+    m_Localized: "\uD53C\uD574 \uAC10\uC18C: {0}%"
     m_Metadata:
       m_Items: []
   - m_Id: 1728105322975236
-    m_Localized: "착용"
+    m_Localized: "\uCC29\uC6A9"
     m_Metadata:
       m_Items: []
   - m_Id: 1728105322975237
-    m_Localized: "쓰러진 경비병"
+    m_Localized: "\uC4F0\uB7EC\uC9C4 \uACBD\uBE44\uBCD1"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3879775234494464
+    m_Localized: "\uBA54\uB274"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3879775268048896
+    m_Localized: "\uD658\uACBD\uC124\uC815"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3879775268048897
+    m_Localized: "\uBA54\uB274\uB85C \uB098\uAC00\uAE30"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3879775268048898
+    m_Localized: "\uB808\uC774\uB4DC \uB098\uAC00\uAE30"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3879775268048899
+    m_Localized: "\uB808\uC774\uB4DC\uB97C \uB098\uAC00\uAC8C \uB418\uBA74 \uD604\uC7AC \uC18C\uC9C0\uD558\uACE0\uC788\uB294 \uC544\uC774\uD15C\uB4E4\uC744 \uBAA8\uB450 \uC783\uAC8C \uB429\uB2C8\uB2E4!\n\uB098\uAC00\uC2DC\uACA0\uC2B5\uB2C8\uAE4C?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3879775268048900
+    m_Localized: "\uC608"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3879775268048901
+    m_Localized: "\uC544\uB2C8\uC624"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3879775268048902
+    m_Localized: "\uC804\uCCB4 \uC74C\uB7C9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3879775268048903
+    m_Localized: "\uC804\uCCB4 \uD654\uBA74"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3879775268048904
+    m_Localized: "\uB3CC\uC544\uAC00\uAE30"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3879775268048905
+    m_Localized: "\uC5B8\uC5B4 \uC124\uC815"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3879775268048906
+    m_Localized: "\uBA54\uC778 \uBA54\uB274\uB85C \uB3CC\uC544\uAC00\uB294 \uC911\u2026"
     m_Metadata:
       m_Items: []
   references:

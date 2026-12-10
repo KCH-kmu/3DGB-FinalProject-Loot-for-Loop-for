@@ -79,7 +79,7 @@ public class RaidHealth : MonoBehaviour
 
     void OnGUI()
     {
-        if (SceneTransition.IsRunning) return; // nothing draws over the fade
+        if (SceneTransition.IsRunning || PauseMenu.IsOpen) return; // nothing draws over the fade or the ESC menu
         var inventory = GetComponent<PlayerInventory>();
         if (!inventory || !inventory.IsOpen)
         {

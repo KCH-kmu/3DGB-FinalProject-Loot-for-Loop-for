@@ -332,3 +332,15 @@ inventory.capacity	Capacity: {0} slots	수납 공간: {0}칸	Capacité : {0} cas
 inventory.armor_reduction	Damage reduction: {0}%	피해 감소: {0}%	Réduction des dégâts : {0} %
 inventory.context_equip	Equip	착용	Équiper
 container.body	Fallen guard	쓰러진 경비병	Garde abattu
+pause.heading	Menu	메뉴	Menu
+pause.settings	Settings	환경설정	Paramètres
+pause.to_title	Back to main menu	메뉴로 나가기	Retour au menu principal
+pause.leave_raid	Leave raid	레이드 나가기	Quitter le raid
+pause.leave_raid_confirm	If you leave the raid, you will lose all the items you are carrying!\nDo you want to leave?	레이드를 나가게 되면 현재 소지하고있는 아이템들을 모두 잃게 됩니다!\n나가시겠습니까?	Si vous quittez le raid, vous perdrez tous les objets que vous portez !\nVoulez-vous partir ?
+pause.yes	Yes	예	Oui
+pause.no	No	아니오	Non
+pause.master_volume	Master volume	전체 음량	Volume général
+pause.fullscreen	Fullscreen	전체 화면	Plein écran
+pause.back	Back	돌아가기	Retour
+pause.language	LANGUAGE	언어 설정	LANGUE
+loading.title	Returning to main menu…	메인 메뉴로 돌아가는 중…	Retour au menu principal…

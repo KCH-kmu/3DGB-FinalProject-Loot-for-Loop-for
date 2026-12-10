@@ -239,7 +239,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 854134838
-    m_Localized: "I run the general store. I sell everyday goods and buy anything you bring back from the forest."
+    m_Localized: I run the general store. I sell everyday goods and buy anything you bring back from the forest.
     m_Metadata:
       m_Items: []
   - m_Id: 854134839
@@ -255,7 +255,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 854134842
-    m_Localized: "This is the infirmary. I buy and sell medical supplies, so stock up on healing items before you head out."
+    m_Localized: This is the infirmary. I buy and sell medical supplies, so stock up on healing items before you head out.
     m_Metadata:
       m_Items: []
   - m_Id: 870912000
@@ -271,7 +271,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 870912003
-    m_Localized: "I run the outfitter. I sell bigger backpacks and sturdy armor, so feel free to look around."
+    m_Localized: I run the outfitter. I sell bigger backpacks and sturdy armor, so feel free to look around.
     m_Metadata:
       m_Items: []
   - m_Id: 870912004
@@ -287,7 +287,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 870912007
-    m_Localized: "This is storage. Anything you leave in the stash stays safe even if you fall in a raid. You can check your belongings with Tab."
+    m_Localized: This is storage. Anything you leave in the stash stays safe even if you fall in a raid. You can check your belongings with Tab.
     m_Metadata:
       m_Items: []
   - m_Id: 870912008
@@ -303,7 +303,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 870912011
-    m_Localized: "I run the weapons shop. I sell guns and ammunition, so stop by before you run dry."
+    m_Localized: I run the weapons shop. I sell guns and ammunition, so stop by before you run dry.
     m_Metadata:
       m_Items: []
   - m_Id: 870912012
@@ -319,7 +319,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 870912015
-    m_Localized: "This is the workshop. I sell tools and materials, and I pay full price for parts and materials from the forest."
+    m_Localized: This is the workshop. I sell tools and materials, and I pay full price for parts and materials from the forest.
     m_Metadata:
       m_Items: []
   - m_Id: 870912016
@@ -335,7 +335,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 870912019
-    m_Localized: "I run the mission office. I hand out residents' requests and repeatable jobs, so drop by when you have time."
+    m_Localized: I run the mission office. I hand out residents' requests and repeatable jobs, so drop by when you have time.
     m_Metadata:
       m_Items: []
   - m_Id: 870912020
@@ -609,7 +609,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924027314176
-    m_Localized: "A cooking ingredient. The general store buys it at full price. Residents also ask for it in quests."
+    m_Localized: A cooking ingredient. The general store buys it at full price. Residents also ask for it in quests.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924027314177
@@ -625,7 +625,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924027314180
-    m_Localized: "A keepsake found in the forest. The general store buys it at full price. Residents also ask for it in quests."
+    m_Localized: A keepsake found in the forest. The general store buys it at full price. Residents also ask for it in quests.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924027314181
@@ -641,7 +641,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508481
-    m_Localized: "An electronic part. The workshop buys it at full price. Residents also ask for it in quests."
+    m_Localized: An electronic part. The workshop buys it at full price. Residents also ask for it in quests.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508482
@@ -649,7 +649,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508483
-    m_Localized: "A cooking ingredient. The general store buys it at full price. Residents also ask for it in quests."
+    m_Localized: A cooking ingredient. The general store buys it at full price. Residents also ask for it in quests.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508484
@@ -665,7 +665,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508487
-    m_Localized: "A valuable. The general store buys it at full price. Residents also ask for it in quests."
+    m_Localized: A valuable. The general store buys it at full price. Residents also ask for it in quests.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508488
@@ -689,7 +689,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508493
-    m_Localized: "A workshop material. The workshop buys it at full price. Residents also ask for it in quests."
+    m_Localized: A workshop material. The workshop buys it at full price. Residents also ask for it in quests.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508494
@@ -705,7 +705,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508497
-    m_Localized: "An electronic part. The workshop buys it at full price. Residents also ask for it in quests."
+    m_Localized: An electronic part. The workshop buys it at full price. Residents also ask for it in quests.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508498
@@ -721,7 +721,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508501
-    m_Localized: "Salvage worth trading. The general store buys it at full price."
+    m_Localized: Salvage worth trading. The general store buys it at full price.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508502
@@ -729,7 +729,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508503
-    m_Localized: "A workshop material. The workshop buys it at full price. Residents also ask for it in quests."
+    m_Localized: A workshop material. The workshop buys it at full price. Residents also ask for it in quests.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508504
@@ -737,7 +737,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702784
-    m_Localized: "A medical ingredient. The infirmary buys it at full price. Residents also ask for it in quests."
+    m_Localized: A medical ingredient. The infirmary buys it at full price. Residents also ask for it in quests.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702785
@@ -753,7 +753,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702788
-    m_Localized: "A cooking ingredient. The general store buys it at full price. Residents also ask for it in quests."
+    m_Localized: A cooking ingredient. The general store buys it at full price. Residents also ask for it in quests.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702789
@@ -761,7 +761,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702790
-    m_Localized: "A workshop material. The workshop buys it at full price. Residents also ask for it in quests."
+    m_Localized: A workshop material. The workshop buys it at full price. Residents also ask for it in quests.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702791
@@ -777,7 +777,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702794
-    m_Localized: "A workshop material. The workshop buys it at full price. Residents also ask for it in quests."
+    m_Localized: A workshop material. The workshop buys it at full price. Residents also ask for it in quests.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702795
@@ -785,7 +785,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702796
-    m_Localized: "A keepsake found in the forest. The general store buys it at full price. Residents also ask for it in quests."
+    m_Localized: A keepsake found in the forest. The general store buys it at full price. Residents also ask for it in quests.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702797
@@ -809,7 +809,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702802
-    m_Localized: "Salvage worth trading. The general store buys it at full price. Residents also ask for it in quests."
+    m_Localized: Salvage worth trading. The general store buys it at full price. Residents also ask for it in quests.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702803
@@ -825,7 +825,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702806
-    m_Localized: "A valuable. The general store buys it at full price."
+    m_Localized: A valuable. The general store buys it at full price.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702807
@@ -833,7 +833,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702808
-    m_Localized: "A valuable. The general store buys it at full price."
+    m_Localized: A valuable. The general store buys it at full price.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702809
@@ -841,7 +841,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702810
-    m_Localized: "A cooking ingredient. The general store buys it at full price."
+    m_Localized: A cooking ingredient. The general store buys it at full price.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702811
@@ -849,7 +849,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702812
-    m_Localized: "A valuable. The general store buys it at full price. Residents also ask for it in quests."
+    m_Localized: A valuable. The general store buys it at full price. Residents also ask for it in quests.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702813
@@ -865,7 +865,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702816
-    m_Localized: "A medical ingredient. The infirmary buys it at full price. Residents also ask for it in quests."
+    m_Localized: A medical ingredient. The infirmary buys it at full price. Residents also ask for it in quests.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702817
@@ -881,7 +881,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702820
-    m_Localized: "A keepsake found in the forest. The general store buys it at full price. Residents also ask for it in quests."
+    m_Localized: A keepsake found in the forest. The general store buys it at full price. Residents also ask for it in quests.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702821
@@ -913,7 +913,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702828
-    m_Localized: "A workshop material. The workshop buys it at full price. Residents also ask for it in quests."
+    m_Localized: A workshop material. The workshop buys it at full price. Residents also ask for it in quests.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702829
@@ -921,7 +921,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702830
-    m_Localized: "An electronic part. The workshop buys it at full price. Residents also ask for it in quests."
+    m_Localized: An electronic part. The workshop buys it at full price. Residents also ask for it in quests.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702831
@@ -929,7 +929,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702832
-    m_Localized: "An electronic part. The workshop buys it at full price. Residents also ask for it in quests."
+    m_Localized: An electronic part. The workshop buys it at full price. Residents also ask for it in quests.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702833
@@ -937,7 +937,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702834
-    m_Localized: "A medical ingredient. The infirmary buys it at full price. Residents also ask for it in quests."
+    m_Localized: A medical ingredient. The infirmary buys it at full price. Residents also ask for it in quests.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702835
@@ -945,7 +945,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702836
-    m_Localized: "A medical ingredient. The infirmary buys it at full price. Residents also ask for it in quests."
+    m_Localized: A medical ingredient. The infirmary buys it at full price. Residents also ask for it in quests.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702837
@@ -961,7 +961,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702840
-    m_Localized: "Salvage worth trading. The general store buys it at full price. Residents also ask for it in quests."
+    m_Localized: Salvage worth trading. The general store buys it at full price. Residents also ask for it in quests.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702841
@@ -977,7 +977,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702844
-    m_Localized: "An electronic part. The workshop buys it at full price. Residents also ask for it in quests."
+    m_Localized: An electronic part. The workshop buys it at full price. Residents also ask for it in quests.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897088
@@ -993,7 +993,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897091
-    m_Localized: "A valuable. The general store buys it at full price."
+    m_Localized: A valuable. The general store buys it at full price.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897092
@@ -1001,7 +1001,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897093
-    m_Localized: "A cooking ingredient. The general store buys it at full price."
+    m_Localized: A cooking ingredient. The general store buys it at full price.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897094
@@ -1009,7 +1009,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897095
-    m_Localized: "Salvage worth trading. The general store buys it at full price. Residents also ask for it in quests."
+    m_Localized: Salvage worth trading. The general store buys it at full price. Residents also ask for it in quests.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897096
@@ -1041,7 +1041,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897103
-    m_Localized: "An electronic part. The workshop buys it at full price. Residents also ask for it in quests."
+    m_Localized: An electronic part. The workshop buys it at full price. Residents also ask for it in quests.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897104
@@ -1049,7 +1049,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897105
-    m_Localized: "A cooking ingredient. The general store buys it at full price."
+    m_Localized: A cooking ingredient. The general store buys it at full price.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897106
@@ -1057,7 +1057,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897107
-    m_Localized: "An electronic part. The workshop buys it at full price. Residents also ask for it in quests."
+    m_Localized: An electronic part. The workshop buys it at full price. Residents also ask for it in quests.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897108
@@ -1073,7 +1073,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897111
-    m_Localized: "A valuable. The general store buys it at full price. Residents also ask for it in quests."
+    m_Localized: A valuable. The general store buys it at full price. Residents also ask for it in quests.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897112
@@ -1081,7 +1081,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897113
-    m_Localized: "A workshop material. The workshop buys it at full price. Residents also ask for it in quests."
+    m_Localized: A workshop material. The workshop buys it at full price. Residents also ask for it in quests.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897114
@@ -1105,7 +1105,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897119
-    m_Localized: "A valuable. The general store buys it at full price. Residents also ask for it in quests."
+    m_Localized: A valuable. The general store buys it at full price. Residents also ask for it in quests.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897120
@@ -1113,7 +1113,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897121
-    m_Localized: "Salvage worth trading. The general store buys it at full price. Residents also ask for it in quests."
+    m_Localized: Salvage worth trading. The general store buys it at full price. Residents also ask for it in quests.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897122
@@ -1129,7 +1129,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897125
-    m_Localized: "A workshop material. The workshop buys it at full price. Residents also ask for it in quests."
+    m_Localized: A workshop material. The workshop buys it at full price. Residents also ask for it in quests.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897126
@@ -1137,7 +1137,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897127
-    m_Localized: "A valuable. The general store buys it at full price. Residents also ask for it in quests."
+    m_Localized: A valuable. The general store buys it at full price. Residents also ask for it in quests.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897128
@@ -1145,7 +1145,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897129
-    m_Localized: "A workshop material. The workshop buys it at full price. Residents also ask for it in quests."
+    m_Localized: A workshop material. The workshop buys it at full price. Residents also ask for it in quests.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897130
@@ -1153,7 +1153,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897131
-    m_Localized: "Salvage worth trading. The general store buys it at full price. Residents also ask for it in quests."
+    m_Localized: Salvage worth trading. The general store buys it at full price. Residents also ask for it in quests.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897132
@@ -1177,7 +1177,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924044091393
-    m_Localized: "An electronic part. The workshop buys it at full price. Residents also ask for it in quests."
+    m_Localized: An electronic part. The workshop buys it at full price. Residents also ask for it in quests.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924044091394
@@ -1193,7 +1193,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924044091397
-    m_Localized: "A cooking ingredient. The general store buys it at full price."
+    m_Localized: A cooking ingredient. The general store buys it at full price.
     m_Metadata:
       m_Items: []
   - m_Id: 1667924044091398
@@ -1201,7 +1201,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924044091399
-    m_Localized: "A workshop material. The workshop buys it at full price. Residents also ask for it in quests."
+    m_Localized: A workshop material. The workshop buys it at full price. Residents also ask for it in quests.
     m_Metadata:
       m_Items: []
   - m_Id: 1680090004525056
@@ -1343,7 +1343,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1728105322975235
-    m_Localized: "Damage reduction: {0}%"
+    m_Localized: 'Damage reduction: {0}%'
     m_Metadata:
       m_Items: []
   - m_Id: 1728105322975236
@@ -1352,6 +1352,56 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1728105322975237
     m_Localized: Fallen guard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3879775234494464
+    m_Localized: Menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3879775268048896
+    m_Localized: Settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3879775268048897
+    m_Localized: Back to main menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3879775268048898
+    m_Localized: Leave raid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3879775268048899
+    m_Localized: 'If you leave the raid, you will lose all the items you are carrying!
+
+      Do you want to leave?'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3879775268048900
+    m_Localized: Yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3879775268048901
+    m_Localized: No
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3879775268048902
+    m_Localized: Master volume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3879775268048903
+    m_Localized: Fullscreen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3879775268048904
+    m_Localized: Back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3879775268048905
+    m_Localized: LANGUAGE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3879775268048906
+    m_Localized: "Returning to main menu\u2026"
     m_Metadata:
       m_Items: []
   references:
