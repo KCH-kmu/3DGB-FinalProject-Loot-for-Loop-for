@@ -26,7 +26,7 @@ public sealed class TitleScreen : MonoBehaviour
     RenderTexture target;
     Material runtimeBlur;
     float elapsed;
-    bool loading;
+    bool loading, hasSave, confirmingNewGame;
     int language;
     public int Language => language;
     bool localizationReady;
@@ -39,9 +39,12 @@ public sealed class TitleScreen : MonoBehaviour
         backdrop.material = runtimeBlur;
         ResizeTarget();
         newGame.onClick.AddListener(StartNewGame);
-        // Enable only when an actual save loader is available.
-        continueGame.interactable = false;
-        settings.onClick.AddListener(() => ShowSettings(true));
+        continueGame.onClick.AddListener(ContinueGame);
+        hasSave = SaveSlot.Exists;
+        continueGame.interactable = hasSave;
+        // labels[4] is the save status line: "no save" without a save, the New Game warning when confirming.
+        labels[4].gameObject.SetActive(!hasSave);
+        settings.onClick.AddListener(() => { CancelNewGame(); ShowSettings(true); });
         closeSettings.onClick.AddListener(() => ShowSettings(false));
         quit.onClick.AddListener(Quit);
         for (int i = 0; i < languages.Length; i++) { int index = i; languages[i].onClick.AddListener(() => SetLanguage(index)); }
@@ -95,7 +98,11 @@ public sealed class TitleScreen : MonoBehaviour
             float fade = Mathf.SmoothStep(0, 1, Mathf.Min(progress, 1 - progress) * secondsPerView / 1.2f);
             runtimeBlur.SetFloat("_Brightness", Mathf.Lerp(.16f, .88f, fade));
         }
-        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame && settingsPanel.activeSelf) ShowSettings(false);
+        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+        {
+            if (settingsPanel.activeSelf) ShowSettings(false);
+            else CancelNewGame();
+        }
     }
 
     public void SetLanguage(int index)
@@ -116,18 +123,60 @@ public sealed class TitleScreen : MonoBehaviour
     {
         settingsPanel.SetActive(show);
         newGame.interactable = settings.interactable = quit.interactable = !show && !loading;
+        continueGame.interactable = hasSave && !show && !loading;
         foreach (var button in languages) button.interactable = !show && localizationReady;
         if (!show) PlayerPrefs.Save();
         UnityEngine.EventSystems.EventSystem.current?.SetSelectedGameObject(show ? closeSettings.gameObject : settings.gameObject);
     }
 
+    // With a save present, the first press only warns; the second press replaces the save.
     public void StartNewGame()
     {
         if (loading || settingsPanel.activeSelf) return;
-        if (!Application.CanStreamedLevelBeLoaded("Hideout_Bunker")) { Debug.LogError("Hideout_Bunker is missing from Build Settings."); return; }
+        if (hasSave && !confirmingNewGame)
+        {
+            confirmingNewGame = true;
+            SetStatus("new_game_confirm", new Color(.95f, .62f, .5f));
+            return;
+        }
+        if (!CanLoadHideout()) return;
+        SaveSlot.StartFresh();
+        LoadHideout(0);
+    }
+
+    public void ContinueGame()
+    {
+        if (loading || settingsPanel.activeSelf || !hasSave || !CanLoadHideout()) return;
+        CancelNewGame();
+        LoadHideout(1);
+    }
+
+    void CancelNewGame()
+    {
+        if (!confirmingNewGame) return;
+        confirmingNewGame = false;
+        labels[4].gameObject.SetActive(!hasSave);
+        if (!hasSave) SetStatus("no_save", new Color(.7f, .73f, .71f));
+    }
+
+    void SetStatus(string key, Color color)
+    {
+        labels[4].GetComponent<LocalizeStringEvent>().StringReference.TableEntryReference = key;
+        labels[4].color = color;
+        labels[4].gameObject.SetActive(true);
+    }
+
+    static bool CanLoadHideout()
+    {
+        if (Application.CanStreamedLevelBeLoaded("Hideout_Bunker")) return true;
+        Debug.LogError("Hideout_Bunker is missing from Build Settings."); return false;
+    }
+
+    void LoadHideout(int pressedLabel)
+    {
         loading = true;
-        newGame.interactable = settings.interactable = quit.interactable = false;
-        labels[0].GetComponent<LocalizeStringEvent>().StringReference.TableEntryReference = "loading";
+        newGame.interactable = continueGame.interactable = settings.interactable = quit.interactable = false;
+        labels[pressedLabel].GetComponent<LocalizeStringEvent>().StringReference.TableEntryReference = "loading";
         PlayerPrefs.Save();
         SceneManager.LoadSceneAsync("Hideout_Bunker");
     }

@@ -69,6 +69,8 @@ public sealed class PlayerInventory : MonoBehaviour
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetSession() { session = null; saveStore = null; }
+    // New Game: drop the loaded inventory so the next access starts from the starter kit.
+    public static void ForgetSession() => ResetSession();
 
     // LateUpdate runs after inventory transfers, equipment exchanges and weapon reload ticks.
     void LateUpdate()

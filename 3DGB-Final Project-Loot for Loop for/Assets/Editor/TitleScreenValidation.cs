@@ -53,7 +53,7 @@ public static class TitleScreenValidation
             if (stage == 0 && title && elapsed > 4)
             {
                 Require(title.backdrop.texture && title.backdropCamera.targetTexture.IsCreated(), "Backdrop render target");
-                Require(!title.continueGame.interactable, "Continue disabled without save system");
+                Require(title.continueGame.interactable == SaveSlot.Exists, "Continue enabled only with a save");
                 Require(UnityEngine.Object.FindObjectsByType<TopDownPlayer>(FindObjectsSortMode.None).Length == 0, "No active raid player");
                 firstPosition = title.backdropCamera.transform.position;
                 title.SetLanguage(1);

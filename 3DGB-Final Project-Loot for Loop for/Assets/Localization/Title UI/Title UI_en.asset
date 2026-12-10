@@ -74,6 +74,10 @@ MonoBehaviour:
     m_Localized: Loot for Loop for / EARLY BUILD
     m_Metadata:
       m_Items: []
+  - m_Id: 3894492111900672
+    m_Localized: Your current progress will be erased. Press New Game again to start over.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

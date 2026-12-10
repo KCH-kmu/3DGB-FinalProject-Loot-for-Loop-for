@@ -12,6 +12,8 @@ public static class HideoutProgression
     public static string SavePath => Path.ChangeExtension(PlayerInventory.SavePath, ".npc.json");
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetSession() { store = null; data = null; Changed = null; NpcChanged = null; }
+    // New Game: reload NPC progress from disk on next use (event subscribers are kept).
+    public static void ForgetLoaded() { store = null; data = null; }
     static void EnsureLoaded()
     {
         if (data != null) return;

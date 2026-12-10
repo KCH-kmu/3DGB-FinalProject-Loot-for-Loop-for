@@ -74,6 +74,10 @@ MonoBehaviour:
     m_Localized: "Loot for Loop for / VERSION PR\xC9LIMINAIRE"
     m_Metadata:
       m_Items: []
+  - m_Id: 3894492111900672
+    m_Localized: "Votre progression actuelle sera effac\xE9e. Appuyez \xE0 nouveau sur Nouvelle partie pour recommencer."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

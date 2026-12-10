@@ -21,7 +21,7 @@ public static class ShopStockState
     static readonly Dictionary<string, Shop> shops = new Dictionary<string, Shop>();
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    static void Reset() => shops.Clear();
+    internal static void Reset() => shops.Clear();
 
     static Shop Get(HideoutNpc npc)
     {

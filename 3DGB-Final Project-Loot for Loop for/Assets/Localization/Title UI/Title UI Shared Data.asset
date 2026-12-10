@@ -71,6 +71,10 @@ MonoBehaviour:
     m_Key: footer
     m_Metadata:
       m_Items: []
+  - m_Id: 3894492111900672
+    m_Key: new_game_confirm
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
