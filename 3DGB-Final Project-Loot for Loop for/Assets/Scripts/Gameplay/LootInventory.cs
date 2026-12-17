@@ -56,6 +56,13 @@ public sealed class LootInventory
     public int RemoveItem(LootItemDefinition item, int quantity)
     {
         if (!item || quantity <= 0) return 0;
+        int removed = RemoveSilent(item, quantity);
+        if (removed > 0) Changed?.Invoke();
+        return removed;
+    }
+
+    int RemoveSilent(LootItemDefinition item, int quantity)
+    {
         int remaining = quantity;
         for (int slot = 0; slot < Capacity && remaining > 0; slot++)
         {
@@ -64,7 +71,6 @@ public sealed class LootInventory
             int removed = Math.Min(remaining, stack.quantity);
             Reduce(stack, removed); remaining -= removed;
         }
-        if (remaining != quantity) Changed?.Invoke();
         return quantity - remaining;
     }
     public bool TryResize(int capacity)
@@ -160,23 +166,17 @@ public sealed class LootInventory
         return true;
     }
 
-    internal bool TryQuestExchange(QuestDefinition quest, out Action rollback)
+    internal bool TryQuestExchange(QuestDefinition quest, LootInventory stash, out Action rollback)
     {
         rollback = null;
         if (!quest || !quest.IsValid) return false;
-        var restore = CaptureRollback();
-        foreach (var entry in quest.requiredItems ?? System.Array.Empty<QuestItemAmount>())
-            if (Count(entry.item) < entry.quantity) return false;
+        Action restore = CaptureRollback();
+        restore += stash.CaptureRollback();
         foreach (var entry in quest.requiredItems ?? System.Array.Empty<QuestItemAmount>())
         {
-            int remaining = entry.quantity;
-            for (int slot = 0; slot < Capacity && remaining > 0; slot++)
-            {
-                var stack = At(slot);
-                if (stack == null || stack.item != entry.item) continue;
-                int removed = Math.Min(remaining, stack.quantity);
-                Reduce(stack, removed); remaining -= removed;
-            }
+            int remaining = entry.quantity - RemoveSilent(entry.item, entry.quantity);
+            if (remaining > 0 && stash.RemoveSilent(entry.item, remaining) != remaining)
+            { restore(); return false; }
         }
         if (quest.rewardItems != null)
             foreach (var entry in quest.rewardItems)

@@ -91,13 +91,13 @@ public sealed class QuestProgressState
         return counted;
     }
 
-    public bool CanSubmit(QuestDefinition quest, LootInventory bag)
+    public bool CanSubmit(QuestDefinition quest, PlayerInventoryState inventory)
     {
-        if (!quest || !quest.IsValid || bag == null || GetStatus(quest.questId) != QuestStatus.Active) return false;
+        if (!quest || !quest.IsValid || inventory == null || GetStatus(quest.questId) != QuestStatus.Active) return false;
         if (quest.killObjective && GetKills(quest.questId) < GetKillGoal(quest)) return false;
         if (quest.requiredItems != null)
             foreach (var entry in quest.requiredItems)
-                if (bag.Count(entry.item) < entry.quantity) return false;
+                if (inventory.QuestItemCount(entry.item) < entry.quantity) return false;
         return true;
     }
 

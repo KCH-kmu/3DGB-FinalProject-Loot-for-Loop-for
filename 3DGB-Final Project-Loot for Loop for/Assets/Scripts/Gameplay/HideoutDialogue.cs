@@ -109,7 +109,7 @@ public sealed class HideoutDialogue : MonoBehaviour
     public QuestStatus GetQuestStatus(QuestDefinition quest)
         => inventory && quest ? inventory.State.Quests.GetStatus(quest.questId) : QuestStatus.NotAccepted;
 
-    public int QuestItemCount(LootItemDefinition item) => inventory && item ? inventory.Bag.Count(item) : 0;
+    public int QuestItemCount(LootItemDefinition item) => inventory && item ? inventory.State.QuestItemCount(item) : 0;
     public int QuestKills(QuestDefinition quest) => inventory && quest ? inventory.State.Quests.GetKills(quest.questId) : 0;
     public int RepeatCompletions => inventory ? inventory.State.Quests.RepeatCompletions : 0;
 
@@ -166,7 +166,7 @@ public sealed class HideoutDialogue : MonoBehaviour
 
     public bool CanSubmitQuest(QuestDefinition quest)
         => IsQuestOpen && CurrentNpc && inventory && quest && CurrentNpc.quests != null &&
-           IsVisible(quest) && inventory.State.Quests.CanSubmit(quest, inventory.Bag);
+           IsVisible(quest) && inventory.State.Quests.CanSubmit(quest, inventory.State);
 
     public bool TrySubmitQuest(QuestDefinition quest, out string message)
     {
