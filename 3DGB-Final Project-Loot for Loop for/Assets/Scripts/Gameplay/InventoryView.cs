@@ -10,6 +10,7 @@ using UnityEngine.SceneManagement;
 public sealed class InventoryView : MonoBehaviour
 {
     bool isHideout;
+    QuestView journal;
     Color Background => new Color(.055f, .073f, .09f, isHideout ? .98f : .72f);
     Color PanelColor => new Color(.085f, .11f, .135f, isHideout ? .96f : .68f);
     static readonly Color Accent = new Color(.53f, .86f, .63f);
@@ -109,7 +110,15 @@ public sealed class InventoryView : MonoBehaviour
 
         var overlay = Box(canvasRect, "InventoryOverlay", 0, 0, 0, 0, new Color(0, 0, 0, isHideout ? .65f : .08f));
         Stretch(overlay); modal = overlay.gameObject;
-        Label(overlay, "Title", "inventory.title", 35, 88, 380, 44, 24);
+        Label(overlay, "Title", "inventory.title", 35, 88, 230, 44, 24);
+        var tab = ActionButton(overlay, "QuestTab", "퀘스트", 287, 92, 148, 36, () =>
+        {
+            CloseDetails();
+            CloseContextMenu();
+            journal.ToggleJournal();
+        });
+        tab.GetComponentInChildren<Text>().resizeTextMaxSize = 18;
+        tab.GetComponentInChildren<Text>().fontSize = 18;
         //money
         moneyText = Label(overlay, "MoneyText", "소지금: 0 G", 455, 88, 400, 44, 22); moneyText.color = new Color(1f, .85f, .35f);
         moneyText.gameObject.SetActive(isHideout);
@@ -163,6 +172,8 @@ public sealed class InventoryView : MonoBehaviour
         BuildSellBox(container);
         BuildShop(overlay);
         BuildShopTabs(overlay);
+        journal = gameObject.AddComponent<QuestView>();
+        journal.InitializeJournal(overlay, owner, settings, font, isHideout);
         BuildDetails(overlay);
 
         // Above the modal in draw/raycast order, with a dedicated bottom band.
@@ -801,6 +812,7 @@ public sealed class InventoryView : MonoBehaviour
     static string Hotkey(int slot) => ((slot + 1) % 10).ToString();
     public void Show()
     {
+        journal.Hide();
         selectedSlot = -1; inspectedStack = null; CancelDrag(); modal.SetActive(true);
         prompt.transform.parent.gameObject.SetActive(false);
         storageContent.anchoredPosition = Vector2.zero;
