@@ -44,7 +44,8 @@ public sealed class InventoryView : MonoBehaviour
     static readonly Color TabIdle = new Color(.13f, .17f, .21f, .78f);
     RectTransform ghost, canvasRect, storageContent, bagGrid, secureSection, pocketHud;
     RectTransform personalPanel, pocketViewport, pocketContent, bagViewport, containerContent;
-    RectTransform shopContent;
+    const int ShopRowStep = 84, ShopRowHeight = 80;
+    RectTransform shopContent, shopViewport;
     Vector2 lastPanelSize;
     int lastPocketCapacity = -1;
     InventoryPortrait portrait;
@@ -274,8 +275,8 @@ public sealed class InventoryView : MonoBehaviour
         viewport.anchorMin = Vector2.zero;
         viewport.anchorMax = Vector2.one;
 
-        viewport.offsetMin = new Vector2(18, 96);
-        viewport.offsetMax = new Vector2(-18, -60);
+        shopViewport = viewport;
+        LayoutShopViewport();
 
         shopStatus = Label(
             panel,
@@ -293,6 +294,19 @@ public sealed class InventoryView : MonoBehaviour
 
         shopPanel.SetActive(false);
     }
+    // Fit complete rows between the header and restock timer at either scroll limit.
+    void LayoutShopViewport()
+    {
+        if (!shopViewport) return;
+        float available = ((RectTransform)shopPanel.transform).rect.height - 60 - 92;
+        int rows = Mathf.Max(1, Mathf.FloorToInt((available + ShopRowStep - ShopRowHeight) / ShopRowStep));
+        float margin = Mathf.Max(0, available - ShopRowsHeight(rows)) * .5f;
+        shopViewport.offsetMin = new Vector2(18, 92 + margin);
+        shopViewport.offsetMax = new Vector2(-18, -60 - margin);
+    }
+
+    static int ShopRowsHeight(int count) => count == 0 ? 0 : (count - 1) * ShopRowStep + ShopRowHeight;
+
     void RefreshShop()
     {
         if (!shopPanel)
@@ -328,7 +342,7 @@ public sealed class InventoryView : MonoBehaviour
                 var itemRow = Box(
                     shopContent,
                     "ShopItem_" + row,
-                    0, row * 88, 356, 80,
+                    0, row * ShopRowStep, 356, ShopRowHeight,
                     Background
                 );
 
@@ -387,7 +401,8 @@ public sealed class InventoryView : MonoBehaviour
         }
 
         shopContent.sizeDelta =
-            new Vector2(364, row * 88);
+            new Vector2(364, ShopRowsHeight(row));
+        shopViewport.GetComponent<ScrollRect>().StopMovement();
 
         shopContent.anchoredPosition = Vector2.zero;
 
@@ -651,6 +666,7 @@ public sealed class InventoryView : MonoBehaviour
         if (!personalPanel || !bagViewport) return;
 
         lastPanelSize = personalPanel.rect.size;
+        LayoutShopViewport();
         lastPocketCapacity = owner.Pockets.Capacity;
 
         float desiredPocketHeight =

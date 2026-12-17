@@ -8,6 +8,23 @@ public sealed class QuestView : MonoBehaviour
     Font font;
     GameObject window;
     RectTransform list, detail;
+    // Center each button in one of eight equal slots so neither end shows a partial row.
+    const int VisibleRows = 8;
+    float RowStep => ((RectTransform)list.parent).sizeDelta.y / VisibleRows;
+
+    Button QuestRow(string name, int index, QuestDefinition quest, float height)
+    {
+        float y = index * RowStep + (RowStep - height) * .5f;
+        return Button(list, name, quest.LocalizedName, 8, y, list.sizeDelta.x - 16, height, () => Select(quest));
+    }
+
+    void PositionList(int count, int selectedIndex)
+    {
+        float step = RowStep;
+        list.sizeDelta = new Vector2(list.sizeDelta.x, Mathf.Max(VisibleRows, count) * step);
+        list.GetComponentInParent<ScrollRect>(true).StopMovement();
+        list.anchoredPosition = new Vector2(0, Mathf.Max(0, selectedIndex + 1 - VisibleRows) * step);
+    }
     Text heading, description, listHeading, closeLabel;
     ScrollRect detailScroll;
     QuestDefinition selectedQuest;
@@ -94,12 +111,11 @@ public sealed class QuestView : MonoBehaviour
         {
             if (!quest || !quest.IsValid || journal.State.Quests.GetStatus(quest.questId) != QuestStatus.Active) continue;
             if (!first) first = quest;
-            var button = Button(list,"JournalQuest_"+row,quest.LocalizedName,8,row*72+8,list.sizeDelta.x-16,64,()=>Select(quest));
+            var button = QuestRow("JournalQuest_" + row, row, quest, 64);
             rowLabels[quest] = button.GetComponentInChildren<Text>();
             row++;
         }
-        list.sizeDelta = new Vector2(list.sizeDelta.x, Mathf.Max(566,row*72+8));
-        list.anchoredPosition = Vector2.zero;
+        PositionList(row, 0);
         window.SetActive(true);
         if (first) Select(first);
         else
@@ -151,17 +167,13 @@ public sealed class QuestView : MonoBehaviour
             // Open on the quest in progress rather than an old finished one.
             if (!first || (owner.GetQuestStatus(first) == QuestStatus.Completed && owner.GetQuestStatus(selected) != QuestStatus.Completed))
                 first = selected;
-            var button = Button(list,"Quest_"+row,selected.LocalizedName,8,row*62+8,284,54,()=>Select(selected));
+            var button = QuestRow("Quest_" + row, row, selected, 54);
             rowLabels[selected] = button.GetComponentInChildren<Text>();
             rows[selected] = row;
             row++;
         }
-        float height = Mathf.Max(476,row*62+16);
-        list.sizeDelta = new Vector2(300,height);
         var target = select && rowLabels.ContainsKey(select) ? select : first;
-        // Scroll so the selected row is in view (long quest chains run past the list).
-        float rowBottom = target && rows.TryGetValue(target, out int index) ? index*62+70 : 0;
-        list.anchoredPosition = new Vector2(0, Mathf.Clamp(rowBottom - 476, 0, height - 476));
+        PositionList(row, target && rows.TryGetValue(target, out int index) ? index : 0);
         window.SetActive(true);
         Select(target);
     }
