@@ -81,6 +81,13 @@ crashlytics-build.properties
 # Packed Addressables
 /[Aa]ssets/[Aa]ddressable[Aa]ssets[Dd]ata/*/*.bin*
 
+# Generated local profile and Windows content state in the nested Unity project
+/3DGB-Final Project-Loot for Loop for/Assets/AddressableAssetsData/ProfileDataSourceSettings.asset
+/3DGB-Final Project-Loot for Loop for/Assets/AddressableAssetsData/ProfileDataSourceSettings.asset.meta
+/3DGB-Final Project-Loot for Loop for/Assets/AddressableAssetsData/Windows.meta
+/3DGB-Final Project-Loot for Loop for/Assets/AddressableAssetsData/Windows/addressables_content_state.bin
+/3DGB-Final Project-Loot for Loop for/Assets/AddressableAssetsData/Windows/addressables_content_state.bin.meta
+
 # Temporary auto-generated Android Assets
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
