@@ -111,7 +111,7 @@ public sealed class InventoryView : MonoBehaviour
         var overlay = Box(canvasRect, "InventoryOverlay", 0, 0, 0, 0, new Color(0, 0, 0, isHideout ? .65f : .08f));
         Stretch(overlay); modal = overlay.gameObject;
         Label(overlay, "Title", "inventory.title", 35, 88, 230, 44, 24);
-        var tab = ActionButton(overlay, "QuestTab", "퀘스트", 287, 92, 148, 36, () =>
+        var tab = ActionButton(overlay, "QuestTab", "quest.title", 287, 92, 148, 36, () =>
         {
             CloseDetails();
             CloseContextMenu();
@@ -120,10 +120,10 @@ public sealed class InventoryView : MonoBehaviour
         tab.GetComponentInChildren<Text>().resizeTextMaxSize = 18;
         tab.GetComponentInChildren<Text>().fontSize = 18;
         //money
-        moneyText = Label(overlay, "MoneyText", "소지금: 0 G", 455, 88, 400, 44, 22); moneyText.color = new Color(1f, .85f, .35f);
+        moneyText = Label(overlay, "MoneyText", "", 455, 88, 400, 44, 22); moneyText.color = new Color(1f, .85f, .35f);
         moneyText.gameObject.SetActive(isHideout);
 
-        var close = ActionButton(overlay, "CloseInventory", "닫기  [ESC]", 0, 16, 140, 36, owner.Close);
+        var close = ActionButton(overlay, "CloseInventory", "ui.closeEsc", 0, 16, 140, 36, owner.Close);
         AnchorRight(close.GetComponent<RectTransform>(), 44, 92);
 
         var personal = Box(overlay, "PersonalInventory", 24, 64, 400, 0, PanelColor);
@@ -197,9 +197,9 @@ public sealed class InventoryView : MonoBehaviour
         var tabs = Box(overlay, "ShopTabs", 0, 0, 0, 0, Color.clear);
         Stretch(tabs); tabs.GetComponent<Image>().raycastTarget = false;
         shopTabs = tabs.gameObject;
-        buyTab = ActionButton(tabs, "BuyTab", "구매", 0, 0, 120, 36, () => owner.SetSellTab(false));
+        buyTab = ActionButton(tabs, "BuyTab", "shop.buy", 0, 0, 120, 36, () => owner.SetSellTab(false));
         AnchorRight(buyTab.GetComponent<RectTransform>(), 324, 92);
-        sellTab = ActionButton(tabs, "SellTab", "판매", 0, 0, 120, 36, () => owner.SetSellTab(true));
+        sellTab = ActionButton(tabs, "SellTab", "shop.sell", 0, 0, 120, 36, () => owner.SetSellTab(true));
         AnchorRight(sellTab.GetComponent<RectTransform>(), 196, 92);
         shopTabs.SetActive(false);
     }
@@ -211,7 +211,7 @@ public sealed class InventoryView : MonoBehaviour
         sellBoxTotal.color = new Color(1f, .85f, .35f);
         sellBoxStatus = Label(container, "SellBoxStatus", "", 0, 0, 364, 22, 13, TextAnchor.MiddleCenter);
         Bottom(sellBoxStatus.rectTransform, 0, 60);
-        sellBoxButton = ActionButton(container, "SellBoxButton", "판매하기", 0, 0, 364, 36, () =>
+        sellBoxButton = ActionButton(container, "SellBoxButton", "shop.sellAll", 0, 0, 364, 36, () =>
         {
             if (IsDragging) return;
             bool success = owner.TrySellBox(out string message);
@@ -219,7 +219,7 @@ public sealed class InventoryView : MonoBehaviour
         });
         sellBoxButton.GetComponent<Image>().color = TabSelected;
         Bottom(sellBoxButton.GetComponent<RectTransform>(), 0, 18);
-        SetSellBoxStatus("판매할 아이템을 이곳으로 옮기세요.", true);
+        SetSellBoxStatus(GameplayLocalization.Text("shop.hint"), true);
         sellBoxTotal.gameObject.SetActive(false);
         sellBoxStatus.gameObject.SetActive(false);
         sellBoxButton.gameObject.SetActive(false);
@@ -236,7 +236,7 @@ public sealed class InventoryView : MonoBehaviour
     {
         CloseTradeQuantity(); CloseDetails(); CloseContextMenu(); CancelDrag();
         containerContent.anchoredPosition = Vector2.zero;
-        SetSellBoxStatus("판매할 아이템을 이곳으로 옮기세요.", true);
+        SetSellBoxStatus(GameplayLocalization.Text("shop.hint"), true);
         Refresh(); RefreshShop();
     }
 
@@ -261,7 +261,7 @@ public sealed class InventoryView : MonoBehaviour
 
         shopTitle = Label(
             panel, "ShopTitle",
-            "상점", 18, 10, 364, 34, 20
+            GameplayLocalization.Text("shop.title"), 18, 10, 364, 34, 20
         );
 
         var viewport = MakeScrollViewport(
@@ -280,7 +280,7 @@ public sealed class InventoryView : MonoBehaviour
         shopStatus = Label(
             panel,
             "ShopStatus",
-            "구매할 상품을 선택하세요.",
+            GameplayLocalization.Text("shop.choose"),
             0, 0, 364, 40, 14,
             TextAnchor.MiddleCenter
         );
@@ -373,7 +373,7 @@ public sealed class InventoryView : MonoBehaviour
                 var buyButton = ActionButton(
                     itemRow,
                     "BuyButton",
-                    "구매",
+                    GameplayLocalization.Text("shop.buy"),
                     270, 22, 76, 36,
                     () =>
                     {
@@ -392,8 +392,8 @@ public sealed class InventoryView : MonoBehaviour
         shopContent.anchoredPosition = Vector2.zero;
 
         shopStatus.text = row == 0
-            ? "판매 상품이 없습니다."
-            : "구매할 상품을 선택하세요.";
+            ? GameplayLocalization.Text("shop.empty")
+            : GameplayLocalization.Text("shop.choose");
         UpdateShopStock();
     }
 
@@ -405,13 +405,13 @@ public sealed class InventoryView : MonoBehaviour
         {
             int limit = npc.StockLimit(row.item);
             int available = ShopStockState.Available(npc, row.item);
-            row.stock.text = limit < 0 ? "재고: 무제한" : $"재고: {available:N0} / {limit:N0}";
+            row.stock.text = limit < 0 ? GameplayLocalization.Text("shop.unlimited") : GameplayLocalization.Text("shop.stock", available, limit);
             row.stock.color = available == 0 ? new Color(1, .35f, .35f) : Muted;
             row.button.interactable = available > 0 && row.item.buyPrice > 0;
-            row.buttonText.text = available == 0 ? "품절" : "구매";
+            row.buttonText.text = available == 0 ? GameplayLocalization.Text("shop.out") : GameplayLocalization.Text("shop.buy");
         }
         int seconds = ShopStockState.SecondsRemaining(npc);
-        restockText.text = $"다음 재입고: {seconds / 60:00}:{seconds % 60:00}";
+        restockText.text = GameplayLocalization.Text("shop.restock", seconds / 60, seconds % 60);
     }
 
     GameObject tradeLayer;
@@ -432,15 +432,15 @@ public sealed class InventoryView : MonoBehaviour
         panel.anchoredPosition = Vector2.zero;
         tradeTitle = Label(panel, "Title", "", 16, 12, 408, 42, 22, TextAnchor.MiddleCenter);
         tradeLimit = Label(panel, "Limit", "", 16, 58, 408, 32, 16, TextAnchor.MiddleCenter);
-        ActionButton(panel, "Min", "MIN", 16, 104, 70, 42, () => SetTradeQuantity(1));
+        ActionButton(panel, "Min", "shop.min", 16, 104, 70, 42, () => SetTradeQuantity(1));
         ActionButton(panel, "Minus", "-", 94, 104, 64, 42, () => SetTradeQuantity(tradeQuantity - 1));
         tradeCount = Label(panel, "Count", "", 164, 104, 112, 42, 24, TextAnchor.MiddleCenter);
         ActionButton(panel, "Plus", "+", 282, 104, 64, 42, () => SetTradeQuantity(tradeQuantity < int.MaxValue ? tradeQuantity + 1 : tradeQuantity));
-        ActionButton(panel, "Max", "MAX", 354, 104, 70, 42, () => SetTradeQuantity(TradeMaximum()));
+        ActionButton(panel, "Max", "shop.max", 354, 104, 70, 42, () => SetTradeQuantity(TradeMaximum()));
         tradeTotal = Label(panel, "Total", "", 20, 162, 400, 40, 20);
         tradeBalance = Label(panel, "Balance", "", 20, 206, 400, 36, 17);
-        tradeConfirm = ActionButton(panel, "Confirm", "거래 확정", 16, 266, 200, 44, ConfirmTrade);
-        ActionButton(panel, "Cancel", "취소 [ESC]", 224, 266, 200, 44, CloseTradeQuantity);
+        tradeConfirm = ActionButton(panel, "Confirm", "shop.confirm", 16, 266, 200, 44, ConfirmTrade);
+        ActionButton(panel, "Cancel", "shop.cancel", 224, 266, 200, 44, CloseTradeQuantity);
         tradeLayer.SetActive(false);
     }
 
@@ -471,11 +471,11 @@ public sealed class InventoryView : MonoBehaviour
         tradeQuantity = max == 0 ? 0 : Mathf.Clamp(tradeQuantity, 1, max);
         int price = NpcLevelRewards.BuyPrice(tradeItem);
         long total = (long)price * tradeQuantity;
-        tradeTitle.text = GameplayLocalization.ItemName(tradeItem) + " 구매";
-        tradeLimit.text = $"개당 {price:N0} G / 최대 {max:N0}개";
+        tradeTitle.text = GameplayLocalization.Text("shop.purchase", tradeItem);
+        tradeLimit.text = GameplayLocalization.Text("shop.limit", price, max);
         tradeCount.text = tradeQuantity.ToString("N0");
-        tradeTotal.text = $"총 거래 금액: {total:N0} G";
-        tradeBalance.text = $"거래 후 소지금: {owner.State.Money - total:N0} G";
+        tradeTotal.text = GameplayLocalization.Text("shop.total", total);
+        tradeBalance.text = GameplayLocalization.Text("shop.balance", owner.State.Money - total);
         tradeConfirm.interactable = tradeQuantity > 0 && tradeQuantity <= max;
     }
 
@@ -751,6 +751,7 @@ public sealed class InventoryView : MonoBehaviour
             localeRevision = GameplayLocalization.Revision;
             foreach (var pair in localizedLabels) if (pair.Key) pair.Key.text = GameplayLocalization.Text(pair.Value);
             Refresh();
+            if (owner.IsShopOpen) RefreshShop();
         }
         if (personalPanel.rect.size != lastPanelSize || owner.Pockets.Capacity != lastPocketCapacity) LayoutStorage();
         if (owner.IsOpen) UpdateVitals();
@@ -819,7 +820,7 @@ public sealed class InventoryView : MonoBehaviour
         pocketContent.anchoredPosition = Vector2.zero;
         containerContent.anchoredPosition = Vector2.zero;
         SetStatus("");
-        SetSellBoxStatus("판매할 아이템을 이곳으로 옮기세요.", true);
+        SetSellBoxStatus(GameplayLocalization.Text("shop.hint"), true);
         Refresh(); portrait.Show(owner.transform);
         RefreshShop();
     }
@@ -838,7 +839,7 @@ public sealed class InventoryView : MonoBehaviour
     {
         if (moneyText != null && owner != null)
         {
-            moneyText.text = $"소지금: {owner.State.Money:N0} G";
+            moneyText.text = GameplayLocalization.Text("shop.money", owner.State.Money);
         }
         CloseContextMenu();
         RebuildBag();
@@ -849,7 +850,7 @@ public sealed class InventoryView : MonoBehaviour
         RebuildContainer(contents == null ? 0 : contents.Capacity);
         if (owner.Pockets.Capacity != lastPocketCapacity) LayoutStorage();
         bool selling = owner.IsShopOpen && owner.SellTabOpen;
-        containerTitle.text = container ? container.LocalizedLabel : owner.IsStashOpen ? "보관함" : selling ? "판매함" : "";
+        containerTitle.text = container ? container.LocalizedLabel : owner.IsStashOpen ? GameplayLocalization.Text("shop.stash") : selling ? GameplayLocalization.Text("shop.box") : "";
         containerCount.text = container ? GameplayLocalization.Text("inventory.stacks", count)
             : owner.IsStashOpen || selling ? $"{count} / {contents.Capacity}" : "";
         shopTabs.SetActive(owner.IsShopOpen);
@@ -863,7 +864,7 @@ public sealed class InventoryView : MonoBehaviour
         if (selling)
         {
             long value = owner.SellBoxValue(out int rejected);
-            sellBoxTotal.text = rejected > 0 ? $"판매 금액: {value:N0} G  (매입 불가 {rejected:N0}개 제외)" : $"판매 금액: {value:N0} G";
+            sellBoxTotal.text = rejected > 0 ? GameplayLocalization.Text("shop.excluded", value, rejected) : GameplayLocalization.Text("shop.sale", value);
             sellBoxButton.interactable = value > 0 && !IsDragging;
         }
         bagCount.text = GameplayLocalization.Text(owner.State.Backpack ? "inventory.bag_count" : "inventory.no_bag", owner.Bag.Stacks.Count, owner.Bag.Capacity);
@@ -1060,7 +1061,7 @@ public sealed class InventoryView : MonoBehaviour
         var go = new GameObject(name, typeof(RectTransform), typeof(Text));
         go.transform.SetParent(parent, false); Place(go.GetComponent<RectTransform>(), x, y, width, height);
         var label = go.GetComponent<Text>(); label.font = font; label.fontSize = size; label.color = new Color(.91f, .94f, .95f);
-        if (text.StartsWith("inventory.")) { localizedLabels[label] = text; text = GameplayLocalization.Text(text); }
+        if (text.StartsWith("inventory.") || text.StartsWith("shop.") || text == "quest.title" || text == "ui.closeEsc") { localizedLabels[label] = text; text = GameplayLocalization.Text(text); }
         label.resizeTextForBestFit = true; label.resizeTextMinSize = Mathf.Min(size, size <= 12 ? 8 : 10); label.resizeTextMaxSize = size;
         label.text = text; label.alignment = alignment; label.raycastTarget = false;
         label.horizontalOverflow = HorizontalWrapMode.Wrap; label.verticalOverflow = VerticalWrapMode.Truncate;

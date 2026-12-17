@@ -32,14 +32,14 @@ public sealed class QuestDefinition : ScriptableObject
         (killObjective ? killCount > 0 : requiredItems != null && requiredItems.Length > 0) &&
         ValidItems(requiredItems) && ValidItems(rewardItems);
 
-    public static string WeaponName(WeaponKind kind) => kind switch
+    public string LocalizedName => Localized("name", questName);
+    public string LocalizedDescription => Localized("description", description);
+
+    string Localized(string field, string fallback)
     {
-        WeaponKind.Revolver => "리볼버",
-        WeaponKind.Rifle => "소총",
-        WeaponKind.SubmachineGun => "기관단총",
-        WeaponKind.Shotgun => "산탄총",
-        _ => kind.ToString()
-    };
+        string key = "quest." + questId + "." + field;
+        return GameplayLocalization.TextOrFallback(key, fallback);
+    }
 
     static bool ValidItems(QuestItemAmount[] entries)
     {

@@ -173,7 +173,7 @@ public sealed class HideoutDialogue : MonoBehaviour
         var health = GetComponent<RaidHealth>();
         if (!CanSubmitQuest(quest) || !player.InputEnabled ||
             (health && health.health <= 0) || !CurrentNpc.CanTalk(player))
-        { message = "퀘스트를 제출할 수 없습니다."; return false; }
+        { message = GameplayLocalization.Text("quest.cannotSubmit"); return false; }
         int oldLevel = NpcQuestLevel(CurrentNpc);
         bool finished = inventory.State.TryFinishQuest(quest, inventory.SaveInventoryNow, out message, QuestRewardMoney(quest));
         GameAudio.Play(finished ? Sfx.QuestComplete : Sfx.UiError);
@@ -182,7 +182,7 @@ public sealed class HideoutDialogue : MonoBehaviour
             SyncNpcLevel(CurrentNpc);
             int level = NpcQuestLevel(CurrentNpc);
             if (level > oldLevel)
-                message = "퀘스트 완료! " + GameplayLocalization.Text("npc." + CurrentNpc.npcId + ".name") + " Lv." + level + " 달성, 보상이 지급되었습니다.";
+                message = GameplayLocalization.Text("quest.level", GameplayLocalization.Text("npc." + CurrentNpc.npcId + ".name"), level);
         }
         return finished;
     }
@@ -193,16 +193,16 @@ public sealed class HideoutDialogue : MonoBehaviour
         if (!IsQuestOpen || !CurrentNpc || !inventory || !player.InputEnabled ||
             (health && health.health <= 0) || !CurrentNpc.CanTalk(player) || !quest || !quest.IsValid ||
             !IsVisible(quest))
-        { message = "퀘스트를 수락할 수 없습니다."; return false; }
+        { message = GameplayLocalization.Text("quest.cannotAccept"); return false; }
         var progress = inventory.State.Quests;
         if (!progress.TryAccept(quest, QuestKillGoal(quest)))
-        { message = "이미 수락하거나 완료한 퀘스트입니다."; return false; }
+        { message = GameplayLocalization.Text("quest.already"); return false; }
         if (!inventory.SaveInventoryNow())
         {
             progress.CancelAcceptance(quest.questId);
-            message = "저장 실패: 퀘스트를 수락하지 못했습니다."; return false;
+            message = GameplayLocalization.Text("quest.saveFailed"); return false;
         }
-        message = "퀘스트를 수락했습니다."; GameAudio.Play(Sfx.QuestAccept); return true;
+        message = GameplayLocalization.Text("quest.accepted"); GameAudio.Play(Sfx.QuestAccept); return true;
     }
 
     public void OpenQuests()

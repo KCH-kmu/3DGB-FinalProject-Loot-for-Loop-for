@@ -44,6 +44,9 @@ public sealed class GameplayLocalization : MonoBehaviour
     }
     void OnDestroy() { LocalizationSettings.SelectedLocaleChanged -= ChangeLocale; }
 
+    public static string TextOrFallback(string key, string fallback)
+        => table ? table.GetEntry(key)?.LocalizedValue ?? fallback : fallback;
+
     public static string Text(string key, params object[] arguments)
     {
         string value = table ? table.GetEntry(key)?.LocalizedValue : null;

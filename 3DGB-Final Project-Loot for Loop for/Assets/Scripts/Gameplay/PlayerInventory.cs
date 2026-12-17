@@ -230,26 +230,26 @@ public sealed class PlayerInventory : MonoBehaviour
     // Sells every accepted item in the sell box as one trade; refused items stay in the box.
     public bool TrySellBox(out string message)
     {
-        if (!IsShopOpen || !SellTabOpen) { message = "판매할 수 없습니다."; return false; }
+        if (!IsShopOpen || !SellTabOpen) { message = GameplayLocalization.Text("shop.cannotSell"); return false; }
         long total = SellBoxValue(out _);
         var sold = new List<LootStack>();
         foreach (var stack in SellBox.Stacks) if (SellPrice(stack.item) > 0) sold.Add(stack);
         if (sold.Count == 0)
-        { message = SellBox.Stacks.Count == 0 ? "판매할 아이템을 판매함에 넣으세요." : "이 상점에서는 매입하지 않는 품목입니다."; return false; }
-        if (total > int.MaxValue - State.Money) { message = "판매 불가: 소지금 한도를 초과합니다."; return false; }
+        { message = SellBox.Stacks.Count == 0 ? GameplayLocalization.Text("shop.deposit") : GameplayLocalization.Text("shop.refused"); return false; }
+        if (total > int.MaxValue - State.Money) { message = GameplayLocalization.Text("shop.overLimit"); return false; }
         System.Action restore = null;
         int count = 0;
         foreach (var stack in sold)
         {
             int quantity = stack.quantity;
             if (!SellBox.TryTradeExchange(stack.item, quantity, stack.Slot, out var rollback))
-            { restore?.Invoke(); message = "판매할 아이템이 변경되었습니다."; return false; }
+            { restore?.Invoke(); message = GameplayLocalization.Text("shop.changed"); return false; }
             restore ??= rollback; // The first snapshot holds the box as it was before any sale.
             count += quantity;
         }
         if (!CommitTrade((int)total, SellBox, restore, null))
-        { message = "저장 실패: 판매를 취소하고 아이템과 소지금을 복구했습니다."; return false; }
-        message = $"아이템 {count:N0}개 판매 완료 (+{total:N0} G)";
+        { message = GameplayLocalization.Text("shop.saleFailed"); return false; }
+        message = GameplayLocalization.Text("shop.soldCount", count, total);
         GameAudio.Play(Sfx.CoinSell);
         return true;
     }
@@ -301,18 +301,18 @@ public sealed class PlayerInventory : MonoBehaviour
     public bool TryBuyItem(LootItemDefinition item, int quantity, out string message)
     {
         if (IsShopOpen && item && quantity > ShopStockState.Available(ActiveShop, item))
-        { message = "상품 재고가 부족합니다."; return false; }
+        { message = GameplayLocalization.Text("shop.short"); return false; }
         if (quantity <= 0 || quantity > MaxBuyQuantity(item))
-        { message = "구매 불가: 상품, 소지금 또는 가방 공간을 확인하세요."; return false; }
+        { message = GameplayLocalization.Text("shop.check"); return false; }
         int total = NpcLevelRewards.BuyPrice(item) * quantity;
         var npc = ActiveShop;
         if (!ShopStockState.TryTake(npc, item, quantity, out var restoreStock))
-        { message = "상품 재고가 부족합니다."; return false; }
+        { message = GameplayLocalization.Text("shop.short"); return false; }
         if (!Bag.TryTradeExchange(item, quantity, -1, out var restoreBag))
-        { restoreStock(); message = "가방 공간이 부족합니다."; return false; }
+        { restoreStock(); message = GameplayLocalization.Text("shop.full"); return false; }
         if (!CommitTrade(-total, Bag, restoreBag, restoreStock))
-        { message = "저장 실패: 구매를 취소하고 아이템, 소지금과 재고를 복구했습니다."; return false; }
-        message = $"{GameplayLocalization.ItemName(item)} {quantity}개 구매 완료 (-{total:N0} G)";
+        { message = GameplayLocalization.Text("shop.buyFailed"); return false; }
+        message = GameplayLocalization.Text("shop.bought", GameplayLocalization.ItemName(item), quantity, total);
         GameAudio.Play(Sfx.CoinBuy);
         return true;
     }
@@ -324,16 +324,16 @@ public sealed class PlayerInventory : MonoBehaviour
     {
         if (IsShopOpen && area == InventoryArea.Bag && Bag.At(slot) != null &&
             !ActiveShop.AcceptsItem(Bag.At(slot).item))
-        { message = "이 상점에서는 매입하지 않는 품목입니다."; return false; }
+        { message = GameplayLocalization.Text("shop.refused"); return false; }
         if (quantity <= 0 || quantity > MaxSellQuantity(area, slot))
-        { message = "판매 불가: 보유 수량 또는 판매 가격을 확인하세요."; return false; }
+        { message = GameplayLocalization.Text("shop.price"); return false; }
         var item = Bag.At(slot).item;
         int total = SellPrice(item) * quantity;
         if (!Bag.TryTradeExchange(item, quantity, slot, out var restoreBag))
-        { message = "판매할 아이템이 변경되었습니다."; return false; }
+        { message = GameplayLocalization.Text("shop.changed"); return false; }
         if (!CommitTrade(total, Bag, restoreBag, null))
-        { message = "저장 실패: 판매를 취소하고 아이템과 소지금을 복구했습니다."; return false; }
-        message = $"{GameplayLocalization.ItemName(item)} {quantity}개 판매 완료 (+{total:N0} G)";
+        { message = GameplayLocalization.Text("shop.saleFailed"); return false; }
+        message = GameplayLocalization.Text("shop.sold", GameplayLocalization.ItemName(item), quantity, total);
         GameAudio.Play(Sfx.CoinSell);
         return true;
     }

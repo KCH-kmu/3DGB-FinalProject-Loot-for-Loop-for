@@ -38,15 +38,15 @@ public sealed class PlayerInventoryState
     internal bool TryFinishQuest(QuestDefinition quest, Func<bool> save, out string message, int rewardMoney = -1)
     {
         if (!Quests.CanSubmit(quest, this) || save == null)
-        { message = "제출 조건을 충족하지 못했습니다."; return false; }
+        { message = GameplayLocalization.Text("quest.unmet"); return false; }
         if (rewardMoney < 0) rewardMoney = quest.rewardMoney;
         if (rewardMoney > int.MaxValue - Money)
-        { message = "소지금 한도를 초과합니다."; return false; }
+        { message = GameplayLocalization.Text("shop.maxFunds"); return false; }
         if (!Bag.TryQuestExchange(quest, Stash, out Action rollback))
-        { message = "보상 아이템을 넣을 가방 공간이 부족합니다."; return false; }
+        { message = GameplayLocalization.Text("quest.noSpace"); return false; }
         int oldMoney = Money;
         if (!Quests.TryComplete(quest, out Action undoCompletion))
-        { rollback(); message = "퀘스트 완료 처리에 실패했습니다."; return false; }
+        { rollback(); message = GameplayLocalization.Text("quest.failed"); return false; }
         Money += rewardMoney;
         bool saved;
         try { saved = save(); }
@@ -54,12 +54,12 @@ public sealed class PlayerInventoryState
         if (!saved)
         {
             rollback(); Money = oldMoney; undoCompletion();
-            message = "저장 실패: 아이템과 소지금을 복구했습니다."; return false;
+            message = GameplayLocalization.Text("quest.restored"); return false;
         }
         Bag.NotifyExchange();
         Stash.NotifyExchange();
         if (Money != oldMoney) MoneyChanged?.Invoke(Money);
-        message = quest.repeatable ? "보상을 받았습니다. 다른 무기의 새 의뢰가 들어왔습니다." : "퀘스트를 완료했습니다. 보상이 지급되었습니다.";
+        message = quest.repeatable ? GameplayLocalization.Text("quest.next") : GameplayLocalization.Text("quest.success");
         return true;
     }
 

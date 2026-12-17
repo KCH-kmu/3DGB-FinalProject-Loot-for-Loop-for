@@ -605,7 +605,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667923972788224
-    m_Localized: Acorn
+    m_Localized: Gland
     m_Metadata:
       m_Items: []
   - m_Id: 1667924027314176
@@ -613,7 +613,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924027314177
-    m_Localized: Adrenaline Shot
+    m_Localized: "Injection d\u2019adr\xE9naline"
     m_Metadata:
       m_Items: []
   - m_Id: 1667924027314178
@@ -621,7 +621,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924027314179
-    m_Localized: Antler
+    m_Localized: Bois de cerf
     m_Metadata:
       m_Items: []
   - m_Id: 1667924027314180
@@ -629,7 +629,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924027314181
-    m_Localized: Axe
+    m_Localized: Hache
     m_Metadata:
       m_Items: []
   - m_Id: 1667924027314182
@@ -637,7 +637,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508480
-    m_Localized: Battery
+    m_Localized: Pile
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508481
@@ -645,7 +645,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508482
-    m_Localized: Beans
+    m_Localized: Haricots
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508483
@@ -653,7 +653,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508484
-    m_Localized: Beet
+    m_Localized: Betterave
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508485
@@ -661,7 +661,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508486
-    m_Localized: Blue Crystal
+    m_Localized: Cristal bleu
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508487
@@ -669,23 +669,23 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508488
-    m_Localized: Blueberry
+    m_Localized: Myrtille
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508489
-    m_Localized: Consume to restore hunger.
+    m_Localized: "Restaure la sati\xE9t\xE9."
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508490
-    m_Localized: Boiled Egg
+    m_Localized: "\u0152uf dur"
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508491
-    m_Localized: Consume to restore hunger.
+    m_Localized: "Restaure la sati\xE9t\xE9."
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508492
-    m_Localized: Bolt
+    m_Localized: Boulon
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508493
@@ -693,7 +693,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508494
-    m_Localized: Bow
+    m_Localized: Arc
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508495
@@ -701,7 +701,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508496
-    m_Localized: Car Battery
+    m_Localized: Batterie de voiture
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508497
@@ -709,7 +709,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508498
-    m_Localized: Carrot
+    m_Localized: Carotte
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508499
@@ -717,7 +717,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508500
-    m_Localized: Catalytic Converter
+    m_Localized: Pot catalytique
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508501
@@ -725,7 +725,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508502
-    m_Localized: Chain
+    m_Localized: "Cha\xEEne"
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508503
@@ -733,7 +733,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924031508504
-    m_Localized: Chemical Reagent
+    m_Localized: "R\xE9actif chimique"
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702784
@@ -741,15 +741,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702785
-    m_Localized: Cherry
+    m_Localized: Cerise
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702786
-    m_Localized: Consume to restore hunger.
+    m_Localized: "Restaure la sati\xE9t\xE9."
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702787
-    m_Localized: Chili
+    m_Localized: Piment
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702788
@@ -757,7 +757,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702789
-    m_Localized: Coal
+    m_Localized: Charbon
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702790
@@ -765,15 +765,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702791
-    m_Localized: Coconut
+    m_Localized: Noix de coco
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702792
-    m_Localized: Consume to restore hunger.
+    m_Localized: "Restaure la sati\xE9t\xE9."
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702793
-    m_Localized: Copper Plate
+    m_Localized: Plaque de cuivre
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702794
@@ -781,7 +781,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702795
-    m_Localized: Feather
+    m_Localized: Plume
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702796
@@ -789,15 +789,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702797
-    m_Localized: Firstaid
+    m_Localized: Trousse de premiers secours
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702798
-    m_Localized: Consume to restore health.
+    m_Localized: "Restaure la sant\xE9."
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702799
-    m_Localized: Fishing Rod
+    m_Localized: "Canne \xE0 p\xEAche"
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702800
@@ -805,7 +805,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702801
-    m_Localized: Floppy Disk
+    m_Localized: Disquette
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702802
@@ -813,15 +813,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702803
-    m_Localized: Gauze
+    m_Localized: Gaze
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702804
-    m_Localized: Consume to restore health.
+    m_Localized: "Restaure la sant\xE9."
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702805
-    m_Localized: Gold Bar
+    m_Localized: "Lingot d\u2019or"
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702806
@@ -829,7 +829,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702807
-    m_Localized: Gold Coin
+    m_Localized: "Pi\xE8ce d\u2019or"
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702808
@@ -837,7 +837,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702809
-    m_Localized: Grain Seed
+    m_Localized: "Graines de c\xE9r\xE9ales"
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702810
@@ -845,7 +845,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702811
-    m_Localized: Green Ingot
+    m_Localized: "Lingot de m\xE9tal vert"
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702812
@@ -853,7 +853,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702813
-    m_Localized: Hammer
+    m_Localized: Marteau
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702814
@@ -861,7 +861,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702815
-    m_Localized: Herbs
+    m_Localized: "Herbes m\xE9dicinales"
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702816
@@ -869,7 +869,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702817
-    m_Localized: Hook
+    m_Localized: Crochet
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702818
@@ -877,7 +877,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702819
-    m_Localized: Horn
+    m_Localized: Corne
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702820
@@ -885,15 +885,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702821
-    m_Localized: Ifak
+    m_Localized: Trousse de secours individuelle
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702822
-    m_Localized: Consume to restore health.
+    m_Localized: "Restaure la sant\xE9."
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702823
-    m_Localized: Key
+    m_Localized: "Cl\xE9"
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702824
@@ -901,7 +901,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702825
-    m_Localized: Knife
+    m_Localized: Couteau
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702826
@@ -909,7 +909,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702827
-    m_Localized: Leather
+    m_Localized: Cuir
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702828
@@ -917,7 +917,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702829
-    m_Localized: Lightbulb
+    m_Localized: Ampoule
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702830
@@ -925,7 +925,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702831
-    m_Localized: Magnet
+    m_Localized: Aimant
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702832
@@ -933,7 +933,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702833
-    m_Localized: Medicinal Bark
+    m_Localized: "\xC9corce m\xE9dicinale"
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702834
@@ -941,7 +941,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702835
-    m_Localized: Medicinal Root
+    m_Localized: "Racine m\xE9dicinale"
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702836
@@ -949,15 +949,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702837
-    m_Localized: Medkit
+    m_Localized: "Kit m\xE9dical"
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702838
-    m_Localized: Consume to restore health.
+    m_Localized: "Restaure la sant\xE9."
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702839
-    m_Localized: Memory Card
+    m_Localized: "Carte m\xE9moire"
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702840
@@ -973,7 +973,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702843
-    m_Localized: Motor
+    m_Localized: Petit moteur
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702844
@@ -981,7 +981,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897088
-    m_Localized: Nail
+    m_Localized: Clou
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897089
@@ -989,7 +989,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897090
-    m_Localized: Necklace
+    m_Localized: Collier
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897091
@@ -1005,7 +1005,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897094
-    m_Localized: Optical Disk
+    m_Localized: Disque optique
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897095
@@ -1017,11 +1017,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897097
-    m_Localized: Consume to restore hunger.
+    m_Localized: "Restaure la sati\xE9t\xE9."
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897098
-    m_Localized: Pickaxe
+    m_Localized: Pioche
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897099
@@ -1029,7 +1029,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897100
-    m_Localized: Pouch
+    m_Localized: Pochette
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897101
@@ -1037,7 +1037,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897102
-    m_Localized: Processor
+    m_Localized: Processeur
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897103
@@ -1045,7 +1045,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897104
-    m_Localized: Pumpkin
+    m_Localized: Citrouille
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897105
@@ -1053,7 +1053,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897106
-    m_Localized: Ram
+    m_Localized: "M\xE9moire vive"
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897107
@@ -1061,15 +1061,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897108
-    m_Localized: Raspberry
+    m_Localized: Framboise
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897109
-    m_Localized: Consume to restore hunger.
+    m_Localized: "Restaure la sati\xE9t\xE9."
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897110
-    m_Localized: Red Crystal
+    m_Localized: Cristal rouge
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897111
@@ -1077,7 +1077,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897112
-    m_Localized: Rope
+    m_Localized: Corde
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897113
@@ -1085,7 +1085,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897114
-    m_Localized: Shovel
+    m_Localized: Pelle
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897115
@@ -1093,7 +1093,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897116
-    m_Localized: Sickle
+    m_Localized: Faucille
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897117
@@ -1101,7 +1101,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897118
-    m_Localized: Silver Bar
+    m_Localized: "Lingot d\u2019argent"
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897119
@@ -1109,7 +1109,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897120
-    m_Localized: Solar Panel
+    m_Localized: Panneau solaire
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897121
@@ -1117,7 +1117,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897122
-    m_Localized: Splint
+    m_Localized: Attelle
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897123
@@ -1125,7 +1125,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897124
-    m_Localized: Spring
+    m_Localized: Ressort
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897125
@@ -1133,7 +1133,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897126
-    m_Localized: Star Ornament
+    m_Localized: "\xC9toile d\xE9corative"
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897127
@@ -1141,7 +1141,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897128
-    m_Localized: Stone
+    m_Localized: Pierre
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897129
@@ -1149,7 +1149,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897130
-    m_Localized: Storage Drive
+    m_Localized: Disque de stockage
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897131
@@ -1157,7 +1157,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897132
-    m_Localized: Tourniquet
+    m_Localized: Garrot
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897133
@@ -1165,7 +1165,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897134
-    m_Localized: Turnip
+    m_Localized: Navet
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897135
@@ -1173,7 +1173,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924044091392
-    m_Localized: Usb Drive
+    m_Localized: "Cl\xE9 USB"
     m_Metadata:
       m_Items: []
   - m_Id: 1667924044091393
@@ -1181,7 +1181,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924044091394
-    m_Localized: Waterskin
+    m_Localized: Gourde en cuir
     m_Metadata:
       m_Items: []
   - m_Id: 1667924044091395
@@ -1189,7 +1189,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924044091396
-    m_Localized: Wheat
+    m_Localized: "Bl\xE9"
     m_Metadata:
       m_Items: []
   - m_Id: 1667924044091397
@@ -1197,7 +1197,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924044091398
-    m_Localized: Wood
+    m_Localized: Bois
     m_Metadata:
       m_Items: []
   - m_Id: 1667924044091399
@@ -1400,6 +1400,1006 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 3879775268048906
     m_Localized: "Retour au menu principal\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923136589824
+    m_Localized: "Premi\xE8re exp\xE9dition"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923161755648
+    m_Localized: "Apportez de l\u2019eau et des pommes de terre aux nouveaux explorateurs."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923161755649
+    m_Localized: Un repas chaud
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923161755650
+    m_Localized: "Aidez-moi \xE0 pr\xE9parer une soupe pour les nouveaux venus."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923161755651
+    m_Localized: Balisage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923161755652
+    m_Localized: Balisons les sentiers pour que personne ne se perde.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923161755653
+    m_Localized: "R\xE9serve d\u2019eau"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923161755654
+    m_Localized: "Nos explorateurs manquent souvent d\u2019eau."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923161755655
+    m_Localized: Kits de survie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923161755656
+    m_Localized: "Pr\xE9parons un kit pour chaque d\xE9butant."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923161755657
+    m_Localized: "Cours de p\xEAche"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923161755658
+    m_Localized: "Aidez-moi \xE0 leur apprendre \xE0 p\xEAcher dans la rivi\xE8re."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923161755659
+    m_Localized: Patrouille de nuit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923161755660
+    m_Localized: "Il faut \xE9clairer les sentiers \xE0 la tomb\xE9e de la nuit."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923161755661
+    m_Localized: "Aide aux \xE9claireurs"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923161755662
+    m_Localized: "Nos \xE9claireurs ont besoin de provisions pour les longs trajets."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727168
+    m_Localized: Un accueil lumineux
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727169
+    m_Localized: "Aidez-moi \xE0 d\xE9corer et \xE0 \xE9clairer l\u2019accueil."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727170
+    m_Localized: "Mat\xE9riel m\xE9dical"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727171
+    m_Localized: Nous manquons de bandages et de trousses de soins.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727172
+    m_Localized: Soins des plaies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727173
+    m_Localized: "Avec tous ces bless\xE9s, le d\xE9sinfectant vient \xE0 manquer."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727174
+    m_Localized: "Contre la fi\xE8vre"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727175
+    m_Localized: "Je dois pr\xE9parer une tisane contre la fi\xE8vre."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727176
+    m_Localized: "Herbes m\xE9dicinales"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727177
+    m_Localized: "Nous n\u2019avons plus de quoi pr\xE9parer nos rem\xE8des."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727178
+    m_Localized: Antidouleurs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727179
+    m_Localized: De plus en plus de patients demandent des antidouleurs.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727180
+    m_Localized: "D\xE9sinfectant"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727181
+    m_Localized: "Aidez-moi \xE0 pr\xE9parer du d\xE9sinfectant."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727182
+    m_Localized: Premiers secours
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727183
+    m_Localized: Il faut remplir nos trousses de secours.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727184
+    m_Localized: Instruments chirurgicaux
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727185
+    m_Localized: Il nous faut des instruments pour soigner les plaies profondes.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727186
+    m_Localized: "Agrandir l\u2019infirmerie"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727187
+    m_Localized: Faisons de la place pour accueillir plus de patients.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727188
+    m_Localized: "Archives de la for\xEAt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727189
+    m_Localized: "Retrouvez les anciens dossiers dispers\xE9s dans la for\xEAt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727190
+    m_Localized: Reconnaissance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727191
+    m_Localized: "On signale plus d\u2019ennemis \xE0 l\u2019entr\xE9e de la for\xEAt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727192
+    m_Localized: Restaurer les archives
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727193
+    m_Localized: Il nous faut des supports pour copier les archives.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727194
+    m_Localized: "S\xE9curiser la zone"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727195
+    m_Localized: "Des tireurs embusqu\xE9s bloquent l\u2019exp\xE9dition."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727196
+    m_Localized: "Combat rapproch\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727197
+    m_Localized: "Entra\xEEnez-vous \xE0 arr\xEAter les ennemis de pr\xE8s."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727198
+    m_Localized: "\xC9quipement radio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727199
+    m_Localized: "Aidez-nous \xE0 r\xE9tablir le contact au-del\xE0 de la for\xEAt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727200
+    m_Localized: "Repousser l\u2019assaut"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727201
+    m_Localized: Les ennemis avancent en groupes nombreux.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727202
+    m_Localized: "Donn\xE9es secr\xE8tes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727203
+    m_Localized: "Retrouvez les supports contenant les relev\xE9s du c\u0153ur de la for\xEAt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727204
+    m_Localized: Le dernier dossier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727205
+    m_Localized: "Le secret de la for\xEAt est presque d\xE9voil\xE9."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727206
+    m_Localized: Patrouille au revolver
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727207
+    m_Localized: "Arr\xEAtez les ennemis qui affluent dans la for\xEAt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727208
+    m_Localized: Tir au fusil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727209
+    m_Localized: "\xC9liminez les ennemis avant qu\u2019ils ne s\u2019approchent."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727210
+    m_Localized: "Mission au fusil \xE0 pompe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727211
+    m_Localized: "Arr\xEAtez les ennemis de pr\xE8s au fusil \xE0 pompe."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727212
+    m_Localized: Tir de suppression
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727213
+    m_Localized: Brisez la charge par un tir rapide.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727214
+    m_Localized: "\xC9tag\xE8res cass\xE9es"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727215
+    m_Localized: "Aidez-moi \xE0 r\xE9parer les \xE9tag\xE8res effondr\xE9es."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727216
+    m_Localized: Caisses de rangement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727217
+    m_Localized: "Il faut des caisses pour ranger ce mat\xE9riel."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727218
+    m_Localized: Nouvelle serrure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727219
+    m_Localized: "La porte de l\u2019entrep\xF4t ne reste pas ferm\xE9e."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727220
+    m_Localized: Renforcer le sol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727221
+    m_Localized: "Le sol s\u2019affaisse sous les charges."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727222
+    m_Localized: Manutention
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727223
+    m_Localized: "Aidez-moi \xE0 fabriquer de quoi d\xE9placer les charges."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727224
+    m_Localized: Au sec
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727225
+    m_Localized: "L\u2019humidit\xE9 ab\xEEme les marchandises."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727226
+    m_Localized: "Bo\xEEte \xE0 outils"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727227
+    m_Localized: "Il faut remplacer les outils cass\xE9s."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727228
+    m_Localized: "\xC9clairer l\u2019entrep\xF4t"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727229
+    m_Localized: "Il fait trop sombre au fond de l\u2019entrep\xF4t."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727230
+    m_Localized: Plus de place
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727231
+    m_Localized: Nous manquons de place pour les livraisons.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727232
+    m_Localized: Garnir les rayons
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727233
+    m_Localized: "Aidez-moi \xE0 remplir ces rayons vides."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727234
+    m_Localized: "Boissons fra\xEEches"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727235
+    m_Localized: "Les clients r\xE9clament des boissons fra\xEEches."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727236
+    m_Localized: Fruits frais
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727237
+    m_Localized: Je voudrais ouvrir un stand de fruits frais.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727238
+    m_Localized: "Go\xFBters"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727239
+    m_Localized: "Les go\xFBters pr\xE9f\xE9r\xE9s des enfants sont \xE9puis\xE9s."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727240
+    m_Localized: "Offre \xE9nerg\xE9tique"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727241
+    m_Localized: "Proposons des boissons aux explorateurs avant le d\xE9part."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727242
+    m_Localized: Petits appareils
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727243
+    m_Localized: "J\u2019aimerais vendre de petits appareils \xE9lectroniques."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727244
+    m_Localized: "Mat\xE9riel d\u2019occasion"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727245
+    m_Localized: "Un client cherche des supports de stockage d\u2019occasion."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727246
+    m_Localized: "Pr\xE9parer la f\xEAte"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727247
+    m_Localized: "Nous organisons une f\xEAte \xE0 l\u2019\xE9picerie."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727248
+    m_Localized: "Agrandir l\u2019\xE9picerie"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727249
+    m_Localized: Agrandissons le magasin pour proposer plus de produits.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727250
+    m_Localized: Nouveaux tissus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727251
+    m_Localized: "Il me faut des mat\xE9riaux pour confectionner v\xEAtements et sacs."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727252
+    m_Localized: Teintures naturelles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727253
+    m_Localized: "Aidez-moi \xE0 pr\xE9parer des teintures pour nos tissus."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727254
+    m_Localized: Boutons et ornements
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727255
+    m_Localized: "Nous manquons d\u2019ornements pour les v\xEAtements."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727256
+    m_Localized: "Manteaux d\u2019hiver"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727257
+    m_Localized: Je confectionne des manteaux contre le froid.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727258
+    m_Localized: Sangles solides
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727259
+    m_Localized: "Je veux fabriquer des sangles qui r\xE9sistent."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727260
+    m_Localized: Chapeau de chasse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727261
+    m_Localized: "On m\u2019a command\xE9 un beau chapeau de chasse."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115776
+    m_Localized: "\xC9toffe de qualit\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115777
+    m_Localized: "De beaux v\xEAtements demandent beaucoup de tissu."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115778
+    m_Localized: Bijoux en corne
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115779
+    m_Localized: "Les bijoux en corne sont \xE0 la mode."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115780
+    m_Localized: Haute couture
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115781
+    m_Localized: "Je veux cr\xE9er des v\xEAtements qui durent toute une vie."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115782
+    m_Localized: "R\xE9serve de munitions"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115783
+    m_Localized: "L\u2019armurerie manque de munitions."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115784
+    m_Localized: "Aff\xFBtage"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115785
+    m_Localized: "Ces couteaux \xE9mouss\xE9s ont besoin d\u2019\xEAtre aff\xFBt\xE9s."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115786
+    m_Localized: Entretien des armes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115787
+    m_Localized: "Nos armes s\u2019enrayent sans cesse."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115788
+    m_Localized: "P\xE9nurie de munitions"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115789
+    m_Localized: Il manque des cartouches et des munitions de pistolet-mitrailleur.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115790
+    m_Localized: "Mat\xE9riel de chasse"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115791
+    m_Localized: "Il nous faut des armes plus discr\xE8tes pour chasser."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115792
+    m_Localized: Exercice au revolver
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115793
+    m_Localized: Montrez-moi votre adresse au revolver.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115794
+    m_Localized: Grosse commande
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115795
+    m_Localized: "Un gros client a command\xE9 beaucoup de munitions."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115796
+    m_Localized: "Pi\xE8ces de pr\xE9cision"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115797
+    m_Localized: "Aidez-moi \xE0 fabriquer une lunette de vis\xE9e."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115798
+    m_Localized: "Une lame d\u2019exception"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115799
+    m_Localized: "Cette \xE9p\xE9e sera l\u2019\u0153uvre de ma vie."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115800
+    m_Localized: "Pi\xE8ces pour l\u2019\xE9tabli"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115801
+    m_Localized: "Il me faut des pi\xE8ces pour remettre l\u2019\xE9tabli en service."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115802
+    m_Localized: "R\xE9parer les outils"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115803
+    m_Localized: "Commen\xE7ons par r\xE9parer les outils de l\u2019\xE9tabli."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115804
+    m_Localized: Combustible
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115805
+    m_Localized: "Aidez-moi \xE0 allumer le four."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115806
+    m_Localized: "C\xE2blage"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115807
+    m_Localized: "Le courant saute sans cesse \xE0 l\u2019atelier."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115808
+    m_Localized: Renforcer la grue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115809
+    m_Localized: "La grue de levage est us\xE9e."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115810
+    m_Localized: "R\xE9parer le g\xE9n\xE9rateur"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115811
+    m_Localized: "Le g\xE9n\xE9rateur est en panne."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115812
+    m_Localized: "Grue magn\xE9tique"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115813
+    m_Localized: "Construisons une grue pour d\xE9placer la ferraille en vrac."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115814
+    m_Localized: Tableau de commande
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115815
+    m_Localized: "Aidez-moi \xE0 cr\xE9er un tableau pour automatiser le travail."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115816
+    m_Localized: "R\xE9nover l\u2019atelier"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115817
+    m_Localized: "Il est temps de refaire tout l\u2019atelier."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115818
+    m_Localized: Commandes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115819
+    m_Localized: "WASD / Fl\xE8ches \u2014 Se d\xE9placer\nMaj \u2014 Courir\nSouris \u2014 Viser\nClic gauche \u2014 Tirer\nR \u2014 Recharger\nE \u2014 Parler ou ouvrir une caisse\nTab \u2014 Inventaire\n1\u20130 \u2014 Utiliser un objet de poche\n\xC9chap \u2014 Fermer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115820
+    m_Localized: Inventaire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115821
+    m_Localized: "Ctrl + clic pour transf\xE9rer rapidement.\nAlt + clic pour \xE9quiper.\nClic droit pour les actions.\nCtrl + glisser pour diviser une pile.\n\nLa taille du sac \xE9quip\xE9 d\xE9termine sa capacit\xE9. Utilisez les touches num\xE9riques pour les soins en poche."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115822
+    m_Localized: Services du refuge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115823
+    m_Localized: "\xC0 gauche \u2014 Ravitaillement\nRenard : \xE9picerie, rach\xE8te tout\nCerf : soins\nAlpaga : sacs et armures\n\xC2ne : entrep\xF4t\n\n\xC0 droite \u2014 Combat et exploration\nLoup : armes et munitions\nTaureau : outils et mat\xE9riaux\nGrand cerf : missions\nShiba Inu : ce guide\n\nLe portail bleu dans la salle de devant lance un raid."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115824
+    m_Localized: Raids
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115825
+    m_Localized: "1. Prenez le portail bleu vers la for\xEAt.\n2. Fouillez la caisse de d\xE9part.\n3. Approchez des caisses et appuyez sur E pour les ouvrir.\n4. La carte indique la distance jusqu\u2019\xE0 la sortie.\n5. Attendez \xE0 la sortie pour rentrer au refuge."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115826
+    m_Localized: Mort en raid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115827
+    m_Localized: "En cas de mort, vous perdez normalement votre arme, votre armure et votre sac \xE9quip\xE9s, ainsi que le contenu du sac et des poches.\n\nVous gardez le contenu du conteneur s\xE9curis\xE9 et de l\u2019entrep\xF4t, votre argent et votre progression de qu\xEAte.\n\nD\xE9posez vos objets pr\xE9cieux avant de partir."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115828
+    m_Localized: Commerce
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115829
+    m_Localized: "Les sp\xE9cialistes paient le plein tarif de revente dans leur domaine. L\u2019\xE9picerie rach\xE8te tout, mais paie 70 % pour les sp\xE9cialit\xE9s des autres boutiques. Ce taux augmente jusqu\u2019\xE0 100 % avec son niveau.\n\nLe r\xE9assort se fait normalement toutes les cinq minutes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115830
+    m_Localized: "Qu\xEAtes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115831
+    m_Localized: "Chaque habitant propose neuf qu\xEAtes successives. Acceptez-les en dialogue et suivez-les dans l\u2019onglet Qu\xEAtes de l\u2019inventaire. Le sac et l\u2019entrep\xF4t comptent ensemble. Retournez voir l\u2019habitant pour valider. Chaque r\xE9ussite augmente son niveau jusqu\u2019\xE0 10 et d\xE9bloque la suite. La r\xE9compense d\xE9passe le prix de revente.\n\nLe grand cerf propose aussi une mission r\xE9p\xE9table \xE0 la fois. Utilisez l\u2019arme indiqu\xE9e. La mort ne remet pas le compteur \xE0 z\xE9ro. Chaque r\xE9compense change l\u2019arme demand\xE9e."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115832
+    m_Localized: Rubriques
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115833
+    m_Localized: Guide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115834
+    m_Localized: "Fermer [\xC9chap]"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115835
+    m_Localized: "Liste des qu\xEAtes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115836
+    m_Localized: "Accepter la qu\xEAte"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115837
+    m_Localized: "Qu\xEAtes en cours"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115838
+    m_Localized: Fermer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115839
+    m_Localized: "Aucune qu\xEAte en cours.\nParlez \xE0 un habitant du refuge pour accepter une qu\xEAte."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115840
+    m_Localized: "Le sac et l\u2019entrep\xF4t comptent. Validez vos qu\xEAtes et r\xE9cup\xE9rez vos r\xE9compenses au refuge."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115841
+    m_Localized: "Qu\xEAte r\xE9p\xE9table \xB7 Termin\xE9e {0} fois"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115842
+    m_Localized: "[Objectif d\u2019\xE9limination]"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115843
+    m_Localized: "\xC9liminations ({0})"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115844
+    m_Localized: "Seules les \xE9liminations apr\xE8s acceptation comptent. La mort en raid n\u2019efface pas votre progression."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115845
+    m_Localized: '[Objets requis]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115846
+    m_Localized: Remis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115847
+    m_Localized: "[R\xE9compenses]"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115848
+    m_Localized: "R\xE9compenses re\xE7ues"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115849
+    m_Localized: "Termin\xE9e"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115850
+    m_Localized: En cours
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115851
+    m_Localized: Disponible
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115852
+    m_Localized: "R\xE9p\xE9table"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115853
+    m_Localized: Objectifs atteints
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115854
+    m_Localized: "R\xE9compense disponible"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115855
+    m_Localized: "Qu\xEAte termin\xE9e"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115856
+    m_Localized: "R\xE9cup\xE9rer la r\xE9compense"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115857
+    m_Localized: Remettre les objets
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115858
+    m_Localized: "\xC9liminations insuffisantes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115859
+    m_Localized: Objets manquants
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115860
+    m_Localized: "Qu\xEAtes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115861
+    m_Localized: Acheter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115862
+    m_Localized: Vendre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115863
+    m_Localized: Vendre les objets
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115864
+    m_Localized: "D\xE9posez ici les objets \xE0 vendre."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115865
+    m_Localized: Boutique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115866
+    m_Localized: "S\xE9lectionnez un article \xE0 acheter."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115867
+    m_Localized: Aucun article en vente.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115868
+    m_Localized: "Stock illimit\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115869
+    m_Localized: Stock {0:N0} / {1:N0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115870
+    m_Localized: "\xC9puis\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115871
+    m_Localized: "R\xE9assort dans {0:00}:{1:00}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115872
+    m_Localized: Confirmer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115873
+    m_Localized: "Annuler [\xC9chap]"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115874
+    m_Localized: Acheter {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115875
+    m_Localized: "{0:N0} G par unit\xE9 / Max. {1:N0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115876
+    m_Localized: Total {0:N0} G
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115877
+    m_Localized: "Solde apr\xE8s achat {0:N0} G"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115878
+    m_Localized: Solde {0:N0} G
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115879
+    m_Localized: "Entrep\xF4t"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115880
+    m_Localized: "D\xE9p\xF4t de vente"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115881
+    m_Localized: Vente {0:N0} G ({1:N0} objets exclus)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115882
+    m_Localized: Vente {0:N0} G
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115883
+    m_Localized: Commerce
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115884
+    m_Localized: "Ouvrir l\u2019entrep\xF4t"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115885
+    m_Localized: Consulter le guide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115886
+    m_Localized: "Impossible de valider cette qu\xEAte."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115887
+    m_Localized: "Qu\xEAte termin\xE9e ! {0} atteint le niveau {1}. R\xE9compenses re\xE7ues."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115888
+    m_Localized: "Impossible d\u2019accepter cette qu\xEAte."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115889
+    m_Localized: "Qu\xEAte d\xE9j\xE0 accept\xE9e ou termin\xE9e."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115890
+    m_Localized: "\xC9chec de la sauvegarde. Qu\xEAte non accept\xE9e."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115891
+    m_Localized: "Qu\xEAte accept\xE9e."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115892
+    m_Localized: "Conditions de la qu\xEAte non remplies."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115893
+    m_Localized: "Plafond de fonds d\xE9pass\xE9."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115894
+    m_Localized: "Pas assez de place dans le sac pour la r\xE9compense."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115895
+    m_Localized: "Impossible de terminer la qu\xEAte."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115896
+    m_Localized: "\xC9chec de la sauvegarde. Objets et fonds restaur\xE9s."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115897
+    m_Localized: "R\xE9compense re\xE7ue. Une mission avec une autre arme est disponible."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115898
+    m_Localized: "Qu\xEAte termin\xE9e ! R\xE9compenses re\xE7ues."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115899
+    m_Localized: Vente impossible.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115900
+    m_Localized: "Placez les objets dans le d\xE9p\xF4t de vente."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115901
+    m_Localized: "Cette boutique ne rach\xE8te pas ces objets."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115902
+    m_Localized: "Cette vente d\xE9passerait le plafond de fonds."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115903
+    m_Localized: "Les objets \xE0 vendre ont chang\xE9."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115904
+    m_Localized: "\xC9chec de la sauvegarde. Vente annul\xE9e, objets et fonds restaur\xE9s."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923199504384
+    m_Localized: 'Objets vendus : {0:N0} (+{1:N0} G)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923199504385
+    m_Localized: Stock insuffisant.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923199504386
+    m_Localized: "Achat impossible. V\xE9rifiez l\u2019article, votre solde et la place dans le sac."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923199504387
+    m_Localized: Pas assez de place dans le sac.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923199504388
+    m_Localized: "\xC9chec de la sauvegarde. Achat annul\xE9, objets, fonds et stock restaur\xE9s."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923199504389
+    m_Localized: "Achat de {0} \xD7 {1} (-{2:N0} G)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923199504390
+    m_Localized: "Vente impossible. V\xE9rifiez la quantit\xE9 et le prix."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923199504391
+    m_Localized: "Vente de {0} \xD7 {1} (+{2:N0} G)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6427900629291008
+    m_Localized: Min
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6427900641873920
+    m_Localized: Max
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6428706896154624
+    m_Localized: Niv. {0}
     m_Metadata:
       m_Items: []
   references:

@@ -41,6 +41,7 @@ dialogue.finish	End conversation [E]	대화 마치기 [E]	Terminer [E]
 dialogue.page	Hideout resident · {0} / {1}	하이드아웃 주민 · {0} / {1}	Habitant du refuge · {0} / {1}
 dialogue.speaker	{0} / {1}	{0} / {1}	{0} / {1}
 dialogue.greeting	Good to see you.	반가워요.	Ravi de vous voir.
+dialogue.prompt	[E] Talk	[E] 대화	[E] Parler
 death.defeated	Defeated — secure items kept	쓰러졌습니다 — 보안 컨테이너 아이템은 보존됩니다	Vous avez succombé — objets sécurisés conservés
 death.return	Return to hideout	하이드아웃으로 돌아가기	Retour au refuge
 loading.returning	Returning to hideout…	하이드아웃으로 돌아가는 중…	Retour au refuge…
@@ -144,135 +145,135 @@ extraction.countdown	EXTRACTING · {0:F1} s\nStay inside the green ring	탈출 �
 extraction.unavailable	Cannot return: the hideout is unavailable.	하이드아웃을 불러올 수 없어 복귀하지 못했습니다.	Retour impossible : le refuge est indisponible.
 extraction.failed	Could not load the hideout.	하이드아웃을 불러오지 못했습니다.	Impossible de charger le refuge.
 
-item.acorn.name	Acorn	도토리	Acorn
+item.acorn.name	Acorn	도토리	Gland
 item.acorn.description	A cooking ingredient. The general store buys it at full price. Residents also ask for it in quests.	식재료입니다. 잡화점에서 제값에 팔 수 있습니다. 주민 의뢰의 납품 물건으로도 쓰입니다.	Un ingrédient de cuisine. L'épicerie le rachète au prix fort. Les habitants le demandent aussi dans leurs missions.
-item.adrenaline_shot.name	Adrenaline Shot	아드레날린 주사	Adrenaline Shot
-item.antler.name	Antler	사슴뿔	Antler
+item.adrenaline_shot.name	Adrenaline Shot	아드레날린 주사	Injection d’adrénaline
+item.antler.name	Antler	사슴뿔	Bois de cerf
 item.antler.description	A keepsake found in the forest. The general store buys it at full price. Residents also ask for it in quests.	숲에서 얻은 수집품입니다. 잡화점에서 제값에 팔 수 있습니다. 주민 의뢰의 납품 물건으로도 쓰입니다.	Un objet de collection trouvé en forêt. L'épicerie le rachète au prix fort. Les habitants le demandent aussi dans leurs missions.
-item.axe.name	Axe	도끼	Axe
-item.battery.name	Battery	건전지	Battery
+item.axe.name	Axe	도끼	Hache
+item.battery.name	Battery	건전지	Pile
 item.battery.description	An electronic part. The workshop buys it at full price. Residents also ask for it in quests.	전자 부품입니다. 작업장에서 제값에 팔 수 있습니다. 주민 의뢰의 납품 물건으로도 쓰입니다.	Une pièce électronique. L'atelier la rachète au prix fort. Les habitants la demandent aussi dans leurs missions.
-item.beans.name	Beans	콩	Beans
+item.beans.name	Beans	콩	Haricots
 item.beans.description	A cooking ingredient. The general store buys it at full price. Residents also ask for it in quests.	식재료입니다. 잡화점에서 제값에 팔 수 있습니다. 주민 의뢰의 납품 물건으로도 쓰입니다.	Un ingrédient de cuisine. L'épicerie le rachète au prix fort. Les habitants le demandent aussi dans leurs missions.
-item.beet.name	Beet	비트	Beet
-item.blue_crystal.name	Blue Crystal	푸른 수정	Blue Crystal
+item.beet.name	Beet	비트	Betterave
+item.blue_crystal.name	Blue Crystal	푸른 수정	Cristal bleu
 item.blue_crystal.description	A valuable. The general store buys it at full price. Residents also ask for it in quests.	값진 귀중품입니다. 잡화점에서 제값에 팔 수 있습니다. 주민 의뢰의 납품 물건으로도 쓰입니다.	Un objet de valeur. L'épicerie le rachète au prix fort. Les habitants le demandent aussi dans leurs missions.
-item.blueberry.name	Blueberry	블루베리	Blueberry
-item.blueberry.description	Consume to restore hunger.	섭취하면 허기를 회복합니다.	Consume to restore hunger.
-item.boiled_egg.name	Boiled Egg	삶은 달걀	Boiled Egg
-item.boiled_egg.description	Consume to restore hunger.	섭취하면 허기를 회복합니다.	Consume to restore hunger.
-item.bolt.name	Bolt	볼트	Bolt
+item.blueberry.name	Blueberry	블루베리	Myrtille
+item.blueberry.description	Consume to restore hunger.	섭취하면 허기를 회복합니다.	Restaure la satiété.
+item.boiled_egg.name	Boiled Egg	삶은 달걀	Œuf dur
+item.boiled_egg.description	Consume to restore hunger.	섭취하면 허기를 회복합니다.	Restaure la satiété.
+item.bolt.name	Bolt	볼트	Boulon
 item.bolt.description	A workshop material. The workshop buys it at full price. Residents also ask for it in quests.	작업용 재료입니다. 작업장에서 제값에 팔 수 있습니다. 주민 의뢰의 납품 물건으로도 쓰입니다.	Un matériau d'atelier. L'atelier le rachète au prix fort. Les habitants le demandent aussi dans leurs missions.
-item.bow.name	Bow	활	Bow
-item.car_battery.name	Car Battery	차량용 배터리	Car Battery
+item.bow.name	Bow	활	Arc
+item.car_battery.name	Car Battery	차량용 배터리	Batterie de voiture
 item.car_battery.description	An electronic part. The workshop buys it at full price. Residents also ask for it in quests.	전자 부품입니다. 작업장에서 제값에 팔 수 있습니다. 주민 의뢰의 납품 물건으로도 쓰입니다.	Une pièce électronique. L'atelier la rachète au prix fort. Les habitants la demandent aussi dans leurs missions.
-item.carrot.name	Carrot	당근	Carrot
-item.catalytic_converter.name	Catalytic Converter	촉매 변환기	Catalytic Converter
+item.carrot.name	Carrot	당근	Carotte
+item.catalytic_converter.name	Catalytic Converter	촉매 변환기	Pot catalytique
 item.catalytic_converter.description	Salvage worth trading. The general store buys it at full price.	거래용 전리품입니다. 잡화점에서 제값에 팔 수 있습니다.	Un butin bon à échanger. L'épicerie le rachète au prix fort.
-item.chain.name	Chain	사슬	Chain
+item.chain.name	Chain	사슬	Chaîne
 item.chain.description	A workshop material. The workshop buys it at full price. Residents also ask for it in quests.	작업용 재료입니다. 작업장에서 제값에 팔 수 있습니다. 주민 의뢰의 납품 물건으로도 쓰입니다.	Un matériau d'atelier. L'atelier le rachète au prix fort. Les habitants le demandent aussi dans leurs missions.
-item.chemical_reagent.name	Chemical Reagent	화학 시약	Chemical Reagent
+item.chemical_reagent.name	Chemical Reagent	화학 시약	Réactif chimique
 item.chemical_reagent.description	A medical ingredient. The infirmary buys it at full price. Residents also ask for it in quests.	약품 재료입니다. 의무실에서 제값에 팔 수 있습니다. 주민 의뢰의 납품 물건으로도 쓰입니다.	Un ingrédient médical. L'infirmerie le rachète au prix fort. Les habitants le demandent aussi dans leurs missions.
-item.cherry.name	Cherry	체리	Cherry
-item.cherry.description	Consume to restore hunger.	섭취하면 허기를 회복합니다.	Consume to restore hunger.
-item.chili.name	Chili	고추	Chili
+item.cherry.name	Cherry	체리	Cerise
+item.cherry.description	Consume to restore hunger.	섭취하면 허기를 회복합니다.	Restaure la satiété.
+item.chili.name	Chili	고추	Piment
 item.chili.description	A cooking ingredient. The general store buys it at full price. Residents also ask for it in quests.	식재료입니다. 잡화점에서 제값에 팔 수 있습니다. 주민 의뢰의 납품 물건으로도 쓰입니다.	Un ingrédient de cuisine. L'épicerie le rachète au prix fort. Les habitants le demandent aussi dans leurs missions.
-item.coal.name	Coal	석탄	Coal
+item.coal.name	Coal	석탄	Charbon
 item.coal.description	A workshop material. The workshop buys it at full price. Residents also ask for it in quests.	작업용 재료입니다. 작업장에서 제값에 팔 수 있습니다. 주민 의뢰의 납품 물건으로도 쓰입니다.	Un matériau d'atelier. L'atelier le rachète au prix fort. Les habitants le demandent aussi dans leurs missions.
-item.coconut.name	Coconut	코코넛	Coconut
-item.coconut.description	Consume to restore hunger.	섭취하면 허기를 회복합니다.	Consume to restore hunger.
-item.copper_plate.name	Copper Plate	구리판	Copper Plate
+item.coconut.name	Coconut	코코넛	Noix de coco
+item.coconut.description	Consume to restore hunger.	섭취하면 허기를 회복합니다.	Restaure la satiété.
+item.copper_plate.name	Copper Plate	구리판	Plaque de cuivre
 item.copper_plate.description	A workshop material. The workshop buys it at full price. Residents also ask for it in quests.	작업용 재료입니다. 작업장에서 제값에 팔 수 있습니다. 주민 의뢰의 납품 물건으로도 쓰입니다.	Un matériau d'atelier. L'atelier le rachète au prix fort. Les habitants le demandent aussi dans leurs missions.
-item.feather.name	Feather	깃털	Feather
+item.feather.name	Feather	깃털	Plume
 item.feather.description	A keepsake found in the forest. The general store buys it at full price. Residents also ask for it in quests.	숲에서 얻은 수집품입니다. 잡화점에서 제값에 팔 수 있습니다. 주민 의뢰의 납품 물건으로도 쓰입니다.	Un objet de collection trouvé en forêt. L'épicerie le rachète au prix fort. Les habitants le demandent aussi dans leurs missions.
-item.firstaid.name	Firstaid	응급처치 키트	Firstaid
-item.firstaid.description	Consume to restore health.	사용하면 체력을 회복합니다.	Consume to restore health.
-item.fishing_rod.name	Fishing Rod	낚싯대	Fishing Rod
-item.floppy_disk.name	Floppy Disk	플로피 디스크	Floppy Disk
+item.firstaid.name	First aid kit	응급처치 키트	Trousse de premiers secours
+item.firstaid.description	Consume to restore health.	사용하면 체력을 회복합니다.	Restaure la santé.
+item.fishing_rod.name	Fishing Rod	낚싯대	Canne à pêche
+item.floppy_disk.name	Floppy Disk	플로피 디스크	Disquette
 item.floppy_disk.description	Salvage worth trading. The general store buys it at full price. Residents also ask for it in quests.	거래용 전리품입니다. 잡화점에서 제값에 팔 수 있습니다. 주민 의뢰의 납품 물건으로도 쓰입니다.	Un butin bon à échanger. L'épicerie le rachète au prix fort. Les habitants le demandent aussi dans leurs missions.
-item.gauze.name	Gauze	거즈	Gauze
-item.gauze.description	Consume to restore health.	사용하면 체력을 회복합니다.	Consume to restore health.
-item.gold_bar.name	Gold Bar	금괴	Gold Bar
+item.gauze.name	Gauze	거즈	Gaze
+item.gauze.description	Consume to restore health.	사용하면 체력을 회복합니다.	Restaure la santé.
+item.gold_bar.name	Gold Bar	금괴	Lingot d’or
 item.gold_bar.description	A valuable. The general store buys it at full price.	값진 귀중품입니다. 잡화점에서 제값에 팔 수 있습니다.	Un objet de valeur. L'épicerie le rachète au prix fort.
-item.gold_coin.name	Gold Coin	금화	Gold Coin
+item.gold_coin.name	Gold Coin	금화	Pièce d’or
 item.gold_coin.description	A valuable. The general store buys it at full price.	값진 귀중품입니다. 잡화점에서 제값에 팔 수 있습니다.	Un objet de valeur. L'épicerie le rachète au prix fort.
-item.grain_seed.name	Grain Seed	곡물 씨앗	Grain Seed
+item.grain_seed.name	Grain Seed	곡물 씨앗	Graines de céréales
 item.grain_seed.description	A cooking ingredient. The general store buys it at full price.	식재료입니다. 잡화점에서 제값에 팔 수 있습니다.	Un ingrédient de cuisine. L'épicerie le rachète au prix fort.
-item.green_ingot.name	Green Ingot	녹색 금속 주괴	Green Ingot
+item.green_ingot.name	Green Ingot	녹색 금속 주괴	Lingot de métal vert
 item.green_ingot.description	A valuable. The general store buys it at full price. Residents also ask for it in quests.	값진 귀중품입니다. 잡화점에서 제값에 팔 수 있습니다. 주민 의뢰의 납품 물건으로도 쓰입니다.	Un objet de valeur. L'épicerie le rachète au prix fort. Les habitants le demandent aussi dans leurs missions.
-item.hammer.name	Hammer	망치	Hammer
-item.herbs.name	Herbs	약초 묶음	Herbs
+item.hammer.name	Hammer	망치	Marteau
+item.herbs.name	Herbs	약초 묶음	Herbes médicinales
 item.herbs.description	A medical ingredient. The infirmary buys it at full price. Residents also ask for it in quests.	약품 재료입니다. 의무실에서 제값에 팔 수 있습니다. 주민 의뢰의 납품 물건으로도 쓰입니다.	Un ingrédient médical. L'infirmerie le rachète au prix fort. Les habitants le demandent aussi dans leurs missions.
-item.hook.name	Hook	갈고리	Hook
-item.horn.name	Horn	짐승의 뿔	Horn
+item.hook.name	Hook	갈고리	Crochet
+item.horn.name	Horn	짐승의 뿔	Corne
 item.horn.description	A keepsake found in the forest. The general store buys it at full price. Residents also ask for it in quests.	숲에서 얻은 수집품입니다. 잡화점에서 제값에 팔 수 있습니다. 주민 의뢰의 납품 물건으로도 쓰입니다.	Un objet de collection trouvé en forêt. L'épicerie le rachète au prix fort. Les habitants le demandent aussi dans leurs missions.
-item.ifak.name	Ifak	개인 구급낭	Ifak
-item.ifak.description	Consume to restore health.	사용하면 체력을 회복합니다.	Consume to restore health.
-item.key.name	Key	열쇠	Key
-item.knife.name	Knife	나이프	Knife
-item.leather.name	Leather	가죽	Leather
+item.ifak.name	Individual first aid kit	개인 구급낭	Trousse de secours individuelle
+item.ifak.description	Consume to restore health.	사용하면 체력을 회복합니다.	Restaure la santé.
+item.key.name	Key	열쇠	Clé
+item.knife.name	Knife	나이프	Couteau
+item.leather.name	Leather	가죽	Cuir
 item.leather.description	A workshop material. The workshop buys it at full price. Residents also ask for it in quests.	작업용 재료입니다. 작업장에서 제값에 팔 수 있습니다. 주민 의뢰의 납품 물건으로도 쓰입니다.	Un matériau d'atelier. L'atelier le rachète au prix fort. Les habitants le demandent aussi dans leurs missions.
-item.lightbulb.name	Lightbulb	전구	Lightbulb
+item.lightbulb.name	Lightbulb	전구	Ampoule
 item.lightbulb.description	An electronic part. The workshop buys it at full price. Residents also ask for it in quests.	전자 부품입니다. 작업장에서 제값에 팔 수 있습니다. 주민 의뢰의 납품 물건으로도 쓰입니다.	Une pièce électronique. L'atelier la rachète au prix fort. Les habitants la demandent aussi dans leurs missions.
-item.magnet.name	Magnet	자석	Magnet
+item.magnet.name	Magnet	자석	Aimant
 item.magnet.description	An electronic part. The workshop buys it at full price. Residents also ask for it in quests.	전자 부품입니다. 작업장에서 제값에 팔 수 있습니다. 주민 의뢰의 납품 물건으로도 쓰입니다.	Une pièce électronique. L'atelier la rachète au prix fort. Les habitants la demandent aussi dans leurs missions.
-item.medicinal_bark.name	Medicinal Bark	약용 수피	Medicinal Bark
+item.medicinal_bark.name	Medicinal Bark	약용 수피	Écorce médicinale
 item.medicinal_bark.description	A medical ingredient. The infirmary buys it at full price. Residents also ask for it in quests.	약품 재료입니다. 의무실에서 제값에 팔 수 있습니다. 주민 의뢰의 납품 물건으로도 쓰입니다.	Un ingrédient médical. L'infirmerie le rachète au prix fort. Les habitants le demandent aussi dans leurs missions.
-item.medicinal_root.name	Medicinal Root	약용 뿌리	Medicinal Root
+item.medicinal_root.name	Medicinal Root	약용 뿌리	Racine médicinale
 item.medicinal_root.description	A medical ingredient. The infirmary buys it at full price. Residents also ask for it in quests.	약품 재료입니다. 의무실에서 제값에 팔 수 있습니다. 주민 의뢰의 납품 물건으로도 쓰입니다.	Un ingrédient médical. L'infirmerie le rachète au prix fort. Les habitants le demandent aussi dans leurs missions.
-item.medkit.name	Medkit	메디킷	Medkit
-item.medkit.description	Consume to restore health.	사용하면 체력을 회복합니다.	Consume to restore health.
-item.memory_card.name	Memory Card	메모리 카드	Memory Card
+item.medkit.name	Medkit	메디킷	Kit médical
+item.medkit.description	Consume to restore health.	사용하면 체력을 회복합니다.	Restaure la santé.
+item.memory_card.name	Memory Card	메모리 카드	Carte mémoire
 item.memory_card.description	Salvage worth trading. The general store buys it at full price. Residents also ask for it in quests.	거래용 전리품입니다. 잡화점에서 제값에 팔 수 있습니다. 주민 의뢰의 납품 물건으로도 쓰입니다.	Un butin bon à échanger. L'épicerie le rachète au prix fort. Les habitants le demandent aussi dans leurs missions.
 item.morphine.name	Morphine	모르핀	Morphine
-item.motor.name	Motor	소형 모터	Motor
+item.motor.name	Motor	소형 모터	Petit moteur
 item.motor.description	An electronic part. The workshop buys it at full price. Residents also ask for it in quests.	전자 부품입니다. 작업장에서 제값에 팔 수 있습니다. 주민 의뢰의 납품 물건으로도 쓰입니다.	Une pièce électronique. L'atelier la rachète au prix fort. Les habitants la demandent aussi dans leurs missions.
-item.nail.name	Nail	못	Nail
-item.necklace.name	Necklace	목걸이	Necklace
+item.nail.name	Nail	못	Clou
+item.necklace.name	Necklace	목걸이	Collier
 item.necklace.description	A valuable. The general store buys it at full price.	값진 귀중품입니다. 잡화점에서 제값에 팔 수 있습니다.	Un objet de valeur. L'épicerie le rachète au prix fort.
 item.olive.name	Olive	올리브	Olive
 item.olive.description	A cooking ingredient. The general store buys it at full price.	식재료입니다. 잡화점에서 제값에 팔 수 있습니다.	Un ingrédient de cuisine. L'épicerie le rachète au prix fort.
-item.optical_disk.name	Optical Disk	광디스크	Optical Disk
+item.optical_disk.name	Optical Disk	광디스크	Disque optique
 item.optical_disk.description	Salvage worth trading. The general store buys it at full price. Residents also ask for it in quests.	거래용 전리품입니다. 잡화점에서 제값에 팔 수 있습니다. 주민 의뢰의 납품 물건으로도 쓰입니다.	Un butin bon à échanger. L'épicerie le rachète au prix fort. Les habitants le demandent aussi dans leurs missions.
 item.orange.name	Orange	오렌지	Orange
-item.orange.description	Consume to restore hunger.	섭취하면 허기를 회복합니다.	Consume to restore hunger.
-item.pickaxe.name	Pickaxe	곡괭이	Pickaxe
-item.pouch.name	Pouch	소형 파우치	Pouch
-item.processor.name	Processor	반도체 칩	Processor
+item.orange.description	Consume to restore hunger.	섭취하면 허기를 회복합니다.	Restaure la satiété.
+item.pickaxe.name	Pickaxe	곡괭이	Pioche
+item.pouch.name	Pouch	소형 파우치	Pochette
+item.processor.name	Processor	반도체 칩	Processeur
 item.processor.description	An electronic part. The workshop buys it at full price. Residents also ask for it in quests.	전자 부품입니다. 작업장에서 제값에 팔 수 있습니다. 주민 의뢰의 납품 물건으로도 쓰입니다.	Une pièce électronique. L'atelier la rachète au prix fort. Les habitants la demandent aussi dans leurs missions.
-item.pumpkin.name	Pumpkin	호박	Pumpkin
+item.pumpkin.name	Pumpkin	호박	Citrouille
 item.pumpkin.description	A cooking ingredient. The general store buys it at full price.	식재료입니다. 잡화점에서 제값에 팔 수 있습니다.	Un ingrédient de cuisine. L'épicerie le rachète au prix fort.
-item.ram.name	Ram	RAM	Ram
+item.ram.name	RAM	RAM	Mémoire vive
 item.ram.description	An electronic part. The workshop buys it at full price. Residents also ask for it in quests.	전자 부품입니다. 작업장에서 제값에 팔 수 있습니다. 주민 의뢰의 납품 물건으로도 쓰입니다.	Une pièce électronique. L'atelier la rachète au prix fort. Les habitants la demandent aussi dans leurs missions.
-item.raspberry.name	Raspberry	라즈베리	Raspberry
-item.raspberry.description	Consume to restore hunger.	섭취하면 허기를 회복합니다.	Consume to restore hunger.
-item.red_crystal.name	Red Crystal	붉은 수정	Red Crystal
+item.raspberry.name	Raspberry	라즈베리	Framboise
+item.raspberry.description	Consume to restore hunger.	섭취하면 허기를 회복합니다.	Restaure la satiété.
+item.red_crystal.name	Red Crystal	붉은 수정	Cristal rouge
 item.red_crystal.description	A valuable. The general store buys it at full price. Residents also ask for it in quests.	값진 귀중품입니다. 잡화점에서 제값에 팔 수 있습니다. 주민 의뢰의 납품 물건으로도 쓰입니다.	Un objet de valeur. L'épicerie le rachète au prix fort. Les habitants le demandent aussi dans leurs missions.
-item.rope.name	Rope	밧줄	Rope
+item.rope.name	Rope	밧줄	Corde
 item.rope.description	A workshop material. The workshop buys it at full price. Residents also ask for it in quests.	작업용 재료입니다. 작업장에서 제값에 팔 수 있습니다. 주민 의뢰의 납품 물건으로도 쓰입니다.	Un matériau d'atelier. L'atelier le rachète au prix fort. Les habitants le demandent aussi dans leurs missions.
-item.shovel.name	Shovel	삽	Shovel
-item.sickle.name	Sickle	낫	Sickle
-item.silver_bar.name	Silver Bar	은괴	Silver Bar
+item.shovel.name	Shovel	삽	Pelle
+item.sickle.name	Sickle	낫	Faucille
+item.silver_bar.name	Silver Bar	은괴	Lingot d’argent
 item.silver_bar.description	A valuable. The general store buys it at full price. Residents also ask for it in quests.	값진 귀중품입니다. 잡화점에서 제값에 팔 수 있습니다. 주민 의뢰의 납품 물건으로도 쓰입니다.	Un objet de valeur. L'épicerie le rachète au prix fort. Les habitants le demandent aussi dans leurs missions.
-item.solar_panel.name	Solar Panel	소형 태양광 패널	Solar Panel
+item.solar_panel.name	Solar Panel	소형 태양광 패널	Panneau solaire
 item.solar_panel.description	Salvage worth trading. The general store buys it at full price. Residents also ask for it in quests.	거래용 전리품입니다. 잡화점에서 제값에 팔 수 있습니다. 주민 의뢰의 납품 물건으로도 쓰입니다.	Un butin bon à échanger. L'épicerie le rachète au prix fort. Les habitants le demandent aussi dans leurs missions.
-item.splint.name	Splint	부목	Splint
-item.spring.name	Spring	스프링	Spring
+item.splint.name	Splint	부목	Attelle
+item.spring.name	Spring	스프링	Ressort
 item.spring.description	A workshop material. The workshop buys it at full price. Residents also ask for it in quests.	작업용 재료입니다. 작업장에서 제값에 팔 수 있습니다. 주민 의뢰의 납품 물건으로도 쓰입니다.	Un matériau d'atelier. L'atelier le rachète au prix fort. Les habitants le demandent aussi dans leurs missions.
-item.star_ornament.name	Star Ornament	별 모양 장식품	Star Ornament
+item.star_ornament.name	Star Ornament	별 모양 장식품	Étoile décorative
 item.star_ornament.description	A valuable. The general store buys it at full price. Residents also ask for it in quests.	값진 귀중품입니다. 잡화점에서 제값에 팔 수 있습니다. 주민 의뢰의 납품 물건으로도 쓰입니다.	Un objet de valeur. L'épicerie le rachète au prix fort. Les habitants le demandent aussi dans leurs missions.
-item.stone.name	Stone	돌	Stone
+item.stone.name	Stone	돌	Pierre
 item.stone.description	A workshop material. The workshop buys it at full price. Residents also ask for it in quests.	작업용 재료입니다. 작업장에서 제값에 팔 수 있습니다. 주민 의뢰의 납품 물건으로도 쓰입니다.	Un matériau d'atelier. L'atelier le rachète au prix fort. Les habitants le demandent aussi dans leurs missions.
-item.storage_drive.name	Storage Drive	저장장치	Storage Drive
+item.storage_drive.name	Storage Drive	저장장치	Disque de stockage
 item.storage_drive.description	Salvage worth trading. The general store buys it at full price. Residents also ask for it in quests.	거래용 전리품입니다. 잡화점에서 제값에 팔 수 있습니다. 주민 의뢰의 납품 물건으로도 쓰입니다.	Un butin bon à échanger. L'épicerie le rachète au prix fort. Les habitants le demandent aussi dans leurs missions.
-item.tourniquet.name	Tourniquet	지혈대	Tourniquet
-item.turnip.name	Turnip	순무	Turnip
-item.usb_drive.name	Usb Drive	USB 메모리	Usb Drive
+item.tourniquet.name	Tourniquet	지혈대	Garrot
+item.turnip.name	Turnip	순무	Navet
+item.usb_drive.name	USB drive	USB 메모리	Clé USB
 item.usb_drive.description	An electronic part. The workshop buys it at full price. Residents also ask for it in quests.	전자 부품입니다. 작업장에서 제값에 팔 수 있습니다. 주민 의뢰의 납품 물건으로도 쓰입니다.	Une pièce électronique. L'atelier la rachète au prix fort. Les habitants la demandent aussi dans leurs missions.
-item.waterskin.name	Waterskin	가죽 물통	Waterskin
-item.wheat.name	Wheat	밀	Wheat
+item.waterskin.name	Waterskin	가죽 물통	Gourde en cuir
+item.wheat.name	Wheat	밀	Blé
 item.wheat.description	A cooking ingredient. The general store buys it at full price.	식재료입니다. 잡화점에서 제값에 팔 수 있습니다.	Un ingrédient de cuisine. L'épicerie le rachète au prix fort.
-item.wood.name	Wood	목재	Wood
+item.wood.name	Wood	목재	Bois
 item.wood.description	A workshop material. The workshop buys it at full price. Residents also ask for it in quests.	작업용 재료입니다. 작업장에서 제값에 팔 수 있습니다. 주민 의뢰의 납품 물건으로도 쓰입니다.	Un matériau d'atelier. L'atelier le rachète au prix fort. Les habitants le demandent aussi dans leurs missions.
 item.cookies.name	Cookies	쿠키	Biscuits
 item.cookies.description	Restores hunger or hydration. Provides no additional buff.	섭취하면 허기 또는 수분을 회복합니다. 별도의 강화 효과는 없습니다.	Restaure la satiété ou l'hydratation. Aucun bonus supplémentaire.
@@ -344,3 +345,253 @@ pause.fullscreen	Fullscreen	전체 화면	Plein écran
 pause.back	Back	돌아가기	Retour
 pause.language	LANGUAGE	언어 설정	LANGUE
 loading.title	Returning to main menu…	메인 메뉴로 돌아가는 중…	Retour au menu principal…
+quest.quest_guide_01.name	First expedition	첫 탐사 보급품	Première expédition
+quest.quest_guide_01.description	Bring water and potatoes for the new explorers.	처음 숲에 나서는 주민들을 위해 식수 2개와 감자 2개를 모아 오세요.	Apportez de l’eau et des pommes de terre aux nouveaux explorateurs.
+quest.quest_guide_02.name	A hot meal	따뜻한 한 끼	Un repas chaud
+quest.quest_guide_02.description	Help me make soup for the newcomers.	새로 온 주민들에게 따뜻한 수프를 끓여 주고 싶어요. 당근 3개, 콩 3개, 순무 2개를 모아 주세요.	Aidez-moi à préparer une soupe pour les nouveaux venus.
+quest.quest_guide_03.name	Trail markers	숲길 표식 세우기	Balisage
+quest.quest_guide_03.description	Let’s mark the forest paths so nobody gets lost.	길을 잃는 주민이 없도록 숲길에 표식을 세우려 해요. 돌 5개, 목재 3개, 밧줄 1개를 가져와 주세요.	Balisons les sentiers pour que personne ne se perde.
+quest.quest_guide_04.name	Emergency water	비상 식수 확보	Réserve d’eau
+quest.quest_guide_04.description	Our explorers keep running out of water.	탐사 중 목이 마른 주민이 많아요. 식수 3개, 가죽 물통 1개, 팩 주스 2개를 구해 주세요.	Nos explorateurs manquent souvent d’eau.
+quest.quest_guide_05.name	Survival kits	신입 생존 키트	Kits de survie
+quest.quest_guide_05.description	Let’s pack a kit for everyone heading out for the first time.	처음 숲에 나가는 주민에게 줄 꾸러미를 만들어요. 붕대 2개, 봉지과자 2개, 식수 2개, 나이프 1개가 필요해요.	Préparons un kit pour chaque débutant.
+quest.quest_guide_06.name	Fishing lessons	낚시 교실	Cours de pêche
+quest.quest_guide_06.description	Help me teach people to find food by the river.	강가에서 먹을거리를 구하는 법을 가르치려 해요. 낚싯대 1개, 갈고리 2개, 밧줄 2개를 모아 주세요.	Aidez-moi à leur apprendre à pêcher dans la rivière.
+quest.quest_guide_07.name	Night patrol	밤길 대비	Patrouille de nuit
+quest.quest_guide_07.description	We need light on the forest paths after sunset.	해가 지면 숲이 너무 어두워요. 전구 2개, 건전지 2개, 석탄 3개를 가져와 주세요.	Il faut éclairer les sentiers à la tombée de la nuit.
+quest.quest_guide_08.name	Scout supplies	정찰대 지원	Aide aux éclaireurs
+quest.quest_guide_08.description	Our scouts need supplies for long trips.	먼 곳까지 살피는 정찰대를 돕고 싶어요. 깃털 3개, 가죽 물통 2개, 초콜릿 3개를 구해 주세요.	Nos éclaireurs ont besoin de provisions pour les longs trajets.
+quest.quest_guide_09.name	A brighter welcome	안내소 새 단장	Un accueil lumineux
+quest.quest_guide_09.description	Help me brighten up the information desk.	안내소를 밝고 멋지게 꾸미고 싶어요. 전구 3개, 소형 태양광 패널 1개, 구리판 2개, 별 모양 장식품 1개를 가져와 주세요.	Aidez-moi à décorer et à éclairer l’accueil.
+quest.quest_medical_01.name	Medical supplies	의약품 확보	Matériel médical
+quest.quest_medical_01.description	We’re short on bandages and medical kits.	부족한 의료 물자를 확보하기 위해 붕대 3개와 메디킷 1개를 가져오세요.	Nous manquons de bandages et de trousses de soins.
+quest.quest_medical_02.name	Wound care	상처 소독	Soins des plaies
+quest.quest_medical_02.description	With so many wounded, we’re running low on disinfectant.	다친 주민이 늘어 소독할 거리가 모자라요. 거즈 4개와 화학 시약 1개를 가져오세요.	Avec tous ces blessés, le désinfectant vient à manquer.
+quest.quest_medical_03.name	Fever remedy	해열 탕약	Contre la fièvre
+quest.quest_medical_03.description	I need to brew a remedy for the fever patients.	열이 나는 주민에게 달여 줄 탕약이 필요해요. 약용 수피 3개, 블루베리 3개, 식수 2개를 가져오세요.	Je dois préparer une tisane contre la fièvre.
+quest.quest_medical_04.name	Medicinal herbs	약초 채집	Herbes médicinales
+quest.quest_medical_04.description	We’ve run out of ingredients for our medicine.	약을 만들 재료가 떨어졌어요. 약초 묶음 3개와 약용 뿌리 2개를 모아 오세요.	Nous n’avons plus de quoi préparer nos remèdes.
+quest.quest_medical_05.name	Pain relief	진통제 보충	Antidouleurs
+quest.quest_medical_05.description	More and more patients need pain relief.	진통제를 찾는 주민이 많아요. 진통제 3개와 거즈 2개를 가져오세요.	De plus en plus de patients demandent des antidouleurs.
+quest.quest_medical_06.name	Disinfectant	소독약 조제	Désinfectant
+quest.quest_medical_06.description	Help me mix a fresh batch of disinfectant.	소독약을 새로 만들려고 해요. 화학 시약 3개, 약초 묶음 2개, 석탄 2개를 가져오세요.	Aidez-moi à préparer du désinfectant.
+quest.quest_medical_07.name	First aid kits	응급 상자 정비	Premiers secours
+quest.quest_medical_07.description	We need to refill our first aid kits.	응급 상자를 다시 채워야 해요. 응급처치 키트 2개와 붕대 4개를 가져오세요.	Il faut remplir nos trousses de secours.
+quest.quest_medical_08.name	Surgical tools	수술 도구 마련	Instruments chirurgicaux
+quest.quest_medical_08.description	We need instruments to treat deep wounds.	큰 상처를 치료할 도구가 필요해요. 나이프 2개, 거즈 4개, 화학 시약 2개, 전구 2개를 가져오세요.	Il nous faut des instruments pour soigner les plaies profondes.
+quest.quest_medical_09.name	A larger infirmary	의무실 확장	Agrandir l’infirmerie
+quest.quest_medical_09.description	Let’s make room for more patients.	의무실을 넓혀 더 많은 주민을 돌보려 해요. 개인 구급낭 2개, 메디킷 1개, 소형 모터 1개, 소형 태양광 패널 1개를 가져오세요.	Faisons de la place pour accueillir plus de patients.
+quest.quest_mission_01.name	Forest archives	숲의 기록 회수	Archives de la forêt
+quest.quest_mission_01.description	Recover the old records scattered across the forest.	숲 곳곳에 남은 옛 기록을 모으고 있네. 플로피 디스크, 메모리 카드, USB 메모리를 1개씩 찾아 주게.	Retrouvez les anciens dossiers dispersés dans la forêt.
+quest.quest_mission_02.name	Scout the entrance	숲 입구 정찰	Reconnaissance
+quest.quest_mission_02.description	More enemies have been spotted at the forest entrance.	숲 입구에 적이 늘었다는 소식이네. 리볼버로 적 5명을 처치해 주게.	On signale plus d’ennemis à l’entrée de la forêt.
+quest.quest_mission_03.name	Restore the archives	옛 자료 복원	Restaurer les archives
+quest.quest_mission_03.description	We need more storage media to copy the records.	기록을 옮겨 담을 저장 매체가 모자라네. 광디스크 2개와 플로피 디스크 2개를 구해 주게.	Il nous faut des supports pour copier les archives.
+quest.quest_mission_04.name	Clear the danger zone	위험 지대 소탕	Sécuriser la zone
+quest.quest_mission_04.description	Distant shooters are holding up the expedition.	멀리서 노리는 적들 때문에 탐사가 어렵네. 소총으로 적 8명을 처치해 주게.	Des tireurs embusqués bloquent l’expédition.
+quest.quest_mission_05.name	Close combat drills	근접 교전 훈련	Combat rapproché
+quest.quest_mission_05.description	Practise stopping enemies at close range.	가까이 붙는 적을 상대하는 법을 익혀 두게. 산탄총으로 적 8명을 처치해 주게.	Entraînez-vous à arrêter les ennemis de près.
+quest.quest_mission_06.name	Recover the radios	통신 장비 회수	Équipement radio
+quest.quest_mission_06.description	Help repair our link to the world beyond the forest.	숲 너머와 연락할 장비를 고치려 하네. 메모리 카드 2개, USB 메모리 2개, 건전지 3개를 모아 주게.	Aidez-nous à rétablir le contact au-delà de la forêt.
+quest.quest_mission_07.name	Break the assault	대규모 소탕	Repousser l’assaut
+quest.quest_mission_07.description	The enemy is advancing in large groups.	적들이 무리 지어 몰려오고 있네. 기관단총으로 적 15명을 처치해 주게.	Les ennemis avancent en groupes nombreux.
+quest.quest_mission_08.name	Classified drives	기밀 저장장치	Données secrètes
+quest.quest_mission_08.description	Find the devices holding records from deep in the forest.	숲 깊은 곳 기록이 담긴 장치를 찾고 있네. 저장장치 1개, 반도체 칩 1개, RAM 1개를 가져와 주게.	Retrouvez les supports contenant les relevés du cœur de la forêt.
+quest.quest_mission_09.name	The final record	마지막 기록	Le dernier dossier
+quest.quest_mission_09.description	We’re close to uncovering the forest’s secret.	숲의 비밀이 거의 다 풀렸네. 소총으로 적 10명을 처치하고, 저장장치 2개, 푸른 수정 1개, 붉은 수정 1개를 가져와 주게.	Le secret de la forêt est presque dévoilé.
+quest.quest_mission_kill_revolver.name	Revolver sweep	리볼버 소탕 의뢰	Patrouille au revolver
+quest.quest_mission_kill_revolver.description	Stop the enemies pouring into the forest.	숲에 들어오는 적이 줄지 않는군. 리볼버로 적을 처치하고 오게. 끝나면 다른 무기로 할 일을 또 맡기겠네.	Arrêtez les ennemis qui affluent dans la forêt.
+quest.quest_mission_kill_rifle.name	Rifle marksman	소총 저격 의뢰	Tir au fusil
+quest.quest_mission_kill_rifle.description	Pick off distant enemies before they reach us.	멀리서 다가오는 적부터 정리해야 하네. 소총으로 적을 처치하고 오게. 끝나면 다른 무기로 할 일을 또 맡기겠네.	Éliminez les ennemis avant qu’ils ne s’approchent.
+quest.quest_mission_kill_shotgun.name	Shotgun contract	산탄총 근접 의뢰	Mission au fusil à pompe
+quest.quest_mission_kill_shotgun.description	Use a shotgun to stop enemies at close range.	가까이 붙은 적에게는 산탄총이 제일이네. 산탄총으로 적을 처치하고 오게. 끝나면 다른 무기로 할 일을 또 맡기겠네.	Arrêtez les ennemis de près au fusil à pompe.
+quest.quest_mission_kill_smg.name	SMG suppression	기관단총 제압 의뢰	Tir de suppression
+quest.quest_mission_kill_smg.description	Use rapid fire to halt the rush.	몰려드는 적은 빠르게 제압해야 하지. 기관단총으로 적을 처치하고 오게. 끝나면 다른 무기로 할 일을 또 맡기겠네.	Brisez la charge par un tir rapide.
+quest.quest_storage_01.name	Broken shelves	창고 선반 수리	Étagères cassées
+quest.quest_storage_01.description	Help repair the shelves that collapsed in storage.	무너진 창고 선반을 고쳐야 해요. 목재 4개, 못 4개, 밧줄 2개를 모아 주세요.	Aidez-moi à réparer les étagères effondrées.
+quest.quest_storage_02.name	Storage crates	정리 상자 만들기	Caisses de rangement
+quest.quest_storage_02.description	We need crates to sort all this loose gear.	흩어진 물건을 담을 상자가 필요해요. 목재 6개와 못 6개를 가져와 주세요.	Il faut des caisses pour ranger ce matériel.
+quest.quest_storage_03.name	A new lock	자물쇠 교체	Nouvelle serrure
+quest.quest_storage_03.description	The storage door keeps swinging open.	창고 문이 자꾸 열려요. 열쇠 2개, 사슬 2개, 볼트 3개를 구해 주세요.	La porte de l’entrepôt ne reste pas fermée.
+quest.quest_storage_04.name	Reinforce the floor	창고 바닥 보강	Renforcer le sol
+quest.quest_storage_04.description	The floor is sagging under heavy loads.	무거운 짐에 바닥이 꺼지고 있어요. 돌 8개, 목재 6개, 삽 1개를 가져와 주세요.	Le sol s’affaisse sous les charges.
+quest.quest_storage_05.name	Moving gear	짐 운반 도구	Manutention
+quest.quest_storage_05.description	Help me build equipment to move heavy loads.	짐을 옮길 도구를 만들고 싶어요. 밧줄 3개, 갈고리 3개, 가죽 3개를 모아 주세요.	Aidez-moi à fabriquer de quoi déplacer les charges.
+quest.quest_storage_06.name	Keep it dry	습기 막기	Au sec
+quest.quest_storage_06.description	Damp is ruining the goods in storage.	습기 때문에 물건이 상하고 있어요. 천 5개, 가죽 4개, 석탄 4개를 가져와 주세요.	L’humidité abîme les marchandises.
+quest.quest_storage_07.name	A new toolbox	창고 공구함	Boîte à outils
+quest.quest_storage_07.description	We need to replace our broken tools.	망가진 공구를 새로 갖춰야 해요. 망치 1개, 도끼 1개, 곡괭이 1개를 구해 주세요.	Il faut remplacer les outils cassés.
+quest.quest_storage_08.name	Warehouse lighting	창고 조명 설치	Éclairer l’entrepôt
+quest.quest_storage_08.description	It’s too dark at the back of the warehouse.	창고 안쪽이 너무 어두워요. 전구 4개, 전선 4개, 차량용 배터리 1개를 가져와 주세요.	Il fait trop sombre au fond de l’entrepôt.
+quest.quest_storage_09.name	More storage	보관소 증축	Plus de place
+quest.quest_storage_09.description	We’re running out of room for deliveries.	맡기는 물건이 너무 많아졌어요. 목재 10개, 못 10개, 고철 6개, 예비 부품 3개, 소형 모터 1개를 가져와 주세요.	Nous manquons de place pour les livraisons.
+quest.quest_store_01.name	Stock the shelves	잡화점 진열대 채우기	Garnir les rayons
+quest.quest_store_01.description	Help me fill these empty shelves.	텅 빈 진열대를 채울 물건이 필요해요. 봉지과자 2개, 콜라 캔 2개, 건전지 1개를 가져와 주세요.	Aidez-moi à remplir ces rayons vides.
+quest.quest_store_02.name	Cold drinks	음료 냉장고 채우기	Boissons fraîches
+quest.quest_store_02.description	Customers keep asking for chilled drinks.	시원한 음료를 찾는 손님이 많아요. 탄산음료 캔 3개, 팩 주스 2개, 팩 우유 2개를 가져와 주세요.	Les clients réclament des boissons fraîches.
+quest.quest_store_03.name	Fresh fruit	과일 코너	Fruits frais
+quest.quest_store_03.description	I’d like to open a fresh fruit stand.	신선한 과일 코너를 열고 싶어요. 오렌지 3개, 체리 3개, 라즈베리 3개를 모아 주세요.	Je voudrais ouvrir un stand de fruits frais.
+quest.quest_store_04.name	Snack packs	간식 꾸러미	Goûters
+quest.quest_store_04.description	We’ve sold out of the children’s favourite snacks.	아이들에게 인기 많은 간식이 다 팔렸어요. 초콜릿 3개, 쿠키 3개, 도넛 3개를 가져와 주세요.	Les goûters préférés des enfants sont épuisés.
+quest.quest_store_05.name	Energy drink sale	에너지 음료 행사	Offre énergétique
+quest.quest_store_05.description	Let’s offer drinks to explorers before they leave.	탐사 전에 마실 음료 행사를 하려 해요. 에너지 음료 4개, 콜라 캔 4개, 코코넛 2개를 구해 주세요.	Proposons des boissons aux explorateurs avant le départ.
+quest.quest_store_06.name	Small electronics	전자 소품 코너	Petits appareils
+quest.quest_store_06.description	I’d like to sell small electronic gadgets.	작은 전자 소품도 팔아 보려 해요. 건전지 3개, 전구 2개, 자석 2개를 가져와 주세요.	J’aimerais vendre de petits appareils électroniques.
+quest.quest_store_07.name	Used electronics	중고 전자기기	Matériel d’occasion
+quest.quest_store_07.description	A customer wants second-hand storage devices.	중고 저장 매체를 찾는 손님이 있어요. 광디스크 3개, USB 메모리 1개, 메모리 카드 1개를 모아 주세요.	Un client cherche des supports de stockage d’occasion.
+quest.quest_store_08.name	Festival plans	축제 준비	Préparer la fête
+quest.quest_store_08.description	We’re throwing a festival at the store.	잡화점 축제를 열 거예요. 사탕 5개, 페트병 탄산음료 3개, 별 모양 장식품 1개를 가져와 주세요.	Nous organisons une fête à l’épicerie.
+quest.quest_store_09.name	A bigger store	잡화점 확장	Agrandir l’épicerie
+quest.quest_store_09.description	Let’s expand the store to carry more goods.	가게를 넓혀 물건을 더 많이 들이려 해요. 소형 태양광 패널 2개, 차량용 배터리 2개, 반도체 칩 1개를 가져와 주세요.	Agrandissons le magasin pour proposer plus de produits.
+quest.quest_tailor_01.name	New fabric	새 옷감 마련	Nouveaux tissus
+quest.quest_tailor_01.description	I need materials for clothes and bags.	새 옷과 가방을 지으려면 재료가 필요해요. 천 4개와 가죽 2개를 가져다주세요.	Il me faut des matériaux pour confectionner vêtements et sacs.
+quest.quest_tailor_02.name	Natural dyes	천연 염료	Teintures naturelles
+quest.quest_tailor_02.description	Help me make dyes for our fabric.	옷감을 물들일 염료를 만들려고 해요. 블루베리 3개, 비트 3개, 고추 3개를 가져다주세요.	Aidez-moi à préparer des teintures pour nos tissus.
+quest.quest_tailor_03.name	Buttons and trim	단추와 장식	Boutons et ornements
+quest.quest_tailor_03.description	We’re short on decorations for the clothes.	옷에 달 장식이 모자라요. 깃털 3개와 도토리 5개를 가져다주세요.	Nous manquons d’ornements pour les vêtements.
+quest.quest_tailor_04.name	Winter coats	겨울 외투	Manteaux d’hiver
+quest.quest_tailor_04.description	I’m making coats to keep out the cold.	추위를 막을 외투를 지으려 해요. 가죽 4개와 천 4개를 가져다주세요.	Je confectionne des manteaux contre le froid.
+quest.quest_tailor_05.name	Strong straps	튼튼한 가방끈	Sangles solides
+quest.quest_tailor_05.description	I want to make bag straps that won’t snap.	끊어지지 않는 가방끈을 만들고 싶어요. 밧줄 3개, 가죽 3개, 볼트 4개, 소형 파우치 1개를 가져다주세요.	Je veux fabriquer des sangles qui résistent.
+quest.quest_tailor_06.name	Hunter’s hat	사냥꾼 모자	Chapeau de chasse
+quest.quest_tailor_06.description	A customer ordered a fine hunting hat.	멋진 사냥꾼 모자를 주문받았어요. 사슴뿔 1개, 깃털 3개, 가죽 2개를 가져다주세요.	On m’a commandé un beau chapeau de chasse.
+quest.quest_tailor_07.name	Fine cloth	고급 원단	Étoffe de qualité
+quest.quest_tailor_07.description	Fine clothes take plenty of fabric.	좋은 옷을 지으려면 원단이 넉넉해야 해요. 천 8개, 가죽 6개, 깃털 4개를 가져다주세요.	De beaux vêtements demandent beaucoup de tissu.
+quest.quest_tailor_08.name	Horn jewellery	뿔 장신구	Bijoux en corne
+quest.quest_tailor_08.description	Everyone wants horn jewellery these days.	뿔로 만든 장신구가 인기예요. 짐승의 뿔 2개, 사슴뿔 1개, 구리판 2개를 가져다주세요.	Les bijoux en corne sont à la mode.
+quest.quest_tailor_09.name	Luxury collection	명품 컬렉션	Haute couture
+quest.quest_tailor_09.description	I want to make clothes that last a lifetime.	평생 남을 옷을 만들어 보고 싶어요. 은괴 1개, 푸른 수정 1개, 가죽 6개를 가져다주세요.	Je veux créer des vêtements qui durent toute une vie.
+quest.quest_weapon_01.name	Ammo reserve	탄약 비축	Réserve de munitions
+quest.quest_weapon_01.description	The weapons shop needs more ammunition.	무기점에 쌓아 둘 탄약이 모자라. 리볼버 탄약 20발과 소총 탄약 20발을 구해 와.	L’armurerie manque de munitions.
+quest.quest_weapon_02.name	Sharpen the blades	칼날 손질	Affûtage
+quest.quest_weapon_02.description	These dull knives need sharpening.	무뎌진 칼을 갈아야 해. 나이프 2개, 돌 6개, 가죽 2개를 구해 와.	Ces couteaux émoussés ont besoin d’être affûtés.
+quest.quest_weapon_03.name	Gun maintenance	총기 정비	Entretien des armes
+quest.quest_weapon_03.description	Our guns keep jamming.	총이 자꾸 걸려. 스프링 5개, 볼트 5개, 고철 4개, 구리판 2개를 가져와.	Nos armes s’enrayent sans cesse.
+quest.quest_weapon_04.name	Ammo shortage	산탄 보급	Pénurie de munitions
+quest.quest_weapon_04.description	We’re out of shotgun shells and SMG rounds.	산탄총 탄약과 기관단총 탄약이 바닥났어. 각각 40발씩 구해 와.	Il manque des cartouches et des munitions de pistolet-mitrailleur.
+quest.quest_weapon_05.name	Hunting gear	사냥 장비	Matériel de chasse
+quest.quest_weapon_05.description	We need quieter weapons for hunting.	총 말고 조용한 무기도 필요해. 활 2개, 깃털 4개, 갈고리 2개를 가져와.	Il nous faut des armes plus discrètes pour chasser.
+quest.quest_weapon_06.name	Revolver practice	리볼버 실전	Exercice au revolver
+quest.quest_weapon_06.description	Show me what you can do with a revolver.	리볼버 솜씨를 보여 줘. 리볼버로 적 10명을 처치하고 리볼버 탄약 30발을 가져와.	Montrez-moi votre adresse au revolver.
+quest.quest_weapon_07.name	Bulk ammo order	대량 탄약 계약	Grosse commande
+quest.quest_weapon_07.description	A major customer ordered a huge batch of ammunition.	큰 손님이 탄약을 잔뜩 주문했어. 리볼버 탄약, 소총 탄약, 산탄총 탄약을 50발씩 구해 와.	Un gros client a commandé beaucoup de munitions.
+quest.quest_weapon_08.name	Precision parts	정밀 부품	Pièces de précision
+quest.quest_weapon_08.description	Help me build a new scope.	조준경을 새로 만들 거야. 스프링 6개, 자석 2개, 반도체 칩 1개, 구리판 4개를 가져와.	Aidez-moi à fabriquer une lunette de visée.
+quest.quest_weapon_09.name	A master blade	명검 제작	Une lame d’exception
+quest.quest_weapon_09.description	This sword will be my life’s work.	평생 한 번 만들 명검이야. 녹색 금속 주괴 1개, 은괴 1개, 가죽 4개를 구해 와.	Cette épée sera l’œuvre de ma vie.
+quest.quest_workshop_01.name	Workbench parts	작업대 부품 조달	Pièces pour l’établi
+quest.quest_workshop_01.description	I need parts to get the workbench running again.	작업대를 다시 돌리려면 부품이 필요하네. 고철 3개, 예비 부품 2개, 볼트 3개, 전선 2개를 구해 오게.	Il me faut des pièces pour remettre l’établi en service.
+quest.quest_workshop_02.name	Tool repairs	공구 정비	Réparer les outils
+quest.quest_workshop_02.description	First we need to fix the tools on the bench.	작업대 공구부터 손봐야겠네. 망치 1개, 볼트 6개, 스프링 4개, 못 10개를 구해 오게.	Commençons par réparer les outils de l’établi.
+quest.quest_workshop_03.name	Furnace fuel	용광로 연료	Combustible
+quest.quest_workshop_03.description	Help me fire up the furnace.	용광로에 불을 지펴야 하네. 석탄 8개, 목재 6개, 고철 4개를 가져오게.	Aidez-moi à allumer le four.
+quest.quest_workshop_04.name	Rewiring	배선 작업	Câblage
+quest.quest_workshop_04.description	The workshop keeps losing power.	작업장 전기가 자꾸 끊기네. 전선 6개, 구리판 3개, 전구 2개를 구해 오게.	Le courant saute sans cesse à l’atelier.
+quest.quest_workshop_05.name	Reinforce the crane	크레인 보강	Renforcer la grue
+quest.quest_workshop_05.description	The heavy lifting crane is wearing out.	무거운 짐을 드는 크레인이 낡았네. 사슬 5개, 밧줄 4개, 예비 부품 3개, 갈고리 3개를 가져오게.	La grue de levage est usée.
+quest.quest_workshop_06.name	Generator repairs	발전기 수리	Réparer le générateur
+quest.quest_workshop_06.description	The generator has stopped working.	발전기가 멈춰 버렸네. 차량용 배터리 1개, 소형 모터 1개, 전선 4개를 구해 오게.	Le générateur est en panne.
+quest.quest_workshop_07.name	Magnetic crane	자석 기중기	Grue magnétique
+quest.quest_workshop_07.description	Let’s build a crane to move scrap metal in bulk.	쇠붙이를 한 번에 옮길 기중기를 만들 걸세. 자석 4개, 소형 모터 1개, 구리판 4개를 가져오게.	Construisons une grue pour déplacer la ferraille en vrac.
+quest.quest_workshop_08.name	Control panel	자동화 제어판	Tableau de commande
+quest.quest_workshop_08.description	Help build a panel to automate the work.	작업을 알아서 돌리는 제어판을 꾸미려 하네. 반도체 칩 1개, RAM 1개, 전선 6개를 구해 오게.	Aidez-moi à créer un tableau pour automatiser le travail.
+quest.quest_workshop_09.name	Workshop overhaul	작업장 대개조	Rénover l’atelier
+quest.quest_workshop_09.description	It’s time to rebuild the whole workshop.	작업장을 통째로 새로 꾸밀 때가 됐네. 녹색 금속 주괴 1개, 소형 태양광 패널 2개, 소형 모터 2개를 구해 오게.	Il est temps de refaire tout l’atelier.
+guide.0.title	Controls	기본 조작	Commandes
+guide.0.body	WASD / Arrow keys — Move\nShift — Sprint\nMouse — Aim\nLeft click — Fire\nR — Reload\nE — Talk or open crate\nTab — Inventory\n1–0 — Use pocket item\nEsc — Close	WASD / 방향키: 이동\nShift: 달리기\n마우스: 조준\n왼쪽 클릭: 사격\nR: 재장전\nE: 대화, 상자 열기\nTab: 인벤토리\n1 ~ 0: 주머니 아이템 사용\nESC: 창 닫기	WASD / Flèches — Se déplacer\nMaj — Courir\nSouris — Viser\nClic gauche — Tirer\nR — Recharger\nE — Parler ou ouvrir une caisse\nTab — Inventaire\n1–0 — Utiliser un objet de poche\nÉchap — Fermer
+guide.1.title	Inventory	인벤토리 사용법	Inventaire
+guide.1.body	Ctrl + click to transfer quickly.\nAlt + click to equip.\nRight-click for actions.\nCtrl + drag to split a stack.\n\nYour equipped backpack determines your capacity. Use the number keys to use healing items in your pockets.	Ctrl + 클릭: 다른 칸으로 빠르게 옮기기\nAlt + 클릭: 장착\n오른쪽 클릭: 행동 메뉴\nCtrl + 드래그: 묶음 나누기\n\n가방은 장착한 가방 크기만큼 칸이 늘어나요.\n주머니에 넣은 회복 아이템은 숫자 키로 바로 쓸 수 있어요.	Ctrl + clic pour transférer rapidement.\nAlt + clic pour équiper.\nClic droit pour les actions.\nCtrl + glisser pour diviser une pile.\n\nLa taille du sac équipé détermine sa capacité. Utilisez les touches numériques pour les soins en poche.
+guide.2.title	Hideout facilities	하이드아웃 시설	Services du refuge
+guide.2.body	Left room — Supplies\nFox: general goods, buys everything\nDeer: medical supplies\nAlpaca: backpacks and armour\nDonkey: stash\n\nRight room — Combat and exploration\nWolf: weapons and ammunition\nBull: tools and materials\nStag: missions\nShiba Inu: this guide\n\nEnter the blue portal in the front room to start a raid.	왼쪽 방 (생활·보급)\n- 잡화점 (여우): 생활용품 판매, 모든 물건 매입\n- 의무실 (사슴): 의약품 판매·매입\n- 의류점 (알파카): 가방·갑옷 판매\n- 보관소 (당나귀): 창고에 물건 보관\n\n오른쪽 방 (전투·탐험)\n- 무기점 (늑대): 총기·탄약 판매\n- 작업장 (황소): 도구·재료 판매\n- 임무소 (수사슴): 의뢰\n- 안내소 (시바견): 지금 보고 있는 안내\n\n앞쪽 방의 파란 포털로 레이드에 들어가요.	À gauche — Ravitaillement\nRenard : épicerie, rachète tout\nCerf : soins\nAlpaga : sacs et armures\nÂne : entrepôt\n\nÀ droite — Combat et exploration\nLoup : armes et munitions\nTaureau : outils et matériaux\nGrand cerf : missions\nShiba Inu : ce guide\n\nLe portail bleu dans la salle de devant lance un raid.
+guide.3.title	Raids	레이드 진행	Raids
+guide.3.body	1. Take the blue portal to the forest.\n2. Loot the starting supply crate.\n3. Approach a crate and press E to open it.\n4. Check your map for the distance to the exit.\n5. Wait at the exit to return to the hideout.	1. 앞쪽 방의 파란 포털에 들어가면 숲으로 이동해요.\n2. 시작 지점의 보급 상자를 먼저 챙기세요.\n3. 상자에 다가가 E를 눌러 물건을 챙겨요.\n4. 화면의 지도에 출구까지 거리가 나와요.\n5. 출구에 서서 잠시 기다리면 하이드아웃으로 돌아와요.	1. Prenez le portail bleu vers la forêt.\n2. Fouillez la caisse de départ.\n3. Approchez des caisses et appuyez sur E pour les ouvrir.\n4. La carte indique la distance jusqu’à la sortie.\n5. Attendez à la sortie pour rentrer au refuge.
+guide.4.title	Death in a raid	사망하면 잃는 것	Mort en raid
+guide.4.body	On death you normally lose your equipped weapon, armour and backpack, plus everything in your backpack and pockets.\n\nYou keep your secure container contents, stash, money and quest progress.\n\nStore valuables before leaving.	레이드에서 쓰러지면 장착한 무기·갑옷·가방과\n가방·주머니에 든 물건을 모두 잃어요.\n\n잃지 않는 것\n- 보안 컨테이너에 넣은 물건\n- 보관소 창고에 맡긴 물건\n- 소지금과 퀘스트 진행\n\n귀한 물건은 출발 전에 보관소에 맡기세요.	En cas de mort, vous perdez normalement votre arme, votre armure et votre sac équipés, ainsi que le contenu du sac et des poches.\n\nVous gardez le contenu du conteneur sécurisé et de l’entrepôt, votre argent et votre progression de quête.\n\nDéposez vos objets précieux avant de partir.
+guide.5.title	Trading tips	거래 요령	Commerce
+guide.5.body	Specialists pay the full resale price for their own goods. The general store buys everything but pays 70% for other shops’ specialties, rising to 100% as it levels up.\n\nShops normally restock every five minutes.	각 상점은 자기 분야 물건을 제값(판매가 100%)에 사들여요.\n잡화점은 무엇이든 사들이지만,\n다른 상점의 전문 물건은 70%만 쳐줘요.\n(잡화점 레벨이 오를수록 100%까지 올라가요.)\n\n상점 재고는 5분마다 다시 채워져요.	Les spécialistes paient le plein tarif de revente dans leur domaine. L’épicerie rachète tout, mais paie 70 % pour les spécialités des autres boutiques. Ce taux augmente jusqu’à 100 % avec son niveau.\n\nLe réassort se fait normalement toutes les cinq minutes.
+guide.6.title	Quests	퀘스트	Quêtes
+guide.6.body	Each resident offers nine quests in sequence. Accept a quest in dialogue and track it in the inventory’s Quests tab. Your backpack and stash count together. Return to the resident to turn it in. Each success raises their level by one, up to 10, and unlocks the next quest. Rewards exceed the resale value.\n\nThe stag also offers one repeatable mission at a time. Use the specified weapon. Kills survive death, and each reward brings a new weapon assignment.	주민마다 의뢰가 9개씩 차례로 있어요.\n대화창의 '퀘스트' 버튼으로 수락한 뒤,\n인벤토리의 퀘스트 탭에서 진행도를 확인하세요.\n가방과 창고의 물건을 합산하며, 의뢰한 주민에게 제출하세요.\n의뢰를 하나 끝낼 때마다 그 주민의 레벨이 1 오르고 다음 의뢰가 열려요. (최대 10레벨)\n\n보상은 물건을 그냥 파는 것보다 넉넉해요.\n\n임무소(수사슴)에는 반복 의뢰도 있어요.\n한 번에 하나씩 나오고, 정해진 무기로 적을 처치하면 수가 올라가요.\n보상을 받으면 다른 무기의 의뢰가 새로 나와요.\n레이드에서 쓰러져도 처치 수는 남아요.	Chaque habitant propose neuf quêtes successives. Acceptez-les en dialogue et suivez-les dans l’onglet Quêtes de l’inventaire. Le sac et l’entrepôt comptent ensemble. Retournez voir l’habitant pour valider. Chaque réussite augmente son niveau jusqu’à 10 et débloque la suite. La récompense dépasse le prix de revente.\n\nLe grand cerf propose aussi une mission répétable à la fois. Utilisez l’arme indiquée. La mort ne remet pas le compteur à zéro. Chaque récompense change l’arme demandée.
+guide.topics	Guide topics	안내 항목	Rubriques
+guide.title	Guide	안내	Guide
+ui.closeEsc	Close [ESC]	닫기 [ESC]	Fermer [Échap]
+quest.list	Quest list	퀘스트 목록	Liste des quêtes
+quest.accept	Accept quest	퀘스트 수락	Accepter la quête
+quest.activeTitle	Active quests	진행 중인 퀘스트	Quêtes en cours
+ui.close	Close	닫기	Fermer
+quest.empty	No active quests.\nTalk to someone in the hideout to accept a quest.	진행 중인 퀘스트가 없습니다.\n하이드아웃에서 NPC에게 퀘스트를 수락하세요.	Aucune quête en cours.\nParlez à un habitant du refuge pour accepter une quête.
+quest.note	Counts include your backpack and stash. Turn in quests and collect rewards at the hideout.	가방과 창고 수량을 합산합니다. 제출과 보상 수령은 하이드아웃 NPC에게서 가능합니다.	Le sac et l’entrepôt comptent. Validez vos quêtes et récupérez vos récompenses au refuge.
+quest.repeatCount	Repeatable quest · Completed {0} times	반복 퀘스트 · 지금까지 {0}회 완료	Quête répétable · Terminée {0} fois
+quest.kills	[Kill objective]	[처치 목표]	[Objectif d’élimination]
+quest.killWith	Kills with {0}	{0} 사용 적 처치	Éliminations ({0})
+quest.killNote	Only kills after acceptance count. Progress survives death in a raid.	수락한 뒤 처치한 수만 셉니다. 레이드에서 쓰러져도 처치 수는 남습니다.	Seules les éliminations après acceptation comptent. La mort en raid n’efface pas votre progression.
+quest.items	[Required items]	[제출 요구 아이템]	[Objets requis]
+quest.delivered	Submitted	제출 완료	Remis
+quest.reward	[Rewards]	[완료 보상]	[Récompenses]
+quest.paid	Rewards received	보상 지급 완료	Récompenses reçues
+quest.completed	Completed	완료	Terminée
+quest.active	In progress	진행 중	En cours
+quest.available	Available	수락 가능	Disponible
+quest.repeat	Repeatable	반복	Répétable
+quest.met	Objectives met	목표 달성	Objectifs atteints
+quest.ready	Reward available	보상 받기 가능	Récompense disponible
+quest.finished	Quest completed	완료된 퀘스트	Quête terminée
+quest.claim	Claim reward	보상 받기	Récupérer la récompense
+quest.submit	Turn in items	아이템 제출	Remettre les objets
+quest.moreKills	More kills needed	처치 수 부족	Éliminations insuffisantes
+quest.missing	Missing items	요구 아이템 부족	Objets manquants
+quest.title	Quests	퀘스트	Quêtes
+shop.buy	Buy	구매	Acheter
+shop.sell	Sell	판매	Vendre
+shop.sellAll	Sell items	판매하기	Vendre les objets
+shop.hint	Move items here to sell them.	판매할 아이템을 이곳으로 옮기세요.	Déposez ici les objets à vendre.
+shop.title	Shop	상점	Boutique
+shop.choose	Select an item to buy.	구매할 상품을 선택하세요.	Sélectionnez un article à acheter.
+shop.empty	No items for sale.	판매 상품이 없습니다.	Aucun article en vente.
+shop.unlimited	Unlimited stock	재고: 무제한	Stock illimité
+shop.stock	Stock {0:N0} / {1:N0}	재고: {0:N0} / {1:N0}	Stock {0:N0} / {1:N0}
+shop.out	Sold out	품절	Épuisé
+shop.restock	Restock in {0:00}:{1:00}	다음 재입고: {0:00}:{1:00}	Réassort dans {0:00}:{1:00}
+shop.confirm	Confirm trade	거래 확정	Confirmer
+shop.cancel	Cancel [ESC]	취소 [ESC]	Annuler [Échap]
+shop.purchase	Buy {0}	{0} 구매	Acheter {0}
+shop.limit	{0:N0} G each / Max {1:N0}	개당 {0:N0} G / 최대 {1:N0}개	{0:N0} G par unité / Max. {1:N0}
+shop.total	Total {0:N0} G	총 거래 금액: {0:N0} G	Total {0:N0} G
+shop.balance	Balance after trade {0:N0} G	거래 후 소지금: {0:N0} G	Solde après achat {0:N0} G
+shop.money	Funds {0:N0} G	소지금: {0:N0} G	Solde {0:N0} G
+shop.stash	Stash	보관함	Entrepôt
+shop.box	Sell box	판매함	Dépôt de vente
+shop.excluded	Sale {0:N0} G ({1:N0} items excluded)	판매 금액: {0:N0} G  (매입 불가 {1:N0}개 제외)	Vente {0:N0} G ({1:N0} objets exclus)
+shop.sale	Sale {0:N0} G	판매 금액: {0:N0} G	Vente {0:N0} G
+dialogue.trade	Trade	거래하기	Commerce
+dialogue.stash	Open stash	보관함 열기	Ouvrir l’entrepôt
+dialogue.guide	View guide	안내 보기	Consulter le guide
+quest.cannotSubmit	Cannot turn in this quest.	퀘스트를 제출할 수 없습니다.	Impossible de valider cette quête.
+quest.level	Quest complete! {0} reached level {1}. Rewards received.	퀘스트 완료! {0} Lv.{1} 달성, 보상이 지급되었습니다.	Quête terminée ! {0} atteint le niveau {1}. Récompenses reçues.
+quest.cannotAccept	Cannot accept this quest.	퀘스트를 수락할 수 없습니다.	Impossible d’accepter cette quête.
+quest.already	Quest already accepted or completed.	이미 수락하거나 완료한 퀘스트입니다.	Quête déjà acceptée ou terminée.
+quest.saveFailed	Save failed. Quest not accepted.	저장 실패: 퀘스트를 수락하지 못했습니다.	Échec de la sauvegarde. Quête non acceptée.
+quest.accepted	Quest accepted.	퀘스트를 수락했습니다.	Quête acceptée.
+quest.unmet	Quest requirements not met.	제출 조건을 충족하지 못했습니다.	Conditions de la quête non remplies.
+shop.maxFunds	Currency limit exceeded.	소지금 한도를 초과합니다.	Plafond de fonds dépassé.
+quest.noSpace	Not enough backpack space for the reward.	보상 아이템을 넣을 가방 공간이 부족합니다.	Pas assez de place dans le sac pour la récompense.
+quest.failed	Could not complete the quest.	퀘스트 완료 처리에 실패했습니다.	Impossible de terminer la quête.
+quest.restored	Save failed. Items and funds restored.	저장 실패: 아이템과 소지금을 복구했습니다.	Échec de la sauvegarde. Objets et fonds restaurés.
+quest.next	Reward received. A new weapon assignment is available.	보상을 받았습니다. 다른 무기의 새 의뢰가 들어왔습니다.	Récompense reçue. Une mission avec une autre arme est disponible.
+quest.success	Quest complete! Rewards received.	퀘스트를 완료했습니다. 보상이 지급되었습니다.	Quête terminée ! Récompenses reçues.
+shop.cannotSell	Cannot sell now.	판매할 수 없습니다.	Vente impossible.
+shop.deposit	Put items in the sell box first.	판매할 아이템을 판매함에 넣으세요.	Placez les objets dans le dépôt de vente.
+shop.refused	This shop does not buy these items.	이 상점에서는 매입하지 않는 품목입니다.	Cette boutique ne rachète pas ces objets.
+shop.overLimit	Sale would exceed the currency limit.	판매 불가: 소지금 한도를 초과합니다.	Cette vente dépasserait le plafond de fonds.
+shop.changed	The items for sale have changed.	판매할 아이템이 변경되었습니다.	Les objets à vendre ont changé.
+shop.saleFailed	Save failed. Sale cancelled and items and funds restored.	저장 실패: 판매를 취소하고 아이템과 소지금을 복구했습니다.	Échec de la sauvegarde. Vente annulée, objets et fonds restaurés.
+shop.soldCount	Items sold: {0:N0} (+{1:N0} G)	아이템 {0:N0}개 판매 완료 (+{1:N0} G)	Objets vendus : {0:N0} (+{1:N0} G)
+shop.short	Not enough stock.	상품 재고가 부족합니다.	Stock insuffisant.
+shop.check	Cannot buy. Check the item, funds and backpack space.	구매 불가: 상품, 소지금 또는 가방 공간을 확인하세요.	Achat impossible. Vérifiez l’article, votre solde et la place dans le sac.
+shop.full	Not enough backpack space.	가방 공간이 부족합니다.	Pas assez de place dans le sac.
+shop.buyFailed	Save failed. Purchase cancelled and items, funds and stock restored.	저장 실패: 구매를 취소하고 아이템, 소지금과 재고를 복구했습니다.	Échec de la sauvegarde. Achat annulé, objets, fonds et stock restaurés.
+shop.bought	Bought {0} × {1} (-{2:N0} G)	{0} {1}개 구매 완료 (-{2:N0} G)	Achat de {0} × {1} (-{2:N0} G)
+shop.price	Cannot sell. Check quantity and price.	판매 불가: 보유 수량 또는 판매 가격을 확인하세요.	Vente impossible. Vérifiez la quantité et le prix.
+shop.sold	Sold {0} × {1} (+{2:N0} G)	{0} {1}개 판매 완료 (+{2:N0} G)	Vente de {0} × {1} (+{2:N0} G)
+shop.min	Min	최소	Min
+shop.max	Max	최대	Max
+quest.npcLevel	Lv. {0}	레벨 {0}	Niv. {0}

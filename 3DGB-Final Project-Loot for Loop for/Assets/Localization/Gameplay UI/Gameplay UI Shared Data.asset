@@ -1395,6 +1395,1006 @@ MonoBehaviour:
     m_Key: loading.title
     m_Metadata:
       m_Items: []
+  - m_Id: 6425923136589824
+    m_Key: quest.quest_guide_01.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923161755648
+    m_Key: quest.quest_guide_01.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923161755649
+    m_Key: quest.quest_guide_02.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923161755650
+    m_Key: quest.quest_guide_02.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923161755651
+    m_Key: quest.quest_guide_03.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923161755652
+    m_Key: quest.quest_guide_03.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923161755653
+    m_Key: quest.quest_guide_04.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923161755654
+    m_Key: quest.quest_guide_04.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923161755655
+    m_Key: quest.quest_guide_05.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923161755656
+    m_Key: quest.quest_guide_05.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923161755657
+    m_Key: quest.quest_guide_06.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923161755658
+    m_Key: quest.quest_guide_06.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923161755659
+    m_Key: quest.quest_guide_07.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923161755660
+    m_Key: quest.quest_guide_07.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923161755661
+    m_Key: quest.quest_guide_08.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923161755662
+    m_Key: quest.quest_guide_08.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727168
+    m_Key: quest.quest_guide_09.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727169
+    m_Key: quest.quest_guide_09.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727170
+    m_Key: quest.quest_medical_01.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727171
+    m_Key: quest.quest_medical_01.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727172
+    m_Key: quest.quest_medical_02.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727173
+    m_Key: quest.quest_medical_02.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727174
+    m_Key: quest.quest_medical_03.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727175
+    m_Key: quest.quest_medical_03.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727176
+    m_Key: quest.quest_medical_04.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727177
+    m_Key: quest.quest_medical_04.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727178
+    m_Key: quest.quest_medical_05.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727179
+    m_Key: quest.quest_medical_05.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727180
+    m_Key: quest.quest_medical_06.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727181
+    m_Key: quest.quest_medical_06.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727182
+    m_Key: quest.quest_medical_07.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727183
+    m_Key: quest.quest_medical_07.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727184
+    m_Key: quest.quest_medical_08.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727185
+    m_Key: quest.quest_medical_08.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727186
+    m_Key: quest.quest_medical_09.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727187
+    m_Key: quest.quest_medical_09.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727188
+    m_Key: quest.quest_mission_01.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727189
+    m_Key: quest.quest_mission_01.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727190
+    m_Key: quest.quest_mission_02.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727191
+    m_Key: quest.quest_mission_02.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727192
+    m_Key: quest.quest_mission_03.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727193
+    m_Key: quest.quest_mission_03.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727194
+    m_Key: quest.quest_mission_04.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727195
+    m_Key: quest.quest_mission_04.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727196
+    m_Key: quest.quest_mission_05.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727197
+    m_Key: quest.quest_mission_05.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727198
+    m_Key: quest.quest_mission_06.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727199
+    m_Key: quest.quest_mission_06.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727200
+    m_Key: quest.quest_mission_07.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727201
+    m_Key: quest.quest_mission_07.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727202
+    m_Key: quest.quest_mission_08.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727203
+    m_Key: quest.quest_mission_08.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727204
+    m_Key: quest.quest_mission_09.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727205
+    m_Key: quest.quest_mission_09.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727206
+    m_Key: quest.quest_mission_kill_revolver.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727207
+    m_Key: quest.quest_mission_kill_revolver.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727208
+    m_Key: quest.quest_mission_kill_rifle.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727209
+    m_Key: quest.quest_mission_kill_rifle.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727210
+    m_Key: quest.quest_mission_kill_shotgun.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727211
+    m_Key: quest.quest_mission_kill_shotgun.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727212
+    m_Key: quest.quest_mission_kill_smg.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727213
+    m_Key: quest.quest_mission_kill_smg.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727214
+    m_Key: quest.quest_storage_01.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727215
+    m_Key: quest.quest_storage_01.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727216
+    m_Key: quest.quest_storage_02.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727217
+    m_Key: quest.quest_storage_02.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727218
+    m_Key: quest.quest_storage_03.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727219
+    m_Key: quest.quest_storage_03.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727220
+    m_Key: quest.quest_storage_04.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727221
+    m_Key: quest.quest_storage_04.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727222
+    m_Key: quest.quest_storage_05.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727223
+    m_Key: quest.quest_storage_05.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727224
+    m_Key: quest.quest_storage_06.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727225
+    m_Key: quest.quest_storage_06.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727226
+    m_Key: quest.quest_storage_07.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727227
+    m_Key: quest.quest_storage_07.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727228
+    m_Key: quest.quest_storage_08.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727229
+    m_Key: quest.quest_storage_08.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727230
+    m_Key: quest.quest_storage_09.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727231
+    m_Key: quest.quest_storage_09.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727232
+    m_Key: quest.quest_store_01.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727233
+    m_Key: quest.quest_store_01.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727234
+    m_Key: quest.quest_store_02.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727235
+    m_Key: quest.quest_store_02.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727236
+    m_Key: quest.quest_store_03.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727237
+    m_Key: quest.quest_store_03.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727238
+    m_Key: quest.quest_store_04.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727239
+    m_Key: quest.quest_store_04.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727240
+    m_Key: quest.quest_store_05.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727241
+    m_Key: quest.quest_store_05.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727242
+    m_Key: quest.quest_store_06.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727243
+    m_Key: quest.quest_store_06.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727244
+    m_Key: quest.quest_store_07.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727245
+    m_Key: quest.quest_store_07.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727246
+    m_Key: quest.quest_store_08.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727247
+    m_Key: quest.quest_store_08.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727248
+    m_Key: quest.quest_store_09.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727249
+    m_Key: quest.quest_store_09.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727250
+    m_Key: quest.quest_tailor_01.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727251
+    m_Key: quest.quest_tailor_01.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727252
+    m_Key: quest.quest_tailor_02.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727253
+    m_Key: quest.quest_tailor_02.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727254
+    m_Key: quest.quest_tailor_03.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727255
+    m_Key: quest.quest_tailor_03.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727256
+    m_Key: quest.quest_tailor_04.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727257
+    m_Key: quest.quest_tailor_04.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727258
+    m_Key: quest.quest_tailor_05.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727259
+    m_Key: quest.quest_tailor_05.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727260
+    m_Key: quest.quest_tailor_06.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727261
+    m_Key: quest.quest_tailor_06.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115776
+    m_Key: quest.quest_tailor_07.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115777
+    m_Key: quest.quest_tailor_07.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115778
+    m_Key: quest.quest_tailor_08.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115779
+    m_Key: quest.quest_tailor_08.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115780
+    m_Key: quest.quest_tailor_09.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115781
+    m_Key: quest.quest_tailor_09.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115782
+    m_Key: quest.quest_weapon_01.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115783
+    m_Key: quest.quest_weapon_01.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115784
+    m_Key: quest.quest_weapon_02.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115785
+    m_Key: quest.quest_weapon_02.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115786
+    m_Key: quest.quest_weapon_03.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115787
+    m_Key: quest.quest_weapon_03.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115788
+    m_Key: quest.quest_weapon_04.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115789
+    m_Key: quest.quest_weapon_04.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115790
+    m_Key: quest.quest_weapon_05.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115791
+    m_Key: quest.quest_weapon_05.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115792
+    m_Key: quest.quest_weapon_06.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115793
+    m_Key: quest.quest_weapon_06.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115794
+    m_Key: quest.quest_weapon_07.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115795
+    m_Key: quest.quest_weapon_07.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115796
+    m_Key: quest.quest_weapon_08.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115797
+    m_Key: quest.quest_weapon_08.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115798
+    m_Key: quest.quest_weapon_09.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115799
+    m_Key: quest.quest_weapon_09.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115800
+    m_Key: quest.quest_workshop_01.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115801
+    m_Key: quest.quest_workshop_01.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115802
+    m_Key: quest.quest_workshop_02.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115803
+    m_Key: quest.quest_workshop_02.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115804
+    m_Key: quest.quest_workshop_03.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115805
+    m_Key: quest.quest_workshop_03.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115806
+    m_Key: quest.quest_workshop_04.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115807
+    m_Key: quest.quest_workshop_04.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115808
+    m_Key: quest.quest_workshop_05.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115809
+    m_Key: quest.quest_workshop_05.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115810
+    m_Key: quest.quest_workshop_06.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115811
+    m_Key: quest.quest_workshop_06.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115812
+    m_Key: quest.quest_workshop_07.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115813
+    m_Key: quest.quest_workshop_07.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115814
+    m_Key: quest.quest_workshop_08.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115815
+    m_Key: quest.quest_workshop_08.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115816
+    m_Key: quest.quest_workshop_09.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115817
+    m_Key: quest.quest_workshop_09.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115818
+    m_Key: guide.0.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115819
+    m_Key: guide.0.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115820
+    m_Key: guide.1.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115821
+    m_Key: guide.1.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115822
+    m_Key: guide.2.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115823
+    m_Key: guide.2.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115824
+    m_Key: guide.3.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115825
+    m_Key: guide.3.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115826
+    m_Key: guide.4.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115827
+    m_Key: guide.4.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115828
+    m_Key: guide.5.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115829
+    m_Key: guide.5.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115830
+    m_Key: guide.6.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115831
+    m_Key: guide.6.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115832
+    m_Key: guide.topics
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115833
+    m_Key: guide.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115834
+    m_Key: ui.closeEsc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115835
+    m_Key: quest.list
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115836
+    m_Key: quest.accept
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115837
+    m_Key: quest.activeTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115838
+    m_Key: ui.close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115839
+    m_Key: quest.empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115840
+    m_Key: quest.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115841
+    m_Key: quest.repeatCount
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115842
+    m_Key: quest.kills
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115843
+    m_Key: quest.killWith
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115844
+    m_Key: quest.killNote
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115845
+    m_Key: quest.items
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115846
+    m_Key: quest.delivered
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115847
+    m_Key: quest.reward
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115848
+    m_Key: quest.paid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115849
+    m_Key: quest.completed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115850
+    m_Key: quest.active
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115851
+    m_Key: quest.available
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115852
+    m_Key: quest.repeat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115853
+    m_Key: quest.met
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115854
+    m_Key: quest.ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115855
+    m_Key: quest.finished
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115856
+    m_Key: quest.claim
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115857
+    m_Key: quest.submit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115858
+    m_Key: quest.moreKills
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115859
+    m_Key: quest.missing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115860
+    m_Key: quest.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115861
+    m_Key: shop.buy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115862
+    m_Key: shop.sell
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115863
+    m_Key: shop.sellAll
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115864
+    m_Key: shop.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115865
+    m_Key: shop.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115866
+    m_Key: shop.choose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115867
+    m_Key: shop.empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115868
+    m_Key: shop.unlimited
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115869
+    m_Key: shop.stock
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115870
+    m_Key: shop.out
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115871
+    m_Key: shop.restock
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115872
+    m_Key: shop.confirm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115873
+    m_Key: shop.cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115874
+    m_Key: shop.purchase
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115875
+    m_Key: shop.limit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115876
+    m_Key: shop.total
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115877
+    m_Key: shop.balance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115878
+    m_Key: shop.money
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115879
+    m_Key: shop.stash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115880
+    m_Key: shop.box
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115881
+    m_Key: shop.excluded
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115882
+    m_Key: shop.sale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115883
+    m_Key: dialogue.trade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115884
+    m_Key: dialogue.stash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115885
+    m_Key: dialogue.guide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115886
+    m_Key: quest.cannotSubmit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115887
+    m_Key: quest.level
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115888
+    m_Key: quest.cannotAccept
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115889
+    m_Key: quest.already
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115890
+    m_Key: quest.saveFailed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115891
+    m_Key: quest.accepted
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115892
+    m_Key: quest.unmet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115893
+    m_Key: shop.maxFunds
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115894
+    m_Key: quest.noSpace
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115895
+    m_Key: quest.failed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115896
+    m_Key: quest.restored
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115897
+    m_Key: quest.next
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115898
+    m_Key: quest.success
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115899
+    m_Key: shop.cannotSell
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115900
+    m_Key: shop.deposit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115901
+    m_Key: shop.refused
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115902
+    m_Key: shop.overLimit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115903
+    m_Key: shop.changed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115904
+    m_Key: shop.saleFailed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923199504384
+    m_Key: shop.soldCount
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923199504385
+    m_Key: shop.short
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923199504386
+    m_Key: shop.check
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923199504387
+    m_Key: shop.full
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923199504388
+    m_Key: shop.buyFailed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923199504389
+    m_Key: shop.bought
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923199504390
+    m_Key: shop.price
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923199504391
+    m_Key: shop.sold
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6427900629291008
+    m_Key: shop.min
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6427900641873920
+    m_Key: shop.max
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6428706896154624
+    m_Key: quest.npcLevel
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -789,7 +789,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702797
-    m_Localized: Firstaid
+    m_Localized: First aid kit
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702798
@@ -885,7 +885,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702821
-    m_Localized: Ifak
+    m_Localized: Individual first aid kit
     m_Metadata:
       m_Items: []
   - m_Id: 1667924035702822
@@ -1053,7 +1053,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897106
-    m_Localized: Ram
+    m_Localized: RAM
     m_Metadata:
       m_Items: []
   - m_Id: 1667924039897107
@@ -1173,7 +1173,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1667924044091392
-    m_Localized: Usb Drive
+    m_Localized: USB drive
     m_Metadata:
       m_Items: []
   - m_Id: 1667924044091393
@@ -1402,6 +1402,1031 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 3879775268048906
     m_Localized: "Returning to main menu\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923136589824
+    m_Localized: First expedition
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923161755648
+    m_Localized: Bring water and potatoes for the new explorers.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923161755649
+    m_Localized: A hot meal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923161755650
+    m_Localized: Help me make soup for the newcomers.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923161755651
+    m_Localized: Trail markers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923161755652
+    m_Localized: "Let\u2019s mark the forest paths so nobody gets lost."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923161755653
+    m_Localized: Emergency water
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923161755654
+    m_Localized: Our explorers keep running out of water.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923161755655
+    m_Localized: Survival kits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923161755656
+    m_Localized: "Let\u2019s pack a kit for everyone heading out for the first time."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923161755657
+    m_Localized: Fishing lessons
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923161755658
+    m_Localized: Help me teach people to find food by the river.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923161755659
+    m_Localized: Night patrol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923161755660
+    m_Localized: We need light on the forest paths after sunset.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923161755661
+    m_Localized: Scout supplies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923161755662
+    m_Localized: Our scouts need supplies for long trips.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727168
+    m_Localized: A brighter welcome
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727169
+    m_Localized: Help me brighten up the information desk.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727170
+    m_Localized: Medical supplies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727171
+    m_Localized: "We\u2019re short on bandages and medical kits."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727172
+    m_Localized: Wound care
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727173
+    m_Localized: "With so many wounded, we\u2019re running low on disinfectant."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727174
+    m_Localized: Fever remedy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727175
+    m_Localized: I need to brew a remedy for the fever patients.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727176
+    m_Localized: Medicinal herbs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727177
+    m_Localized: "We\u2019ve run out of ingredients for our medicine."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727178
+    m_Localized: Pain relief
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727179
+    m_Localized: More and more patients need pain relief.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727180
+    m_Localized: Disinfectant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727181
+    m_Localized: Help me mix a fresh batch of disinfectant.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727182
+    m_Localized: First aid kits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727183
+    m_Localized: We need to refill our first aid kits.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727184
+    m_Localized: Surgical tools
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727185
+    m_Localized: We need instruments to treat deep wounds.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727186
+    m_Localized: A larger infirmary
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727187
+    m_Localized: "Let\u2019s make room for more patients."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727188
+    m_Localized: Forest archives
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727189
+    m_Localized: Recover the old records scattered across the forest.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727190
+    m_Localized: Scout the entrance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727191
+    m_Localized: More enemies have been spotted at the forest entrance.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727192
+    m_Localized: Restore the archives
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727193
+    m_Localized: We need more storage media to copy the records.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727194
+    m_Localized: Clear the danger zone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727195
+    m_Localized: Distant shooters are holding up the expedition.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727196
+    m_Localized: Close combat drills
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727197
+    m_Localized: Practise stopping enemies at close range.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727198
+    m_Localized: Recover the radios
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727199
+    m_Localized: Help repair our link to the world beyond the forest.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727200
+    m_Localized: Break the assault
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727201
+    m_Localized: The enemy is advancing in large groups.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727202
+    m_Localized: Classified drives
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727203
+    m_Localized: Find the devices holding records from deep in the forest.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727204
+    m_Localized: The final record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727205
+    m_Localized: "We\u2019re close to uncovering the forest\u2019s secret."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727206
+    m_Localized: Revolver sweep
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727207
+    m_Localized: Stop the enemies pouring into the forest.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727208
+    m_Localized: Rifle marksman
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727209
+    m_Localized: Pick off distant enemies before they reach us.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727210
+    m_Localized: Shotgun contract
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727211
+    m_Localized: Use a shotgun to stop enemies at close range.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727212
+    m_Localized: SMG suppression
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727213
+    m_Localized: Use rapid fire to halt the rush.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727214
+    m_Localized: Broken shelves
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727215
+    m_Localized: Help repair the shelves that collapsed in storage.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727216
+    m_Localized: Storage crates
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727217
+    m_Localized: We need crates to sort all this loose gear.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727218
+    m_Localized: A new lock
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727219
+    m_Localized: The storage door keeps swinging open.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727220
+    m_Localized: Reinforce the floor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727221
+    m_Localized: The floor is sagging under heavy loads.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727222
+    m_Localized: Moving gear
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727223
+    m_Localized: Help me build equipment to move heavy loads.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727224
+    m_Localized: Keep it dry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727225
+    m_Localized: Damp is ruining the goods in storage.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727226
+    m_Localized: A new toolbox
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727227
+    m_Localized: We need to replace our broken tools.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727228
+    m_Localized: Warehouse lighting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727229
+    m_Localized: "It\u2019s too dark at the back of the warehouse."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727230
+    m_Localized: More storage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727231
+    m_Localized: "We\u2019re running out of room for deliveries."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727232
+    m_Localized: Stock the shelves
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727233
+    m_Localized: Help me fill these empty shelves.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727234
+    m_Localized: Cold drinks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727235
+    m_Localized: Customers keep asking for chilled drinks.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727236
+    m_Localized: Fresh fruit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727237
+    m_Localized: "I\u2019d like to open a fresh fruit stand."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727238
+    m_Localized: Snack packs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727239
+    m_Localized: "We\u2019ve sold out of the children\u2019s favourite snacks."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727240
+    m_Localized: Energy drink sale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727241
+    m_Localized: "Let\u2019s offer drinks to explorers before they leave."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727242
+    m_Localized: Small electronics
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727243
+    m_Localized: "I\u2019d like to sell small electronic gadgets."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727244
+    m_Localized: Used electronics
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727245
+    m_Localized: A customer wants second-hand storage devices.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727246
+    m_Localized: Festival plans
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727247
+    m_Localized: "We\u2019re throwing a festival at the store."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727248
+    m_Localized: A bigger store
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727249
+    m_Localized: "Let\u2019s expand the store to carry more goods."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727250
+    m_Localized: New fabric
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727251
+    m_Localized: I need materials for clothes and bags.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727252
+    m_Localized: Natural dyes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727253
+    m_Localized: Help me make dyes for our fabric.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727254
+    m_Localized: Buttons and trim
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727255
+    m_Localized: "We\u2019re short on decorations for the clothes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727256
+    m_Localized: Winter coats
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727257
+    m_Localized: "I\u2019m making coats to keep out the cold."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727258
+    m_Localized: Strong straps
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727259
+    m_Localized: "I want to make bag straps that won\u2019t snap."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727260
+    m_Localized: "Hunter\u2019s hat"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923182727261
+    m_Localized: A customer ordered a fine hunting hat.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115776
+    m_Localized: Fine cloth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115777
+    m_Localized: Fine clothes take plenty of fabric.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115778
+    m_Localized: Horn jewellery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115779
+    m_Localized: Everyone wants horn jewellery these days.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115780
+    m_Localized: Luxury collection
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115781
+    m_Localized: I want to make clothes that last a lifetime.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115782
+    m_Localized: Ammo reserve
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115783
+    m_Localized: The weapons shop needs more ammunition.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115784
+    m_Localized: Sharpen the blades
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115785
+    m_Localized: These dull knives need sharpening.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115786
+    m_Localized: Gun maintenance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115787
+    m_Localized: Our guns keep jamming.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115788
+    m_Localized: Ammo shortage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115789
+    m_Localized: "We\u2019re out of shotgun shells and SMG rounds."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115790
+    m_Localized: Hunting gear
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115791
+    m_Localized: We need quieter weapons for hunting.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115792
+    m_Localized: Revolver practice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115793
+    m_Localized: Show me what you can do with a revolver.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115794
+    m_Localized: Bulk ammo order
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115795
+    m_Localized: A major customer ordered a huge batch of ammunition.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115796
+    m_Localized: Precision parts
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115797
+    m_Localized: Help me build a new scope.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115798
+    m_Localized: A master blade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115799
+    m_Localized: "This sword will be my life\u2019s work."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115800
+    m_Localized: Workbench parts
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115801
+    m_Localized: I need parts to get the workbench running again.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115802
+    m_Localized: Tool repairs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115803
+    m_Localized: First we need to fix the tools on the bench.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115804
+    m_Localized: Furnace fuel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115805
+    m_Localized: Help me fire up the furnace.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115806
+    m_Localized: Rewiring
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115807
+    m_Localized: The workshop keeps losing power.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115808
+    m_Localized: Reinforce the crane
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115809
+    m_Localized: The heavy lifting crane is wearing out.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115810
+    m_Localized: Generator repairs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115811
+    m_Localized: The generator has stopped working.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115812
+    m_Localized: Magnetic crane
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115813
+    m_Localized: "Let\u2019s build a crane to move scrap metal in bulk."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115814
+    m_Localized: Control panel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115815
+    m_Localized: Help build a panel to automate the work.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115816
+    m_Localized: Workshop overhaul
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115817
+    m_Localized: "It\u2019s time to rebuild the whole workshop."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115818
+    m_Localized: Controls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115819
+    m_Localized: "WASD / Arrow keys \u2014 Move\nShift \u2014 Sprint\nMouse \u2014 Aim\nLeft click \u2014 Fire\nR \u2014 Reload\nE \u2014 Talk or open crate\nTab \u2014 Inventory\n1\u20130 \u2014 Use pocket item\nEsc \u2014 Close"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115820
+    m_Localized: Inventory
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115821
+    m_Localized: 'Ctrl + click to transfer quickly.
+
+      Alt + click to equip.
+
+      Right-click for actions.
+
+      Ctrl + drag to split a stack.
+
+
+      Your equipped backpack determines your capacity. Use the number keys to use healing items in your pockets.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115822
+    m_Localized: Hideout facilities
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115823
+    m_Localized: "Left room \u2014 Supplies\nFox: general goods, buys everything\nDeer: medical supplies\nAlpaca: backpacks and armour\nDonkey: stash\n\nRight room \u2014 Combat and exploration\nWolf: weapons and ammunition\nBull: tools and materials\nStag: missions\nShiba Inu: this guide\n\nEnter the blue portal in the front room to start a raid."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115824
+    m_Localized: Raids
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115825
+    m_Localized: '1. Take the blue portal to the forest.
+
+      2. Loot the starting supply crate.
+
+      3. Approach a crate and press E to open it.
+
+      4. Check your map for the distance to the exit.
+
+      5. Wait at the exit to return to the hideout.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115826
+    m_Localized: Death in a raid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115827
+    m_Localized: 'On death you normally lose your equipped weapon, armour and backpack, plus everything in your backpack and pockets.
+
+
+      You keep your secure container contents, stash, money and quest progress.
+
+
+      Store valuables before leaving.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115828
+    m_Localized: Trading tips
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115829
+    m_Localized: "Specialists pay the full resale price for their own goods. The general store buys everything but pays 70% for other shops\u2019 specialties, rising to 100% as it levels up.\n\nShops normally restock every five minutes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115830
+    m_Localized: Quests
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115831
+    m_Localized: "Each resident offers nine quests in sequence. Accept a quest in dialogue and track it in the inventory\u2019s Quests tab. Your backpack and stash count together. Return to the resident to turn it in. Each success raises their level by one, up to 10, and unlocks the next quest. Rewards exceed the resale value.\n\nThe stag also offers one repeatable mission at a time. Use the specified weapon. Kills survive death, and each reward brings a new weapon assignment."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115832
+    m_Localized: Guide topics
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115833
+    m_Localized: Guide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115834
+    m_Localized: 'Close [ESC]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115835
+    m_Localized: Quest list
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115836
+    m_Localized: Accept quest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115837
+    m_Localized: Active quests
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115838
+    m_Localized: Close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115839
+    m_Localized: 'No active quests.
+
+      Talk to someone in the hideout to accept a quest.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115840
+    m_Localized: Counts include your backpack and stash. Turn in quests and collect rewards at the hideout.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115841
+    m_Localized: "Repeatable quest \xB7 Completed {0} times"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115842
+    m_Localized: '[Kill objective]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115843
+    m_Localized: Kills with {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115844
+    m_Localized: Only kills after acceptance count. Progress survives death in a raid.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115845
+    m_Localized: '[Required items]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115846
+    m_Localized: Submitted
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115847
+    m_Localized: '[Rewards]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115848
+    m_Localized: Rewards received
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115849
+    m_Localized: Completed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115850
+    m_Localized: In progress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115851
+    m_Localized: Available
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115852
+    m_Localized: Repeatable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115853
+    m_Localized: Objectives met
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115854
+    m_Localized: Reward available
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115855
+    m_Localized: Quest completed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115856
+    m_Localized: Claim reward
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115857
+    m_Localized: Turn in items
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115858
+    m_Localized: More kills needed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115859
+    m_Localized: Missing items
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115860
+    m_Localized: Quests
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115861
+    m_Localized: Buy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115862
+    m_Localized: Sell
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115863
+    m_Localized: Sell items
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115864
+    m_Localized: Move items here to sell them.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115865
+    m_Localized: Shop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115866
+    m_Localized: Select an item to buy.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115867
+    m_Localized: No items for sale.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115868
+    m_Localized: Unlimited stock
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115869
+    m_Localized: Stock {0:N0} / {1:N0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115870
+    m_Localized: Sold out
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115871
+    m_Localized: Restock in {0:00}:{1:00}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115872
+    m_Localized: Confirm trade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115873
+    m_Localized: 'Cancel [ESC]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115874
+    m_Localized: Buy {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115875
+    m_Localized: '{0:N0} G each / Max {1:N0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115876
+    m_Localized: Total {0:N0} G
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115877
+    m_Localized: Balance after trade {0:N0} G
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115878
+    m_Localized: Funds {0:N0} G
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115879
+    m_Localized: Stash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115880
+    m_Localized: Sell box
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115881
+    m_Localized: Sale {0:N0} G ({1:N0} items excluded)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115882
+    m_Localized: Sale {0:N0} G
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115883
+    m_Localized: Trade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115884
+    m_Localized: Open stash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115885
+    m_Localized: View guide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115886
+    m_Localized: Cannot turn in this quest.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115887
+    m_Localized: Quest complete! {0} reached level {1}. Rewards received.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115888
+    m_Localized: Cannot accept this quest.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115889
+    m_Localized: Quest already accepted or completed.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115890
+    m_Localized: Save failed. Quest not accepted.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115891
+    m_Localized: Quest accepted.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115892
+    m_Localized: Quest requirements not met.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115893
+    m_Localized: Currency limit exceeded.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115894
+    m_Localized: Not enough backpack space for the reward.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115895
+    m_Localized: Could not complete the quest.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115896
+    m_Localized: Save failed. Items and funds restored.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115897
+    m_Localized: Reward received. A new weapon assignment is available.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115898
+    m_Localized: Quest complete! Rewards received.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115899
+    m_Localized: Cannot sell now.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115900
+    m_Localized: Put items in the sell box first.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115901
+    m_Localized: This shop does not buy these items.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115902
+    m_Localized: Sale would exceed the currency limit.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115903
+    m_Localized: The items for sale have changed.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923191115904
+    m_Localized: Save failed. Sale cancelled and items and funds restored.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923199504384
+    m_Localized: 'Items sold: {0:N0} (+{1:N0} G)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923199504385
+    m_Localized: Not enough stock.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923199504386
+    m_Localized: Cannot buy. Check the item, funds and backpack space.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923199504387
+    m_Localized: Not enough backpack space.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923199504388
+    m_Localized: Save failed. Purchase cancelled and items, funds and stock restored.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923199504389
+    m_Localized: "Bought {0} \xD7 {1} (-{2:N0} G)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923199504390
+    m_Localized: Cannot sell. Check quantity and price.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6425923199504391
+    m_Localized: "Sold {0} \xD7 {1} (+{2:N0} G)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6427900629291008
+    m_Localized: Min
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6427900641873920
+    m_Localized: Max
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6428706896154624
+    m_Localized: Lv. {0}
     m_Metadata:
       m_Items: []
   references:

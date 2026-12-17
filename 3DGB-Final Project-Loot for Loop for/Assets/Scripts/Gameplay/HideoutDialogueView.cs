@@ -12,6 +12,7 @@ public sealed class HideoutDialogueView : MonoBehaviour
     Image stripe;
     GameObject shopButton, questButton, serviceButton;
     Text serviceText;
+    Text closeLabel, tradeLabel, questLabel;
     int localeRevision = -1;
     public bool WindowVisible => window && window.activeSelf;
 
@@ -41,13 +42,14 @@ public sealed class HideoutDialogueView : MonoBehaviour
         body = Label(card, "DialogueText", 28, 70, 804, 96, 21);
         body.alignment = TextAnchor.UpperLeft;
         progress = Label(card, "Page", 28, 198, 220, 32, 15);
-        Button(card, "CloseDialogue", "닫기 [ESC]", 690, 20, 142, 36, owner.Close);
-        next = Button(card, "NextDialogue", "다음 [E]", 654, 190, 178, 42, owner.Advance);
-        var tradeText = Button( card, "OpenShop","거래하기", 460, 190, 178, 42, owner.OpenShop);
+        closeLabel = Button(card, "CloseDialogue", "", 690, 20, 142, 36, owner.Close);
+        next = Button(card, "NextDialogue", "", 654, 190, 178, 42, owner.Advance);
+        tradeLabel = Button(card, "OpenShop", "", 460, 190, 178, 42, owner.OpenShop);
 
-        shopButton = tradeText.transform.parent.gameObject;
+        shopButton = tradeLabel.transform.parent.gameObject;
         shopButton.SetActive(false);
-        questButton = Button(card, "OpenQuests", "퀘스트", 266, 190, 178, 42, owner.OpenQuests).transform.parent.gameObject;
+        questLabel = Button(card, "OpenQuests", "", 266, 190, 178, 42, owner.OpenQuests);
+        questButton = questLabel.transform.parent.gameObject;
         questButton.SetActive(false);
         // Same slot as the trade button: NPCs with a service have no shop.
         serviceText = Button(card, "OpenService", "", 460, 190, 178, 42, owner.OpenService);
@@ -59,6 +61,9 @@ public sealed class HideoutDialogueView : MonoBehaviour
     public void Show(HideoutNpc npc, int page)
     {
         hint.SetActive(false); window.SetActive(true);
+        closeLabel.text = GameplayLocalization.Text("ui.closeEsc");
+        tradeLabel.text = GameplayLocalization.Text("dialogue.trade");
+        questLabel.text = GameplayLocalization.Text("quest.title");
         title.text = GameplayLocalization.Text("dialogue.speaker", GameplayLocalization.Text("npc." + npc.npcId + ".name"), GameplayLocalization.Text("npc." + npc.npcId + ".role"));
         stripe.color = npc.accent; title.color = npc.accent;
         body.text = npc.dialogue != null && page < npc.dialogue.Length ? GameplayLocalization.Text("npc." + npc.npcId + ".line." + page) : GameplayLocalization.Text("dialogue.greeting");
@@ -70,7 +75,7 @@ public sealed class HideoutDialogueView : MonoBehaviour
         shopButton.SetActive(npc.hasShop);
         questButton.SetActive(QuestView.HasQuests(npc));
         serviceButton.SetActive(!npc.hasShop && npc.service != NpcService.None);
-        serviceText.text = npc.service == NpcService.Stash ? "보관함 열기" : "안내 보기";
+        serviceText.text = npc.service == NpcService.Stash ? GameplayLocalization.Text("dialogue.stash") : GameplayLocalization.Text("dialogue.guide");
     }
     void Update()
     {

@@ -8,7 +8,7 @@ public sealed class QuestView : MonoBehaviour
     Font font;
     GameObject window;
     RectTransform list, detail;
-    Text heading, description;
+    Text heading, description, listHeading, closeLabel;
     ScrollRect detailScroll;
     QuestDefinition selectedQuest;
     Button acceptButton;
@@ -38,20 +38,24 @@ public sealed class QuestView : MonoBehaviour
         var panel = Box(overlay, "QuestPanel", 0,0,1040,600,new Color(.055f,.075f,.09f,1));
         panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(.5f,.5f); panel.anchoredPosition = Vector2.zero;
         heading = Label(panel,"Heading",20,12,820,48,26);
-        Button(panel,"Close","닫기 [ESC]",860,16,160,40,owner.Close);
-        Label(panel,"ListHeading",20,66,290,32,18).text = "퀘스트 목록";
+        closeLabel = Button(panel,"Close","",860,16,160,40,owner.Close).GetComponentInChildren<Text>();
+        listHeading = Label(panel,"ListHeading",20,66,290,32,18);
         list = Scroll(panel,"QuestList",20,104,300,476,out _);
         detail = Scroll(panel,"QuestDetail",340,66,680,450,out detailScroll);
         description = Label(detail,"Description",12,12,646,480,20);
         description.alignment = TextAnchor.UpperLeft;
         description.supportRichText = true;
         description.verticalOverflow = VerticalWrapMode.Overflow;
-        statusMessage = Label(panel,"QuestStatus",340,520,680,24,16);
-        acceptButton = Button(panel,"AcceptQuest","퀘스트 수락",340,550,680,38,AcceptSelected);
+        statusMessage = Label(panel,"QuestStatus",340,518,680,30,16);
+        statusMessage.resizeTextForBestFit = true;
+        statusMessage.resizeTextMinSize = 12;
+        statusMessage.resizeTextMaxSize = 16;
+        acceptButton = Button(panel,"AcceptQuest",GameplayLocalization.Text("quest.accept"),340,550,680,38,AcceptSelected);
         acceptLabel = acceptButton.GetComponentInChildren<Text>();
         Hide();
     }
 
+    int localeRevision;
     PlayerInventory journal;
     QuestDefinition[] catalog;
 
@@ -64,20 +68,24 @@ public sealed class QuestView : MonoBehaviour
         float split = hideout ? 216 : 320;
         var panel = Box(parent, "QuestJournal", hideout ? 875 : 455, 135, width, 685, new Color(.055f,.075f,.09f,1));
         window = panel.gameObject;
-        Label(panel,"Heading",16,10,width-150,40,22).text = "진행 중인 퀘스트";
-        Button(panel,"CloseJournal","닫기",width-116,10,100,38,Hide);
+        heading = Label(panel,"Heading",16,10,width-150,40,22);
+        closeLabel = Button(panel,"CloseJournal","",width-116,10,100,38,Hide).GetComponentInChildren<Text>();
         list = Scroll(panel,"QuestList",16,60,split-24,566,out _);
         detail = Scroll(panel,"QuestDetail",split+8,60,width-split-24,566,out detailScroll);
         description = Label(detail,"Description",12,12,width-split-52,540,hideout ? 17 : 20);
         description.alignment = TextAnchor.UpperLeft;
         description.verticalOverflow = VerticalWrapMode.Overflow;
-        statusMessage = Label(panel,"QuestStatus",16,632,width-32,42,16);
+        statusMessage = Label(panel,"QuestStatus",16,626,width-32,58,16);
+        statusMessage.resizeTextForBestFit = true;
+        statusMessage.resizeTextMinSize = 13;
+        statusMessage.resizeTextMaxSize = 16;
         Hide();
     }
 
     public void ToggleJournal()
     {
         if (Visible) { Hide(); return; }
+        RefreshHeading();
         foreach (Transform child in list) { child.gameObject.SetActive(false); Destroy(child.gameObject); }
         rowLabels.Clear();
         int row = 0;
@@ -86,7 +94,7 @@ public sealed class QuestView : MonoBehaviour
         {
             if (!quest || !quest.IsValid || journal.State.Quests.GetStatus(quest.questId) != QuestStatus.Active) continue;
             if (!first) first = quest;
-            var button = Button(list,"JournalQuest_"+row,quest.questName,8,row*72+8,list.sizeDelta.x-16,64,()=>Select(quest));
+            var button = Button(list,"JournalQuest_"+row,quest.LocalizedName,8,row*72+8,list.sizeDelta.x-16,64,()=>Select(quest));
             rowLabels[quest] = button.GetComponentInChildren<Text>();
             row++;
         }
@@ -96,7 +104,7 @@ public sealed class QuestView : MonoBehaviour
         if (first) Select(first);
         else
         {
-            description.text = "진행 중인 퀘스트가 없습니다.\n하이드아웃에서 NPC에게 퀘스트를 수락하세요.";
+            description.text = GameplayLocalization.Text("quest.empty");
             detail.anchoredPosition = Vector2.zero;
             statusMessage.text = "";
         }
@@ -110,7 +118,27 @@ public sealed class QuestView : MonoBehaviour
     {
         if (!HasQuests(npc)) return;
         shownNpc = npc;
-        heading.text = GameplayLocalization.Text("npc." + npc.npcId + ".role") + " - 퀘스트  <size=20><color=#E0C27A>Lv." + owner.NpcQuestLevel(npc) + "</color></size>";
+        RefreshHeading();
+        Populate(npc, select);
+    }
+
+    void RefreshHeading()
+    {
+        localeRevision = GameplayLocalization.Revision;
+        if (journal)
+        {
+            heading.text = GameplayLocalization.Text("quest.activeTitle");
+            closeLabel.text = GameplayLocalization.Text("ui.close");
+            return;
+        }
+        var npc = shownNpc;
+        closeLabel.text = GameplayLocalization.Text("ui.closeEsc");
+        listHeading.text = GameplayLocalization.Text("quest.list");
+        heading.text = GameplayLocalization.Text("npc." + npc.npcId + ".role") + " - " + GameplayLocalization.Text("quest.title") + "  <size=20><color=#E0C27A>" + GameplayLocalization.Text("quest.npcLevel", owner.NpcQuestLevel(npc)) + "</color></size>";
+    }
+
+    void Populate(HideoutNpc npc, QuestDefinition select)
+    {
         foreach (Transform child in list) { child.gameObject.SetActive(false); Destroy(child.gameObject); }
         rowLabels.Clear();
         statusMessage.text = "";
@@ -123,7 +151,7 @@ public sealed class QuestView : MonoBehaviour
             // Open on the quest in progress rather than an old finished one.
             if (!first || (owner.GetQuestStatus(first) == QuestStatus.Completed && owner.GetQuestStatus(selected) != QuestStatus.Completed))
                 first = selected;
-            var button = Button(list,"Quest_"+row,selected.questName,8,row*62+8,284,54,()=>Select(selected));
+            var button = Button(list,"Quest_"+row,selected.LocalizedName,8,row*62+8,284,54,()=>Select(selected));
             rowLabels[selected] = button.GetComponentInChildren<Text>();
             rows[selected] = row;
             row++;
@@ -142,7 +170,7 @@ public sealed class QuestView : MonoBehaviour
     {
         if (!quest || !quest.IsValid) return;
         selectedQuest = quest;
-        statusMessage.text = journal ? "가방과 창고 수량을 합산합니다. 제출과 보상 수령은 하이드아웃 NPC에게서 가능합니다." : "";
+        statusMessage.text = journal ? GameplayLocalization.Text("quest.note") : "";
         RefreshDetails(true);
         RefreshStatus();
     }
@@ -155,49 +183,49 @@ public sealed class QuestView : MonoBehaviour
         var progress = journal ? journal.State.Quests : null;
         var status = journal ? progress.GetStatus(quest.questId) : owner.GetQuestStatus(quest);
         var text = new StringBuilder();
-        text.AppendLine(quest.questName);
+        text.AppendLine(quest.LocalizedName);
         if (quest.repeatable)
-            text.AppendLine("<color=#E0C27A>반복 퀘스트</color>  ·  " + "지금까지 " + (journal ? progress.RepeatCompletions : owner.RepeatCompletions) + "회 완료");
-        text.AppendLine().AppendLine(quest.description).AppendLine();
+            text.AppendLine("<color=#E0C27A>" + GameplayLocalization.Text("quest.repeatCount", journal ? progress.RepeatCompletions : owner.RepeatCompletions) + "</color>");
+        text.AppendLine().AppendLine(quest.LocalizedDescription).AppendLine();
         if (quest.killObjective)
         {
-            string weapon = QuestDefinition.WeaponName(quest.killWeapon);
-            text.AppendLine("[처치 목표]");
+            string weapon = GameplayLocalization.Text("weapon." + quest.killWeapon);
+            text.AppendLine(GameplayLocalization.Text("quest.kills"));
             if (status == QuestStatus.Completed)
-                text.AppendLine(weapon + WithRo(weapon) + " 적 처치  <color=#8ED1A3>완료</color>");
+                text.AppendLine(GameplayLocalization.Text("quest.killWith", weapon) + "  <color=#8ED1A3>" + GameplayLocalization.Text("quest.completed") + "</color>");
             else
             {
                 int kills = journal ? progress.GetKills(quest.questId) : status == QuestStatus.Active ? owner.QuestKills(quest) : 0;
                 int goal = journal ? progress.GetKillGoal(quest) : owner.QuestKillGoal(quest);
                 string color = kills >= goal ? "#8ED1A3" : "#EF8888";
-                text.AppendLine(weapon + WithRo(weapon) + " 적 처치  <color=" + color + ">" + kills + " / " + goal + "</color>");
-                text.AppendLine("<size=16>수락한 뒤 처치한 수만 셉니다. 레이드에서 쓰러져도 처치 수는 남습니다.</size>");
+                text.AppendLine(GameplayLocalization.Text("quest.killWith", weapon) + "  <color=" + color + ">" + kills + " / " + goal + "</color>");
+                text.AppendLine("<size=16>" + GameplayLocalization.Text("quest.killNote") + "</size>");
             }
         }
         if (quest.requiredItems != null && quest.requiredItems.Length > 0)
         {
             if (quest.killObjective) text.AppendLine();
-            text.AppendLine("[제출 요구 아이템]");
+            text.AppendLine(GameplayLocalization.Text("quest.items"));
         }
         foreach (var entry in quest.requiredItems ?? System.Array.Empty<QuestItemAmount>())
         {
             if (status == QuestStatus.Completed)
             {
-                text.AppendLine(GameplayLocalization.ItemName(entry.item) + "  <color=#8ED1A3>제출 완료</color>");
+                text.AppendLine(GameplayLocalization.ItemName(entry.item) + "  <color=#8ED1A3>" + GameplayLocalization.Text("quest.delivered") + "</color>");
                 continue;
             }
             int count = journal ? journal.State.QuestItemCount(entry.item) : owner.QuestItemCount(entry.item);
             string color = count >= entry.quantity ? "#8ED1A3" : "#EF8888";
             text.AppendLine(GameplayLocalization.ItemName(entry.item) + "  <color=" + color + ">" + count + " / " + entry.quantity + "</color>");
         }
-        text.AppendLine().AppendLine("[완료 보상]");
+        text.AppendLine().AppendLine(GameplayLocalization.Text("quest.reward"));
         int money = journal ? (quest.repeatable ? NpcLevelRewards.RepeatRewardMoney(quest) : quest.rewardMoney) : owner.QuestRewardMoney(quest);
         text.AppendLine(money.ToString("N0") + " G");
         if (quest.rewardItems != null)
             foreach (var entry in quest.rewardItems)
                 text.AppendLine(GameplayLocalization.ItemName(entry.item) + "  x" + entry.quantity);
         if (status == QuestStatus.Completed)
-            text.AppendLine().AppendLine("<color=#8ED1A3>보상 지급 완료</color>");
+            text.AppendLine().AppendLine("<color=#8ED1A3>" + GameplayLocalization.Text("quest.paid") + "</color>");
         string updated = text.ToString();
         if (!resetScroll && description.text == updated) return;
         description.text = updated;
@@ -209,30 +237,21 @@ public sealed class QuestView : MonoBehaviour
         detailScroll.verticalNormalizedPosition = resetScroll ? 1 : scrollPosition;
     }
 
-    static string StatusName(QuestStatus status) => status == QuestStatus.Completed ? "완료" : status == QuestStatus.Active ? "진행 중" : "수락 가능";
-
-    // Korean particle: 리볼버로, 소총으로.
-    static string WithRo(string word)
-    {
-        char last = string.IsNullOrEmpty(word) ? 'a' : word[word.Length - 1];
-        if (last < 0xAC00 || last > 0xD7A3) return "로";
-        int batchim = (last - 0xAC00) % 28;
-        return batchim == 0 || batchim == 8 ? "로" : "으로";
-    }
+    static string StatusName(QuestStatus status) => status == QuestStatus.Completed ? GameplayLocalization.Text("quest.completed") : status == QuestStatus.Active ? GameplayLocalization.Text("quest.active") : GameplayLocalization.Text("quest.available");
 
     string RowStatus(QuestDefinition quest)
     {
         if (journal)
-            return (quest.repeatable ? "반복 · " : "") + (journal.State.Quests.CanSubmit(quest, journal.State) ? "목표 달성" : "진행 중");
+            return (quest.repeatable ? (GameplayLocalization.Text("quest.repeat") + " · ") : "") + (journal.State.Quests.CanSubmit(quest, journal.State) ? GameplayLocalization.Text("quest.met") : GameplayLocalization.Text("quest.active"));
         var status = owner.GetQuestStatus(quest);
-        string name = status == QuestStatus.Active && owner.CanSubmitQuest(quest) ? "보상 받기 가능" : StatusName(status);
-        return quest.repeatable ? "반복 · " + name : name;
+        string name = status == QuestStatus.Active && owner.CanSubmitQuest(quest) ? GameplayLocalization.Text("quest.ready") : StatusName(status);
+        return quest.repeatable ? (GameplayLocalization.Text("quest.repeat") + " · ") + name : name;
     }
 
     void RefreshStatus()
     {
         foreach (var pair in rowLabels)
-            pair.Value.text = pair.Key.questName + "\n" + RowStatus(pair.Key);
+            pair.Value.text = pair.Key.LocalizedName + "\n" + RowStatus(pair.Key);
         if (journal)
         {
             foreach (var pair in rowLabels)
@@ -244,16 +263,23 @@ public sealed class QuestView : MonoBehaviour
         acceptButton.interactable = selectedQuest && (status == QuestStatus.NotAccepted ||
             (status == QuestStatus.Active && owner.CanSubmitQuest(selectedQuest)));
         bool kill = selectedQuest && selectedQuest.killObjective;
-        acceptLabel.text = status == QuestStatus.NotAccepted ? "퀘스트 수락" :
-            status == QuestStatus.Completed ? "완료된 퀘스트" :
-            owner.CanSubmitQuest(selectedQuest) ? (kill ? "보상 받기" : "아이템 제출") :
-            kill && owner.QuestKills(selectedQuest) < owner.QuestKillGoal(selectedQuest) ? "처치 수 부족" : "요구 아이템 부족";
+        acceptLabel.text = status == QuestStatus.NotAccepted ? GameplayLocalization.Text("quest.accept") :
+            status == QuestStatus.Completed ? GameplayLocalization.Text("quest.finished") :
+            owner.CanSubmitQuest(selectedQuest) ? (kill ? GameplayLocalization.Text("quest.claim") : GameplayLocalization.Text("quest.submit")) :
+            kill && owner.QuestKills(selectedQuest) < owner.QuestKillGoal(selectedQuest) ? GameplayLocalization.Text("quest.moreKills") : GameplayLocalization.Text("quest.missing");
         acceptLabel.color = status == QuestStatus.Active ? (owner.CanSubmitQuest(selectedQuest) ? new Color(.56f,.82f,.64f) : new Color(.94f,.53f,.53f)) : new Color(.94f,.93f,.86f);
     }
 
     void Update()
     {
-        if (!Visible || !window.activeInHierarchy || !selectedQuest) return;
+        if (!Visible || !window.activeInHierarchy) return;
+        if (localeRevision != GameplayLocalization.Revision)
+        {
+            RefreshHeading();
+            if (journal && !selectedQuest) description.text = GameplayLocalization.Text("quest.empty");
+            statusMessage.text = journal && selectedQuest ? GameplayLocalization.Text("quest.note") : "";
+        }
+        if (!selectedQuest) return;
         RefreshDetails(false);
         RefreshStatus();
     }
